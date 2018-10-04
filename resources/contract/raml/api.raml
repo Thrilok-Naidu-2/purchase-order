@@ -1,8 +1,8 @@
 #%RAML 1.0
-title: Customer-Preferences-Service
+title: Purchase-Order-Service
 version: v1
-baseUri: https://{host}/api/customerpreferences/v{apiversion}
-description: This is the definition of the Customer Preferences Service Domain.
+baseUri: https://{host}/api/purchaseorder/v{apiversion}
+description: This is the definition of the Purchase Order Service Domain.
 baseUriParameters:
   host:
    displayName: URI for the service
@@ -31,7 +31,7 @@ types:
 documentation:
   - title: Overview
     content: |
-      The Customer Preferences Service Domain contains the definition of all endpoints (operation and events) that are part of the Customer Preferences Service Domain.
+      The Purchase Order Service Domain contains the definition of all endpoints (operation and events) that are related to order made to a supplier by a buyer.
 
       Each Resource (Operation / Event) described here provides:
       - a list of the request URL,
