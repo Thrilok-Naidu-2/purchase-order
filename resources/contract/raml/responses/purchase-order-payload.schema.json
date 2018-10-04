@@ -1,0 +1,324 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"description": "Purchase order meta data within event. Version 0.5",
+	"type": "object",
+	"properties": {
+		"orderNumber": {
+			"description": "This is the PO number mapped from E1EDK01/BELNR",
+			"type": "string",
+			"maxLength": 35
+		},
+		"orderType": {
+			"description": "This is the type of order mapped from E1EDK01/BSART, where if the first 2 chars are 'ZP' then PurchaseOrder and if the first 2 chars are 'ZS' then STO",
+			"type": "string",
+			"enum": [
+				"PurchaseOrder",
+				"STO",
+				"NotDefined"
+			]
+		},
+		"msgType": {
+			"description": "This is the type of PO mapped from EDI_DC40/MESTYP ORDERS = create, ORDCHG = change. Delete is setting quantity to zero via a change",
+			"type": "string",
+			"enum": [
+				"NotDefined",
+				"Create",
+				"Change"
+			]
+		},
+		"sendingLocationType": {
+			"description": "Determine if the Location refers to a site or supplier. This is because we have not decided if a GLN would be used instead of a supplier. If the \t\t\t\tE1EDKA1/PARVW = LF exists then set to 'Supplier', If the \t\t\t\tE1EDKA1/PARVW = xx exists then set to 'Location', else set to NotDefined",
+			"type": "string",
+			"enum": [
+				"Location",
+				"Supplier",
+				"NotDefined"
+			]
+		},
+		"sendingLocation": {
+			"description": "GLN of Sending location (if location) or Supplier. if a Supplier, then look in segment where E1EDKA1/PARVW = 'LF' and map PARTN. If a Location then look for a segment where PARVW = 'LW' - mapped from PARTN after converting to GLN (lookup)",
+			"type": "string",
+			"minLength": 13,
+			"maxLength": 13
+		},
+		"sendSapSiteCode": {
+			"description": "legacy site ID from SAP for applications not able to build GLN. Only if sendingLocationType = Location. Look for a segment where PARVW = 'LW' - mapped from PARTN",
+			"type": "string",
+			"maxLength": 4
+		},
+		"supplierFactory": {
+			"description": "Id of supplying Factory Only if sendingLocationType = Supplier. Look for a segment where PARVW = 'ZF' - mapped from PARTN",
+			"type": "string",
+			"minLength": 13,
+			"maxLength": 13
+		},
+		"purchDept": {
+			"description": "currently POs can only be raised on a per dept basis, and this is used to define the department.Look for a segment where PARVW = 'AG' - mapped from PAGRU",
+			"type": "string"
+		},
+		"timestamp": {
+			"description": "creation timestamp. Mao from concatenation of  EDI_DC40/CREDAT and EDI_DC40/CRETIM and add timezone reference",
+			"type": "string",
+			"format": "date-time"
+		},
+		"initialOrderRef": {
+			"description": "Used to defined the id of the order demand that triggered the PO. Mapping E1EDP01/Z1PR_GM_E1EDP01/ZZ_ALLOC_NUM for JDA, what about quantum and other apps. why doesn't this use E1EDP01/E1EDP02/BELNR where E1EDP01/E1EDP02/QUALF='030'",
+			"type": "string"
+		},
+		"initialOrderDate": {
+			"description": "Date initial order was raised. mapped from E1EDP01/Z1PR_GM_E1EDP01/ZZ_ALLOC_DT and in sime cases E1EDK03 (where IDDAT = '012')/DATUM - needs defining better. doesn't this use E1EDP01/E1EDP02/DATUM where E1EDP01/E1EDP02/QUALF='002'",
+			"type": "string",
+			"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+		},
+		"receivingSiteId": {
+			"description": "Defines if the receiving party is a location or a customer. Where\t\t\t\tE1EDKA1/PARVW = WE, the if E1EDKA1/Z1PR_E1EDKA1_001/VLFKZ is 'A' or'B' then set to 'Location', If the E1EDKA1/Z1PR_E1EDKA1_001/VLFKZ is 'C' then set to 'Customer', else set to NotDefined",
+			"type": "string",
+			"enum": [
+				"Location",
+				"Customer",
+				"NotDefined"
+			]
+		},
+		"receivingSite": {
+			"description": "GLN of receiving Site. look in segment where E1EDKA1/PARVW = 'WE' and covert PARTN to a GLN ",
+			"type": "string",
+			"minLength": 13,
+			"maxLength": 13
+		},
+		"recSapSiteCode": {
+			"description": "legacy site ID from SAP for applications not able to build GLN. look in segment where E1EDKA1/PARVW = 'WE' and map PARTN",
+			"type": "string",
+			"maxLength": 4
+		},
+		"requestedDeliveryDate": {
+			"description": "Date of requested delivery to receiving site. Mapped from  first E1EDP01/E1EDP20/EDATU where E1EDP01/ACTION does not equal 003",
+			"type": "string",
+			"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+		},
+		"pricingDate": {
+			"description": "Date at which the price was set. Mapped from ????. If the date provided is 0, then do not populate the field.",
+			"type": "string",
+			"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+		},
+		"forwardingAgentId": {
+			"description": "defines the forwading agent of the vendor. if segment where E1EDKA1/PARVW = 'ZP' exists then map PARTN",
+			"type": "string"
+		},
+		"invoicingPartyId": {
+			"description": "defines the party the invoice should be raised to of the vendor. if segment where E1EDKA1/PARVW = 'RS' exists then map PARTN ",
+			"type": "string"
+		},
+		"orderingPartyId": {
+			"description": "defines the party where the order should be sent to if using this location.   if segment where E1EDKA1/PARVW = 'BA' exists then map PARTN",
+			"type": "string"
+		},
+		"rtmPartyId": {
+			"description": "defines the party where the order should be sent to if segment where E1EDKA1/PARVW = 'ZR' exists then map PARTN ",
+			"type": "string"
+		},
+		"reprocessorPartyId": {
+			"description": "defines the party where the order should be sent to if segment where E1EDKA1/PARVW = 'Z1' exists then map PARTN ",
+			"type": "string"
+		},
+		"shippingMethod": {
+			"description": "defines how the goods are shipped. Mapped from E1EDK01/Z1PR_GM_E1EDK01/ZZ_GM_SHIPMENT_METHOD where 1=Sea, 2=Rail, 3=Road, 4=Air, Z=SeaAir, else NotDefined",
+			"type": "string",
+			"enum": [
+				"Sea",
+				"Rail",
+				"Road",
+				"Air",
+				"SeaAir",
+				"NotDefined"
+			]
+		},
+		"lineItems": {
+			"description": "The contents of the PO. As this is a mandatroy field, then it must be possible to have a quantity of zero, if looking to delete a line item",
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"lineItemId": {
+						"description": "unique reference of the line item. Mapped from E1EDP01/POSEX",
+						"type": "string"
+					},
+					"changeIndicator": {
+						"description": "unique reference of the line item. Mapped from E1EDP01/ACTION. If 001 the map to Create, if 002 map to Change, if 003 map to Delete",
+						"type": "string",
+						"enum": [
+							"Change",
+							"Create",
+							"NotDefined",
+							"Delete"
+						]
+					},
+					"productId": {
+						"description": "unique ID of the product. Mapped from E1EDP19/IDTNR where QUALF='001'",
+						"type": "string"
+					},
+					"legacyProductId": {
+						"description": "unique ID of the UPC. Mapped from E1EDP19/IDTNR where QUALF='003' ",
+						"type": "string"
+					},
+					"recStorageLocation": {
+						"description": "Receiving storage location. Mapped from E1EDP01/LGORT",
+						"type": "string"
+					},
+					"ultimateReceivingSite": {
+						"description": "GLN of final destination mapped from E1EDP01/WERKS and converted to GLN",
+						"type": "string",
+						"minLength": 13,
+						"maxLength": 13
+					},
+					"ultRecSapSiteCode": {
+						"description": "legacy site ID from SAP for applications mapped from E1EDP01/WERKS",
+						"type": "string",
+						"maxLength": 4
+					},
+					"lineItemRefNumber": {
+						"description": "this is an reference to the line item in the initial order. For JDA E1EDP01/Z1PR_GM_E1EDP01/ZZ_WORKL_NUM what about other apps - why not PO2 ZIELE",
+						"type": "string"
+					},
+					"totalQuantity": {
+						"description": "total quantity of the product ordered. Mapped from E1EDP01/MENGE. if null then set to 0",
+						"type": "string"
+					},
+					"wholesaleQuantity": {
+						"description": "amount of quantity apportioned to wholesale. Only relevant in some POs destined to mainchain. No validation as SAP assumes the initial allocation system does that validation. mapped from E1EDP01/E1EDP20/WMENG",
+						"type": "string"
+					},
+					"cmQuantity": {
+						"description": "amount of quantity apportioned to centrally managed (main chain). Only relevant in some POs destined to mainchain. No validation as SAP assumes the initial allocation system does that validation. mapped from E1EDP01/E1EDP20/AMENG",
+						"type": "string"
+					},
+					"orderUnit": {
+						"description": "packID of the product ordered (or EA for each).  Mapping  E1EDP19/IDTNR where QUALF='001' concatenated with E1EDP01/MENEE (e.g. 000000021200085001DIS) where UOM not equal to KG, EA or POR - else just  E1EDP19/IDTNR where QUALF='001' ",
+						"type": "string"
+					},
+					"quantityPerOrderUnit": {
+						"description": "quantity of the product in the order unit. Equivalent to E1EDP01/Z1PR_E1EDP01_001/ZZ_UMREZ - needs to be there based on UoM not UPT",
+						"type": "string"
+					},
+					"netweight": {
+						"description": "net weight of product. E1EDP01/NTGEW",
+						"type": "string"
+					},
+					"unitsOfWeight": {
+						"description": "net weight of product. E1EDP01/GEWEI",
+						"type": "string"
+					},
+					"season": {
+						"description": "The selling super-season for the product ordered. SpringSumer or AutumnWinter. Map  from E1EDP01/Z1PR_E1EDP01_001/ZZ_SAISON, where SP = SpringSummer, AU = AutumnWinter",
+						"type": "string"
+					},
+					"year": {
+						"description": "The selling year for the product ordered. Map from E1EDP01/Z1PR_E1EDP01_001/ZZ_SAISJ",
+						"type": "string"
+					},
+					"deliveryDateTime": {
+						"description": "This gives provision to define a definite date for a line, if it is scheduled and must be delivered on a certain date",
+						"type": "string",
+						"format": "date-time"
+					},
+					"contractID": {
+						"description": "contract number for which conditions are derived from. doesn't this use E1EDP01/E1EDP02/BELNR where E1EDP01/E1EDP02/QUALF='006'",
+						"type": "string"
+					},
+					"contractLineItem": {
+						"description": "line item within contract. doesn't this use E1EDP01/E1EDP02/ZIELE where E1EDP01/E1EDP02/QUALF='006'",
+						"type": "string"
+					},
+					"dispatchPriority": {
+						"description": "Priority of dispatch",
+						"type": "string"
+					},
+					"allocationDateTime": {
+						"description": "expected dispatch time from sending location",
+						"type": "string",
+						"format": "date-time"
+					},
+					"boxHandingInd": {
+						"description": "for C&H and indicates if product should be dispatched as boxed o hanging. Potentially TECH Debt depending on whether the product is defined by boxed/hanging or this is a type of transport in the PO (currently it is both)  Z001= Boxed, Z002= Hanging, Z003 = FreightBoxStandardHanging, Z004 = StandardBoxDisplayHanging, Z005 = Foods. Maooed from E1EDP19/QUALF='001'  E1EDP01/E1EDP19/Z1PR_GM_E1EDP19/ZZ_GM_BH_IND where E1EDP19/QUALF='001'  E1EDP01/E1EDP19/QUALF='001'  ",
+						"type": "string",
+						"enum": [
+							"StandardBoxDisplayHanging",
+							"FreightBoxStandardHanging",
+							"Boxed",
+							"Hanging",
+							"NotDefined",
+							"Foods"
+						]
+					},
+					"updateReason": {
+						"description": "reason for order change, this includes the status",
+						"type": "string"
+					},
+					"knittedWoven": {
+						"description": "whether the product is knitted or woven. TECH Debt, as this is a product attribute. K = Kniited, W = Woven",
+						"type": "string",
+						"enum": [
+							"Knitted",
+							"Woven",
+							"NotDefined"
+						]
+					},
+					"bestBeforeDate": {
+						"description": "This gives provision to define a ",
+						"type": "string",
+						"format": "date-time"
+					},
+					"customerOrder": {
+						"description": "used for any customer order specific information - e.g. text on a birthday cake",
+						"type": "object",
+						"properties": {
+							"custOrderNumber": {
+								"description": "mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = ",
+								"type": "string"
+							},
+							"collectionDate": {
+								"description": "date provided to customer for collection. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = ",
+								"type": "string",
+								"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+							},
+							"celebrationDate": {
+								"description": "date of customer celebration. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = ",
+								"type": "string",
+								"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+							},
+							"custMessage": {
+								"description": "free text message from customer. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = ",
+								"type": "string"
+							}
+						}
+					}
+				},
+				"required": [
+					"lineItemId",
+					"changeIndicator",
+					"productId",
+					"lineItemRefNumber",
+					"totalQuantity",
+					"cmQuantity",
+					"orderUnit",
+					"quantityPerOrderUnit"
+				]
+			}
+		}
+	},
+	"required": [
+		"orderNumber",
+		"orderType",
+		"msgType",
+		"sendingLocationType",
+		"sendingLocation",
+		"purchDept",
+		"timestamp",
+		"initialOrderRef",
+		"initialOrderDate",
+		"receivingSiteId",
+		"receivingSite",
+		"requestedDeliveryDate",
+		"orderingPartyId",
+		"lineItems"
+	]
+}

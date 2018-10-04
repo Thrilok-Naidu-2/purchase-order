@@ -1,0 +1,225 @@
+
+plugins {
+    id "java"
+    id "org.springframework.boot"               version "2.0.4.RELEASE"
+    id "io.spring.dependency-management"        version "1.0.6.RELEASE"
+    id "com.marksandspencer.acceptance-test"    version "1.0.2"
+    id "com.marksandspencer.integration-test"   version "1.0.1"
+    id "com.bmuschko.docker-remote-api"         version "3.6.0"
+    id "com.bmuschko.docker-java-application"   version "3.6.0"
+    id "com.moowork.node"                       version "1.2.0"
+}
+
+def springBootVersion = '2.0.4.RELEASE'
+def prometheusVersion = '0.5.0'
+def restAssuredVersion = '3.1.1'
+
+apply from: 'gradleHelper/utils.gradle'
+
+sourceCompatibility = 1.8
+
+subprojects {
+    repositories {
+        jcenter()
+        mavenCentral()
+        flatDir {
+            dirs "$rootDir/gradle/dependencies"
+        }
+
+        maven {
+            credentials {
+                username nexusUsername
+                password nexusPassword
+            }
+            url "${nexusUrl}/repository/maven-releases/"
+        }
+    }
+    bootJar {
+        mainClassName = 'dummy.main.class.name'
+    }
+
+}
+
+configure(subprojects.findAll()) {
+
+    apply plugin: "application"
+    apply plugin: "java"
+    apply plugin: 'checkstyle'
+    apply plugin: "io.spring.dependency-management"
+    apply plugin: "org.springframework.boot"
+
+    dependencies {
+        compile "org.springframework.boot:spring-boot-starter:${springBootVersion}"
+        compile "org.springframework.boot:spring-boot-starter-security:${springBootVersion}"
+        compile "org.springframework.boot:spring-boot-starter-web:${springBootVersion}"
+        compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
+    }
+
+
+    checkstyle {
+        configFile = rootProject.file('config/checkstyle/checkstyle.xml')
+        // Change this boolean to see or not see violations in the console
+        showViolations true
+        // Change this to true to ignore warnings and continue the build, default:false
+        ignoreFailures false
+        // version of checkstyle to use. Gradle uses older version
+        toolVersion "7.5.1"
+        // Use own project checkstyle config, is found at the default checkstyle path config/checkstyle/checkstyle.xml
+    }
+    checkstyleMain.enabled = true
+    checkstyleTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest
+    test.dependsOn checkstyleMain, checkstyleTest
+
+    // same for all java subprojects - needs java plugin applied to work
+    sourceSets {
+        main {
+            resources {
+                srcDirs "src/main/resources", "$rootDir/resources"
+            }
+        }
+    }
+
+    springBoot {
+        //mainClass = mainClassName
+    }
+
+    bootRun {
+        // This line loads all command line arguments into gradle
+        systemProperties = System.properties
+    }
+}
+
+configure(subprojects.findAll { it.name in ["extractor", "webservice", "dataextract", "webservice-meta"] }) {
+    apply plugin: "com.bmuschko.docker-remote-api"
+    apply plugin: "com.bmuschko.docker-java-application"
+    apply plugin: "com.marksandspencer.integration-test"
+    apply plugin: "com.marksandspencer.acceptance-test"
+
+    dependencies {
+        compile "org.springframework.boot:spring-boot-starter-actuator:2.0.4.RELEASE"
+        compile "io.micrometer:micrometer-registry-prometheus:1.0.6"
+        compile "io.micrometer:micrometer-core:1.0.6"
+
+        compile "io.prometheus:simpleclient:$prometheusVersion"
+        compile "io.prometheus:simpleclient_hotspot:$prometheusVersion"
+        compile "io.prometheus:simpleclient_servlet:$prometheusVersion"
+        compile "io.prometheus:simpleclient_pushgateway:$prometheusVersion"
+        compile "io.prometheus:simpleclient_spring_boot:$prometheusVersion"
+
+        compile "org.codehaus.janino:janino:3.0.8"
+        compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
+
+        compile "commons-lang:commons-lang:2.6"
+        compile "commons-collections:commons-collections:3.2"
+        compile "org.apache.commons:commons-lang3:3.7"
+
+        compile "ch.qos.logback:logback-core:1.1.11"
+        compile "ch.qos.logback:logback-access:1.2.3"
+        compile "net.logstash.logback:logstash-logback-encoder:4.8"
+
+        testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
+        testCompile "io.rest-assured:spring-mock-mvc:${restAssuredVersion}"
+        testCompile "io.rest-assured:json-schema-validator:${restAssuredVersion}"
+        testCompile group: 'org.mockito', name: 'mockito-core', version: '2.22.0'
+        testCompile group: 'org.mockito', name: 'mockito-junit-jupiter', version: '2.22.0'
+        testCompile "org.junit.jupiter:junit-jupiter-engine:5.2.0"
+        testRuntime("org.junit.platform:junit-platform-launcher:1.2.0")
+        testRuntime("org.junit.vintage:junit-vintage-engine:5.2.0")
+    }
+
+    group = "services"
+    project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
+    def registry = lookupESRegistryHost();
+
+    // not stack
+    docker {
+        url = lookupDockerHost()
+        certPath = lookupSslKeysDirectory()
+        registryCredentials {
+            url = registry + "/v2"
+            username = lookupDockerRegistryUser()
+            password = lookupDockerRegistryPassword()
+        }
+
+        javaApplication {
+            baseImage = "openjdk:8u121-jdk"
+            maintainer = "Enterprise Services team 'grp-mainframeservicesteam@mnscorp.onmicrosoft.com'"
+            ports = [8080]
+            tag = "${registry}/${group}/${rootProject.name}-${name}:${project.version}"
+        }
+    }
+
+    test {
+        systemProperties = System.properties
+    }
+
+    // not all java apps
+    acceptanceTest {
+        systemProperties = System.properties
+    }
+
+    // not all java apps
+    integrationTest {
+        systemProperties = System.properties
+    }
+}
+
+configure(subprojects.findAll { it.name in ["webservice", "dataextract"] }) {
+    apply plugin: "com.moowork.node"
+
+    dependencies {
+        compile "org.raml:raml-parser-2:1.0.9"
+    }
+
+    npm_install{
+        copy {
+            from "${project.projectDir}/../api-console/deref.js"
+            into "${project.projectDir}"
+        }
+        copy {
+            from "${project.projectDir}/../api-console/package.json"
+            into "${project.projectDir}"
+        }
+        copy {
+            from "${project.projectDir}/../resources/contract/raml/"
+            into "${project.projectDir}/../resources/contract/raml-deref/"
+        }
+
+        doLast {
+            println("npm install complete")
+        }
+    }
+
+    node {
+        version = '8.1.4'
+        npmVersion = '5.0.3'
+        download = true
+        // distBaseUrl = Custom artifactory location here for node/npm.
+    }
+
+    task derefSchema(type: NodeTask) {
+        script = file('deref.js')
+        args = [ "../resources/contract/raml-deref/"]
+        doLast {
+            copy {
+                println "Copy raml files for ${project.projectDir}"
+                from "${project.projectDir}/../resources/contract/raml-deref/"
+                into "${project.buildDir}/resources/main/contract/raml-deref/"
+            }
+
+            println("derefSchema complete")
+        }
+    }
+
+    task cleanDerefFiles(type: Delete){
+        delete  "${project.projectDir}/../resources/contract/raml-deref/"
+        delete  "${project.projectDir}/package.json"
+        delete  "${project.projectDir}/deref.js"
+    }
+
+    derefSchema.dependsOn npmInstall
+    acceptanceTest.dependsOn derefSchema
+    acceptanceTest.finalizedBy(cleanDerefFiles)
+}
+

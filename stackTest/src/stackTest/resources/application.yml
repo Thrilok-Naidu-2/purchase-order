@@ -1,0 +1,47 @@
+spring:
+  profiles:
+    include: credentials
+    active: dev
+  data:
+    mongodb:
+      database: regDB
+      collectionName: PurchaseOrder
+purchaseorder:
+  apiKey: DummyKey
+mq:
+  broker: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+  queueManager: AZMQES01
+  channel: CONNECT.SVRCONN
+  port: 9414
+wait:
+  time: 15
+---
+spring:
+  profiles: dev
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: dev-es-0001
+      authentication-database: admin
+      collectionName: PurchaseOrder
+productpack:
+  packendpoint: http://productpack-service.dev.platform.mnscorp.net
+mq:
+  queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.ERQ
+---
+spring:
+  profiles: stage
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: stage-es-0001
+      authentication-database: admin
+      collectionName: PurchaseOrder
+productpack:
+  packendpoint: http://productpack-service-stage.dev.platform.mnscorp.net
+mq:
+  queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.STAGE.ERQ

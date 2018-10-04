@@ -1,0 +1,44 @@
+#%RAML 1.0
+title: Customer-Preferences-Service
+version: v1
+baseUri: https://{host}/api/customerpreferences/v{apiversion}
+description: This is the definition of the Customer Preferences Service Domain.
+baseUriParameters:
+  host:
+   displayName: URI for the service
+   type: string
+   enum: [ "purchase-order-service.dev.platform.mnscorp.net", "purchase-order-service-stage.dev.platform.mnscorp.net", "purchase-order-service.prod.services.mnscorp.net" ]
+  apiversion:
+   displayName: ApiVersion
+   type: string
+   enum: [ "1" ]
+mediaType: application/json
+annotationTypes:
+  deprecate:
+  admin:
+securitySchemes:
+  basic:
+    description: |
+      This API supports Basic Authentication (API Keys) using the [trusted sub-system pattern](https://confluence.platform.mnscorp.net/display/SER/Authorisation+and+Authentication+Patterns)
+    type: Basic Authentication
+securedBy: [basic]
+protocols: [HTTP, HTTPS]
+types:
+  common-error-response-json: !include common/common-error-response.schema.json
+  BasicPurchaseOrder:
+      type: !include responses/purchase-order.schema.json
+      example: !include responses/purchase-order.example.json
+documentation:
+  - title: Overview
+    content: |
+      The Customer Preferences Service Domain contains the definition of all endpoints (operation and events) that are part of the Customer Preferences Service Domain.
+
+      Each Resource (Operation / Event) described here provides:
+      - a list of the request URL,
+      - what data is required in the request,
+      - what additional queries are present.
+
+      The schema and examples for the request and response contracts are also defined. Further information about the data entities within a request can be found in the [Glossary] (https://mnscorp.sharepoint.com/sites/Glossary/Lists/Enterprise%20Data%20Glossary/Glossary.aspx)
+resourceTypes:
+  general-types: !include common/header-resourcetypes-trait.yaml
+traits: !include common/common-traits.yaml

@@ -1,0 +1,7 @@
+### File to enable manual trigger
+
+* added jCenter() in root build file
+* for pipeline changes
+* for pipeline changes
+* for pipeline changes
+* after concourse resumed

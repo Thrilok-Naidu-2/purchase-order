@@ -1,0 +1,104 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"description": "CMEv2.0 - Initial version for I0180",
+	"type": "object",
+	"properties": {
+		"envelopeVersion": {
+			"description": "Version Id for the CME. Default 2.0",
+			"type": "number",
+			"default": 2.0
+		},
+		"messageId": {
+			"description": "A unique identifier of the payload data object provided by source application, Map from EDI_DC40/DOCNUM",
+			"type": "string"
+		},
+		"correlationId": {
+			"description": "Sending application defined and used for correlating bi-directional transactions or related messages (it could be an alternative message ID - e.g. PO request number). The correlation id is unique by source system and is not guaranteed to be unique across multiple systems",
+			"type": "string"
+		},
+		"createdTimestamp": {
+			"description": "The created timestamp is held to provide the timestamp when the data object is created by the sending application in milliseconds. Application creating the envelope must specify the time in GMT or include the time-zone e.g.  2002-05-30T09:30:10.342Z or 2002-05-30T09:30:10.343-06:00. Mao from concatenation of  EDI_DC40/CREDAT and EDI_DC40/CRETIM and add timezone reference",
+			"type": "string",
+			"format": "date-time"
+		},
+		"sequenceId": {
+			"description": "Running sequence number from the source system for this interface. Sequence number may be used by recipient systems to process messages in an order or report missing messages. There is no guarantee the messages will arrive in the same sequence. This MUST be present, or ab alternative manifest operation MUST be present",
+			"type": "string"
+		},
+		"sourceApplicationName": {
+			"description": "Name of the sending application. This is a standardised system code",
+			"type": "string",
+			"default": "SAP"
+		},
+		"interfaceId": {
+			"description": "Interface or service unique identifier from iServer. In the event bus or publish pattern it will be the main (root) of the topic tree for publications",
+			"type": "string",
+			"default": "I0180"
+		},
+		"interfaceName": {
+			"description": "Interface or service unique name from iServer. This defines the object definition and must be precise as drives the batchMessageCount and payloadId",
+			"type": "string",
+			"default": "OutboundPOandSTO"
+		},
+		"securityClassification": {
+			"description": "Classification of the data sensitivity for the content. Note that the publishing system is responsible for encrypting or obfuscating the content in accordance to the security guidelines. For encrypted payloads add an element to integration extension as encrypted with value TRUE. If payload is scPurchaseOrder then 'Internal'. Else if payload is PurchaseOrder then 'Classified'",
+			"type": "string"
+		},
+		"payloadName": {
+			"description": "Name of the payload present in the message. This needs to align with the interface and should enable easy filtering for the consumer. If payload is scPurchaseOrder then concatenate 'SC' and payload fields orderType, msgType. Else if payload is PurchaseOrder then concatenate payload fields orderType, msgType",
+			"type": "string"
+		},
+		"payloadKey": {
+			"description": "The business identifier or key for the message (say OrderId, productId etc). Leave blank if batch of messages. Map from E1EDK01/BELNR",
+			"type": "string"
+		},
+		"payloadVersion": {
+			"description": "Version of the Data Contract payload present in the message. This must be the Data Contract version the source system is using to publish the message",
+			"type": "string"
+		},
+		"batchMessageCount": {
+			"description": "The number of individual, stand-alone data structures in the message based on InterfaceName. If the message contains a single record this value MUST be set to 1. For instance if the interface is product then the count would be the number of variants within a generic product IDOC, whereas if the interface name is genericProduct it would be 1",
+			"type": "number",
+			"default": 1
+		},
+		"etag": {
+			"description": "Placeholder for Entity tag of HTTP. Can be used for cache validation or fingerprinting a record to see if the data has changed since last accessed. Leave empty unless cached HTTP request services are being implemented",
+			"type": "object"
+		},
+		"filter": {
+			"description": "CMEv2.0: Defines the filter schema",
+			"type": "object",
+			"properties": {
+				"Level1": {
+					"type": "string"
+				},
+				"Level2": {
+					"type": "string"
+				},
+				"Level3": {
+					"type": "string"
+				}
+			},
+			"required": [
+				"Level1"
+			]
+		},
+		"integrationExtension": {
+			"description": "CMEv2.0: Extension container to be used for interface specific metadata. Integration extension will NOT be validated in the integration layer but will be audited as an XML segment. The child elements are free-format and unbounded",
+			"type": "object"
+		}
+	},
+	"required": [
+		"envelopeVersion",
+		"messageId",
+		"createdTimestamp",
+		"sourceApplicationName",
+		"interfaceId",
+		"interfaceName",
+		"securityClassification",
+		"payloadName",
+		"payloadKey",
+		"payloadVersion",
+		"batchMessageCount"
+	]
+}

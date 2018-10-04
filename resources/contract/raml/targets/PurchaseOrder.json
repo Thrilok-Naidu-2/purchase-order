@@ -1,0 +1,13 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"description": "Integration CDF for I0180. Version 0.5",
+	"type": "object",
+	"properties": {
+		"header": {
+			"$ref": "PurchaseOrderHeader.json#"
+		},
+		"payload": {
+			"$ref": "PurchaseOrderPayload.json#"
+		}
+	}
+}

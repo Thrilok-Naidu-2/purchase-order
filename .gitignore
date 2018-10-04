@@ -1,0 +1,45 @@
+# Compiled class file
+*.class
+
+# Log file
+*.log
+
+# Package Files #
+#*.jar
+*.war
+*.ear
+*.idea
+*.iml
+
+# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+hs_err_pid*
+/lib/*
+**/.gradle
+
+**/build
+**/out
+**/node_modules
+**/bower_components
+**/target
+**/classes
+
+/api-console/expanded-raml/*/*.json
+npm-debug.log
+/extractor/gradle.properties
+/dataextract/gradle.properties
+/webservice/gradle.properties
+/webservice-meta/gradle.properties
+
+/webservice/node_modules
+/webservice/deref.js
+/webservice/package.json
+/webservice/package-lock.json
+/dataextract/package-lock.json
+/dataextract/node_modules
+/dataextract/deref.js
+/dataextract/package.json
+/resources/contract/raml-deref
+
+/webservice-meta/src/main/resources/application-credentials.yml
+/extractor/src/main/resources/application-credentials.yml
+/webservice/src/main/resources/application-credentials.yml

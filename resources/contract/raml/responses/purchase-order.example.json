@@ -1,0 +1,41 @@
+{"header":{
+  "envelopeVersion": 78815050.74213982,
+  "messageId": "adipisicing ut dolor in",
+  "createdTimestamp": "1976-12-25T20:44:21.341Z",
+  "sourceApplicationName": "culpa ad laborum dolor",
+  "interfaceId": "culpa",
+  "interfaceName": "laboris ",
+  "securityClassification": "non sunt Lorem",
+  "payloadName": "ipsum aute deserunt magna dolor",
+  "payloadKey": "sed aliqua ea ullamco incididunt",
+  "payloadVersion": "Ut sit Excepteur officia",
+  "batchMessageCount": 2580382.870440185
+},
+"payload":{
+  "orderNumber": "Duis",
+  "orderType": "NotDefined",
+  "msgType": "Create",
+  "sendingLocationType": "NotDefined",
+  "sendingLocation": "velit reprehe",
+  "purchDept": "magna fugiat",
+  "timestamp": "1987-05-27T04:22:56.250Z",
+  "initialOrderRef": "minim non incididunt deserunt id",
+  "initialOrderDate": "9857-07-08",
+  "receivingSiteId": "Location",
+  "receivingSite": "esse consecte",
+  "requestedDeliveryDate": "1522-19-15",
+  "orderingPartyId": "laboris mi",
+  "lineItems": [
+    {
+      "lineItemId": "dolore cillum et veniam",
+      "changeIndicator": "Delete",
+      "productId": "esse Ut id sit",
+      "lineItemRefNumber": "laborum aliquip ",
+      "totalQuantity": "ut labore in",
+      "cmQuantity": "nulla ut",
+      "orderUnit": "ut ex",
+      "quantityPerOrderUnit": "sit"
+    }
+  ]
+}
+}

@@ -1,0 +1,5 @@
+include 'extractor'
+include 'webservice'
+include 'stackTest'
+include 'webservice-meta'
+rootProject.name = "purchase-order-service"
