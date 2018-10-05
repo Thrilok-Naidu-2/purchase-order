@@ -6,10 +6,10 @@ mainClassName = 'com.marksandspencer.webservice.Application'
 
 jar {
     enabled = true
-    baseName = 'customer-preference-webservice'
+    baseName = 'purchase-order-webservice'
     version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'Customer-Preference-Webservice',
+        attributes 'Implementation-Title': 'Purchase-Order-Webservice',
                 'Implementation-Version': version
     }
 }

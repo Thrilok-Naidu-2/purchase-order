@@ -1,5 +1,5 @@
 {
-	"$schema": "http://json-schema.org/draft-04/schema#",
+	"$schema": "http://json-schema.org/draft-06/schema#",
 	"description": "Purchase order meta data within event. Version 0.5",
 	"type": "object",
 	"properties": {

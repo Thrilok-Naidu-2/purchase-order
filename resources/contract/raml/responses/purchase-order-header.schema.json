@@ -1,5 +1,5 @@
 {
-	"$schema": "http://json-schema.org/draft-04/schema#",
+	"$schema": "http://json-schema.org/draft-06/schema#",
 	"description": "CMEv2.0 - Initial version for I0180",
 	"type": "object",
 	"properties": {

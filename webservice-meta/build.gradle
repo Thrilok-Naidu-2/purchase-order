@@ -7,10 +7,10 @@ mainClassName = "com.marksandspencer.webservice.WebServiceMetaApplication"
 
 jar {
     enabled = true
-    baseName = 'customer-preferences-service-webservice-meta'
+    baseName = 'purchase-order-service-webservice-meta'
     version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'Customer-Preferences-Webservice-Meta',
+        attributes 'Implementation-Title': 'Purchase-Order-Webservice-Meta',
                 'Implementation-Version': version
     }
 }
