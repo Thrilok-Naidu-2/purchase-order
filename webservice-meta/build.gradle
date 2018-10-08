@@ -3,7 +3,7 @@ plugins {
     id "org.sonarqube" version "2.6.2"
 }
 
-mainClassName = "com.marksandspencer.webservice.WebServiceMetaApplication"
+mainClassName = "com.marksandspencer.webservice.meta.WebServiceMetaApplication"
 
 jar {
     enabled = true
@@ -36,7 +36,7 @@ bootRun {
 }
 
 springBoot {
-    mainClassName = 'com.marksandspencer.webservice.WebServiceMetaApplication'
+    mainClassName = 'com.marksandspencer.webservice.meta.WebServiceMetaApplication'
 }
 
 bootJar {

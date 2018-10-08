@@ -42,3 +42,22 @@ documentation:
 resourceTypes:
   general-types: !include common/header-resourcetypes-trait.yaml
 traits: !include common/common-traits.yaml
+/id/{purchaseorderid}:
+  description: Interact with a purchase order details based on a unique PO ID
+  type: general-types
+  uriParameters:
+    productId:
+      displayName: purchaseorderid
+      description: unique ID of the purchase order (SAP Order Number)
+      example: "63423223001"
+  get:
+    displayName: GET_purchase_order_details_id
+    description: Returns the Basic PO details
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      200:
+        body:
+          application/json:
+            type: !include responses/purchase-order.schema.json
+            example: !include responses/purchase-order.example.json

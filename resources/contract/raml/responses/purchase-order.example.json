@@ -2,6 +2,7 @@
 "header":{
   "envelopeVersion": 2.0,
   "messageId": "58C5FE66B1B62510E10080000A9020E8",
+  "correlationId": "0000000011600593",
   "createdTimestamp": "2018-10-05T15:16:21.341Z",
   "sourceApplicationName": "SAP",
   "interfaceId": "I0180",
