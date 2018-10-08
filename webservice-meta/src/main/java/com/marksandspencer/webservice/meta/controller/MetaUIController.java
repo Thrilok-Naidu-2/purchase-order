@@ -20,13 +20,13 @@ import java.util.stream.Stream;
 @RequestMapping(value = "/api/meta", produces = {"application/json"})
 public class MetaUIController {
 
-	private final String ramlFolderPath = "contract/raml/api.raml";
+	private final String ramlFolderPath = "./contract/raml/api.raml";
 
 	@RequestMapping(value = "/gettabdata", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<List<UiTabData>> getStreamingFile() throws IOException, URISyntaxException {
 		List<UiTabData> uiDataList = null;
 		List<String> allLines = new ArrayList<>();
-		try (Stream<String> stream = Files.lines(Paths.get(getClass().getClassLoader().getResource("contract/raml/api.raml").toURI()))) {
+		try (Stream<String> stream = Files.lines(Paths.get(getClass().getClassLoader().getResource(ramlFolderPath).toURI()))) {
 			stream.forEach(line -> allLines.add(line));
 			uiDataList = RamlParser.getRmlparser(allLines);
 		} catch (IOException e) {
