@@ -1,13 +1,296 @@
 {
-	"$schema": "http://json-schema.org/draft-06/schema#",
-	"description": "Integration CDF for I0180. Version 0.5",
-	"type": "object",
-	"properties": {
-		"header": {
-			"$ref": "purchase-order-header.schema.json#"
-		},
-		"payload": {
-			"$ref": "purchase-order-payload.schema.json#"
-		}
-	}
+  "definitions": {},
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "http://example.com/root.json",
+  "type": "object",
+  "title": "The Root Schema",
+  "required": [
+    "orderType",
+    "orderNumber",
+    "msgType",
+    "createdTimestamp",
+    "messageId",
+    "receivingSite",
+    "sendingLocationType",
+    "lineItems",
+    "receivingSiteId",
+    "orderingPartyId",
+    "requestedDeliveryDate",
+    "correlationId",
+    "purchDept",
+    "initialOrderRef",
+    "initialOrderDate",
+    "sendingLocation",
+    "timestamp"
+  ],
+  "properties": {
+    "orderType": {
+      "$id": "#/properties/orderType",
+      "type": "string",
+      "title": "The Ordertype Schema",
+      "default": "",
+      "examples": [
+        "NOT_DEFINED"
+      ],
+      "pattern": "^(.*)$"
+    },
+    "orderNumber": {
+      "$id": "#/properties/orderNumber",
+      "type": "string",
+      "title": "The Ordernumber Schema",
+      "default": "",
+      "examples": [
+        "48484848"
+      ],
+      "pattern": "^(.*)$"
+    },
+    "msgType": {
+      "$id": "#/properties/msgType",
+      "type": "string",
+      "title": "The Msgtype Schema",
+      "default": "",
+      "examples": [
+        "CREATE"
+      ],
+      "pattern": "^(.*)$"
+    },
+    "createdTimestamp": {
+      "$id": "#/properties/createdTimestamp",
+      "type": "string",
+      "title": "The Createdtimestamp Schema",
+      "default": "",
+      "examples": [
+        "2018-10-05T04:22:56Z"
+      ],
+      "pattern": "^(.*)$"
+    },
+    "messageId": {
+      "$id": "#/properties/messageId",
+      "type": "string",
+      "title": "The Messageid Schema",
+      "default": "",
+      "examples": [
+        "58C5FE66B1B62510E10080000A9020E8"
+      ],
+      "pattern": "^(.*)$"
+    },
+    "receivingSite": {
+      "$id": "#/properties/receivingSite",
+      "type": "string",
+      "title": "The Receivingsite Schema",
+      "default": "",
+      "examples": [
+        "Oxford Street"
+      ],
+      "pattern": "^(.*)$"
+    },
+    "sendingLocationType": {
+      "$id": "#/properties/sendingLocationType",
+      "type": "string",
+      "title": "The Sendinglocationtype Schema",
+      "default": "",
+      "examples": [
+        "NOT_DEFINED"
+      ],
+      "pattern": "^(.*)$"
+    },
+    "lineItems": {
+      "$id": "#/properties/lineItems",
+      "type": "array",
+      "title": "The Lineitems Schema",
+      "items": {
+        "$id": "#/properties/lineItems/items",
+        "type": "object",
+        "title": "The Items Schema",
+        "required": [
+          "changeIndicator",
+          "totalQuantity",
+          "productId",
+          "lineItemId",
+          "quantityPerOrderUnit",
+          "cmQuantity",
+          "lineItemRefNumber",
+          "orderUnit",
+          "additionalProperties"
+        ],
+        "properties": {
+          "changeIndicator": {
+            "$id": "#/properties/lineItems/items/properties/changeIndicator",
+            "type": "string",
+            "title": "The Changeindicator Schema",
+            "default": "",
+            "examples": [
+              "DELETE"
+            ],
+            "pattern": "^(.*)$"
+          },
+          "totalQuantity": {
+            "$id": "#/properties/lineItems/items/properties/totalQuantity",
+            "type": "string",
+            "title": "The Totalquantity Schema",
+            "default": "",
+            "examples": [
+              "15"
+            ],
+            "pattern": "^(.*)$"
+          },
+          "productId": {
+            "$id": "#/properties/lineItems/items/properties/productId",
+            "type": "string",
+            "title": "The Productid Schema",
+            "default": "",
+            "examples": [
+              "000000021200085001"
+            ],
+            "pattern": "^(.*)$"
+          },
+          "lineItemId": {
+            "$id": "#/properties/lineItems/items/properties/lineItemId",
+            "type": "string",
+            "title": "The Lineitemid Schema",
+            "default": "",
+            "examples": [
+              "7008848455669"
+            ],
+            "pattern": "^(.*)$"
+          },
+          "quantityPerOrderUnit": {
+            "$id": "#/properties/lineItems/items/properties/quantityPerOrderUnit",
+            "type": "string",
+            "title": "The Quantityperorderunit Schema",
+            "default": "",
+            "examples": [
+              "200"
+            ],
+            "pattern": "^(.*)$"
+          },
+          "cmQuantity": {
+            "$id": "#/properties/lineItems/items/properties/cmQuantity",
+            "type": "string",
+            "title": "The Cmquantity Schema",
+            "default": "",
+            "examples": [
+              "08"
+            ],
+            "pattern": "^(.*)$"
+          },
+          "lineItemRefNumber": {
+            "$id": "#/properties/lineItems/items/properties/lineItemRefNumber",
+            "type": "string",
+            "title": "The Lineitemrefnumber Schema",
+            "default": "",
+            "examples": [
+              "18484"
+            ],
+            "pattern": "^(.*)$"
+          },
+          "orderUnit": {
+            "$id": "#/properties/lineItems/items/properties/orderUnit",
+            "type": "string",
+            "title": "The Orderunit Schema",
+            "default": "",
+            "examples": [
+              "000000021200085001DIS"
+            ],
+            "pattern": "^(.*)$"
+          },
+          "additionalProperties": {
+            "$id": "#/properties/lineItems/items/properties/additionalProperties",
+            "type": "object",
+            "title": "The Additionalproperties Schema"
+          }
+        }
+      }
+    },
+    "receivingSiteId": {
+      "$id": "#/properties/receivingSiteId",
+      "type": "string",
+      "title": "The Receivingsiteid Schema",
+      "default": "",
+      "examples": [
+        "LOCATION"
+      ],
+      "pattern": "^(.*)$"
+    },
+    "orderingPartyId": {
+      "$id": "#/properties/orderingPartyId",
+      "type": "string",
+      "title": "The Orderingpartyid Schema",
+      "default": "",
+      "examples": [
+        "ES"
+      ],
+      "pattern": "^(.*)$"
+    },
+    "requestedDeliveryDate": {
+      "$id": "#/properties/requestedDeliveryDate",
+      "type": "string",
+      "title": "The Requesteddeliverydate Schema",
+      "default": "",
+      "examples": [
+        "2018-09-15"
+      ],
+      "pattern": "^(.*)$"
+    },
+    "correlationId": {
+      "$id": "#/properties/correlationId",
+      "type": "string",
+      "title": "The Correlationid Schema",
+      "default": "",
+      "examples": [
+        "0000000011600593"
+      ],
+      "pattern": "^(.*)$"
+    },
+    "purchDept": {
+      "$id": "#/properties/purchDept",
+      "type": "string",
+      "title": "The Purchdept Schema",
+      "default": "",
+      "examples": [
+        "department"
+      ],
+      "pattern": "^(.*)$"
+    },
+    "initialOrderRef": {
+      "$id": "#/properties/initialOrderRef",
+      "type": "string",
+      "title": "The Initialorderref Schema",
+      "default": "",
+      "examples": [
+        "030"
+      ],
+      "pattern": "^(.*)$"
+    },
+    "initialOrderDate": {
+      "$id": "#/properties/initialOrderDate",
+      "type": "string",
+      "title": "The Initialorderdate Schema",
+      "default": "",
+      "examples": [
+        "2018-07-08"
+      ],
+      "pattern": "^(.*)$"
+    },
+    "sendingLocation": {
+      "$id": "#/properties/sendingLocation",
+      "type": "string",
+      "title": "The Sendinglocation Schema",
+      "default": "",
+      "examples": [
+        "MARBLE ARCHIE"
+      ],
+      "pattern": "^(.*)$"
+    },
+    "timestamp": {
+      "$id": "#/properties/timestamp",
+      "type": "string",
+      "title": "The Timestamp Schema",
+      "default": "",
+      "examples": [
+        "2018-10-05T04:22:56Z"
+      ],
+      "pattern": "^(.*)$"
+    }
+  }
 }

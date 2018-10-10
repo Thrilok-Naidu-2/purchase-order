@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor.domain.persistence;
+package com.marksandspencer.extractor.domain.persistence.kafka;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
@@ -11,12 +11,11 @@ import java.util.Map;
 
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder({})
+@JsonPropertyOrder( {})
 /**
- * CMEv2.0: Extension container to be used for interface specific metadata. Integration extension will NOT be validated in the integration layer but will be audited as an XML segment. The child elements are free-format and unbounded
- *
+ * Placeholder for Entity tag of HTTP. Can be used for cache validation or fingerprinting a record to see if the data has changed since last accessed. Leave empty unless cached HTTP request services are being implemented
  */
-public class IntegrationExtension {
+public class Etag {
 
 	@JsonIgnore
 	private Map<String, Object> additionalProperties = new HashMap<String, Object>();

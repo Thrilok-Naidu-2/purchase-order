@@ -1,5 +1,5 @@
 
-package com.marksandspencer.extractor.domain.persistence;
+package com.marksandspencer.extractor.domain.persistence.kafka;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;

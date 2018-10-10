@@ -1,15 +1,13 @@
-package com.marksandspencer.extractor.domain.persistence;
+package com.marksandspencer.extractor.domain.persistence.kafka;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
-import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
-import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -48,8 +46,7 @@ public class Header {
 
 	@JsonProperty("createdTimestamp")
 	@JsonPropertyDescription("The created timestamp is held to provide the timestamp when the data object is created by the sending application in milliseconds. Application creating the envelope must specify the time in GMT or include the time-zone e.g. 2002-05-30T09:30:10.342Z")
-	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")
-	private Date createdTimestamp;
+	private String createdTimestamp;
 
 	@JsonProperty("sequenceId")
 	@JsonPropertyDescription("Running sequence number from the source system for this interface. Sequence number may be used by recipient systems to process messages in an order or report missing messages. There is no guarantee the messages will arrive in the same sequence")
@@ -133,12 +130,12 @@ public class Header {
 	}
 
 	@JsonProperty("createdTimestamp")
-	public Date getCreatedTimestamp() {
+	public String getCreatedTimestamp() {
 		return createdTimestamp;
 	}
 
 	@JsonProperty("createdTimestamp")
-	public void setCreatedTimestamp(Date createdTimestamp) {
+	public void setCreatedTimestamp(String createdTimestamp) {
 		this.createdTimestamp = createdTimestamp;
 	}
 

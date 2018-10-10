@@ -1,9 +1,8 @@
 
-package com.marksandspencer.extractor.domain.persistence;
+package com.marksandspencer.extractor.domain.persistence.kafka;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
-import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -14,8 +13,8 @@ import com.marksandspencer.extractor.domain.persistence.enums.OrderType;
 import com.marksandspencer.extractor.domain.persistence.enums.ReceivingSiteId;
 import com.marksandspencer.extractor.domain.persistence.enums.SendingLocationType;
 import com.marksandspencer.extractor.domain.persistence.enums.ShippingMethod;
+import org.springframework.data.mongodb.core.mapping.Document;
 
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -46,7 +45,7 @@ import java.util.Map;
 		"reprocessorPartyId",
 		"shippingMethod",
 		"lineItems"})
-
+@Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Payload {
 
 	@JsonProperty("orderNumber")
@@ -54,7 +53,7 @@ public class Payload {
 	private String orderNumber;
 
 	@JsonProperty("orderType")
-	@JsonPropertyDescription("This is the type of order mapped from E1EDK01/BSART, where if the first 2 chars are 'ZP' then PurchaseOrder and if the first 2 chars are 'ZS' then STO")
+	@JsonPropertyDescription("This is the type of order mapped from E1EDK01/BSART, where if the first 2 chars are 'ZP' then PurchaseOrderMsg and if the first 2 chars are 'ZS' then STO")
 	private OrderType orderType;
 
 	@JsonProperty("msgType")
@@ -83,8 +82,7 @@ public class Payload {
 
 	@JsonProperty("timestamp")
 	@JsonPropertyDescription("creation timestamp. Mao from concatenation of  EDI_DC40/CREDAT and EDI_DC40/CRETIM and add timezone reference")
-	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")
-	private Date timestamp;
+	private String timestamp;
 
 	@JsonProperty("initialOrderRef")
 	@JsonPropertyDescription("Used to defined the id of the order demand that triggered the PO. Mapping E1EDP01/Z1PR_GM_E1EDP01/ZZ_ALLOC_NUM for JDA, what about quantum and other apps. why doesn't this use E1EDP01/E1EDP02/BELNR where E1EDP01/E1EDP02/QUALF='030'")
@@ -226,12 +224,12 @@ public class Payload {
 	}
 
 	@JsonProperty("timestamp")
-	public Date getTimestamp() {
+	public String getTimestamp() {
 		return timestamp;
 	}
 
 	@JsonProperty("timestamp")
-	public void setTimestamp(Date timestamp) {
+	public void setTimestamp(String timestamp) {
 		this.timestamp = timestamp;
 	}
 

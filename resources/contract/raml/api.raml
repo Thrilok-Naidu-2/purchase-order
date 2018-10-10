@@ -26,8 +26,8 @@ protocols: [HTTP, HTTPS]
 types:
   common-error-response-json: !include common/common-error-response.schema.json
   BasicPurchaseOrder:
-      type: !include responses/purchase-order.schema.json
-      example: !include responses/purchase-order.example.json
+      type: !include responses/purchase-order-msg.schema.json
+      example: !include responses/purchase-order-msg.example.json
 documentation:
   - title: Overview
     content: |
@@ -59,5 +59,5 @@ traits: !include common/common-traits.yaml
       200:
         body:
           application/json:
-            type: !include responses/purchase-order.schema.json
-            example: !include responses/purchase-order.example.json
+            type: !include responses/purchase-order-msg.schema.json
+            example: !include responses/purchase-order-msg.example.json

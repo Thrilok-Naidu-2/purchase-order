@@ -79,7 +79,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	public FilterRegistrationBean filterBean() {
 		final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
 		filterRegBean.setFilter(new LoggingFilter());
-		filterRegBean.addUrlPatterns("/api/webservice/v1/*");
+		filterRegBean.addUrlPatterns("/api/purchaseorder/v1/*");
 		filterRegBean.setEnabled(Boolean.TRUE);
 		filterRegBean.setName("Requestloggingfilter");
 		return filterRegBean;

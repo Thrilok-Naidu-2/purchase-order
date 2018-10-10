@@ -1,7 +1,10 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.PurchaseOrder;
+import com.marksandspencer.extractor.domain.persistence.kafka.PurchaseOrderMsg;
+import com.marksandspencer.extractor.factory.PurchaseOrderFactory;
 import com.marksandspencer.extractor.kafka.Listener;
+import com.marksandspencer.extractor.repository.PurchaseOrderRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import org.junit.After;
 import org.junit.Before;
@@ -23,6 +26,9 @@ import org.springframework.test.context.junit4.SpringRunner;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
@@ -31,56 +37,152 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @DirtiesContext
 public class AcceptanceTest {
 
-    @Autowired
-    private Listener listener;
+	@Autowired
+	private Listener listener;
 
-    @ClassRule
-    public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+	@Autowired
+	private PurchaseOrderRepository purchaseOrderRepository;
 
-    @Value("${kafka.topic}")
-    private String topic;
+	@ClassRule
+	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
-    @Value("${spring.kafka.listener.poll-timeout}")
-    private int kafkaTimeout;
+	@Value("${kafka.topic}")
+	private String topic;
 
-    private static KafkaTemplate<PurchaseOrder, String> template;
+	@Value("${spring.kafka.listener.poll-timeout}")
+	private int kafkaTimeout;
+
+	private static KafkaTemplate<PurchaseOrderMsg, String> template;
+
+	private static final String PURCHASE_ORDER_ID = "0000000011600593";
+
+	private static final String PURCHASE_ORDER_ID_2 = "0000000011600564";
+
+	private PurchaseOrder expectedPurchaseOrder;
+
+	private static final String PO_SAMPLE_JSON = "purchase-order-msg.json";
+
+	private static final String PO_INVALID_JSON = "purchase-order-msg-invalid-json.json";
+
+	private static final String PO_INVALID_ENUM_MSG_TYPE = "purchase-order-msg-invalid-enum.json";
+
+	private static final String PO_INVALID_DATE_FORMAT = "purchase-order-msg-invalid-dateformat.json";
+
+	private static final String PO_INVALID_TIMESTAMP = "purchase-order-msg-invalid-timestamp.json";
+
+	private static final String PO_SAMPLE_JSON_UPDATED = "purchase-order-msg-updated.json";
+
+	private static final String PO_SAMPLE_JSON_2 = "purchase-order-msg-2.json";
+
+	private static final String UPDATED_CORELATION_ID = "000000001588853";
 
 
-    private static final String PO_SAMPLE_XML = "sample-I0180.xml";
+	@BeforeClass
+	public static void setUpBeforeClass() {
+		System.setProperty("spring.kafka.bootstrap-servers", embeddedKafka.getBrokersAsString());
+		final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
+		final DefaultKafkaProducerFactory<PurchaseOrderMsg, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
+		template = new KafkaTemplate<>(pf);
+	}
+
+	@Before
+	public void setUp() throws Exception {
+		expectedPurchaseOrder = PurchaseOrderFactory.createPurchaseOrderForId(PURCHASE_ORDER_ID);
+	}
+
+	@After
+	public void tearDown() {
+		purchaseOrderRepository.deleteAll();
+	}
+
+	@Test
+	public void shouldSavePurchaseOrderRecord() throws InterruptedException {
+		addMessageToKafkaFromFile(PO_SAMPLE_JSON);
+		PurchaseOrder purchaseOrderFromDb = getPurchaseOrderFromDb(PURCHASE_ORDER_ID);
+		assertAll("Testing Purchase Order message to be saved",
+				() -> assertEquals(expectedPurchaseOrder.getOrderNumber(), purchaseOrderFromDb.getOrderNumber()),
+				() -> assertEquals(expectedPurchaseOrder.getCorrelationId(), purchaseOrderFromDb.getCorrelationId()),
+				() -> assertEquals(1, getPurchaseOrderCountFromDB()));
+	}
+
+	@Test
+	public void shouldUpdatePurchaseOrderRecord() throws InterruptedException {
+		addMessageToKafkaFromFile(PO_SAMPLE_JSON);
+		addMessageToKafkaFromFile(PO_SAMPLE_JSON_UPDATED);
+		PurchaseOrder purchaseOrderFromDb = getPurchaseOrderFromDb(PURCHASE_ORDER_ID);
+		assertAll("Testing Purchase Order message to be Updated",
+				() -> assertEquals(expectedPurchaseOrder.getOrderNumber(), purchaseOrderFromDb.getOrderNumber()),
+				() -> assertEquals(UPDATED_CORELATION_ID, purchaseOrderFromDb.getCorrelationId()),
+				() -> assertEquals(1, getPurchaseOrderCountFromDB()));
+	}
+
+	@Test
+	public void shouldSaveTwoPurchaseOrderRecords() throws InterruptedException {
+		addMessageToKafkaFromFile(PO_SAMPLE_JSON);
+		addMessageToKafkaFromFile(PO_SAMPLE_JSON_2);
+		PurchaseOrder purchaseOrderFromDb = getPurchaseOrderFromDb(PURCHASE_ORDER_ID);
+		PurchaseOrder purchaseOrderFromDb_two = getPurchaseOrderFromDb(PURCHASE_ORDER_ID_2);
+		assertAll("Testing Two Purchase Order messages to be saved",
+				() -> assertEquals(expectedPurchaseOrder.getOrderNumber(), purchaseOrderFromDb.getOrderNumber()),
+				() -> assertEquals(expectedPurchaseOrder.getCorrelationId(), purchaseOrderFromDb.getCorrelationId()),
+				() -> assertEquals(PURCHASE_ORDER_ID_2, purchaseOrderFromDb_two.getOrderNumber()),
+				() -> assertEquals(expectedPurchaseOrder.getCorrelationId(), purchaseOrderFromDb_two.getCorrelationId()),
+				() -> assertEquals(2, getPurchaseOrderCountFromDB()));
+	}
+
+	@Test
+	public void shouldNotSavePurchaseOrderRecordForInvalidJson() throws InterruptedException {
+		addMessageToKafkaFromFile(PO_INVALID_JSON);
+		PurchaseOrder purchaseOrderFromDb = getPurchaseOrderFromDb(PURCHASE_ORDER_ID);
+		assertAll("Testing Purchase Order message Not being saved for invalid json data",
+				() -> assertEquals(0, getPurchaseOrderCountFromDB()),
+				() -> assertNull(purchaseOrderFromDb));
+	}
+
+	@Test
+	public void shouldNotSavePurchaseOrderRecordForInvalidMsgType() throws InterruptedException {
+		addMessageToKafkaFromFile(PO_INVALID_ENUM_MSG_TYPE);
+		PurchaseOrder purchaseOrderFromDb = getPurchaseOrderFromDb(PURCHASE_ORDER_ID);
+		assertAll("Testing Purchase Order message Not being saved for invalid json data - enum type",
+				() -> assertEquals(0, getPurchaseOrderCountFromDB()),
+				() -> assertNull(purchaseOrderFromDb));
+	}
+
+	@Test
+	public void shouldNotSavePurchaseOrderRecordForInvalidDateFormat() throws InterruptedException {
+		addMessageToKafkaFromFile(PO_INVALID_DATE_FORMAT);
+		PurchaseOrder purchaseOrderFromDb = getPurchaseOrderFromDb(PURCHASE_ORDER_ID);
+		assertAll("Testing Purchase Order message Not being saved for invalid json data - date format",
+				() -> assertEquals(0, getPurchaseOrderCountFromDB()),
+				() -> assertNull(purchaseOrderFromDb));
+	}
+
+	@Test
+	public void shouldNotSavePurchaseOrderRecordForInvalidTimeStamp() throws InterruptedException {
+		addMessageToKafkaFromFile(PO_INVALID_TIMESTAMP);
+		PurchaseOrder purchaseOrderFromDb = getPurchaseOrderFromDb(PURCHASE_ORDER_ID);
+		assertAll("Testing Purchase Order message Not being saved for invalid json data - timestamp",
+				() -> assertEquals(0, getPurchaseOrderCountFromDB()),
+				() -> assertNull(purchaseOrderFromDb));
+	}
 
 
-    @BeforeClass
-    public static void setUpBeforeClass() {
-        System.setProperty("spring.kafka.bootstrap-servers", embeddedKafka.getBrokersAsString());
-        final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
-        final DefaultKafkaProducerFactory<PurchaseOrder, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-        template = new KafkaTemplate<>(pf);
-    }
+	private int getPurchaseOrderCountFromDB() {
+		return purchaseOrderRepository.findAll().size();
+	}
 
-    @Before
-    public void setUp() throws Exception {
-     //setup here
-    }
+	private PurchaseOrder getPurchaseOrderFromDb(final String purchaseOrderId) {
+		return purchaseOrderRepository.findById(purchaseOrderId).orElse(null);
+	}
 
-    @After
-    public void tearDown() {
+	private void addMessageToKafkaFromFile(final String fileName) throws InterruptedException {
+		final String fileContents = FileUtils.readFile(fileName);
+		putMessageOnKafka(fileContents);
+	}
 
-    }
-
-    @Test
-    public void shouldUpdateCustomerPreferenceRecord() throws InterruptedException {
-        addMessageToKafkaFromFile(PO_SAMPLE_XML);
-        //assert here
-    }
-
-    private void addMessageToKafkaFromFile(final String fileName) throws InterruptedException {
-        final String fileContents = FileUtils.readFile(fileName);
-        putMessageOnKafka(fileContents);
-    }
-
-    private void putMessageOnKafka(final String message) throws InterruptedException {
-        template.send(topic, message);
-        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        listener.resetLatch();
-    }
+	private void putMessageOnKafka(final String message) throws InterruptedException {
+		template.send(topic, message);
+		listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+		listener.resetLatch();
+	}
 }
