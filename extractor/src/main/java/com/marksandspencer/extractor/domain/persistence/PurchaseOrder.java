@@ -4,12 +4,18 @@ package com.marksandspencer.extractor.domain.persistence;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.persistence.enums.MsgType;
 import com.marksandspencer.extractor.domain.persistence.enums.OrderType;
 import com.marksandspencer.extractor.domain.persistence.enums.ReceivingSiteId;
 import com.marksandspencer.extractor.domain.persistence.enums.SendingLocationType;
 import com.marksandspencer.extractor.domain.persistence.enums.ShippingMethod;
 import com.marksandspencer.extractor.domain.persistence.kafka.LineItem;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.springframework.data.annotation.Id;
 
 import java.time.Instant;
@@ -70,12 +76,16 @@ public class PurchaseOrder {
 	private String purchDept;
 
 	@JsonProperty("timestamp")
+	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+	@JsonSerialize(using = CustomInstantIsoSerializer.class)
 	private Instant timestamp;
 
 	@JsonProperty("initialOrderRef")
 	private String initialOrderRef;
 
 	@JsonProperty("initialOrderDate")
+	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	private LocalDate initialOrderDate;
 
 	@JsonProperty("receivingSiteId")
@@ -88,9 +98,13 @@ public class PurchaseOrder {
 	private String recSapSiteCode;
 
 	@JsonProperty("requestedDeliveryDate")
+	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	private LocalDate requestedDeliveryDate;
 
 	@JsonProperty("pricingDate")
+	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	private LocalDate pricingDate;
 
 	@JsonProperty("forwardingAgentId")
@@ -121,6 +135,8 @@ public class PurchaseOrder {
 	private String correlationId;
 
 	@JsonProperty("createdTimestamp")
+	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+	@JsonSerialize(using = CustomInstantIsoSerializer.class)
 	private Instant createdTimestamp;
 
 	public String getOrderNumber() {

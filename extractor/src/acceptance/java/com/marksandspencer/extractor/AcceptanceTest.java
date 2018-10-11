@@ -121,12 +121,12 @@ public class AcceptanceTest {
 		addMessageToKafkaFromFile(PO_SAMPLE_JSON);
 		addMessageToKafkaFromFile(PO_SAMPLE_JSON_2);
 		PurchaseOrder purchaseOrderFromDb = getPurchaseOrderFromDb(PURCHASE_ORDER_ID);
-		PurchaseOrder purchaseOrderFromDb_two = getPurchaseOrderFromDb(PURCHASE_ORDER_ID_2);
+		PurchaseOrder purchaseOrderFromDbNew = getPurchaseOrderFromDb(PURCHASE_ORDER_ID_2);
 		assertAll("Testing Two Purchase Order messages to be saved",
 				() -> assertEquals(expectedPurchaseOrder.getOrderNumber(), purchaseOrderFromDb.getOrderNumber()),
 				() -> assertEquals(expectedPurchaseOrder.getCorrelationId(), purchaseOrderFromDb.getCorrelationId()),
-				() -> assertEquals(PURCHASE_ORDER_ID_2, purchaseOrderFromDb_two.getOrderNumber()),
-				() -> assertEquals(expectedPurchaseOrder.getCorrelationId(), purchaseOrderFromDb_two.getCorrelationId()),
+				() -> assertEquals(PURCHASE_ORDER_ID_2, purchaseOrderFromDbNew.getOrderNumber()),
+				() -> assertEquals(expectedPurchaseOrder.getCorrelationId(), purchaseOrderFromDbNew.getCorrelationId()),
 				() -> assertEquals(2, getPurchaseOrderCountFromDB()));
 	}
 
