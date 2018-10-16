@@ -27,13 +27,13 @@ public class PurchaseOrderHandler {
 	}
 
 	public void processMessage(final PurchaseOrderMsg purchaseOrderMsg) {
-		PurchaseOrder purchaseOrder = generatePurchaseOrder(purchaseOrderMsg);
+		PurchaseOrder purchaseOrder = new PurchaseOrder();
+		purchaseOrder = generatePurchaseOrder(purchaseOrderMsg , purchaseOrder);
 		savePurchaseOrder(purchaseOrder);
 	}
 
-	public PurchaseOrder generatePurchaseOrder(final PurchaseOrderMsg purchaseOrderMsg) {
+	public PurchaseOrder generatePurchaseOrder(final PurchaseOrderMsg purchaseOrderMsg, final PurchaseOrder purchaseOrder) {
 		try {
-			PurchaseOrder purchaseOrder = new PurchaseOrder();
 			logger.info("Dozer: Parsing POJO to Domain Object");
 			dozerBeanMapper.map(purchaseOrderMsg.getPayload(), purchaseOrder);
 			purchaseOrder.setCorrelationId(purchaseOrderMsg.getHeader().getCorrelationId());

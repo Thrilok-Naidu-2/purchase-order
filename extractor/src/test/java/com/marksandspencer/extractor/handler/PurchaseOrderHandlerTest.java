@@ -1,11 +1,15 @@
 package com.marksandspencer.extractor.handler;
 
+import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.marksandspencer.extractor.domain.persistence.PurchaseOrder;
 import com.marksandspencer.extractor.domain.persistence.kafka.Payload;
 import com.marksandspencer.extractor.domain.persistence.kafka.PurchaseOrderMsg;
 import com.marksandspencer.extractor.exception.PurchaseOrderHandlerException;
+import com.marksandspencer.extractor.factory.PurchaseOrderFactory;
 import com.marksandspencer.extractor.repository.PurchaseOrderRepository;
 import com.marksandspencer.extractor.util.PurchaseOrderMsgCreator;
+import com.marksandspencer.extractor.util.ReportResponseGenerator;
+import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import org.dozer.DozerBeanMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -14,9 +18,10 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import static org.junit.Assert.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertAll;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -25,6 +30,7 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 public class PurchaseOrderHandlerTest {
 
+	private ValidationJsonUtils validationJsonUtils = new ValidationJsonUtils("resource:/contract/raml/responses/purchase-order.schema.json");
 
 	@Mock
 	private PurchaseOrderRepository purchaseOrderRepository;
@@ -34,6 +40,10 @@ public class PurchaseOrderHandlerTest {
 
 	@InjectMocks
 	private PurchaseOrderHandler purchaseOrderHandler;
+
+	private static final String ORDER_NUMBER = "0000000011600593";
+
+	private static final String TIMESTAMP = "2018-10-10T04:22:56Z";
 
 	@Test
 	@DisplayName("Test case to verify purchaseOrderHandler.processMessage is working as expected")
@@ -77,12 +87,14 @@ public class PurchaseOrderHandlerTest {
 	@DisplayName("Test case to verify purchaseOrderHandler.processMessage is working as expected")
 	public void testGeneratePurchaseOrder() throws Exception {
 		PurchaseOrderMsg purchaseOrderMsg = PurchaseOrderMsgCreator.createBareMinimumPurchaseOrderMsg();
-
-		final PurchaseOrder purchaseOrder = purchaseOrderHandler.generatePurchaseOrder(purchaseOrderMsg);
+		PurchaseOrder purchaseOrder = PurchaseOrderFactory.createPurchaseOrderForIdAndTimestamp(ORDER_NUMBER, TIMESTAMP);
+		final PurchaseOrder expectedPurchaseOrder = purchaseOrderHandler.generatePurchaseOrder(purchaseOrderMsg, purchaseOrder);
+		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(expectedPurchaseOrder);
 		assertAll("Testing Purchase Order Header Properties to be set",
-				() -> assertEquals(purchaseOrderMsg.getHeader().getCreatedTimestamp(), purchaseOrder.getCreatedTimestamp().toString()),
-				() -> assertEquals(purchaseOrderMsg.getHeader().getMessageId(), purchaseOrder.getMessageId()),
-				() -> assertEquals(purchaseOrderMsg.getHeader().getCorrelationId(), purchaseOrder.getCorrelationId()));
+				() -> assertEquals(purchaseOrderMsg.getHeader().getCreatedTimestamp(), expectedPurchaseOrder.getCreatedTimestamp().toString()),
+				() -> assertEquals(purchaseOrderMsg.getHeader().getMessageId(), expectedPurchaseOrder.getMessageId()),
+				() -> assertEquals(purchaseOrderMsg.getHeader().getCorrelationId(), expectedPurchaseOrder.getCorrelationId()),
+				() -> assertTrue(result.isSuccess(), ReportResponseGenerator.getReportResponse(result)));
 	}
 
 }

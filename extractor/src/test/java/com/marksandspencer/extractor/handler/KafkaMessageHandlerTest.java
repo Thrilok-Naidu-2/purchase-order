@@ -1,6 +1,8 @@
 package com.marksandspencer.extractor.handler;
 
 
+import com.github.fge.jsonschema.core.exceptions.ProcessingException;
+import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.marksandspencer.extractor.domain.persistence.PurchaseOrder;
 import com.marksandspencer.extractor.domain.persistence.kafka.PurchaseOrderMsg;
 import com.marksandspencer.extractor.exception.PurchaseOrderHandlerException;
@@ -8,6 +10,8 @@ import com.marksandspencer.extractor.factory.PurchaseOrderFactory;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.PurchaseOrderRepository;
 import com.marksandspencer.extractor.util.PurchaseOrderMsgCreator;
+import com.marksandspencer.extractor.util.ReportResponseGenerator;
+import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
@@ -24,11 +28,13 @@ import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
 @ExtendWith(MockitoExtension.class)
 public class KafkaMessageHandlerTest {
 
+	private ValidationJsonUtils validationJsonUtils = new ValidationJsonUtils("resource:/contract/raml/responses/purchase-order-msg.schema.json");
 
 	private static final String ORDER_NUMBER = "0000000011600593";
 
@@ -60,7 +66,7 @@ public class KafkaMessageHandlerTest {
 
 	@Test
 	@DisplayName("Test case to verify kafkaMessageHandler.process is working as expected")
-	public void testProcess() throws IOException {
+	public void testProcess() throws IOException, ProcessingException {
 		final PurchaseOrderMsg purchaseOrderMsg = PurchaseOrderMsgCreator.createBareMinimumPurchaseOrderMsg();
 		final PurchaseOrder purchaseOrderFromDB = PurchaseOrderFactory.createPurchaseOrderForIdAndTimestamp(ORDER_NUMBER, TIMESTAMP);
 		when(kafkaMessageParser.unmarshal(consumerRecord)).thenReturn(purchaseOrderMsg);
@@ -70,6 +76,10 @@ public class KafkaMessageHandlerTest {
 		verify(kafkaMessageParser, times(1)).unmarshal(consumerRecord);
 		verify(purchaseOrderRepository, times(1)).findByOrderNumber(purchaseOrderMsg.getPayload().getOrderNumber());
 		verify(purchaseOrderHandler, times(1)).processMessage(purchaseOrderMsg);
+
+		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(purchaseOrderMsg);
+
+		assertTrue(result.isSuccess(), ReportResponseGenerator.getReportResponse(result));
 	}
 
 	@Test
