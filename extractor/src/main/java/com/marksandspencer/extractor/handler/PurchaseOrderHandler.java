@@ -2,30 +2,48 @@ package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.persistence.PurchaseOrder;
 import com.marksandspencer.extractor.domain.persistence.kafka.PurchaseOrderMsg;
+import com.marksandspencer.extractor.exception.PurchaseOrderHandlerException;
 import com.marksandspencer.extractor.repository.PurchaseOrderRepository;
+import com.marksandspencer.utils.datetime.InstantUtils;
 import org.dozer.DozerBeanMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.io.IOException;
-
 @Component
 public class PurchaseOrderHandler {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	@Autowired
 	PurchaseOrderRepository purchaseOrderRepository;
 
-	@Autowired
 	DozerBeanMapper dozerBeanMapper;
 
-	public void processMessage(final PurchaseOrderMsg purchaseOrderMsg) throws IOException {
-		PurchaseOrder purchaseOrder = new PurchaseOrder();
-		dozerBeanMapper.map(purchaseOrderMsg, purchaseOrder);
+	@Autowired
+	public PurchaseOrderHandler(final PurchaseOrderRepository purchaseOrderRepository, final DozerBeanMapper dozerBeanMapper) {
+		this.purchaseOrderRepository = purchaseOrderRepository;
+		this.dozerBeanMapper = dozerBeanMapper;
+	}
+
+	public void processMessage(final PurchaseOrderMsg purchaseOrderMsg) {
+		PurchaseOrder purchaseOrder = generatePurchaseOrder(purchaseOrderMsg);
 		savePurchaseOrder(purchaseOrder);
+	}
+
+	public PurchaseOrder generatePurchaseOrder(final PurchaseOrderMsg purchaseOrderMsg) {
+		try {
+			PurchaseOrder purchaseOrder = new PurchaseOrder();
+			logger.info("Dozer: Parsing POJO to Domain Object");
+			dozerBeanMapper.map(purchaseOrderMsg.getPayload(), purchaseOrder);
+			purchaseOrder.setCorrelationId(purchaseOrderMsg.getHeader().getCorrelationId());
+			purchaseOrder.setMessageId(purchaseOrderMsg.getHeader().getMessageId());
+			purchaseOrder.setCreatedTimestamp(InstantUtils.fromIsoDateTime(purchaseOrderMsg.getHeader().getCreatedTimestamp()));
+			logger.info("Dozer: Parsing Successful");
+			return purchaseOrder;
+		} catch (Exception ex) {
+			throw new PurchaseOrderHandlerException("Exception while Dozer Parsing POJO to Domain Object : ", ex);
+		}
 	}
 
 	private void savePurchaseOrder(final PurchaseOrder purchaseOrder) {
@@ -33,7 +51,7 @@ public class PurchaseOrderHandler {
 			purchaseOrderRepository.save(purchaseOrder);
 			logger.info("PurchaseOrder saved successfully");
 		} catch (Exception e) {
-			logger.error("PurchaseOrder could not be saved", e);
+			throw new PurchaseOrderHandlerException("Exception while Saving : ", e);
 		}
 	}
 

@@ -1,8 +1,11 @@
 package com.marksandspencer.extractor.handler;
 
 
+import com.marksandspencer.extractor.domain.persistence.PurchaseOrder;
 import com.marksandspencer.extractor.domain.persistence.kafka.PurchaseOrderMsg;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
+import com.marksandspencer.extractor.repository.PurchaseOrderRepository;
+import com.marksandspencer.utils.datetime.InstantUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,14 +18,20 @@ import java.io.IOException;
 @Component
 public class KafkaMessageHandler {
 
-	@Autowired
-	private KafkaMessageParser kafkaMessageParser;
+	KafkaMessageParser kafkaMessageParser;
 
-	@Autowired
-	private PurchaseOrderHandler purchaseOrderHandler;
+	PurchaseOrderHandler purchaseOrderHandler;
 
+	PurchaseOrderRepository purchaseOrderRepository;
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+	@Autowired
+	public KafkaMessageHandler(final KafkaMessageParser kafkaMessageParser, final PurchaseOrderHandler purchaseOrderHandler, final PurchaseOrderRepository purchaseOrderRepository) {
+		this.kafkaMessageParser = kafkaMessageParser;
+		this.purchaseOrderHandler = purchaseOrderHandler;
+		this.purchaseOrderRepository = purchaseOrderRepository;
+	}
 
 	public void process(final ConsumerRecord<?, ?> record) {
 		try {
@@ -36,7 +45,7 @@ public class KafkaMessageHandler {
 	}
 
 	private void process(final PurchaseOrderMsg purchaseOrderMsg) throws IOException {
-		logWithMessageId(purchaseOrderMsg);
+		logWithMessageIdAndOrderNumber(purchaseOrderMsg);
 		logger.info("Processing message.");
 
 		if (shouldProcessMessage(purchaseOrderMsg)) {
@@ -48,14 +57,21 @@ public class KafkaMessageHandler {
 		}
 	}
 
-	private void logWithMessageId(final PurchaseOrderMsg purchaseOrderMsg) {
+	private void logWithMessageIdAndOrderNumber(final PurchaseOrderMsg purchaseOrderMsg) {
 		if (purchaseOrderMsg != null && purchaseOrderMsg.getHeader() != null) {
 			String messageId = purchaseOrderMsg.getHeader().getMessageId();
 			MDC.put("messageId", messageId);
 		} else {
 			logger.warn("No Message ID found for message");
 		}
+		if (purchaseOrderMsg != null && purchaseOrderMsg.getPayload() != null) {
+			String orderNumber = purchaseOrderMsg.getPayload().getOrderNumber();
+			MDC.put("orderNumber", orderNumber);
+		} else {
+			logger.warn("No Message ID found for message");
+		}
 	}
+
 	/**
 	 * We will only want to process a message if we are going to change the database.
 	 * This means only if there is no PO in the db already, or if the new article has a later timestamp than the one in the db, will we update.
@@ -64,11 +80,18 @@ public class KafkaMessageHandler {
 	 * 		the xml message.
 	 * @return true if will edit database
 	 */
-
 	private boolean shouldProcessMessage(final PurchaseOrderMsg purchaseOrderMsg) {
-		// Say all products are in the db. We only process message if db date is older or same as new date.
+		// Say all po's are in the db. We only process message if db date is older or same as new date.
+		PurchaseOrder purchaseOrder = purchaseOrderRepository.findByOrderNumber(purchaseOrderMsg.getPayload().getOrderNumber());
+		if (null != purchaseOrder && purchaseOrderIsOlderOrSameAsArticle(purchaseOrder, purchaseOrderMsg)) {
+			return false;
+		}
 		return true;
 	}
 
+	private boolean purchaseOrderIsOlderOrSameAsArticle(final PurchaseOrder purchaseOrder, final PurchaseOrderMsg message) {
+		// if message later than PO, result will be greater than 0
+		return purchaseOrder.getCreatedTimestamp().isAfter(InstantUtils.fromIsoDateTime(message.getHeader().getCreatedTimestamp()));
+	}
 
 }

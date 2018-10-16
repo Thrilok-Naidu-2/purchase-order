@@ -19,9 +19,11 @@ import java.net.URISyntaxException;
 public class PurchaseOrderController {
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
+	private static final String TIMESTAMP = "2018-10-10T04:22:56Z";
+
 	@RequestMapping(value = "/v1/id/{purchaseOrderId}", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<PurchaseOrder> getPurchaseOrderById(@PathVariable final String purchaseOrderId) throws IOException, URISyntaxException {
-		PurchaseOrder po = PurchaseOrderFactory.createPurchaseOrderForId(purchaseOrderId);
+		PurchaseOrder po = PurchaseOrderFactory.createPurchaseOrderForIdAndTimestamp(purchaseOrderId, TIMESTAMP);
 		logger.info("Service has been called {} ", purchaseOrderId);
 		return new ResponseEntity<>(po, HttpStatus.OK);
 	}

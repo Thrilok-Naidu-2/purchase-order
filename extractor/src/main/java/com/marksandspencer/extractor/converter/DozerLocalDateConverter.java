@@ -6,6 +6,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
 public class DozerLocalDateConverter implements CustomConverter {
+
 	@Override
 	public Object convert(Object destination, Object source, Class destClass, Class sourceClass) {
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");

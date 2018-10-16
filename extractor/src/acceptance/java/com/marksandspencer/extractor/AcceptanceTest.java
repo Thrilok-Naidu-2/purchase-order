@@ -74,8 +74,11 @@ public class AcceptanceTest {
 
 	private static final String PO_SAMPLE_JSON_2 = "purchase-order-msg-2.json";
 
+	private static final String PO_SAMPLE_JSON_OUT_OF_SEQUENCE = "purchase-order-msg-old-timestamp.json";
+
 	private static final String UPDATED_CORELATION_ID = "000000001588853";
 
+	private static final String TIMESTAMP = "2018-10-05T04:22:56Z";
 
 	@BeforeClass
 	public static void setUpBeforeClass() {
@@ -87,7 +90,7 @@ public class AcceptanceTest {
 
 	@Before
 	public void setUp() throws Exception {
-		expectedPurchaseOrder = PurchaseOrderFactory.createPurchaseOrderForId(PURCHASE_ORDER_ID);
+		expectedPurchaseOrder = PurchaseOrderFactory.createPurchaseOrderForIdAndTimestamp(PURCHASE_ORDER_ID, TIMESTAMP);
 	}
 
 	@After
@@ -166,6 +169,16 @@ public class AcceptanceTest {
 				() -> assertNull(purchaseOrderFromDb));
 	}
 
+	@Test
+	public void shouldNotUpdatePurchaseOrderWithOutOfSequenceMessage() throws InterruptedException {
+		addMessageToKafkaFromFile(PO_SAMPLE_JSON);
+		addMessageToKafkaFromFile(PO_SAMPLE_JSON_OUT_OF_SEQUENCE);
+		PurchaseOrder purchaseOrderFromDb = getPurchaseOrderFromDb(PURCHASE_ORDER_ID);
+		assertAll("Testing Two Purchase Order messages to be saved",
+				() -> assertEquals(expectedPurchaseOrder.getOrderNumber(), purchaseOrderFromDb.getOrderNumber()),
+				() -> assertEquals(expectedPurchaseOrder.getCorrelationId(), purchaseOrderFromDb.getCorrelationId()),
+				() -> assertEquals(1, getPurchaseOrderCountFromDB()));
+	}
 
 	private int getPurchaseOrderCountFromDB() {
 		return purchaseOrderRepository.findAll().size();
