@@ -34,7 +34,7 @@ public class DozerConfigTest {
 		PurchaseOrder purchaseOrder = new PurchaseOrder();
 		PurchaseOrderMsg purchaseOrderMsg = PurchaseOrderMsgCreator.createBareMinimumPurchaseOrderMsg();
 		Payload payload = purchaseOrderMsg.getPayload();
-		mapper.map(payload, purchaseOrder);
+		mapper.map(purchaseOrderMsg, purchaseOrder);
 		assertAll("Testing Purchase Order message to be saved",
 				() -> assertEquals(payload.getOrderNumber(), purchaseOrder.getOrderNumber()),
 				() -> assertEquals(payload.getMsgType(), purchaseOrder.getMsgType()),
@@ -42,14 +42,14 @@ public class DozerConfigTest {
 	}
 
 	@Test
-	@DisplayName("Test case to verify DozerProcessing is correct and mapping is fine")
+	@DisplayName("Test case to verify DozerExceptions are thrown")
 	public void testDozerConfigWithInvalidFields() throws Exception {
 
 		PurchaseOrder purchaseOrder = new PurchaseOrder();
 		PurchaseOrderMsg purchaseOrderMsg = PurchaseOrderMsgCreator.createPurchaseOrderMsgWithInvalidDateFormat();
 		Payload payload = purchaseOrderMsg.getPayload();
 		assertThrows(DateTimeParseException.class,
-				() -> mapper.map(payload, purchaseOrder));
+				() -> mapper.map(purchaseOrderMsg, purchaseOrder));
 	}
 }
 

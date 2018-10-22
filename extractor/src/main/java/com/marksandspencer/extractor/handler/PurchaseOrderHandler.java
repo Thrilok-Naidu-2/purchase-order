@@ -4,7 +4,6 @@ import com.marksandspencer.extractor.domain.persistence.PurchaseOrder;
 import com.marksandspencer.extractor.domain.persistence.kafka.PurchaseOrderMsg;
 import com.marksandspencer.extractor.exception.PurchaseOrderHandlerException;
 import com.marksandspencer.extractor.repository.PurchaseOrderRepository;
-import com.marksandspencer.utils.datetime.InstantUtils;
 import org.dozer.DozerBeanMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -35,10 +34,7 @@ public class PurchaseOrderHandler {
 	public PurchaseOrder generatePurchaseOrder(final PurchaseOrderMsg purchaseOrderMsg, final PurchaseOrder purchaseOrder) {
 		try {
 			logger.info("Dozer: Parsing POJO to Domain Object");
-			dozerBeanMapper.map(purchaseOrderMsg.getPayload(), purchaseOrder);
-			purchaseOrder.setCorrelationId(purchaseOrderMsg.getHeader().getCorrelationId());
-			purchaseOrder.setMessageId(purchaseOrderMsg.getHeader().getMessageId());
-			purchaseOrder.setCreatedTimestamp(InstantUtils.fromIsoDateTime(purchaseOrderMsg.getHeader().getCreatedTimestamp()));
+			dozerBeanMapper.map(purchaseOrderMsg, purchaseOrder);
 			logger.info("Dozer: Parsing Successful");
 			return purchaseOrder;
 		} catch (Exception ex) {

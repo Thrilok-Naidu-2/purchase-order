@@ -43,7 +43,7 @@ public class PurchaseOrderHandlerTest {
 
 	private static final String ORDER_NUMBER = "0000000011600593";
 
-	private static final String TIMESTAMP = "2018-10-10T04:22:56Z";
+	private static final String TIMESTAMP = "2018-10-05T15:16:21.341Z";
 
 	@Test
 	@DisplayName("Test case to verify purchaseOrderHandler.processMessage is working as expected")
@@ -84,7 +84,7 @@ public class PurchaseOrderHandlerTest {
 	}
 
 	@Test
-	@DisplayName("Test case to verify purchaseOrderHandler.processMessage is working as expected")
+	@DisplayName("Test case to verify PurchaseOrder POJO is valid with the Schema")
 	public void testGeneratePurchaseOrder() throws Exception {
 		PurchaseOrderMsg purchaseOrderMsg = PurchaseOrderMsgCreator.createBareMinimumPurchaseOrderMsg();
 		PurchaseOrder purchaseOrder = PurchaseOrderFactory.createPurchaseOrderForIdAndTimestamp(ORDER_NUMBER, TIMESTAMP);

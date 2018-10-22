@@ -68,7 +68,6 @@ public class KafkaMessageHandlerTest {
 	@DisplayName("Test case to verify kafkaMessageHandler.process is working as expected")
 	public void testProcess() throws IOException, ProcessingException {
 		final PurchaseOrderMsg purchaseOrderMsg = PurchaseOrderMsgCreator.createBareMinimumPurchaseOrderMsg();
-		final PurchaseOrder purchaseOrderFromDB = PurchaseOrderFactory.createPurchaseOrderForIdAndTimestamp(ORDER_NUMBER, TIMESTAMP);
 		when(kafkaMessageParser.unmarshal(consumerRecord)).thenReturn(purchaseOrderMsg);
 
 		kafkaMessageHandler.process(consumerRecord);
