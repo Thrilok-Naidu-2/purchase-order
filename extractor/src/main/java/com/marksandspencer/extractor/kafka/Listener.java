@@ -22,9 +22,7 @@ public class Listener {
     @Value("${kafka.topic}")
     private String topic;
 
-
     private KafkaMessageHandler kafkaMessageHandler;
-
 
     @Autowired
     public Listener(final KafkaMessageHandler kafkaMessageHandler) {

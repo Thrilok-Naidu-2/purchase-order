@@ -42,7 +42,7 @@ logging:
 logging.level.com.marksandspencer: INFO
 
 kafka:
-  topic: I0180
+  topic: I2726
 
 management:
   endpoint:
@@ -97,7 +97,7 @@ spring:
       group-id: dev_purchase_order_group_1
 
 kafka:
-  topic: I0180_dev
+  topic: I2726_dev
 
 security:
   azureConn: true
@@ -119,7 +119,7 @@ spring:
         group-id: stage_purchase_order_group_1
 
 kafka:
-  topic: I0180
+  topic: I2726
 
 security:
   azureConn: true
@@ -147,6 +147,6 @@ security:
   azureConn: true
 
 kafka:
-  topic: I0180
+  topic: I2726
 
 ---

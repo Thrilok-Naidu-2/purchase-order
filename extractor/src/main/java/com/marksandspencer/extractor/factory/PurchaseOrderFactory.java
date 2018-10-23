@@ -8,8 +8,8 @@ import com.marksandspencer.extractor.domain.persistence.enums.OrderType;
 import com.marksandspencer.extractor.domain.persistence.enums.ReceivingSiteId;
 import com.marksandspencer.extractor.domain.persistence.enums.SendingLocationType;
 import com.marksandspencer.extractor.domain.persistence.kafka.LineItem;
+import com.marksandspencer.utils.datetime.InstantUtils;
 
-import java.time.Instant;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -19,7 +19,7 @@ public class PurchaseOrderFactory {
 
 	public static DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
-	public static PurchaseOrder createPurchaseOrderForId(String purchaseOrderId) {
+	public static PurchaseOrder createPurchaseOrderForIdAndTimestamp(String purchaseOrderId, String timestamp) {
 		PurchaseOrder po = new PurchaseOrder();
 
 		po.setOrderNumber(purchaseOrderId);
@@ -27,7 +27,7 @@ public class PurchaseOrderFactory {
 		po.setSendingLocationType(SendingLocationType.NOT_DEFINED);
 		po.setSendingLocation("MARBLE ARCHIE");
 		po.setPurchDept("department");
-		po.setTimestamp(Instant.parse("2018-10-05T04:22:56Z"));
+		po.setTimestamp(InstantUtils.fromIsoDateTime(timestamp));
 		po.setInitialOrderRef("030");
 		po.setInitialOrderDate(LocalDate.parse("2018-07-08", formatter));
 		po.setReceivingSiteId(ReceivingSiteId.LOCATION);
@@ -40,7 +40,7 @@ public class PurchaseOrderFactory {
 		po.setLineItems(lineItems);
 		po.setMessageId("58C5FE66B1B62510E10080000A9020E8");
 		po.setCorrelationId("0000000011600593");
-		po.setCreatedTimestamp(Instant.parse("2018-10-05T04:22:56Z"));
+		po.setCreatedTimestamp(InstantUtils.fromIsoDateTime(timestamp));
 		return po;
 	}
 
