@@ -74,7 +74,7 @@ gradlew test integrationTest acceptanceTest -PprojVersion=1.0.0 -Dspring.profile
 - This service uses Swagger for non-prod. Once the app is running navigate to [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
 - See the API console for endpoints. [API-Console](http://customer-preferences-console.prod.services.mnscorp.net/)
 - For git information on the current build visit [http://localhost:8080/info](http://localhost:8080/info)
-- Concourse pipeline found [here](https://concourse-mainframeservices.platform.mnscorp.net/teams/mainframeservices/pipelines/customer-preferences).
+- Concourse pipeline found [here](https://concourse-mainframeservices.platform.mnscorp.net/teams/mainframeservices/pipelines/purchase-order-service-webservice).
 <hr>
 
 #### Further Information
