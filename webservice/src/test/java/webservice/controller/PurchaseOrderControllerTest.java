@@ -3,42 +3,122 @@ package webservice.controller;
 
 import com.marksandspencer.webservice.controller.PurchaseOrderController;
 import com.marksandspencer.webservice.controller.RestResponseEntityExceptionHandler;
+import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
+import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
+import com.marksandspencer.webservice.factory.PurchaseOrderFactory;
+import com.marksandspencer.webservice.service.impl.PurchaseOrderServiceImpl;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+
+import static org.mockito.Mockito.verify;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.test.web.servlet.MockMvcBuilder;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.when;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
+
+@ExtendWith(MockitoExtension.class)
 public class PurchaseOrderControllerTest {
 
 
 	private static final String CONTRACT_RAML_PATH = "contract/raml";
 
-	private static final String CONTRACT_RAML_RESPONSES_PATH = CONTRACT_RAML_PATH + "/responses";
+	private static final String INITIAL_ORDER_REF = "030";
 
-	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/purchase-order.schema.json";
+	private static final String LISTING_PATH = "/api/purchaseorder/v1/listing";
 
-	@Before
+
+	@Mock
+	private PurchaseOrderServiceImpl purchaseOrderService;
+
+	@InjectMocks
+	private PurchaseOrderController purchaseOrderController;
+
+  	private static final String CONTRACT_RAML_RESPONSES_PATH = CONTRACT_RAML_PATH + "/responses";
+
+	private static final String PARAMETER_PAGE_NO = "page";
+
+	private static final String PARAMETER_PAGE_SIZE = "size";
+
+	private static final int PAGE_TOTAL_ELEMENTS = 10;
+
+	private final PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE);
+
+	private final PageImpl<PurchaseOrderList> defaultPurchaseOrderList = new PageImpl<PurchaseOrderList>(PurchaseOrderFactory.getPurchaseOrderListing(), pageRequest, PAGE_TOTAL_ELEMENTS);
+
+	private static final int PAGE_NO = 0;
+
+	private static final int PAGE_SIZE = 2;
+
+	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/purchase-order-list.schema.json";
+
+	private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/purchase-order-listing.schema.json";
+
+
+	@BeforeEach
 	public void setup() {
-		final MockMvcBuilder mockMvcBuilder = MockMvcBuilders.standaloneSetup(new PurchaseOrderController())
+		final MockMvcBuilder mockMvcBuilder = MockMvcBuilders.standaloneSetup(purchaseOrderController)
 				.setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
 		RestAssuredMockMvc.standaloneSetup(mockMvcBuilder);
+
 	}
 
+
 	@Test
-	public void shouldGet200ForValidPurchasOrderId() {
+	public void shouldGet200ForValidInitialOrderRef() {
+		when(purchaseOrderService.getPurchaseOrderByInitialOrderRef(INITIAL_ORDER_REF)).thenReturn(PurchaseOrderFactory.createPurchaseOrderListForInitialOrderRef(INITIAL_ORDER_REF));
 		given()
 				.accept(APPLICATION_JSON_VALUE)
 				.when()
-				.get("/api/purchaseorder/v1/id/{purchaseorderid}", "1234")
+				.get("/api/purchaseorder/v1/initialOrderRef/{initialOrderRef}", INITIAL_ORDER_REF)
 				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
+	}
+
+
+	@Test
+	public void shouldGet404ForInvalidInitialOrderRef() {
+		when(purchaseOrderService.getPurchaseOrderByInitialOrderRef("000")).thenThrow(new NoPurchaseOrderFoundException("No PO found for the given InitialOrderRef"));
+		given()
+				.accept(APPLICATION_JSON_VALUE)
+				.when()
+				.get("/api/purchaseorder/v1/initialOrderRef/{initialOrderRef}", "000")
+				.then()
+				.statusCode(SC_INTERNAL_SERVER_ERROR);
+	}
+
+
+	@Test
+	public void shouldGetPurchaseOrderListingForJson() throws Exception {
+		when(purchaseOrderService.getPurchaseOrderListings(any(Pageable.class))).thenReturn(defaultPurchaseOrderList);
+		given()
+				.accept(APPLICATION_JSON_VALUE)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+				.when()
+				.get(LISTING_PATH)
+				.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_PAGED_200_SCHEMA_JSON));
+
+		verify(purchaseOrderService, times(1)).getPurchaseOrderListings(any(Pageable.class));
+
 	}
 }
