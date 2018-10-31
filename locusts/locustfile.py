@@ -4,11 +4,9 @@ import common_lib as lib
 
 
 orderNumbers = []
+initialOrderRefs = []
 purchaseOrderDescriptions = []
-barcodes = []
-strokeNumbers = []
 
-poIds = random.sample(range(100,100000), 1000)
 
 class WebTests(TaskSet):
 
@@ -16,29 +14,32 @@ class WebTests(TaskSet):
         self.purchase_order_listing()
 
 
-    @task(3)
-        def purchase_order_listing(self):
+    @task(1)
+    def purchase_order_listing(self):
             response = lib.get_http_request(self.client, url="/api/purchaseorder/v1/listing")
             if orderNumbers.__len__() is 0:
                 parsed_response = json.loads(response.content)
-                for i in range(parsed_response["purchaseOrders"]["listing"]["size"]):
-                    orderNumbers.append(parsed_response["purchaseOrders"]["listing"]["content"][i]["orderNumber"])
-                    purchaseOrderDescriptions.append(parsed_response["purchaseOrders"]["listing"]["content"][i]["purchaseOrderDescriptions"][0]["textDesc"])
+                i=0;
+                for key in parsed_response.items():
                     try:
-                        barcodes.append(parsed_response["purchaseOrders"]["listing"]["content"][i]["barcodes"]["UPC"])
+                        initialOrderRefs.append(parsed_response["purchaseOrders"]["listing"]["content"][i]["initialOrderRef"])
                     except KeyError:
                         pass
                     try:
-                        strokeNumbers.append(parsed_response["purchaseOrders"]["listing"]["content"][i]["strokeNumber"])
+                        orderNumbers.append(parsed_response["purchaseOrders"]["listing"]["content"][i]["orderNumber"])
                     except KeyError:
                         pass
+                    try:
+                        purchaseOrderDescriptions.append(parsed_response["purchaseOrders"]["listing"]["content"][i]["purchaseOrderDescriptions"][0]["textDesc"])
+                    except KeyError:
+                        pass
+                    i=i+1
 
     @task(12)
-        def purchaseOrder_details_initialOrderRef(self):
-            response = lib.get_http_request(self.client, url="/api/purchaseorder/v1/initialOrderRef/" + random.choice(orderNumbers), name="/api/purchaseorder/v1/initialOrderRef/{initialOrderRef}")
-            parsed_response = json.loads(response.content)
+    def purchaseOrder_details_initialOrderRef(self):
+            response = lib.get_http_request(self.client, url="/api/purchaseorder/v1/initialOrderRef/" + random.choice(initialOrderRefs), name="/api/purchaseorder/v1/initialOrderRef/{initialOrderRef}")
             try:
-                hierarchyLevel8Values.add(parsed_response["hierarchyLevel8"])
+                parsed_response = json.loads(response.content)
             except KeyError:
                 pass
 
