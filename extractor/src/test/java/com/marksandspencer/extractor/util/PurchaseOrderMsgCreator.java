@@ -6,7 +6,7 @@ import com.marksandspencer.utils.files.FileUtils;
 
 import java.io.IOException;
 
-public class PurchaseOrderMsgCreator {
+public class 	PurchaseOrderMsgCreator {
 
 	private static final String PO_SAMPLE_JSON = "purchase-order-msg.json";
 

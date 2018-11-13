@@ -15,8 +15,7 @@
       "quantityPerOrderUnit": "200",
       "cmQuantity": "08",
       "lineItemRefNumber": "18484",
-      "orderUnit": "000000021200085001DIS",
-      "additionalProperties": {}
+      "orderUnit": "000000021200085001DIS"
     }
   ],
   "receivingSiteId": "LOCATION",

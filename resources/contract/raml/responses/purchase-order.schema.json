@@ -1,5 +1,5 @@
 {
-  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$schema": "http://json-schema.org/draft-04/schema#",
   "description": "Purchase order meta data within event. Version 0.5",
   "type": "object",
   "properties": {
@@ -26,8 +26,21 @@
         "Change"
       ]
     },
+    "messageId": {
+      "description": "A unique identifier of the payload data object provided by source application, Map from EDI_DC40/DOCNUM",
+      "type": "string"
+    },
+    "correlationId": {
+      "description": "Sending application defined and used for correlating bi-directional transactions or related messages (it could be an alternative message ID - e.g. PO request number). The correlation id is unique by source system and is not guaranteed to be unique across multiple systems",
+      "type": "string"
+    },
+    "createdTimestamp": {
+      "description": "The created timestamp is held to provide the timestamp when the data object is created by the sending application in milliseconds. Application creating the envelope must specify the time in GMT or include the time-zone e.g.  2002-05-30T09:30:10.342Z or 2002-05-30T09:30:10.343-06:00. Mao from concatenation of  EDI_DC40/CREDAT and EDI_DC40/CRETIM and add timezone reference",
+      "type": "string",
+      "format": "date-time"
+    },
     "sendingLocationType": {
-      "description": "Determine if the Location refers to a site or supplier. This is because we have not decided if a GLN would be used instead of a supplier. If the \t\t\t\tE1EDKA1/PARVW = LF exists then set to 'Supplier', If the \t\t\t\tE1EDKA1/PARVW = xx exists then set to 'Location', else set to NotDefined",
+      "description": "Determine if the Location refers to a site or supplier. This is because we have not decided if a GLN would be used instead of a supplier. Based on the SAP definition that POs are only sent to suppliers and STO are sent to locations use orderType",
       "type": "string",
       "enum": [
         "Location",
@@ -36,7 +49,7 @@
       ]
     },
     "sendingLocation": {
-      "description": "GLN of Sending location (if location) or Supplier. if a Supplier, then look in segment where E1EDKA1/PARVW = 'LF' and map PARTN. If a Location then look for a segment where PARVW = 'LW' - mapped from PARTN after converting to GLN (lookup)",
+      "description": "GLN of Sending location (if location) or Supplier.",
       "type": "string",
       "minLength": 13,
       "maxLength": 13
@@ -62,16 +75,18 @@
       "format": "date-time"
     },
     "initialOrderRef": {
-      "description": "Used to defined the id of the order demand that triggered the PO. Mapping E1EDP01/Z1PR_GM_E1EDP01/ZZ_ALLOC_NUM for JDA, what about quantum and other apps. why doesn't this use E1EDP01/E1EDP02/BELNR where E1EDP01/E1EDP02/QUALF='030'",
-      "type": "string"
+      "description": "Used to defined the id of the order demand that triggered the PO. This applies to all PO scenarios, including ones raised in SAP. A default of zero is set, if there is no initialOrderRef.",
+      "type": "string",
+      "default": "0"
     },
     "initialOrderDate": {
-      "description": "Date initial order was raised. mapped from E1EDP01/Z1PR_GM_E1EDP01/ZZ_ALLOC_DT and in sime cases E1EDK03 (where IDDAT = '012')/DATUM - needs defining better. doesn't this use E1EDP01/E1EDP02/DATUM where E1EDP01/E1EDP02/QUALF='002'",
+      "description": "Date initial order request was raised. A default of 0000-00-00 is set when no InitialOrder is set",
       "type": "string",
-      "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+      "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]",
+      "default": "0000-00-00"
     },
     "receivingSiteId": {
-      "description": "Defines if the receiving party is a location or a customer. Where\t\t\t\tE1EDKA1/PARVW = WE, the if E1EDKA1/Z1PR_E1EDKA1_001/VLFKZ is 'A' or'B' then set to 'Location', If the E1EDKA1/Z1PR_E1EDKA1_001/VLFKZ is 'C' then set to 'Customer', else set to NotDefined",
+      "description": "Defines if the receiving party is a location or a customer. In SAP a PO and STO can only go to a location. Sales Orders go to customers, that are currently not on I0180",
       "type": "string",
       "enum": [
         "Location",
@@ -80,7 +95,7 @@
       ]
     },
     "receivingSite": {
-      "description": "GLN of receiving Site. look in segment where E1EDKA1/PARVW = 'WE' and covert PARTN to a GLN ",
+      "description": "GLN of receiving Site that is receiving the dispatched stock ",
       "type": "string",
       "minLength": 13,
       "maxLength": 13
@@ -95,13 +110,13 @@
       "type": "string",
       "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
     },
-    "pricingDate": {
-      "description": "Date at which the price was set. Mapped from ????. If the date provided is 0, then do not populate the field.",
+    "fobDate": {
+      "description": "Date of requested FOB date. Map from E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_FOB_DATE",
       "type": "string",
       "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
     },
     "forwardingAgentId": {
-      "description": "defines the forwading agent of the vendor. if segment where E1EDKA1/PARVW = 'ZP' exists then map PARTN",
+      "description": "defines the forwading agent of the vendor. if segment where E1EDKA1/PARVW = 'SP' exists then map PARTN",
       "type": "string"
     },
     "invoicingPartyId": {
@@ -131,19 +146,6 @@
         "SeaAir",
         "NotDefined"
       ]
-    },
-    "messageId": {
-      "description": "A unique identifier of the payload data object provided by source application, Map from EDI_DC40/DOCNUM",
-      "type": "string"
-    },
-    "correlationId": {
-      "description": "Sending application defined and used for correlating bi-directional transactions or related messages (it could be an alternative message ID - e.g. PO request number). The correlation id is unique by source system and is not guaranteed to be unique across multiple systems",
-      "type": "string"
-    },
-    "createdTimestamp": {
-      "description": "The created timestamp is held to provide the timestamp when the data object is created by the sending application in milliseconds. Application creating the envelope must specify the time in GMT or include the time-zone e.g.  2002-05-30T09:30:10.342Z or 2002-05-30T09:30:10.343-06:00. Mao from concatenation of  EDI_DC40/CREDAT and EDI_DC40/CRETIM and add timezone reference",
-      "type": "string",
-      "format": "date-time"
     },
     "lineItems": {
       "description": "The contents of the PO. As this is a mandatroy field, then it must be possible to have a quantity of zero, if looking to delete a line item",
@@ -178,7 +180,7 @@
             "type": "string"
           },
           "ultimateReceivingSite": {
-            "description": "GLN of final destination mapped from E1EDP01/WERKS and converted to GLN",
+            "description": "GLN of final destination mapped from E1EDP01/WERKS and converted to GLN. If the ultimate destination is the same as the Reeiving Site this doesn't need to be filled",
             "type": "string",
             "minLength": 13,
             "maxLength": 13
@@ -189,27 +191,19 @@
             "maxLength": 4
           },
           "lineItemRefNumber": {
-            "description": "this is an reference to the line item in the initial order. For JDA E1EDP01/Z1PR_GM_E1EDP01/ZZ_WORKL_NUM what about other apps - why not PO2 ZIELE",
+            "description": "this is an reference to the line item in the initial order. ",
             "type": "string"
           },
           "totalQuantity": {
             "description": "total quantity of the product ordered. Mapped from E1EDP01/MENGE. if null then set to 0",
             "type": "string"
           },
-          "wholesaleQuantity": {
-            "description": "amount of quantity apportioned to wholesale. Only relevant in some POs destined to mainchain. No validation as SAP assumes the initial allocation system does that validation. mapped from E1EDP01/E1EDP20/WMENG",
-            "type": "string"
-          },
-          "cmQuantity": {
-            "description": "amount of quantity apportioned to centrally managed (main chain). Only relevant in some POs destined to mainchain. No validation as SAP assumes the initial allocation system does that validation. mapped from E1EDP01/E1EDP20/AMENG",
-            "type": "string"
-          },
           "orderUnit": {
-            "description": "packID of the product ordered (or EA for each).  Mapping  E1EDP19/IDTNR where QUALF='001' concatenated with E1EDP01/MENEE (e.g. 000000021200085001DIS) where UOM not equal to KG, EA or POR - else just  E1EDP19/IDTNR where QUALF='001' ",
+            "description": "packID of the product ordered (or EA for each).  Mapping  E1EDP19/IDTNR where QUALF='001' concatenated with E1EDP01/MENEE (e.g. 000000021200085001DIS) where UOM not equal to KG, EA or POR - else just  map the base UoM ",
             "type": "string"
           },
           "quantityPerOrderUnit": {
-            "description": "quantity of the product in the order unit. Equivalent to E1EDP01/Z1PR_E1EDP01_001/ZZ_UMREZ - needs to be there based on UoM not UPT",
+            "description": "quantity of the product in the order unit - i.e. number of eaches in a pack. Equivalent to conversation factor - map the value of (UoMToBaseUoMNominator divided by UoMToBaseUoMDenumerator",
             "type": "string"
           },
           "netweight": {
@@ -222,16 +216,15 @@
           },
           "season": {
             "description": "The selling super-season for the product ordered. SpringSumer or AutumnWinter. Map  from E1EDP01/Z1PR_E1EDP01_001/ZZ_SAISON, where SP = SpringSummer, AU = AutumnWinter",
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "SpringSummer",
+              "AutumnsWinter"
+            ]
           },
           "year": {
             "description": "The selling year for the product ordered. Map from E1EDP01/Z1PR_E1EDP01_001/ZZ_SAISJ",
             "type": "string"
-          },
-          "deliveryDateTime": {
-            "description": "This gives provision to define a definite date for a line, if it is scheduled and must be delivered on a certain date",
-            "type": "string",
-            "format": "date-time"
           },
           "contractID": {
             "description": "contract number for which conditions are derived from. doesn't this use E1EDP01/E1EDP02/BELNR where E1EDP01/E1EDP02/QUALF='006'",
@@ -244,11 +237,6 @@
           "dispatchPriority": {
             "description": "Priority of dispatch",
             "type": "string"
-          },
-          "allocationDateTime": {
-            "description": "expected dispatch time from sending location",
-            "type": "string",
-            "format": "date-time"
           },
           "boxHandingInd": {
             "description": "for C&H and indicates if product should be dispatched as boxed o hanging. Potentially TECH Debt depending on whether the product is defined by boxed/hanging or this is a type of transport in the PO (currently it is both)  Z001= Boxed, Z002= Hanging, Z003 = FreightBoxStandardHanging, Z004 = StandardBoxDisplayHanging, Z005 = Foods. Maooed from E1EDP19/QUALF='001'  E1EDP01/E1EDP19/Z1PR_GM_E1EDP19/ZZ_GM_BH_IND where E1EDP19/QUALF='001'  E1EDP01/E1EDP19/QUALF='001'  ",
@@ -274,11 +262,6 @@
               "Woven",
               "NotDefined"
             ]
-          },
-          "bestBeforeDate": {
-            "description": "This gives provision to define a ",
-            "type": "string",
-            "format": "date-time"
           },
           "customerOrder": {
             "description": "used for any customer order specific information - e.g. text on a birthday cake",
@@ -309,9 +292,7 @@
           "lineItemId",
           "changeIndicator",
           "productId",
-          "lineItemRefNumber",
           "totalQuantity",
-          "cmQuantity",
           "orderUnit",
           "quantityPerOrderUnit"
         ]
@@ -331,7 +312,6 @@
     "receivingSiteId",
     "receivingSite",
     "requestedDeliveryDate",
-    "orderingPartyId",
     "lineItems",
     "messageId",
     "createdTimestamp"
