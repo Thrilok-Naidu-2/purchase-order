@@ -18,7 +18,7 @@ WORKDIR /data
 
 COPY /resources/contract/raml/ /data/raml
 
-RUN api-console build -a /data/raml/api.raml -t "RAML 1.0"
+RUN api-console build -a /data/raml/api.raml -t "RAML 1.0" 
 
 EXPOSE 8000
 
