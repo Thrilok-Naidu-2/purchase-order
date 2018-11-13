@@ -1,3 +1,4 @@
+
 var deref = require('json-schema-deref');
 var fs = require('fs');
 
@@ -33,3 +34,4 @@ for (const folder in schemas) {
         );
     }
 }
+
