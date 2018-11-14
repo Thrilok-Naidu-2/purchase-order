@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.domain.persistence;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
@@ -18,6 +19,8 @@ import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang.builder.HashCodeBuilder;
 import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.LastModifiedDate;
 
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
@@ -25,7 +28,6 @@ import javax.validation.constraints.Size;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
-
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder( {
@@ -60,6 +62,7 @@ public class PurchaseOrder {
 	@JsonProperty("orderNumber")
 	@Size(max = 35)
 	@NotNull
+	@Id
 	private String orderNumber;
 
 	@JsonProperty("orderType")
@@ -74,6 +77,9 @@ public class PurchaseOrder {
 	@NotNull
 	private String messageId;
 
+	@JsonIgnore
+	@LastModifiedDate
+	private Instant lastUpdated;
 
 	@JsonProperty("correlationId")
 	private String correlationId;
@@ -402,6 +408,7 @@ public class PurchaseOrder {
 				.append("rtmPartyId", rtmPartyId)
 				.append("reprocessorPartyId", reprocessorPartyId)
 				.append("shippingMethod", shippingMethod)
+				.append("lastUpdated", lastUpdated)
 				.append("lineItems", lineItems).toString();
 	}
 
@@ -433,6 +440,7 @@ public class PurchaseOrder {
 				.append(initialOrderDate)
 				.append(msgType)
 				.append(recSapSiteCode)
+				.append(lastUpdated)
 				.append(messageId).toHashCode();
 	}
 
@@ -475,6 +483,15 @@ public class PurchaseOrder {
 				.append(reprocessorPartyId, that.reprocessorPartyId)
 				.append(shippingMethod, that.shippingMethod)
 				.append(lineItems, that.lineItems)
+				.append(lastUpdated, this.lastUpdated)
 				.isEquals();
+	}
+
+	public Instant getLastUpdated() {
+		return lastUpdated;
+	}
+
+	public void setLastUpdated(final Instant lastUpdated) {
+		this.lastUpdated = lastUpdated;
 	}
 }

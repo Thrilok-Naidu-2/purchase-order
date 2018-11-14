@@ -90,6 +90,7 @@ public class PurchaseOrderHandlerTest {
 		PurchaseOrder purchaseOrder = PurchaseOrderFactory.createPurchaseOrderForIdAndTimestamp(ORDER_NUMBER, TIMESTAMP);
 		final PurchaseOrder expectedPurchaseOrder = purchaseOrderHandler.generatePurchaseOrder(purchaseOrderMsg, purchaseOrder);
 		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(expectedPurchaseOrder);
+		System.out.println(result);
 		assertAll("Testing Purchase Order Header Properties to be set",
 				() -> assertEquals(purchaseOrderMsg.getHeader().getCreatedTimestamp(), expectedPurchaseOrder.getCreatedTimestamp().toString()),
 				() -> assertEquals(purchaseOrderMsg.getHeader().getMessageId(), expectedPurchaseOrder.getMessageId()),

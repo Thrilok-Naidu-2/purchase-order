@@ -81,7 +81,7 @@
     },
     "initialOrderDate": {
       "description": "Date initial order request was raised. A default of 0000-00-00 is set when no InitialOrder is set",
-      "type": "string",
+      "type": "object",
       "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]",
       "default": "0000-00-00"
     },
@@ -112,7 +112,7 @@
     },
     "fobDate": {
       "description": "Date of requested FOB date. Map from E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_FOB_DATE",
-      "type": "string",
+      "type": "object",
       "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
     },
     "forwardingAgentId": {
