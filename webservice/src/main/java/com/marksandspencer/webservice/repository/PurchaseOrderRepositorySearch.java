@@ -1,0 +1,15 @@
+package com.marksandspencer.webservice.repository;
+
+import com.marksandspencer.webservice.domain.PurchaseOrder;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
+
+import java.time.LocalDate;
+
+
+public interface PurchaseOrderRepositorySearch {
+
+    Page<PurchaseOrder> listPurchaseOrdersByDate(String productId, LocalDate updatedFrom, LocalDate updatedTo, final Pageable pageable);
+
+}

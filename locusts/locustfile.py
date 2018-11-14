@@ -4,7 +4,9 @@ import common_lib as lib
 
 
 orderNumbers = []
+deliveryDates = []
 initialOrderRefs = []
+productIds = []
 purchaseOrderDescriptions = []
 
 
@@ -33,6 +35,14 @@ class WebTests(TaskSet):
                         purchaseOrderDescriptions.append(parsed_response["purchaseOrders"]["listing"]["content"][i]["purchaseOrderDescriptions"][0]["textDesc"])
                     except KeyError:
                         pass
+                    try:
+                        productIds.append(parsed_response["purchaseOrders"]["listing"]["content"][i]["lineItems"][0]["productId"])
+                    except KeyError:
+                        pass
+                    try:
+                        deliveryDates.append(parsed_response["purchaseOrders"]["listing"]["content"][i]["requestedDeliveryDate"])
+                    except KeyError:
+                        pass
                     i=i+1
 
     @task(12)
@@ -43,6 +53,13 @@ class WebTests(TaskSet):
             except KeyError:
                 pass
 
+    @task(2)
+        def purchaseOrder_Details_by_Date(self):
+            lib.get_http_request(self.client, url="/api/purchaseorder/v1/listingforproductbydate/productId/" + random.choice(productIds), params={"timestamp1": random.choice(deliveryDates), "timestamp2": random.choice(deliveryDates)}, name="/v1/listingforproductbydate/productId/{productId}?updatedFromDate=timestamp1&updatedToDate=timestamp2")
+            try:
+                parsed_response = json.loads(response.content)
+            except KeyError:
+                pass
 
 
 class WebsiteUser(HttpLocust):

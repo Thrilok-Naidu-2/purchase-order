@@ -5,6 +5,7 @@ import com.marksandspencer.webservice.controller.PurchaseOrderController;
 import com.marksandspencer.webservice.controller.RestResponseEntityExceptionHandler;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
+import com.marksandspencer.webservice.exception.ValidationException;
 import com.marksandspencer.webservice.factory.PurchaseOrderFactory;
 import com.marksandspencer.webservice.service.impl.PurchaseOrderServiceImpl;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
@@ -28,6 +29,7 @@ import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.when;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
@@ -42,6 +44,8 @@ public class PurchaseOrderControllerTest {
 	private static final String INITIAL_ORDER_REF = "030";
 
 	private static final String LISTING_PATH = "/api/purchaseorder/v1/listing";
+
+	private static final String LISTING_BY_DATE_PATH = "/api/purchaseorder/v1/listingforproductbydate/productId/{productId}";
 
 
 	@Mock
@@ -121,4 +125,40 @@ public class PurchaseOrderControllerTest {
 		verify(purchaseOrderService, times(1)).getPurchaseOrderListings(any(Pageable.class));
 
 	}
+
+
+	@Test
+	public void shouldGetProductListingForJson() throws Exception {
+		when(purchaseOrderService.getPurchaseOrderListingsByDate(anyString(), any(Pageable.class), any(), any())).thenReturn(defaultPurchaseOrderList);
+
+		given()
+				.accept(APPLICATION_JSON_VALUE)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+				.when()
+				.get(LISTING_BY_DATE_PATH, "000000021200085001")
+				.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_PAGED_200_SCHEMA_JSON));
+
+		verify(purchaseOrderService, times(1)).getPurchaseOrderListingsByDate(anyString(), any(Pageable.class), any(), any());
+	}
+
+	@Test
+	public void shouldGetErrorForInvalidProductId() throws NoPurchaseOrderFoundException, ValidationException {
+		when(purchaseOrderService.getPurchaseOrderListingsByDate(anyString(), any(Pageable.class), any(), any())).thenThrow(new NoPurchaseOrderFoundException("No PO found for the given Product Id"));
+
+		given()
+				.accept(APPLICATION_JSON_VALUE)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+				.when()
+				.get(LISTING_BY_DATE_PATH, "000")
+				.then()
+				.statusCode(SC_INTERNAL_SERVER_ERROR);
+
+		verify(purchaseOrderService, times(1)).getPurchaseOrderListingsByDate(anyString(), any(Pageable.class), any(), any());
+	}
+
+
 }
