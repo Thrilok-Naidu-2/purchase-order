@@ -40,6 +40,7 @@ npm-debug.log
 /dataextract/package.json
 /resources/contract/raml-deref
 
+/stackTest/src/stackTest/resources/application-credentials.yml
 /webservice-meta/src/main/resources/application-credentials.yml
 /extractor/src/main/resources/application-credentials.yml
 /webservice/src/main/resources/application-credentials.yml
