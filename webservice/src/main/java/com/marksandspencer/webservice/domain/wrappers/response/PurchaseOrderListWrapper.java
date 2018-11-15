@@ -1,10 +1,10 @@
 package com.marksandspencer.webservice.domain.wrappers.response;
 
 
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonRootName;
-import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
@@ -12,7 +12,7 @@ import org.springframework.data.domain.PageImpl;
 
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder( {
+@JsonPropertyOrder({
         "listing"
         })
 
@@ -46,9 +46,11 @@ public class PurchaseOrderListWrapper {
 
     @Override
     public String toString() {
-        return "PurchaseOrderListWrapper{"
+
+        if (listing != null) return "PurchaseOrderListWrapper{"
                 + "listing=" + listing.toString() + this.getListing()
                 + '}';
+        return "";
     }
 
 
