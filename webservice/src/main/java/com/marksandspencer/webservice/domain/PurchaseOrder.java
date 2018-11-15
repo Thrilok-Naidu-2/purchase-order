@@ -1,4 +1,3 @@
-
 package com.marksandspencer.webservice.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -6,17 +5,23 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import com.marksandspencer.webservice.domain.enums.MsgType;
 import com.marksandspencer.webservice.domain.enums.OrderType;
 import com.marksandspencer.webservice.domain.enums.ReceivingSiteId;
 import com.marksandspencer.webservice.domain.enums.SendingLocationType;
 import com.marksandspencer.webservice.domain.enums.ShippingMethod;
-import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
-import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
-import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
-import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
+import org.apache.commons.lang.builder.HashCodeBuilder;
+import org.apache.commons.lang.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.springframework.data.annotation.Id;
 
+import javax.validation.Valid;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
@@ -26,6 +31,9 @@ import java.util.List;
 		"orderNumber",
 		"orderType",
 		"msgType",
+		"messageId",
+		"correlationId",
+		"createdTimestamp",
 		"sendingLocationType",
 		"sendingLocation",
 		"sendSapSiteCode",
@@ -38,7 +46,7 @@ import java.util.List;
 		"receivingSite",
 		"recSapSiteCode",
 		"requestedDeliveryDate",
-		"pricingDate",
+		"fobDate",
 		"forwardingAgentId",
 		"invoicingPartyId",
 		"orderingPartyId",
@@ -46,65 +54,82 @@ import java.util.List;
 		"reprocessorPartyId",
 		"shippingMethod",
 		"lineItems"})
-
 public class PurchaseOrder {
 
 	@JsonProperty("orderNumber")
+	@Size(max = 35)
+	@NotNull
 	@Id
 	private String orderNumber;
 
 	@JsonProperty("orderType")
+	@NotNull
 	private OrderType orderType;
 
 	@JsonProperty("msgType")
+	@NotNull
 	private MsgType msgType;
 
 	@JsonProperty("sendingLocationType")
+	@NotNull
 	private SendingLocationType sendingLocationType;
 
 	@JsonProperty("sendingLocation")
+	@Size(min = 13, max = 13)
+	@NotNull
 	private String sendingLocation;
 
 	@JsonProperty("sendSapSiteCode")
+	@Size(max = 4)
 	private String sendSapSiteCode;
 
 	@JsonProperty("supplierFactory")
+	@Size(min = 13, max = 13)
 	private String supplierFactory;
 
 	@JsonProperty("purchDept")
+	@NotNull
 	private String purchDept;
 
 	@JsonProperty("timestamp")
+	@NotNull
 	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
 	@JsonSerialize(using = CustomInstantIsoSerializer.class)
 	private Instant timestamp;
 
 	@JsonProperty("initialOrderRef")
-	private String initialOrderRef;
+	@NotNull
+	private String initialOrderRef = "0";
 
 	@JsonProperty("initialOrderDate")
+	@NotNull
 	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	private LocalDate initialOrderDate;
 
 	@JsonProperty("receivingSiteId")
+	@NotNull
 	private ReceivingSiteId receivingSiteId;
 
 	@JsonProperty("receivingSite")
+	@Size(min = 13, max = 13)
+	@NotNull
 	private String receivingSite;
 
 	@JsonProperty("recSapSiteCode")
+	@Size(max = 4)
 	private String recSapSiteCode;
 
 	@JsonProperty("requestedDeliveryDate")
+	@NotNull
 	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	private LocalDate requestedDeliveryDate;
 
-	@JsonProperty("pricingDate")
+	@JsonProperty("fobDate")
 	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-	private LocalDate pricingDate;
+	private LocalDate fobDate;
 
 	@JsonProperty("forwardingAgentId")
 	private String forwardingAgentId;
@@ -125,24 +150,15 @@ public class PurchaseOrder {
 	private ShippingMethod shippingMethod;
 
 	@JsonProperty("lineItems")
+	@Valid
+	@NotNull
 	private List<LineItem> lineItems = null;
-
-	@JsonProperty("messageId")
-	private String messageId;
-
-	@JsonProperty("correlationId")
-	private String correlationId;
-
-	@JsonProperty("createdTimestamp")
-	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-	@JsonSerialize(using = CustomInstantIsoSerializer.class)
-	private Instant createdTimestamp;
 
 	public String getOrderNumber() {
 		return orderNumber;
 	}
 
-	public void setOrderNumber(final String orderNumber) {
+	public void setOrderNumber(String orderNumber) {
 		this.orderNumber = orderNumber;
 	}
 
@@ -150,7 +166,7 @@ public class PurchaseOrder {
 		return orderType;
 	}
 
-	public void setOrderType(final OrderType orderType) {
+	public void setOrderType(OrderType orderType) {
 		this.orderType = orderType;
 	}
 
@@ -158,7 +174,7 @@ public class PurchaseOrder {
 		return msgType;
 	}
 
-	public void setMsgType(final MsgType msgType) {
+	public void setMsgType(MsgType msgType) {
 		this.msgType = msgType;
 	}
 
@@ -166,7 +182,7 @@ public class PurchaseOrder {
 		return sendingLocationType;
 	}
 
-	public void setSendingLocationType(final SendingLocationType sendingLocationType) {
+	public void setSendingLocationType(SendingLocationType sendingLocationType) {
 		this.sendingLocationType = sendingLocationType;
 	}
 
@@ -174,7 +190,7 @@ public class PurchaseOrder {
 		return sendingLocation;
 	}
 
-	public void setSendingLocation(final String sendingLocation) {
+	public void setSendingLocation(String sendingLocation) {
 		this.sendingLocation = sendingLocation;
 	}
 
@@ -182,7 +198,7 @@ public class PurchaseOrder {
 		return sendSapSiteCode;
 	}
 
-	public void setSendSapSiteCode(final String sendSapSiteCode) {
+	public void setSendSapSiteCode(String sendSapSiteCode) {
 		this.sendSapSiteCode = sendSapSiteCode;
 	}
 
@@ -190,7 +206,7 @@ public class PurchaseOrder {
 		return supplierFactory;
 	}
 
-	public void setSupplierFactory(final String supplierFactory) {
+	public void setSupplierFactory(String supplierFactory) {
 		this.supplierFactory = supplierFactory;
 	}
 
@@ -198,7 +214,7 @@ public class PurchaseOrder {
 		return purchDept;
 	}
 
-	public void setPurchDept(final String purchDept) {
+	public void setPurchDept(String purchDept) {
 		this.purchDept = purchDept;
 	}
 
@@ -206,7 +222,7 @@ public class PurchaseOrder {
 		return timestamp;
 	}
 
-	public void setTimestamp(final Instant timestamp) {
+	public void setTimestamp(Instant timestamp) {
 		this.timestamp = timestamp;
 	}
 
@@ -214,7 +230,7 @@ public class PurchaseOrder {
 		return initialOrderRef;
 	}
 
-	public void setInitialOrderRef(final String initialOrderRef) {
+	public void setInitialOrderRef(String initialOrderRef) {
 		this.initialOrderRef = initialOrderRef;
 	}
 
@@ -222,7 +238,7 @@ public class PurchaseOrder {
 		return initialOrderDate;
 	}
 
-	public void setInitialOrderDate(final LocalDate initialOrderDate) {
+	public void setInitialOrderDate(LocalDate initialOrderDate) {
 		this.initialOrderDate = initialOrderDate;
 	}
 
@@ -230,7 +246,7 @@ public class PurchaseOrder {
 		return receivingSiteId;
 	}
 
-	public void setReceivingSiteId(final ReceivingSiteId receivingSiteId) {
+	public void setReceivingSiteId(ReceivingSiteId receivingSiteId) {
 		this.receivingSiteId = receivingSiteId;
 	}
 
@@ -238,7 +254,7 @@ public class PurchaseOrder {
 		return receivingSite;
 	}
 
-	public void setReceivingSite(final String receivingSite) {
+	public void setReceivingSite(String receivingSite) {
 		this.receivingSite = receivingSite;
 	}
 
@@ -246,7 +262,7 @@ public class PurchaseOrder {
 		return recSapSiteCode;
 	}
 
-	public void setRecSapSiteCode(final String recSapSiteCode) {
+	public void setRecSapSiteCode(String recSapSiteCode) {
 		this.recSapSiteCode = recSapSiteCode;
 	}
 
@@ -254,23 +270,23 @@ public class PurchaseOrder {
 		return requestedDeliveryDate;
 	}
 
-	public void setRequestedDeliveryDate(final LocalDate requestedDeliveryDate) {
+	public void setRequestedDeliveryDate(LocalDate requestedDeliveryDate) {
 		this.requestedDeliveryDate = requestedDeliveryDate;
 	}
 
-	public LocalDate getPricingDate() {
-		return pricingDate;
+	public LocalDate getFobDate() {
+		return fobDate;
 	}
 
-	public void setPricingDate(final LocalDate pricingDate) {
-		this.pricingDate = pricingDate;
+	public void setFobDate(LocalDate fobDate) {
+		this.fobDate = fobDate;
 	}
 
 	public String getForwardingAgentId() {
 		return forwardingAgentId;
 	}
 
-	public void setForwardingAgentId(final String forwardingAgentId) {
+	public void setForwardingAgentId(String forwardingAgentId) {
 		this.forwardingAgentId = forwardingAgentId;
 	}
 
@@ -278,7 +294,7 @@ public class PurchaseOrder {
 		return invoicingPartyId;
 	}
 
-	public void setInvoicingPartyId(final String invoicingPartyId) {
+	public void setInvoicingPartyId(String invoicingPartyId) {
 		this.invoicingPartyId = invoicingPartyId;
 	}
 
@@ -286,7 +302,7 @@ public class PurchaseOrder {
 		return orderingPartyId;
 	}
 
-	public void setOrderingPartyId(final String orderingPartyId) {
+	public void setOrderingPartyId(String orderingPartyId) {
 		this.orderingPartyId = orderingPartyId;
 	}
 
@@ -294,7 +310,7 @@ public class PurchaseOrder {
 		return rtmPartyId;
 	}
 
-	public void setRtmPartyId(final String rtmPartyId) {
+	public void setRtmPartyId(String rtmPartyId) {
 		this.rtmPartyId = rtmPartyId;
 	}
 
@@ -302,7 +318,7 @@ public class PurchaseOrder {
 		return reprocessorPartyId;
 	}
 
-	public void setReprocessorPartyId(final String reprocessorPartyId) {
+	public void setReprocessorPartyId(String reprocessorPartyId) {
 		this.reprocessorPartyId = reprocessorPartyId;
 	}
 
@@ -310,7 +326,7 @@ public class PurchaseOrder {
 		return shippingMethod;
 	}
 
-	public void setShippingMethod(final ShippingMethod shippingMethod) {
+	public void setShippingMethod(ShippingMethod shippingMethod) {
 		this.shippingMethod = shippingMethod;
 	}
 
@@ -318,62 +334,102 @@ public class PurchaseOrder {
 		return lineItems;
 	}
 
-	public void setLineItems(final List<LineItem> lineItems) {
+	public void setLineItems(List<LineItem> lineItems) {
 		this.lineItems = lineItems;
-	}
-
-	public String getMessageId() {
-		return messageId;
-	}
-
-	public void setMessageId(final String messageId) {
-		this.messageId = messageId;
-	}
-
-	public String getCorrelationId() {
-		return correlationId;
-	}
-
-	public void setCorrelationId(final String correlationId) {
-		this.correlationId = correlationId;
-	}
-
-	public Instant getCreatedTimestamp() {
-		return createdTimestamp;
-	}
-
-	public void setCreatedTimestamp(final Instant createdTimestamp) {
-		this.createdTimestamp = createdTimestamp;
 	}
 
 	@Override
 	public String toString() {
-		return "PurchaseOrder{" + "orderNumber='" + orderNumber + '\''
-				+ ", orderType=" + orderType
-				+ ", msgType=" + msgType
-				+ ", sendingLocationType=" + sendingLocationType
-				+ ", sendingLocation='" + sendingLocation + '\''
-				+ ", sendSapSiteCode='" + sendSapSiteCode + '\''
-				+ ", supplierFactory='" + supplierFactory + '\''
-				+ ", purchDept='" + purchDept + '\''
-				+ ", timestamp='" + timestamp + '\''
-				+ ", initialOrderRef='" + initialOrderRef + '\''
-				+ ", initialOrderDate='" + initialOrderDate + '\''
-				+ ", receivingSiteId=" + receivingSiteId
-				+ ", receivingSite='" + receivingSite + '\''
-				+ ", recSapSiteCode='" + recSapSiteCode + '\''
-				+ ", requestedDeliveryDate='" + requestedDeliveryDate + '\''
-				+ ", pricingDate='" + pricingDate + '\''
-				+ ", forwardingAgentId='" + forwardingAgentId + '\''
-				+ ", invoicingPartyId='" + invoicingPartyId + '\''
-				+ ", orderingPartyId='" + orderingPartyId + '\''
-				+ ", rtmPartyId='" + rtmPartyId + '\''
-				+ ", reprocessorPartyId='" + reprocessorPartyId + '\''
-				+ ", shippingMethod=" + shippingMethod
-				+ ", lineItems=" + lineItems
-				+ ", messageId='" + messageId + '\''
-				+ ", correlationId='" + correlationId + '\''
-				+ ", createdTimestamp='" + createdTimestamp + '\''
-				+ '}';
+		return new ToStringBuilder(this)
+				.append("orderNumber", orderNumber)
+				.append("orderType", orderType)
+				.append("msgType", msgType)
+				.append("sendingLocationType", sendingLocationType)
+				.append("sendingLocation", sendingLocation)
+				.append("sendSapSiteCode", sendSapSiteCode)
+				.append("supplierFactory", supplierFactory)
+				.append("purchDept", purchDept)
+				.append("timestamp", timestamp)
+				.append("initialOrderRef", initialOrderRef)
+				.append("initialOrderDate", initialOrderDate)
+				.append("receivingSiteId", receivingSiteId)
+				.append("receivingSite", receivingSite)
+				.append("recSapSiteCode", recSapSiteCode)
+				.append("requestedDeliveryDate", requestedDeliveryDate)
+				.append("fobDate", fobDate)
+				.append("forwardingAgentId", forwardingAgentId)
+				.append("invoicingPartyId", invoicingPartyId)
+				.append("orderingPartyId", orderingPartyId)
+				.append("rtmPartyId", rtmPartyId)
+				.append("reprocessorPartyId", reprocessorPartyId)
+				.append("shippingMethod", shippingMethod)
+				.append("lineItems", lineItems).toString();
+	}
+
+	@Override
+	public int hashCode() {
+		return new HashCodeBuilder()
+				.append(initialOrderRef)
+				.append(purchDept)
+				.append(sendingLocation)
+				.append(orderingPartyId)
+				.append(timestamp)
+				.append(receivingSiteId)
+				.append(forwardingAgentId)
+				.append(requestedDeliveryDate)
+				.append(sendingLocationType)
+				.append(lineItems)
+				.append(reprocessorPartyId)
+				.append(invoicingPartyId)
+				.append(orderType)
+				.append(fobDate)
+				.append(receivingSite)
+				.append(sendSapSiteCode)
+				.append(shippingMethod)
+				.append(supplierFactory)
+				.append(rtmPartyId)
+				.append(orderNumber)
+				.append(initialOrderDate)
+				.append(msgType)
+				.append(recSapSiteCode).toHashCode();
+	}
+
+	@Override
+	public boolean equals(final Object o) {
+		if (this == o) {
+			return true;
+		}
+
+		if (o == null || getClass() != o.getClass()) {
+			return false;
+		}
+
+		final PurchaseOrder that = (PurchaseOrder) o;
+
+		return new EqualsBuilder()
+				.append(orderNumber, that.orderNumber)
+				.append(orderType, that.orderType)
+				.append(msgType, that.msgType)
+				.append(sendingLocationType, that.sendingLocationType)
+				.append(sendingLocation, that.sendingLocation)
+				.append(sendSapSiteCode, that.sendSapSiteCode)
+				.append(supplierFactory, that.supplierFactory)
+				.append(purchDept, that.purchDept)
+				.append(timestamp, that.timestamp)
+				.append(initialOrderRef, that.initialOrderRef)
+				.append(initialOrderDate, that.initialOrderDate)
+				.append(receivingSiteId, that.receivingSiteId)
+				.append(receivingSite, that.receivingSite)
+				.append(recSapSiteCode, that.recSapSiteCode)
+				.append(requestedDeliveryDate, that.requestedDeliveryDate)
+				.append(fobDate, that.fobDate)
+				.append(forwardingAgentId, that.forwardingAgentId)
+				.append(invoicingPartyId, that.invoicingPartyId)
+				.append(orderingPartyId, that.orderingPartyId)
+				.append(rtmPartyId, that.rtmPartyId)
+				.append(reprocessorPartyId, that.reprocessorPartyId)
+				.append(shippingMethod, that.shippingMethod)
+				.append(lineItems, that.lineItems)
+				.isEquals();
 	}
 }

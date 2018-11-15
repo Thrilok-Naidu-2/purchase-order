@@ -123,6 +123,8 @@ public class PurchaseOrder {
 
 	@JsonProperty("initialOrderDate")
 	@NotNull
+	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	private LocalDate initialOrderDate;
 
 	@JsonProperty("receivingSiteId")

@@ -22,10 +22,7 @@
       "receivingSite",
       "requestedDeliveryDate",
       "orderingPartyId",
-      "lineItems",
-      "messageId",
-      "correlationId",
-      "createdTimestamp"
+      "lineItems"
     ],
     "properties": {
       "orderNumber": {
@@ -172,7 +169,6 @@
             "productId",
             "lineItemRefNumber",
             "totalQuantity",
-            "cmQuantity",
             "orderUnit",
             "quantityPerOrderUnit"
           ],
@@ -227,16 +223,6 @@
               ],
               "pattern": "^(.*)$"
             },
-            "cmQuantity": {
-              "$id": "#/items/properties/lineItems/items/properties/cmQuantity",
-              "type": "string",
-              "title": "The Cmquantity Schema",
-              "default": "",
-              "examples": [
-                "08"
-              ],
-              "pattern": "^(.*)$"
-            },
             "orderUnit": {
               "$id": "#/items/properties/lineItems/items/properties/orderUnit",
               "type": "string",
@@ -259,36 +245,6 @@
             }
           }
         }
-      },
-      "messageId": {
-        "$id": "#/items/properties/messageId",
-        "type": "string",
-        "title": "The Messageid Schema",
-        "default": "",
-        "examples": [
-          "58C5FE66B1B62510E10080000A9020E8"
-        ],
-        "pattern": "^(.*)$"
-      },
-      "correlationId": {
-        "$id": "#/items/properties/correlationId",
-        "type": "string",
-        "title": "The Correlationid Schema",
-        "default": "",
-        "examples": [
-          "0000000011600593"
-        ],
-        "pattern": "^(.*)$"
-      },
-      "createdTimestamp": {
-        "$id": "#/items/properties/createdTimestamp",
-        "type": "string",
-        "title": "The Createdtimestamp Schema",
-        "default": "",
-        "examples": [
-          "2018-10-05T15:16:21.341Z"
-        ],
-        "pattern": "^(.*)$"
       }
     }
   }
