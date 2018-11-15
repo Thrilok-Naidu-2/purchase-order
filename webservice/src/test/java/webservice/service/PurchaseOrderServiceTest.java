@@ -144,41 +144,6 @@ public class PurchaseOrderServiceTest {
     }
 
 
-    @Test
-    public void shouldGetPurchaseOrderListByProductId() {
-
-        when(purchaseOrderRepository.findByProductId(defaultPageRequest, PRODUCT_ID)).thenReturn(new PageImpl<PurchaseOrder>(Collections.singletonList(defaultPurchaseOrder)));
-
-        final Page<PurchaseOrder> polist = purchaseOrderService.getPurchaseOrderByProductId(PRODUCT_ID);
-
-        assertNotNull(polist);
-        assertEquals(polist.getContent().get(0).getOrderNumber(), "0000000011600593");
-
-
-    }
-
-
-    @Test
-    public void shouldThrowNoPurchaseOrderFoundExceptionForGetPurchaseOrderListByProductId() {
-
-        when(purchaseOrderRepository.findByProductId(defaultPageRequest, INVALID_ID)).thenThrow(new NoPurchaseOrderFoundException("No PO found for the given Product ID"));
-
-        assertThrows(NoPurchaseOrderFoundException.class,
-                () -> purchaseOrderService.getPurchaseOrderByProductId(INVALID_ID));
-
-
-    }
-
-    @Test
-    public void shouldThrowExceptionForGetPurchaseOrderListByProductId() {
-
-        final List<PurchaseOrder> polist = new ArrayList<PurchaseOrder>();
-        when(purchaseOrderRepository.findByProductId(defaultPageRequest, PRODUCT_ID)).thenReturn(new PageImpl<>(polist));
-        assertThrows(NoPurchaseOrderFoundException.class,
-                () -> purchaseOrderService.getPurchaseOrderByProductId(PRODUCT_ID));
-
-    }
-
 
     @Test
     public void shouldGetPurchaseOrderListingWhenUpdatedFromDateIsNull() {
@@ -187,7 +152,7 @@ public class PurchaseOrderServiceTest {
         defaultPurchaseOrder.getLineItems().get(0).setProductId(PRODUCT_ID);
 
         final Page<PurchaseOrder> pagepurchaseOrder = new PageImpl<>(Collections.singletonList(defaultPurchaseOrder));
-        when(purchaseOrderRepository.listPurchaseOrdersByDate(
+        when(purchaseOrderRepository.listPurchaseOrdersByProductIdAndDates(
                 PRODUCT_ID,
                 null,
                 UPDATED_TO_ISO_DATE,
@@ -215,7 +180,7 @@ public class PurchaseOrderServiceTest {
         defaultPurchaseOrder.setRequestedDeliveryDate(ISO_DATE);
         defaultPurchaseOrder.getLineItems().get(0).setProductId(PRODUCT_ID);
         final Page<PurchaseOrder> pagepurchaseOrder = new PageImpl<>(Collections.singletonList(defaultPurchaseOrder));
-        when(purchaseOrderRepository.listPurchaseOrdersByDate(
+        when(purchaseOrderRepository.listPurchaseOrdersByProductIdAndDates(
                 PRODUCT_ID,
                 UPDATED_FROM_ISO_DATE,
                 null,
@@ -255,7 +220,7 @@ public class PurchaseOrderServiceTest {
     public void shouldGetPurchaseOrderListingWhenAllOptionalParametersAreProvided() {
         defaultPurchaseOrder.setRequestedDeliveryDate(ISO_DATE);
         final Page<PurchaseOrder> pagepurchaseOrder = new PageImpl<>(Collections.singletonList(defaultPurchaseOrder));
-        when(purchaseOrderRepository.listPurchaseOrdersByDate(
+        when(purchaseOrderRepository.listPurchaseOrdersByProductIdAndDates(
                 PRODUCT_ID,
                 UPDATED_FROM_ISO_DATE,
                 UPDATED_TO_ISO_DATE,

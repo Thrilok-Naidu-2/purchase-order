@@ -43,6 +43,8 @@ public class PurchaseOrderControllerTest {
 
 	private static final String INITIAL_ORDER_REF = "030";
 
+	private static final String PRODUCT_ID = "000000021200085001";
+
 	private static final String LISTING_PATH = "/api/purchaseorder/v1/listing";
 
 	private static final String LISTING_BY_DATE_PATH = "/api/purchaseorder/v1/listingforproductbydate/productId/{productId}";
@@ -136,7 +138,7 @@ public class PurchaseOrderControllerTest {
 				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
 				.when()
-				.get(LISTING_BY_DATE_PATH, "000000021200085001")
+				.get(LISTING_BY_DATE_PATH, PRODUCT_ID)
 				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_PAGED_200_SCHEMA_JSON));

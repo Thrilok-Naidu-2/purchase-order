@@ -47,16 +47,6 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
         return polist;
     }
 
-    @Override
-    public Page<PurchaseOrder> getPurchaseOrderByProductId(final String productId) {
-        final Page<PurchaseOrder> polist = purchaseOrderRepository.findByProductId(defaultPageRequest, productId);
-        if (CollectionUtils.isEmpty(polist.getContent())) {
-            throw new NoPurchaseOrderFoundException("PurchaseOrders for product id " + productId + " could not be found");
-        }
-        return polist;
-    }
-
-
 
     @Override
     public Page<PurchaseOrderList> getPurchaseOrderListingsByDate(String productId, final Pageable pageable, final String updatedFromDate, String updatedToDate) throws ValidationException, NoPurchaseOrderFoundException {
@@ -66,19 +56,18 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
 
             LocalDate updatedFrom = null;
             LocalDate updatedTo = null;
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
             try {
                 if (updatedFromDate != null) {
-                    updatedFrom = LocalDate.parse(updatedFromDate, formatter);
+                    updatedFrom = dateParser(updatedFromDate);
                 }
                 if (updatedToDate != null) {
-                    updatedTo = LocalDate.parse(updatedToDate, formatter);
+                    updatedTo = dateParser(updatedToDate);
                 }
 
             } catch (DateTimeParseException dateException) {
                 throw new ValidationException("Given input date is an unsupported Date Format. Only [yyyy-MM-dd] format is supported.");
             }
-            pagePurchaseOrder = purchaseOrderRepository.listPurchaseOrdersByDate(productId, updatedFrom, updatedTo, pageable);
+            pagePurchaseOrder = purchaseOrderRepository.listPurchaseOrdersByProductIdAndDates(productId, updatedFrom, updatedTo, pageable);
 
 
         } else {
@@ -104,6 +93,10 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
         return purchaseOrderlisting;
     }
 
+    private LocalDate dateParser(String date) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        return LocalDate.parse(date, formatter);
+    }
 
 }
 

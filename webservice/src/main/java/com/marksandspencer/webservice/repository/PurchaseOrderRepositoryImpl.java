@@ -30,7 +30,7 @@ public class PurchaseOrderRepositoryImpl implements PurchaseOrderRepositorySearc
     }
 
     @Override
-    public Page<PurchaseOrder> listPurchaseOrdersByDate(String productId, LocalDate updatedFrom, LocalDate updatedTo, final Pageable pageable) {
+    public Page<PurchaseOrder> listPurchaseOrdersByProductIdAndDates(String productId, LocalDate updatedFrom, LocalDate updatedTo, final Pageable pageable) {
         Criteria criteria = new Criteria();
         criteria = criteria.where("lineItems.productId").regex(productId);
         if (updatedFrom != null && updatedTo != null) {
