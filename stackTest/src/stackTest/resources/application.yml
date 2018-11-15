@@ -20,14 +20,14 @@ spring:
   profiles: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017
+      replicaSet: dev-es-azure-eun-0001-shard-0
       username: botman
       database: dev-es-0001
       authentication-database: admin
       collectionName: PurchaseOrder
-productpack:
-  packendpoint: http://productpack-service.dev.platform.mnscorp.net
+purchaseorder:
+  endpoint: https://purchase-order-service.dev.platform.mnscorp.net
 mq:
   queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.ERQ
 ---
@@ -35,13 +35,13 @@ spring:
   profiles: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-02-o2trl.azure.mongodb.net:27017
+      replicaSet: dev-es-azure-eun-0002-shard-0
       username: botman
       database: stage-es-0001
       authentication-database: admin
       collectionName: PurchaseOrder
-productpack:
-  packendpoint: http://productpack-service-stage.dev.platform.mnscorp.net
+purchaseorder:
+  endpoint: https://purchase-order-service-stage.dev.platform.mnscorp.net
 mq:
   queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.STAGE.ERQ

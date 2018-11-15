@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.configuration;
 
-import com.mongodb.MongoClientOptions;
 import io.prometheus.client.CollectorRegistry;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.annotation.EnableCaching;
@@ -19,21 +18,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
-
-	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
-	private int maxConnectionIdleTimeInMs;
-
-	@Value("${security.azureConn}")
-	private Boolean azureConn;
-
-	@Bean
-	public MongoClientOptions mongoClientOptions() {
-		if (azureConn) {
-			return MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
-		} else {
-			return MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
-		}
-	}
 
 	@Bean
 	public CollectorRegistry collectorRegistry() {

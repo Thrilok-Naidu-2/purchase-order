@@ -2,14 +2,12 @@ package com.marksandspencer.webservice.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
 import com.marksandspencer.webservice.logging.LoggingFilter;
-import com.mongodb.MongoClientOptions;
 import io.prometheus.client.CollectorRegistry;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
-import org.apache.commons.lang3.BooleanUtils;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.web.server.WebServerFactory;
 import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
+import org.springframework.boot.web.server.WebServerFactory;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.cache.annotation.EnableCaching;
@@ -36,12 +34,6 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
 
-	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
-	private String maxConnectionIdleTimeInMs;
-
-	@Value("${security.azureConn}")
-	String azureConn;
-
 	public String getCollectionName() {
 		return collectionName;
 	}
@@ -66,14 +58,6 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		argumentResolvers.add(resolver);
 	}
 
-	@Bean
-	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
-		if (BooleanUtils.toBoolean(azureConn)) {
-			return MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
-		} else {
-			return MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
-		}
-	}
 
 	@Bean
 	public FilterRegistrationBean filterBean() {
