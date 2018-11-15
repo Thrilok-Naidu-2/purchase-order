@@ -38,7 +38,7 @@ class WebTests(TaskSet):
                     except KeyError:
                         pass
                     j=0;
-                    for j in range(parsed_response["lineItems"]["listing"]["content"]["size"]):
+                    for j in range(parsed_response["purchaseOrders"]["listing"]["content"][i]["lineItems"]):
                       try:
                           productIds.append(parsed_response["purchaseOrders"]["listing"]["content"][i]["lineItems"][j]["productId"])
                       except KeyError:
