@@ -15,9 +15,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestParam;
+
+
 
 
 import java.io.IOException;
@@ -57,6 +60,26 @@ public class PurchaseOrderController {
 
 	public ResponseEntity<PurchaseOrderListWrapper> getAllPurchaseOrders(final Pageable pageable) {
 		return new ResponseEntity(new PurchaseOrderListWrapper((PageImpl<PurchaseOrderList>) purchaseOrderService.getPurchaseOrderListings(pageable)),  HttpStatus.OK);
+	}
+
+
+
+	@RequestMapping(value = "/v1/listingforproductbydate/productId/{productId}", method = RequestMethod.GET, produces = "application/json")
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
+					value = "Results page you want to retrieve (0..N)"),
+			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
+					value = "Number of records per page."),
+			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
+					value = "Sorting criteria in the format: property(,asc|desc). "
+							+ "Default sort order is ascending. "
+							+ "Multiple sort criteria are supported.")})
+	public ResponseEntity<PurchaseOrderList> getAllPurchaseOrdersForPid(@PathVariable final String productId, final Pageable pageable,
+													  @RequestParam(value = "updatedFromDate", required = false) final String updatedFromDate,
+													  @RequestParam(value = "updatedToDate", required = false) final String updatedToDate
+
+	) {
+		return new ResponseEntity(new PurchaseOrderListWrapper((PageImpl<PurchaseOrderList>) purchaseOrderService.getPurchaseOrderListingsByDate(productId, pageable, updatedFromDate, updatedToDate)), HttpStatus.OK);
 	}
 
 }

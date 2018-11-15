@@ -1,12 +1,16 @@
 from locust import HttpLocust, TaskSet, task
 import json, random
+import datetime
 import common_lib as lib
 
 
 orderNumbers = []
+deliveryDates = []
 initialOrderRefs = []
+productIds = []
 purchaseOrderDescriptions = []
-
+endDate = datetime.date.today()
+startDate = endDate.replace(endDate.year - 5)
 
 class WebTests(TaskSet):
 
@@ -33,6 +37,13 @@ class WebTests(TaskSet):
                         purchaseOrderDescriptions.append(parsed_response["purchaseOrders"]["listing"]["content"][i]["purchaseOrderDescriptions"][0]["textDesc"])
                     except KeyError:
                         pass
+                    j=0;
+                    for j in range(parsed_response["purchaseOrders"]["listing"]["content"][i]["lineItems"]):
+                      try:
+                          productIds.append(parsed_response["purchaseOrders"]["listing"]["content"][i]["lineItems"][j]["productId"])
+                      except KeyError:
+                          pass
+                      j=j+1
                     i=i+1
 
     @task(12)
@@ -43,6 +54,13 @@ class WebTests(TaskSet):
             except KeyError:
                 pass
 
+    @task(2)
+        def purchaseOrder_Details_by_Date(self):
+            lib.get_http_request(self.client, url="/api/purchaseorder/v1/listingforproductbydate/productId/" + random.choice(productIds), params={"timestamp1": startDate, "timestamp2": endDate}, name="/v1/listingforproductbydate/productId/{productId}?updatedFromDate={timestamp1}&updatedToDate={timestamp2}")
+            try:
+                parsed_response = json.loads(response.content)
+            except KeyError:
+                pass
 
 
 class WebsiteUser(HttpLocust):
