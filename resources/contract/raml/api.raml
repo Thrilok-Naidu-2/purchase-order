@@ -26,8 +26,8 @@ protocols: [HTTP, HTTPS]
 types:
   common-error-response-json: !include common/common-error-response.schema.json
   BasicPurchaseOrder:
-      type: !include responses/purchase-order-msg.schema.json
-      example: !include responses/purchase-order-msg.example.json
+      type: !include responses/purchase-order.schema.json
+      example: !include responses/purchase-order.example.json
 documentation:
   - title: Overview
     content: |
@@ -59,8 +59,8 @@ traits: !include common/common-traits.yaml
       200:
         body:
           application/json:
-            type: !include responses/purchase-order-list.schema.json
-            example: !include responses/purchase-order-list.example.json
+            type: !include responses/get-purchase-orders-by-initial-order-ref-200.schema.json
+            example: !include responses/get-purchase-orders-by-initial-order-ref-200.example.json
 
 /listing:
   description: Retrieves the list of all purchase orders
@@ -74,8 +74,8 @@ traits: !include common/common-traits.yaml
       200:
         body:
           application/json:
-            type: !include responses/purchase-order-listing.schema.json
-            example: !include responses/purchase-order-listing.example.json
+            type: !include responses/get-purchase-order-listing-paging-200.schema.json
+            example: !include responses/get-purchase-order-listing-paging-200.example.json
 
 
 
@@ -91,5 +91,5 @@ traits: !include common/common-traits.yaml
       200:
         body:
           application/json:
-            type: !include responses/purchase-order-listing.schema.json
-            example: !include responses/purchase-order-listing.example.json
+            type: !include responses/get-purchase-order-listing-by-product-id-paging-200.schema.json
+            example: !include responses/get-purchase-order-listing-by-product-id-paging-200.example.json

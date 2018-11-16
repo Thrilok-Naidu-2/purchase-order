@@ -26,19 +26,6 @@
         "Change"
       ]
     },
-    "messageId": {
-      "description": "A unique identifier of the payload data object provided by source application, Map from EDI_DC40/DOCNUM",
-      "type": "string"
-    },
-    "correlationId": {
-      "description": "Sending application defined and used for correlating bi-directional transactions or related messages (it could be an alternative message ID - e.g. PO request number). The correlation id is unique by source system and is not guaranteed to be unique across multiple systems",
-      "type": "string"
-    },
-    "createdTimestamp": {
-      "description": "The created timestamp is held to provide the timestamp when the data object is created by the sending application in milliseconds. Application creating the envelope must specify the time in GMT or include the time-zone e.g.  2002-05-30T09:30:10.342Z or 2002-05-30T09:30:10.343-06:00. Mao from concatenation of  EDI_DC40/CREDAT and EDI_DC40/CRETIM and add timezone reference",
-      "type": "string",
-      "format": "date-time"
-    },
     "sendingLocationType": {
       "description": "Determine if the Location refers to a site or supplier. This is because we have not decided if a GLN would be used instead of a supplier. Based on the SAP definition that POs are only sent to suppliers and STO are sent to locations use orderType",
       "type": "string",
@@ -81,7 +68,7 @@
     },
     "initialOrderDate": {
       "description": "Date initial order request was raised. A default of 0000-00-00 is set when no InitialOrder is set",
-      "type": "object",
+      "type": "string",
       "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]",
       "default": "0000-00-00"
     },
@@ -112,7 +99,7 @@
     },
     "fobDate": {
       "description": "Date of requested FOB date. Map from E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_FOB_DATE",
-      "type": "object",
+      "type": "string",
       "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
     },
     "forwardingAgentId": {
@@ -312,8 +299,6 @@
     "receivingSiteId",
     "receivingSite",
     "requestedDeliveryDate",
-    "lineItems",
-    "messageId",
-    "createdTimestamp"
+    "lineItems"
   ]
 }

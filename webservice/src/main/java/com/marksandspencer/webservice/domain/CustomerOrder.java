@@ -4,6 +4,10 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang.builder.EqualsBuilder;
 import org.apache.commons.lang.builder.HashCodeBuilder;
 import org.apache.commons.lang.builder.ToStringBuilder;
@@ -29,11 +33,15 @@ public class CustomerOrder {
 
 	@JsonProperty("collectionDate")
 	@JsonPropertyDescription("date provided to customer for collection. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = ")
+	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	@Pattern(regexp = "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]")
 	private LocalDate collectionDate;
 
 	@JsonProperty("celebrationDate")
 	@JsonPropertyDescription("date of customer celebration. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = ")
+	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	@Pattern(regexp = "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]")
 	private LocalDate celebrationDate;
 

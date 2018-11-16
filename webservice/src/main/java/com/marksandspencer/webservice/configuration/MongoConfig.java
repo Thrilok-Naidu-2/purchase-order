@@ -23,7 +23,7 @@ public class MongoConfig {
         return new MongoClientURI(databaseConfig.getUri(),
                 MongoClientOptions
                         .builder()
-                        .sslEnabled(azureConn)
+                        .sslEnabled(azureConn).sslInvalidHostNameAllowed(true)
                         .maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
     }
 

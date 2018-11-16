@@ -1,7 +1,9 @@
 package com.marksandspencer.webservice.controller;
 
 import com.marksandspencer.webservice.domain.PurchaseOrder;
+import com.marksandspencer.webservice.domain.response.PurchaseOrderDetailsList;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
+import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailsListWrapper;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderListWrapper;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.service.PurchaseOrderService;
@@ -9,19 +11,16 @@ import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
-
-
-
+import org.springframework.web.bind.annotation.RestController;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
@@ -48,7 +47,7 @@ public class PurchaseOrderController {
 
 
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET, produces = "application/json")
-	@ApiImplicitParams({
+	@ApiImplicitParams( {
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
 					value = "Results page you want to retrieve (0..N)"),
 			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
@@ -59,13 +58,12 @@ public class PurchaseOrderController {
 							+ "Multiple sort criteria are supported.")})
 
 	public ResponseEntity<PurchaseOrderListWrapper> getAllPurchaseOrders(final Pageable pageable) {
-		return new ResponseEntity(new PurchaseOrderListWrapper((PageImpl<PurchaseOrderList>) purchaseOrderService.getPurchaseOrderListings(pageable)),  HttpStatus.OK);
+		return new ResponseEntity(new PurchaseOrderListWrapper((PageImpl<PurchaseOrderList>) purchaseOrderService.getPurchaseOrderListings(pageable)), HttpStatus.OK);
 	}
 
 
-
 	@RequestMapping(value = "/v1/listingforproductbydate/productId/{productId}", method = RequestMethod.GET, produces = "application/json")
-	@ApiImplicitParams({
+	@ApiImplicitParams( {
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
 					value = "Results page you want to retrieve (0..N)"),
 			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
@@ -75,11 +73,11 @@ public class PurchaseOrderController {
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
 	public ResponseEntity<PurchaseOrderList> getAllPurchaseOrdersForPid(@PathVariable final String productId, final Pageable pageable,
-													  @RequestParam(value = "updatedFromDate", required = false) final String updatedFromDate,
-													  @RequestParam(value = "updatedToDate", required = false) final String updatedToDate
+																		@RequestParam(value = "updatedFromDate", required = false) final String updatedFromDate,
+																		@RequestParam(value = "updatedToDate", required = false) final String updatedToDate
 
 	) {
-		return new ResponseEntity(new PurchaseOrderListWrapper((PageImpl<PurchaseOrderList>) purchaseOrderService.getPurchaseOrderListingsByDate(productId, pageable, updatedFromDate, updatedToDate)), HttpStatus.OK);
+		return new ResponseEntity(new PurchaseOrderDetailsListWrapper((PageImpl<PurchaseOrderDetailsList>) purchaseOrderService.getPurchaseOrderListingsByDate(productId, pageable, updatedFromDate, updatedToDate)), HttpStatus.OK);
 	}
 
 }

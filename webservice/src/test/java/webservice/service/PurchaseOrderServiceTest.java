@@ -3,7 +3,7 @@ package webservice.service;
 
 import com.marksandspencer.webservice.controller.RestResponseEntityExceptionHandler;
 import com.marksandspencer.webservice.domain.PurchaseOrder;
-import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
+import com.marksandspencer.webservice.domain.response.PurchaseOrderDetailsList;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ValidationException;
 import com.marksandspencer.webservice.factory.PurchaseOrderFactory;
@@ -14,9 +14,6 @@ import org.junit.Rule;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-
-import static org.junit.Assert.assertThat;
-
 import org.junit.rules.ExpectedException;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -28,21 +25,17 @@ import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.test.web.servlet.MockMvcBuilder;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
-import static org.hamcrest.number.OrderingComparison.greaterThanOrEqualTo;
-import static org.hamcrest.number.OrderingComparison.lessThanOrEqualTo;
-
-
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-
+import static org.hamcrest.number.OrderingComparison.greaterThanOrEqualTo;
+import static org.hamcrest.number.OrderingComparison.lessThanOrEqualTo;
+import static org.junit.Assert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-
-
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.when;
 
@@ -154,7 +147,7 @@ public class PurchaseOrderServiceTest {
 				UPDATED_TO_ISO_DATE,
 				defaultPageRequest)).thenReturn(pagepurchaseOrder);
 
-		final Page<PurchaseOrderList> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, null, UPDATED_TO_ISO_DATE_STRING);
+		final Page<PurchaseOrderDetailsList> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, null, UPDATED_TO_ISO_DATE_STRING);
 
 		assertEquals(listing.getContent().size(), 1);
 		assertEquals(listing.getContent().get(0).getOrderNumber(), ORDER_NO);
@@ -181,7 +174,7 @@ public class PurchaseOrderServiceTest {
 				null,
 				defaultPageRequest)).thenReturn(pagepurchaseOrder);
 
-		final Page<PurchaseOrderList> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, UPDATED_FROM_ISO_DATE_STRING, null);
+		final Page<PurchaseOrderDetailsList> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, UPDATED_FROM_ISO_DATE_STRING, null);
 
 		assertEquals(listing.getContent().size(), 1);
 		assertEquals(listing.getContent().get(0).getOrderNumber(), ORDER_NO);
@@ -202,7 +195,7 @@ public class PurchaseOrderServiceTest {
 
 		when(purchaseOrderRepository.findByProductId(defaultPageRequest, PRODUCT_ID)).thenReturn(new PageImpl<>(Collections.singletonList(defaultPurchaseOrder)));
 
-		final Page<PurchaseOrderList> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, null, null);
+		final Page<PurchaseOrderDetailsList> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, null, null);
 
 		assertEquals(listing.getContent().size(), 1);
 		assertEquals(listing.getContent().get(0).getOrderNumber(), ORDER_NO);
@@ -220,7 +213,7 @@ public class PurchaseOrderServiceTest {
 				UPDATED_TO_ISO_DATE,
 				defaultPageRequest)).thenReturn(pagepurchaseOrder);
 
-		final Page<PurchaseOrderList> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, UPDATED_FROM_ISO_DATE_STRING, UPDATED_TO_ISO_DATE_STRING);
+		final Page<PurchaseOrderDetailsList> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, UPDATED_FROM_ISO_DATE_STRING, UPDATED_TO_ISO_DATE_STRING);
 
 		assertEquals(listing.getContent().size(), 1);
 		assertEquals(listing.getContent().get(0).getOrderNumber(), ORDER_NO);

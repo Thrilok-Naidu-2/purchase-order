@@ -3,6 +3,7 @@ package webservice.controller;
 
 import com.marksandspencer.webservice.controller.PurchaseOrderController;
 import com.marksandspencer.webservice.controller.RestResponseEntityExceptionHandler;
+import com.marksandspencer.webservice.domain.response.PurchaseOrderDetailsList;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ValidationException;
@@ -16,6 +17,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 
 import static org.mockito.Mockito.verify;
+
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -56,7 +58,7 @@ public class PurchaseOrderControllerTest {
 	@InjectMocks
 	private PurchaseOrderController purchaseOrderController;
 
-  	private static final String CONTRACT_RAML_RESPONSES_PATH = CONTRACT_RAML_PATH + "/responses";
+	private static final String CONTRACT_RAML_RESPONSES_PATH = CONTRACT_RAML_PATH + "/responses";
 
 	private static final String PARAMETER_PAGE_NO = "page";
 
@@ -68,13 +70,17 @@ public class PurchaseOrderControllerTest {
 
 	private final PageImpl<PurchaseOrderList> defaultPurchaseOrderList = new PageImpl<PurchaseOrderList>(PurchaseOrderFactory.getPurchaseOrderListing(), pageRequest, PAGE_TOTAL_ELEMENTS);
 
+	private final PageImpl<PurchaseOrderDetailsList> defaultPurchaseOrderDetailsList = new PageImpl<PurchaseOrderDetailsList>(PurchaseOrderFactory.getPurchaseOrderDetailsListing(), pageRequest, PAGE_TOTAL_ELEMENTS);
+
 	private static final int PAGE_NO = 0;
 
 	private static final int PAGE_SIZE = 2;
 
-	private static final String CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/purchase-order-list.schema.json";
+	private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_FOR_PRODUCT_ID_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-order-listing-by-product-id-paging-200.schema.json";
 
-	private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/purchase-order-listing.schema.json";
+	private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-initial-order-ref-200.schema.json";
+
+	private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-order-listing-paging-200.schema.json";
 
 
 	@BeforeEach
@@ -95,7 +101,7 @@ public class PurchaseOrderControllerTest {
 				.get("/api/purchaseorder/v1/initialOrderRef/{initialOrderRef}", INITIAL_ORDER_REF)
 				.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRODUCTS_LISTING_PAGED_200_SCHEMA_JSON));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_SCHEMA_JSON));
 	}
 
 
@@ -130,8 +136,8 @@ public class PurchaseOrderControllerTest {
 
 
 	@Test
-	public void shouldGetProductListingForJson() throws Exception {
-		when(purchaseOrderService.getPurchaseOrderListingsByDate(anyString(), any(Pageable.class), any(), any())).thenReturn(defaultPurchaseOrderList);
+	public void shouldGetPurchaseOrderListingForProductIdJson() throws Exception {
+		when(purchaseOrderService.getPurchaseOrderListingsByDate(anyString(), any(Pageable.class), any(), any())).thenReturn(defaultPurchaseOrderDetailsList);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
@@ -141,7 +147,7 @@ public class PurchaseOrderControllerTest {
 				.get(LISTING_BY_DATE_PATH, PRODUCT_ID)
 				.then()
 				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_PAGED_200_SCHEMA_JSON));
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_FOR_PRODUCT_ID_200_SCHEMA_JSON));
 
 		verify(purchaseOrderService, times(1)).getPurchaseOrderListingsByDate(anyString(), any(Pageable.class), any(), any());
 	}

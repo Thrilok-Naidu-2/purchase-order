@@ -12,8 +12,27 @@
       "lineItemId": "7008848455669",
       "quantityPerOrderUnit": "200",
       "lineItemRefNumber": "18484",
-      "boxHandingInd":"Boxed",
-      "orderUnit": "000000021200085001DIS"
+      "boxHandingInd": "Boxed",
+      "orderUnit": "000000021200085001DIS",
+      "contractID": "E1EDP01",
+      "contractLineItem": "E1EDP02",
+      "dispatchPriority": "High",
+      "knittedWoven": "Woven",
+      "legacyProductId": "UPC123",
+      "netweight": "12.00",
+      "recStorageLocation": "Stocker",
+      "season": "AutumnsWinter",
+      "ultRecSapSiteCode": "7585",
+      "ultimateReceivingSite": "1234567891012",
+      "unitsOfWeight": "25.0",
+      "updateReason": "Corrected Quantity",
+      "year": "2018",
+      "customerOrder": {
+        "custOrderNumber": "C4578",
+        "collectionDate": "2018-08-28",
+        "celebrationDate": "2019-05-24",
+        "custMessage": "Message"
+      }
     }
   ],
   "receivingSiteId": "Location",
@@ -31,5 +50,6 @@
   "invoicingPartyId": "PARTN",
   "rtmPartyId": "PARTN",
   "reprocessorPartyId": "Z1",
-  "shippingMethod": "Road"
+  "shippingMethod": "Road",
+  "recSapSiteCode": "2580"
 }

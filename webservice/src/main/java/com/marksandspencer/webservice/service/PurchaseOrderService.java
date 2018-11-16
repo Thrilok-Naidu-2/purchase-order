@@ -1,6 +1,7 @@
 package com.marksandspencer.webservice.service;
 
 import com.marksandspencer.webservice.domain.PurchaseOrder;
+import com.marksandspencer.webservice.domain.response.PurchaseOrderDetailsList;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -13,7 +14,7 @@ public interface PurchaseOrderService {
 
     Page<PurchaseOrderList> getPurchaseOrderListings(final Pageable pageable);
 
-    Page<PurchaseOrderList> getPurchaseOrderListingsByDate(String productId, final Pageable pageable, final String updatedFromDate, String updatedToDate);
+    Page<PurchaseOrderDetailsList> getPurchaseOrderListingsByDate(String productId, final Pageable pageable, final String updatedFromDate, String updatedToDate);
 
 
 }

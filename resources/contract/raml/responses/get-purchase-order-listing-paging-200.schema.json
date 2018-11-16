@@ -1,0 +1,159 @@
+{
+  "definitions": {},
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "The Root Schema",
+  "required": [
+    "purchaseOrders"
+  ],
+  "properties": {
+    "purchaseOrders": {
+      "type": "object",
+      "title": "The Purchaseorders Schema",
+      "required": [
+        "listing"
+      ],
+      "properties": {
+        "listing": {
+          "type": "object",
+          "title": "The Listing Schema",
+          "required": [
+            "content",
+            "pageable",
+            "last",
+            "totalElements",
+            "totalPages",
+            "size",
+            "number",
+            "first",
+            "sort",
+            "numberOfElements"
+          ],
+          "properties": {
+            "content": {
+              "type": "array",
+              "title": "The Content Schema",
+              "items": {
+                "$ref": "purchase-order.schema.json#"
+              }
+            },
+            "pageable": {
+              "type": "object",
+              "title": "The Pageable Schema",
+              "required": [
+                "sort",
+                "offset",
+                "pageSize",
+                "pageNumber",
+                "paged",
+                "unpaged"
+              ],
+              "properties": {
+                "sort": {
+                  "type": "object",
+                  "title": "The Sort Schema",
+                  "required": [
+                    "sorted",
+                    "unsorted"
+                  ],
+                  "properties": {
+                    "sorted": {
+                      "type": "boolean",
+                      "title": "The Sorted Schema",
+                      "default": false
+                    },
+                    "unsorted": {
+                      "type": "boolean",
+                      "title": "The Unsorted Schema",
+                      "default": false
+                    }
+                  }
+                },
+                "offset": {
+                  "type": "integer",
+                  "title": "The Offset Schema",
+                  "default": 0
+                },
+                "pageSize": {
+                  "type": "integer",
+                  "title": "The Pagesize Schema",
+                  "default": 0
+                },
+                "pageNumber": {
+                  "type": "integer",
+                  "title": "The Pagenumber Schema",
+                  "default": 0
+                },
+                "paged": {
+                  "type": "boolean",
+                  "title": "The Paged Schema",
+                  "default": false
+                },
+                "unpaged": {
+                  "type": "boolean",
+                  "title": "The Unpaged Schema",
+                  "default": false
+                }
+              }
+            },
+            "last": {
+              "type": "boolean",
+              "title": "The Last Schema",
+              "default": false
+            },
+            "totalElements": {
+              "type": "integer",
+              "title": "The Totalelements Schema",
+              "default": 0
+            },
+            "totalPages": {
+              "type": "integer",
+              "title": "The Totalpages Schema",
+              "default": 0
+            },
+            "size": {
+              "type": "integer",
+              "title": "The Size Schema",
+              "default": 0
+            },
+            "number": {
+              "type": "integer",
+              "title": "The Number Schema",
+              "default": 0
+            },
+            "first": {
+              "type": "boolean",
+              "title": "The First Schema",
+              "default": false
+            },
+            "sort": {
+              "type": "object",
+              "title": "The Sort Schema",
+              "required": [
+                "sorted",
+                "unsorted"
+              ],
+              "properties": {
+                "sorted": {
+                  "type": "boolean",
+                  "title": "The Sorted Schema",
+                  "default": false
+                },
+                "unsorted": {
+                  "type": "boolean",
+                  "title": "The Unsorted Schema",
+                  "default": false
+                }
+              }
+            },
+            "numberOfElements": {
+              "type": "integer",
+              "title": "The Numberofelements Schema",
+              "default": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

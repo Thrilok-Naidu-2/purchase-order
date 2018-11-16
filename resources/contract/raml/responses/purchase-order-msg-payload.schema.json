@@ -164,6 +164,7 @@
 					},
 					"recStorageLocation": {
 						"description": "Receiving storage location. Mapped from E1EDP01/LGORT",
+						"description": "Receiving storage location. Mapped from E1EDP01/LGORT",
 						"type": "string"
 					},
 					"ultimateReceivingSite": {

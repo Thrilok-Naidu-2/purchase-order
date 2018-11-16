@@ -5,9 +5,9 @@
         {
           "orderNumber": "0000000011600593",
           "orderType": "NotDefined",
-          "msgType": "Create",
           "sendingLocationType": "NotDefined",
           "sendingLocation": "MARBLE ARCHIE",
+          "supplierFactory": "Sittingbourne",
           "purchDept": "department",
           "timestamp": "2018-10-05T04:22:56.250Z",
           "initialOrderRef": "030",
@@ -15,18 +15,24 @@
           "receivingSiteId": "Location",
           "receivingSite": "Oxford Street",
           "requestedDeliveryDate": "2018-09-15",
-          "orderingPartyId": "ES",
-          "lineItems": [
-            {
-              "lineItemId": "7008848455669",
-              "changeIndicator": "Delete",
-              "productId": "000000021200085001",
-              "lineItemRefNumber": "18484",
-              "totalQuantity": "15",
-              "orderUnit": "000000021200085001DIS",
-              "quantityPerOrderUnit": "200"
-            }
-          ]
+          "fobDate": "2018-12-08",
+          "orderingPartyId": "ES"
+        },
+        {
+          "orderNumber": "0000000011600594",
+          "orderType": "NotDefined",
+          "sendingLocationType": "NotDefined",
+          "sendingLocation": "MARBLE ARCHIE",
+          "supplierFactory": "Sittingbourne",
+          "purchDept": "department",
+          "timestamp": "2018-10-05T04:22:56.250Z",
+          "initialOrderRef": "030",
+          "initialOrderDate": "2018-07-08",
+          "receivingSiteId": "Location",
+          "receivingSite": "Oxford Street",
+          "requestedDeliveryDate": "2018-09-15",
+          "fobDate": "2018-12-08",
+          "orderingPartyId": "ES"
         }
       ],
       "pageable": {
@@ -37,20 +43,20 @@
         "offset": 0,
         "pageSize": 7,
         "pageNumber": 0,
-        "paged": true,
-        "unpaged": false
+        "unpaged": false,
+        "paged": true
       },
       "last": true,
-      "totalElements": 1,
       "totalPages": 1,
+      "totalElements": 2,
       "size": 7,
       "number": 0,
-      "first": true,
       "sort": {
         "sorted": false,
         "unsorted": true
       },
-      "numberOfElements": 1
+      "first": true,
+      "numberOfElements": 2
     }
   }
 }
