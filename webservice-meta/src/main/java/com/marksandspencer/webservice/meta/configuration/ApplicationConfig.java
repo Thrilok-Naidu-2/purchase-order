@@ -2,7 +2,6 @@ package com.marksandspencer.webservice.meta.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
 import com.marksandspencer.utils.logging.LoggingFilter;
-import com.mongodb.MongoClientOptions;
 import io.prometheus.client.CollectorRegistry;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
@@ -29,12 +28,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
     @Value("${spring.data.mongodb.collectionName}")
     private String collectionName;
-
-    @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
-    private String maxConnectionIdleTimeInMs;
-
-    @Value("${security.azureConn}")
-    String azureConn;
 
     @Override
     public void addResourceHandlers(final ResourceHandlerRegistry registry) {
@@ -67,15 +60,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
         logbackValve.setFilename("logback-access.xml");
         tomcat.addContextValves(logbackValve);
         return tomcat;
-    }
-
-    @Bean
-    public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
-        if (securityConfig.getAzureConn()) {
-            return MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
-        } else {
-            return MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
-        }
     }
 
     @Bean
