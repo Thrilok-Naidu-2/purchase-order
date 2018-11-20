@@ -1,6 +1,5 @@
 package com.marksandspencer.webservice.domain;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
@@ -8,13 +7,17 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.marksandspencer.webservice.domain.enums.BoxHandingInd;
 import com.marksandspencer.webservice.domain.enums.ChangeIndicator;
 import com.marksandspencer.webservice.domain.enums.KnittedWoven;
+import com.marksandspencer.webservice.domain.enums.Season;
+import org.apache.commons.lang.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
+import javax.validation.Valid;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder({
+@JsonPropertyOrder( {
 		"lineItemId",
 		"changeIndicator",
 		"productId",
@@ -24,37 +27,34 @@ import java.util.Map;
 		"ultRecSapSiteCode",
 		"lineItemRefNumber",
 		"totalQuantity",
-		"wholesaleQuantity",
-		"cmQuantity",
 		"orderUnit",
 		"quantityPerOrderUnit",
 		"netweight",
 		"unitsOfWeight",
 		"season",
 		"year",
-		"deliveryDateTime",
 		"contractID",
 		"contractLineItem",
 		"dispatchPriority",
-		"allocationDateTime",
 		"boxHandingInd",
 		"updateReason",
 		"knittedWoven",
-		"bestBeforeDate",
 		"customerOrder"})
-
 public class LineItem {
 
 	@JsonProperty("lineItemId")
 	@JsonPropertyDescription("unique reference of the line item. Mapped from E1EDP01/POSEX")
+	@NotNull
 	private String lineItemId;
 
 	@JsonProperty("changeIndicator")
 	@JsonPropertyDescription("unique reference of the line item. Mapped from E1EDP01/ACTION. If 001 the map to Create, if 002 map to Change, if 003 map to Delete")
+	@NotNull
 	private ChangeIndicator changeIndicator;
 
 	@JsonProperty("productId")
 	@JsonPropertyDescription("unique ID of the product. Mapped from E1EDP19/IDTNR where QUALF='001'")
+	@NotNull
 	private String productId;
 
 	@JsonProperty("legacyProductId")
@@ -66,35 +66,32 @@ public class LineItem {
 	private String recStorageLocation;
 
 	@JsonProperty("ultimateReceivingSite")
-	@JsonPropertyDescription("GLN of final destination mapped from E1EDP01/WERKS and converted to GLN")
+	@JsonPropertyDescription("GLN of final destination mapped from E1EDP01/WERKS and converted to GLN. If the ultimate destination is the same as the Reeiving Site this doesn't need to be filled")
+	@Size(min = 13, max = 13)
 	private String ultimateReceivingSite;
 
 	@JsonProperty("ultRecSapSiteCode")
 	@JsonPropertyDescription("legacy site ID from SAP for applications mapped from E1EDP01/WERKS")
+	@Size(max = 4)
 	private String ultRecSapSiteCode;
 
 	@JsonProperty("lineItemRefNumber")
-	@JsonPropertyDescription("this is an reference to the line item in the initial order. For JDA E1EDP01/Z1PR_GM_E1EDP01/ZZ_WORKL_NUM what about other apps - why not PO2 ZIELE")
+	@JsonPropertyDescription("this is an reference to the line item in the initial order. ")
 	private String lineItemRefNumber;
 
 	@JsonProperty("totalQuantity")
 	@JsonPropertyDescription("total quantity of the product ordered. Mapped from E1EDP01/MENGE. if null then set to 0")
+	@NotNull
 	private String totalQuantity;
 
-	@JsonProperty("wholesaleQuantity")
-	@JsonPropertyDescription("amount of quantity apportioned to wholesale. Only relevant in some POs destined to mainchain. No validation as SAP assumes the initial allocation system does that validation. mapped from E1EDP01/E1EDP20/WMENG")
-	private String wholesaleQuantity;
-
-	@JsonProperty("cmQuantity")
-	@JsonPropertyDescription("amount of quantity apportioned to centrally managed (main chain). Only relevant in some POs destined to mainchain. No validation as SAP assumes the initial allocation system does that validation. mapped from E1EDP01/E1EDP20/AMENG")
-	private String cmQuantity;
-
 	@JsonProperty("orderUnit")
-	@JsonPropertyDescription("packID of the product ordered (or EA for each).  Mapping  E1EDP19/IDTNR where QUALF='001' concatenated with E1EDP01/MENEE (e.g. 000000021200085001DIS) where UOM not equal to KG, EA or POR - else just  E1EDP19/IDTNR where QUALF='001' ")
+	@JsonPropertyDescription("packID of the product ordered (or EA for each). Mapping E1EDP19/IDTNR where QUALF='001' concatenated with E1EDP01/MENEE (e.g. 000000021200085001DIS) where UOM not equal to KG, EA or POR - else just map the base UoM ")
+	@NotNull
 	private String orderUnit;
 
 	@JsonProperty("quantityPerOrderUnit")
-	@JsonPropertyDescription("quantity of the product in the order unit. Equivalent to E1EDP01/Z1PR_E1EDP01_001/ZZ_UMREZ - needs to be there based on UoM not UPT")
+	@JsonPropertyDescription("quantity of the product in the order unit - i.e. number of eaches in a pack. Equivalent to conversation factor - map the value of (UoMToBaseUoMNominator divided by UoMToBaseUoMDenumerator")
+	@NotNull
 	private String quantityPerOrderUnit;
 
 	@JsonProperty("netweight")
@@ -106,16 +103,12 @@ public class LineItem {
 	private String unitsOfWeight;
 
 	@JsonProperty("season")
-	@JsonPropertyDescription("The selling super-season for the product ordered. SpringSumer or AutumnWinter. Map  from E1EDP01/Z1PR_E1EDP01_001/ZZ_SAISON, where SP = SpringSummer, AU = AutumnWinter")
-	private String season;
+	@JsonPropertyDescription("The selling super-season for the product ordered. SpringSumer or AutumnWinter. Map from E1EDP01/Z1PR_E1EDP01_001/ZZ_SAISON, where SP = SpringSummer, AU = AutumnWinter")
+	private Season season;
 
 	@JsonProperty("year")
 	@JsonPropertyDescription("The selling year for the product ordered. Map from E1EDP01/Z1PR_E1EDP01_001/ZZ_SAISJ")
 	private String year;
-
-	@JsonProperty("deliveryDateTime")
-	@JsonPropertyDescription("This gives provision to define a definite date for a line, if it is scheduled and must be delivered on a certain date")
-	private Date deliveryDateTime;
 
 	@JsonProperty("contractID")
 	@JsonPropertyDescription("contract number for which conditions are derived from. doesn't this use E1EDP01/E1EDP02/BELNR where E1EDP01/E1EDP02/QUALF='006'")
@@ -129,12 +122,8 @@ public class LineItem {
 	@JsonPropertyDescription("Priority of dispatch")
 	private String dispatchPriority;
 
-	@JsonProperty("allocationDateTime")
-	@JsonPropertyDescription("expected dispatch time from sending location")
-	private Date allocationDateTime;
-
 	@JsonProperty("boxHandingInd")
-	@JsonPropertyDescription("for C&H and indicates if product should be dispatched as boxed o hanging. Z001= Boxed, Z002= Hanging, Z003 = FreightBoxStandardHanging, Z004 = StandardBoxDisplayHanging, Z005 = Foods.")
+	@JsonPropertyDescription("for C&H and indicates if product should be dispatched as boxed o hanging.")
 	private BoxHandingInd boxHandingInd;
 
 	@JsonProperty("updateReason")
@@ -145,16 +134,10 @@ public class LineItem {
 	@JsonPropertyDescription("whether the product is knitted or woven. TECH Debt, as this is a product attribute. K = Kniited, W = Woven")
 	private KnittedWoven knittedWoven;
 
-	@JsonProperty("bestBeforeDate")
-	@JsonPropertyDescription("This gives provision to define a ")
-	private Date bestBeforeDate;
-
 	@JsonProperty("customerOrder")
 	@JsonPropertyDescription("used for any customer order specific information - e.g. text on a birthday cake")
+	@Valid
 	private CustomerOrder customerOrder;
-
-	@JsonIgnore
-	private Map<String, Object> additionalProperties = new HashMap<String, Object>();
 
 	public String getLineItemId() {
 		return lineItemId;
@@ -176,29 +159,36 @@ public class LineItem {
 		return productId;
 	}
 
+
 	public void setProductId(String productId) {
 		this.productId = productId;
 	}
+
 
 	public String getLegacyProductId() {
 		return legacyProductId;
 	}
 
+
 	public void setLegacyProductId(String legacyProductId) {
 		this.legacyProductId = legacyProductId;
 	}
+
 
 	public String getRecStorageLocation() {
 		return recStorageLocation;
 	}
 
+
 	public void setRecStorageLocation(String recStorageLocation) {
 		this.recStorageLocation = recStorageLocation;
 	}
 
+
 	public String getUltimateReceivingSite() {
 		return ultimateReceivingSite;
 	}
+
 
 	public void setUltimateReceivingSite(String ultimateReceivingSite) {
 		this.ultimateReceivingSite = ultimateReceivingSite;
@@ -226,22 +216,6 @@ public class LineItem {
 
 	public void setTotalQuantity(String totalQuantity) {
 		this.totalQuantity = totalQuantity;
-	}
-
-	public String getWholesaleQuantity() {
-		return wholesaleQuantity;
-	}
-
-	public void setWholesaleQuantity(String wholesaleQuantity) {
-		this.wholesaleQuantity = wholesaleQuantity;
-	}
-
-	public String getCmQuantity() {
-		return cmQuantity;
-	}
-
-	public void setCmQuantity(String cmQuantity) {
-		this.cmQuantity = cmQuantity;
 	}
 
 	public String getOrderUnit() {
@@ -276,11 +250,11 @@ public class LineItem {
 		this.unitsOfWeight = unitsOfWeight;
 	}
 
-	public String getSeason() {
+	public Season getSeason() {
 		return season;
 	}
 
-	public void setSeason(String season) {
+	public void setSeason(Season season) {
 		this.season = season;
 	}
 
@@ -290,14 +264,6 @@ public class LineItem {
 
 	public void setYear(String year) {
 		this.year = year;
-	}
-
-	public Date getDeliveryDateTime() {
-		return deliveryDateTime;
-	}
-
-	public void setDeliveryDateTime(Date deliveryDateTime) {
-		this.deliveryDateTime = deliveryDateTime;
 	}
 
 	public String getContractID() {
@@ -324,14 +290,6 @@ public class LineItem {
 		this.dispatchPriority = dispatchPriority;
 	}
 
-	public Date getAllocationDateTime() {
-		return allocationDateTime;
-	}
-
-	public void setAllocationDateTime(Date allocationDateTime) {
-		this.allocationDateTime = allocationDateTime;
-	}
-
 	public BoxHandingInd getBoxHandingInd() {
 		return boxHandingInd;
 	}
@@ -356,14 +314,6 @@ public class LineItem {
 		this.knittedWoven = knittedWoven;
 	}
 
-	public Date getBestBeforeDate() {
-		return bestBeforeDate;
-	}
-
-	public void setBestBeforeDate(Date bestBeforeDate) {
-		this.bestBeforeDate = bestBeforeDate;
-	}
-
 	public CustomerOrder getCustomerOrder() {
 		return customerOrder;
 	}
@@ -372,12 +322,97 @@ public class LineItem {
 		this.customerOrder = customerOrder;
 	}
 
-	public Map<String, Object> getAdditionalProperties() {
-		return this.additionalProperties;
+	@Override
+	public String toString() {
+		return new ToStringBuilder(this)
+				.append("lineItemId", lineItemId)
+				.append("changeIndicator", changeIndicator)
+				.append("productId", productId)
+				.append("legacyProductId", legacyProductId)
+				.append("recStorageLocation", recStorageLocation)
+				.append("ultimateReceivingSite", ultimateReceivingSite)
+				.append("ultRecSapSiteCode", ultRecSapSiteCode)
+				.append("lineItemRefNumber", lineItemRefNumber)
+				.append("totalQuantity", totalQuantity)
+				.append("orderUnit", orderUnit)
+				.append("quantityPerOrderUnit", quantityPerOrderUnit)
+				.append("netweight", netweight)
+				.append("unitsOfWeight", unitsOfWeight)
+				.append("season", season)
+				.append("year", year)
+				.append("contractID", contractID)
+				.append("contractLineItem", contractLineItem)
+				.append("dispatchPriority", dispatchPriority)
+				.append("boxHandingInd", boxHandingInd)
+				.append("updateReason", updateReason)
+				.append("knittedWoven", knittedWoven)
+				.append("customerOrder", customerOrder)
+				.toString();
 	}
 
-	public void setAdditionalProperty(String name, Object value) {
-		this.additionalProperties.put(name, value);
+	@Override
+	public boolean equals(final Object o) {
+		if (this == o) {
+			return true;
+		}
+
+		if (o == null || getClass() != o.getClass()) {
+			return false;
+		}
+
+		final LineItem lineItem = (LineItem) o;
+
+		return new EqualsBuilder()
+				.append(lineItemId, lineItem.lineItemId)
+				.append(changeIndicator, lineItem.changeIndicator)
+				.append(productId, lineItem.productId)
+				.append(legacyProductId, lineItem.legacyProductId)
+				.append(recStorageLocation, lineItem.recStorageLocation)
+				.append(ultimateReceivingSite, lineItem.ultimateReceivingSite)
+				.append(ultRecSapSiteCode, lineItem.ultRecSapSiteCode)
+				.append(lineItemRefNumber, lineItem.lineItemRefNumber)
+				.append(totalQuantity, lineItem.totalQuantity)
+				.append(orderUnit, lineItem.orderUnit)
+				.append(quantityPerOrderUnit, lineItem.quantityPerOrderUnit)
+				.append(netweight, lineItem.netweight)
+				.append(unitsOfWeight, lineItem.unitsOfWeight)
+				.append(season, lineItem.season)
+				.append(year, lineItem.year)
+				.append(contractID, lineItem.contractID)
+				.append(contractLineItem, lineItem.contractLineItem)
+				.append(dispatchPriority, lineItem.dispatchPriority)
+				.append(boxHandingInd, lineItem.boxHandingInd)
+				.append(updateReason, lineItem.updateReason)
+				.append(knittedWoven, lineItem.knittedWoven)
+				.append(customerOrder, lineItem.customerOrder)
+				.isEquals();
 	}
 
+	@Override
+	public int hashCode() {
+		return new HashCodeBuilder(17, 37)
+				.append(lineItemId)
+				.append(changeIndicator)
+				.append(productId)
+				.append(legacyProductId)
+				.append(recStorageLocation)
+				.append(ultimateReceivingSite)
+				.append(ultRecSapSiteCode)
+				.append(lineItemRefNumber)
+				.append(totalQuantity)
+				.append(orderUnit)
+				.append(quantityPerOrderUnit)
+				.append(netweight)
+				.append(unitsOfWeight)
+				.append(season)
+				.append(year)
+				.append(contractID)
+				.append(contractLineItem)
+				.append(dispatchPriority)
+				.append(boxHandingInd)
+				.append(updateReason)
+				.append(knittedWoven)
+				.append(customerOrder)
+				.toHashCode();
+	}
 }

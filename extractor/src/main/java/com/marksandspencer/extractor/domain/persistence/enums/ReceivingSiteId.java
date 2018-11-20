@@ -12,11 +12,13 @@ public enum ReceivingSiteId {
 	LOCATION("Location"),
 	CUSTOMER("Customer"),
 	NOT_DEFINED("NotDefined");
+
 	private final String value;
-	private static final Map<String, ReceivingSiteId> CONSTANTS = new HashMap<String, ReceivingSiteId>();
+
+	private static final Map<String, ReceivingSiteId> CONSTANTS = new HashMap<>();
 
 	static {
-		for (ReceivingSiteId c: values()) {
+		for (ReceivingSiteId c : values()) {
 			CONSTANTS.put(c.value, c);
 		}
 	}

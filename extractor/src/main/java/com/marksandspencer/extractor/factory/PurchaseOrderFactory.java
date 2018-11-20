@@ -50,7 +50,6 @@ public class PurchaseOrderFactory {
 		lineItem.setChangeIndicator(ChangeIndicator.DELETE);
 		lineItem.setProductId("000000021200085001");
 		lineItem.setLineItemRefNumber("18484");
-		lineItem.setCmQuantity("08");
 		lineItem.setOrderUnit("000000021200085001DIS");
 		lineItem.setQuantityPerOrderUnit("200");
 		lineItem.setTotalQuantity("15");

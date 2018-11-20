@@ -32,19 +32,29 @@ public class DozerConfig {
 					.fields("payload.orderNumber", "orderNumber")
 					.fields("payload.msgType", "msgType")
 					.fields("header.messageId", "messageId")
-					.fields("payload.receivingSite", "receivingSite")
-					.fields("payload.sendingLocationType", "sendingLocationType")
-					.fields("payload.lineItems", "lineItems")
-					.fields("payload.receivingSiteId", "receivingSiteId")
-					.fields("payload.orderingPartyId", "orderingPartyId")
-					.fields("payload.requestedDeliveryDate", "requestedDeliveryDate", FieldsMappingOptions.customConverterId("localDateConverter"))
 					.fields("header.correlationId", "correlationId")
 					.fields("header.createdTimestamp", "createdTimestamp", FieldsMappingOptions.customConverterId("timeStampConverter"))
-					.fields("payload.timestamp", "timestamp", FieldsMappingOptions.customConverterId("timeStampConverter"))
+					.fields("payload.sendingLocationType", "sendingLocationType")
+					.fields("payload.sendingLocation", "sendingLocation")
+					.fields("payload.sendSapSiteCode", "sendSapSiteCode")
+					.fields("payload.supplierFactory", "supplierFactory")
 					.fields("payload.purchDept", "purchDept")
+					.fields("payload.timestamp", "timestamp", FieldsMappingOptions.customConverterId("timeStampConverter"))
 					.fields("payload.initialOrderRef", "initialOrderRef")
 					.fields("payload.initialOrderDate", "initialOrderDate", FieldsMappingOptions.customConverterId("localDateConverter"))
-					.fields("payload.sendingLocation", "sendingLocation");
+					.fields("payload.receivingSiteId", "receivingSiteId")
+					.fields("payload.receivingSite", "receivingSite")
+
+					.fields("payload.recSapSiteCode", "recSapSiteCode")
+					.fields("payload.requestedDeliveryDate", "requestedDeliveryDate", FieldsMappingOptions.customConverterId("localDateConverter"))
+					.fields("payload.fobDate", "fobDate", FieldsMappingOptions.customConverterId("localDateConverter"))
+					.fields("payload.forwardingAgentId", "forwardingAgentId")
+					.fields("payload.orderingPartyId", "orderingPartyId")
+					.fields("payload.invoicingPartyId", "invoicingPartyId")
+					.fields("payload.rtmPartyId", "rtmPartyId")
+					.fields("payload.reprocessorPartyId", "reprocessorPartyId")
+					.fields("payload.shippingMethod", "shippingMethod")
+					.fields("payload.lineItems", "lineItems");
 		}
 	};
 

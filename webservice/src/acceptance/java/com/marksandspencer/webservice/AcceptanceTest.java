@@ -5,25 +5,23 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectReader;
 import com.marksandspencer.utils.files.FileUtils;
+import com.marksandspencer.utils.raml.RamlValidator;
 import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ValidationException;
 import com.marksandspencer.webservice.repository.PurchaseOrderRepository;
-
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import org.apache.http.HttpStatus;
-
-
+import org.junit.Assert;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.Assert;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,15 +31,13 @@ import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-
 import java.io.IOException;
-
 import java.util.List;
-
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.junit.Assert.assertThat;
+import static org.junit.Assert.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
@@ -50,173 +46,194 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ActiveProfiles("test")
 public class AcceptanceTest {
 
+	private static final String PURCHASE_ORDER_LISTING_PAGED_200_FOR_PRODUCT_ID_WITH_DATES_EXAMPLE_JSON = "purchase-order-list-by-product-id-dates.example.json";
 
-    @Value("${test.user.name}")
-    private String user;
+	private static final String PURCHASE_ORDER_LISTING_PAGED_200_FOR_PRODUCT_ID_WITH_TODATE_EXAMPLE_JSON = "purchase-order-list-by-product-id-todate.example.json";
 
-    @Value("${test.user.password}")
-    private String password;
+	private static final String PURCHASE_ORDER_LISTING_PAGED_200_FOR_PRODUCT_ID_WITH_FROMDATE_EXAMPLE_JSON = "purchase-order-list-by-product-id-fromdate.example.json";
 
-    @LocalServerPort
-    private int port;
+	@Value("${test.user.name}")
+	private String user;
 
+	@Value("${test.user.password}")
+	private String password;
 
-    @Autowired
-    private PurchaseOrderRepository purchaseOrderRepository;
+	@LocalServerPort
+	private int port;
 
-    private List<PurchaseOrder> purchaseOrderList = null;
+	@Autowired
+	private PurchaseOrderRepository purchaseOrderRepository;
 
-    private static final String INITIAL_ORDER_REF = "030";
+	private static List<PurchaseOrder> purchaseOrderList = null;
 
-    private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
+	private static final String INITIAL_ORDER_REF = "030";
 
-    private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
+	private static final String INITIAL_ORDER_REF_END_POINT = "initialOrderRef/";
 
-    private static final String PARAMETER_UPDATED_FROM_DATE = "updatedFromDate";
+	private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
 
-    private static final String PARAMETER_UPDATED_TO_DATE = "updatedToDate";
+	private static final String CONTRACT_RAML_PATH = "contract/raml";
 
-    private static final String UPDATED_FROM_DATE = "2018-05-02";
-
-    private static final String UPDATED_TO_DATE = "2018-05-03";
-
-    private static final String STATUS_ERROR = "Status is not 200 OK";
-
-    private static final String SCHEMA_ERROR = "Response is not matching with schema";
+	private static final String CONTRACT_RAML_RESPONSES_PATH = CONTRACT_RAML_PATH + "/responses";
 
 
-    private String baseUrl = "http://localhost:";
+	private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_FOR_PRODUCT_ID_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-order-listing-by-product-id-paging-200.schema.json";
 
-    private String purchaseOrderServiceUri = "/api/purchaseorder/v1/";
+	private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-initial-order-ref-200.schema.json";
 
-    private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
+	private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-order-listing-paging-200.schema.json";
 
+	private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_PAGED_200_EXAMPLE_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-order-listing-paging-200.example.json";
 
+	private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_EXAMPLE_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-initial-order-ref-200.example.json";
 
-    @BeforeEach
-    public void setUp() throws IOException {
-        RestAssured.authentication = basic(user, password);
-        purchaseOrderList = givenPurchaseOrderList("contract/raml/responses/purchase-order-list.example.json");
-    }
+	private static final String PURCHASE_ORDER_LISTING_PAGED_200_FOR_PRODUCT_ID_EXAMPLE_JSON = "purchase-order-list-by-product-id.example.json";
 
+	public static final String LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT = "listingforproductbydate/productId/";
 
-    @AfterEach
-    public void tearDown() {
-        purchaseOrderRepository.deleteAll();
-    }
+	private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
+	private static final String STATUS_ERROR = "Status is not 200 OK";
 
-    @Test
-    @DisplayName("Testing GET /initialOrderRef for valid response")
-    public void testGetPurchaseOrderAPI() throws InterruptedException {
+	private static final String SCHEMA_ERROR = "Response is not matching with schema";
 
-        final String path = baseUrl + port + purchaseOrderServiceUri + "initialOrderRef/" + purchaseOrderList.get(0).getInitialOrderRef();
-        Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
+	private String baseUrl = "http://localhost:";
 
-        assertAll(
-                () -> Assert.assertTrue(STATUS_ERROR, response.getStatusCode() == HttpStatus.SC_OK),
-                () -> assertThat(SCHEMA_ERROR, response.body().asString(), matchesJsonSchemaInClasspath("contract/raml/responses/purchase-order-list.schema.json"))
-        );
-        JSONAssert.assertEquals(response.getBody().asString(), FileUtils.readFile("contract/raml/responses/purchase-order-list.example.json"), JSONCompareMode.LENIENT);
+	private String purchaseOrderServiceUri = "/api/purchaseorder/v1/";
 
-    }
+	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
 
+	@BeforeEach
+	public void setUp() throws IOException {
+		purchaseOrderList = givenPurchaseOrderList("purchase-order-listing.example.json");
+		RestAssured.authentication = basic(user, password);
+	}
 
-    @Test
-    @DisplayName("Testing GET /initialOrderRef API for invalid initialOrderRef")
-    public void testGetPurchaseOrderWithInvalidInitialOrderRef() {
-        final String path = baseUrl + port + purchaseOrderServiceUri + "initialOrderRef/invalidInitialOrderRef";
-        RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path).then().statusCode(HttpStatus.SC_INTERNAL_SERVER_ERROR);
-    }
-
-
-    private List<PurchaseOrder> givenPurchaseOrderList(String path) throws IOException {
-        List<PurchaseOrder> expectedPurchaseOrder = getPurchaseOrderListFromFile(path);
-        purchaseOrderRepository.saveAll(expectedPurchaseOrder);
-        return expectedPurchaseOrder;
-    }
+	@AfterEach
+	public void tearDown() {
+		purchaseOrderRepository.deleteAll();
+	}
 
 
-    private List<PurchaseOrder> getPurchaseOrderListFromFile(final String path) throws IOException {
-        JsonNode jsonNode = FileUtils.getJsonFromFile(path);
-        ObjectMapper jsonObjectMapper = new ObjectMapper();
-        ObjectReader reader = jsonObjectMapper.readerFor(new TypeReference<List<PurchaseOrder>>() {});
-        return reader.readValue(jsonNode);
-    }
+	@Test
+	@DisplayName("Testing GET /initialOrderRef for valid response")
+	public void testGetPurchaseOrderAPI() throws InterruptedException {
+
+		final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT + purchaseOrderList.get(0).getInitialOrderRef();
+		Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
+
+		assertAll(
+				() -> Assert.assertTrue(STATUS_ERROR, response.getStatusCode() == HttpStatus.SC_OK),
+				() -> assertThat(SCHEMA_ERROR, response.body().asString(), matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_SCHEMA_JSON))
+		);
+		JSONAssert.assertEquals(FileUtils.readFile(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_EXAMPLE_JSON), response.getBody().asString(), JSONCompareMode.LENIENT);
+
+	}
+
+	@Test
+	@DisplayName("Testing GET /initialOrderRef API for invalid initialOrderRef")
+	public void testGetPurchaseOrderWithInvalidInitialOrderRef() {
+		final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT + "invalidInitialOrderRef";
+		RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path).then().statusCode(HttpStatus.SC_INTERNAL_SERVER_ERROR);
+	}
 
 
-    @Test
-    @DisplayName("Testing GET listingforproductbydate/productId for valid response")
-    public void testGetPurchaseOrderListingByProductId() throws InterruptedException, NoPurchaseOrderFoundException, ValidationException {
+	private List<PurchaseOrder> givenPurchaseOrderList(String path) throws IOException {
+		List<PurchaseOrder> expectedPurchaseOrder = getPurchaseOrderListFromFile(path);
+		purchaseOrderRepository.saveAll(expectedPurchaseOrder);
+		return expectedPurchaseOrder;
+	}
 
-        final String path = baseUrl + port + purchaseOrderServiceUri + "listingforproductbydate/productId/" + purchaseOrderList.get(0).getLineItems().get(0).getProductId();
-        Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
-
-        assertAll(
-                () -> Assert.assertTrue(STATUS_ERROR, response.getStatusCode() == HttpStatus.SC_OK),
-                () -> assertThat(SCHEMA_ERROR, response.body().asString(), matchesJsonSchemaInClasspath("contract/raml/responses/purchase-order-listing.schema.json"))
-        );
-        JSONAssert.assertEquals(response.getBody().asString(), FileUtils.readFile("contract/raml/responses/purchase-order-listing.example.json"), JSONCompareMode.LENIENT);
-
-    }
-
-
-    @Test
-    @DisplayName("Testing GET /productId API for invalid productId")
-    public void testGetPurchaseOrderWithInvalidProductId() throws NoPurchaseOrderFoundException, ValidationException {
-        final String path = baseUrl + port + purchaseOrderServiceUri + "listingforproductbydate/productId/000";
-        RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path).then().statusCode(HttpStatus.SC_INTERNAL_SERVER_ERROR);
-    }
+	private List<PurchaseOrder> getPurchaseOrderListFromFile(final String path) throws IOException {
+		JsonNode jsonNode = FileUtils.getJsonFromFile(path);
+		ObjectMapper jsonObjectMapper = new ObjectMapper();
+		ObjectReader reader = jsonObjectMapper.readerFor(new TypeReference<List<PurchaseOrder>>() {
+		});
+		return reader.readValue(jsonNode);
+	}
 
 
-    @Test
-    @DisplayName("Testing GET listingforproductbydate/productId with date range")
-    public void testGetPurchaseOrderListingByProductIdAndDates() throws InterruptedException, NoPurchaseOrderFoundException, ValidationException {
+	@Test
+	@DisplayName("Testing GET listingforproductbydate/productId for valid response")
+	public void testGetPurchaseOrderListingByProductId() throws InterruptedException, NoPurchaseOrderFoundException, ValidationException {
 
-        final String path = baseUrl + port + purchaseOrderServiceUri + "listingforproductbydate/productId/" + purchaseOrderList.get(0).getLineItems().get(0).getProductId() + "?updatedFromDate=" + purchaseOrderList.get(0).getRequestedDeliveryDate()
-                + "&updatedToDate=" + purchaseOrderList.get(0).getRequestedDeliveryDate();
+		final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + purchaseOrderList.get(0).getLineItems().get(0).getProductId();
+		Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
 
-        Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
+		assertAll(
+				() -> Assert.assertTrue(STATUS_ERROR, response.getStatusCode() == HttpStatus.SC_OK),
+				() -> assertThat(SCHEMA_ERROR, response.body().asString(), matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_FOR_PRODUCT_ID_200_SCHEMA_JSON))
+		);
+		JSONAssert.assertEquals(response.getBody().asString(), FileUtils.readFile(PURCHASE_ORDER_LISTING_PAGED_200_FOR_PRODUCT_ID_EXAMPLE_JSON), JSONCompareMode.LENIENT);
 
-        assertAll(
-                () -> Assert.assertTrue(STATUS_ERROR, response.getStatusCode() == HttpStatus.SC_OK),
-                () -> assertThat(SCHEMA_ERROR, response.body().asString(), matchesJsonSchemaInClasspath("contract/raml/responses/purchase-order-listing.schema.json"))
-        );
-        JSONAssert.assertEquals(response.getBody().asString(), FileUtils.readFile("contract/raml/responses/purchase-order-listing.example.json"), JSONCompareMode.LENIENT);
+	}
 
-    }
+	@Test
+	@DisplayName("Testing GET /productId API for invalid productId")
+	public void testGetPurchaseOrderWithInvalidProductId() throws NoPurchaseOrderFoundException, ValidationException {
+		final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + "000";
+		RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path).then().statusCode(HttpStatus.SC_INTERNAL_SERVER_ERROR);
+	}
 
 
-    @Test
-    @DisplayName("Testing GET listingforproductbydate/productId with fromdate empty")
-    public void testGetPurchaseOrderListingByProductIdAndToDate() throws InterruptedException, NoPurchaseOrderFoundException, ValidationException {
+	@Test
+	@DisplayName("Testing GET listingforproductbydate/productId with date range")
+	public void testGetPurchaseOrderListingByProductIdAndDates() throws InterruptedException, NoPurchaseOrderFoundException, ValidationException {
 
-        final String path = baseUrl + port + purchaseOrderServiceUri + "listingforproductbydate/productId/" + purchaseOrderList.get(0).getLineItems().get(0).getProductId()
-                + "?updatedToDate=" + purchaseOrderList.get(0).getRequestedDeliveryDate();
-        Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
-        System.out.println(response.getStatusCode());
-        assertAll(
-                () -> Assert.assertTrue(STATUS_ERROR, response.getStatusCode() == HttpStatus.SC_OK),
-                () -> assertThat(SCHEMA_ERROR, response.body().asString(), matchesJsonSchemaInClasspath("contract/raml/responses/purchase-order-listing.schema.json"))
-        );
-        JSONAssert.assertEquals(response.getBody().asString(), FileUtils.readFile("contract/raml/responses/purchase-order-listing.example.json"), JSONCompareMode.LENIENT);
-    }
+		final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + purchaseOrderList.get(0).getLineItems().get(0).getProductId() + "?updatedFromDate=" + purchaseOrderList.get(0).getRequestedDeliveryDate()
+				+ "&updatedToDate=" + purchaseOrderList.get(0).getRequestedDeliveryDate();
 
-    @Test
-    @DisplayName("Testing GET listingforproductbydate/productId with todate empty")
-    public void testGetPurchaseOrderListingByProductIdAndFromDate() throws InterruptedException, NoPurchaseOrderFoundException, ValidationException {
+		Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
 
-        final String path = baseUrl + port + purchaseOrderServiceUri + "listingforproductbydate/productId/" + purchaseOrderList.get(0).getLineItems().get(0).getProductId() + "?updatedFromDate=" + purchaseOrderList.get(0).getRequestedDeliveryDate();
-        Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
+		assertAll(
+				() -> Assert.assertTrue(STATUS_ERROR, response.getStatusCode() == HttpStatus.SC_OK),
+				() -> assertThat(SCHEMA_ERROR, response.body().asString(), matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_FOR_PRODUCT_ID_200_SCHEMA_JSON))
+		);
+		JSONAssert.assertEquals(response.getBody().asString(), FileUtils.readFile(PURCHASE_ORDER_LISTING_PAGED_200_FOR_PRODUCT_ID_WITH_DATES_EXAMPLE_JSON), JSONCompareMode.LENIENT);
 
-        assertAll(
-                () -> Assert.assertTrue(STATUS_ERROR, response.getStatusCode() == HttpStatus.SC_OK),
-                () -> assertThat(SCHEMA_ERROR, response.body().asString(), matchesJsonSchemaInClasspath("contract/raml/responses/purchase-order-listing.schema.json"))
-        );
-        JSONAssert.assertEquals(response.getBody().asString(), FileUtils.readFile("contract/raml/responses/purchase-order-listing.example.json"), JSONCompareMode.LENIENT);
+	}
 
-    }
+	@Test
+	@DisplayName("Testing GET listingforproductbydate/productId with fromdate empty")
+	public void testGetPurchaseOrderListingByProductIdAndToDate() throws InterruptedException, NoPurchaseOrderFoundException, ValidationException {
+
+		final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + purchaseOrderList.get(0).getLineItems().get(0).getProductId()
+				+ "?updatedToDate=" + purchaseOrderList.get(0).getRequestedDeliveryDate();
+		Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
+		assertAll(
+				() -> Assert.assertTrue(STATUS_ERROR, response.getStatusCode() == HttpStatus.SC_OK),
+				() -> assertThat(SCHEMA_ERROR, response.body().asString(), matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_FOR_PRODUCT_ID_200_SCHEMA_JSON))
+		);
+		JSONAssert.assertEquals(response.getBody().asString(), FileUtils.readFile(PURCHASE_ORDER_LISTING_PAGED_200_FOR_PRODUCT_ID_WITH_TODATE_EXAMPLE_JSON), JSONCompareMode.LENIENT);
+	}
+
+	@Test
+	@DisplayName("Testing GET listingforproductbydate/productId with todate empty")
+	public void testGetPurchaseOrderListingByProductIdAndFromDate() throws InterruptedException, NoPurchaseOrderFoundException, ValidationException {
+
+		final String path = baseUrl + port + purchaseOrderServiceUri + "listingforproductbydate/productId/" + purchaseOrderList.get(0).getLineItems().get(0).getProductId() + "?updatedFromDate=" + purchaseOrderList.get(0).getRequestedDeliveryDate();
+		Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
+
+		assertAll(
+				() -> Assert.assertTrue(STATUS_ERROR, response.getStatusCode() == HttpStatus.SC_OK),
+				() -> assertThat(SCHEMA_ERROR, response.body().asString(), matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_FOR_PRODUCT_ID_200_SCHEMA_JSON))
+		);
+		JSONAssert.assertEquals(response.getBody().asString(), FileUtils.readFile(PURCHASE_ORDER_LISTING_PAGED_200_FOR_PRODUCT_ID_WITH_FROMDATE_EXAMPLE_JSON), JSONCompareMode.LENIENT);
+
+	}
+
+	/**
+	 * If you have made a change and rerun from this method you won't see the changes reflected.
+	 * Instead, run the cleanDerefFiles task and the derefSchema task before rerunning this test.
+	 */
+	@Test
+	@DisplayName("Testing API RAML for schema and example validation")
+	public void shouldValidateRamlForApiConsole() {
+		final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
+		validationResults.forEach(validationResult -> System.out.println(validationResult));
+		assertTrue(validationResults.isEmpty());
+	}
 
 }
 

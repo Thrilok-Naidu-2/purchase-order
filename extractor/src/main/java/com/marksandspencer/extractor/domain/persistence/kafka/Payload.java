@@ -1,9 +1,5 @@
-
 package com.marksandspencer.extractor.domain.persistence.kafka;
 
-import com.fasterxml.jackson.annotation.JsonAnyGetter;
-import com.fasterxml.jackson.annotation.JsonAnySetter;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
@@ -13,13 +9,19 @@ import com.marksandspencer.extractor.domain.persistence.enums.OrderType;
 import com.marksandspencer.extractor.domain.persistence.enums.ReceivingSiteId;
 import com.marksandspencer.extractor.domain.persistence.enums.SendingLocationType;
 import com.marksandspencer.extractor.domain.persistence.enums.ShippingMethod;
-import org.springframework.data.mongodb.core.mapping.Document;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-import java.util.HashMap;
+import javax.validation.Valid;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Pattern;
+import javax.validation.constraints.Size;
 import java.util.List;
-import java.util.Map;
 
 
+/**
+ * Purchase order meta data within event. Version 0.5
+ */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder( {
 		"orderNumber",
@@ -37,7 +39,7 @@ import java.util.Map;
 		"receivingSite",
 		"recSapSiteCode",
 		"requestedDeliveryDate",
-		"pricingDate",
+		"fobDate",
 		"forwardingAgentId",
 		"invoicingPartyId",
 		"orderingPartyId",
@@ -45,75 +47,98 @@ import java.util.Map;
 		"reprocessorPartyId",
 		"shippingMethod",
 		"lineItems"})
-@Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Payload {
 
 	@JsonProperty("orderNumber")
 	@JsonPropertyDescription("This is the PO number mapped from E1EDK01/BELNR")
+	@Size(max = 35)
+	@NotNull
 	private String orderNumber;
 
 	@JsonProperty("orderType")
-	@JsonPropertyDescription("This is the type of order mapped from E1EDK01/BSART, where if the first 2 chars are 'ZP' then PurchaseOrderMsg and if the first 2 chars are 'ZS' then STO")
+	@JsonPropertyDescription("This is the type of order mapped from E1EDK01/BSART, where if the first 2 chars are 'ZP' then PurchaseOrder and if the first 2 chars are 'ZS' then STO")
+	@NotNull
 	private OrderType orderType;
 
 	@JsonProperty("msgType")
 	@JsonPropertyDescription("This is the type of PO mapped from EDI_DC40/MESTYP ORDERS = create, ORDCHG = change. Delete is setting quantity to zero via a change")
+	@NotNull
 	private MsgType msgType;
 
 	@JsonProperty("sendingLocationType")
-	@JsonPropertyDescription("Determine if the Location refers to a site or supplier. This is because we have not decided if a GLN would be used instead of a supplier. If the E1EDKA1/PARVW = LF exists then set to 'Supplier', if = xx exists then set to 'Location', else set to NotDefined")
+	@JsonPropertyDescription("Determine if the Location refers to a site or supplier")
+	@NotNull
 	private SendingLocationType sendingLocationType;
 
 	@JsonProperty("sendingLocation")
-	@JsonPropertyDescription("GLN of Sending location (if location) or Supplier. if a Supplier, then look in segment where E1EDKA1/PARVW = 'LF' and map PARTN. If a Location then look for a segment where PARVW = 'LW' - mapped from PARTN after converting to GLN (lookup)")
+	@JsonPropertyDescription("GLN of Sending location (if location) or Supplier.")
+	@Size(min = 13, max = 13)
+	@NotNull
 	private String sendingLocation;
+
 
 	@JsonProperty("sendSapSiteCode")
 	@JsonPropertyDescription("legacy site ID from SAP for applications not able to build GLN. Only if sendingLocationType = Location. Look for a segment where PARVW = 'LW' - mapped from PARTN")
+	@Size(max = 4)
 	private String sendSapSiteCode;
 
 	@JsonProperty("supplierFactory")
 	@JsonPropertyDescription("Id of supplying Factory Only if sendingLocationType = Supplier. Look for a segment where PARVW = 'ZF' - mapped from PARTN")
+	@Size(min = 13, max = 13)
 	private String supplierFactory;
+
 
 	@JsonProperty("purchDept")
 	@JsonPropertyDescription("currently POs can only be raised on a per dept basis, and this is used to define the department.Look for a segment where PARVW = 'AG' - mapped from PAGRU")
+	@NotNull
 	private String purchDept;
 
 	@JsonProperty("timestamp")
-	@JsonPropertyDescription("creation timestamp. Mao from concatenation of  EDI_DC40/CREDAT and EDI_DC40/CRETIM and add timezone reference")
+	@JsonPropertyDescription("creation timestamp. Mao from concatenation of EDI_DC40/CREDAT and EDI_DC40/CRETIM and add timezone reference")
+	@NotNull
 	private String timestamp;
 
 	@JsonProperty("initialOrderRef")
-	@JsonPropertyDescription("Used to defined the id of the order demand that triggered the PO. Mapping E1EDP01/Z1PR_GM_E1EDP01/ZZ_ALLOC_NUM for JDA, what about quantum and other apps. why doesn't this use E1EDP01/E1EDP02/BELNR where E1EDP01/E1EDP02/QUALF='030'")
-	private String initialOrderRef;
+	@JsonPropertyDescription("Used to defined the id of the order demand that triggered the PO. This applies to all PO scenarios, including ones raised in SAP. A default of zero is set, if there is no initialOrderRef.")
+	@NotNull
+	private String initialOrderRef = "0";
 
 	@JsonProperty("initialOrderDate")
-	@JsonPropertyDescription("Date initial order was raised. mapped from E1EDP01/Z1PR_GM_E1EDP01/ZZ_ALLOC_DT and in sime cases E1EDK03 (where IDDAT = '012')/DATUM - needs defining better. doesn't this use E1EDP01/E1EDP02/DATUM where E1EDP01/E1EDP02/QUALF='002'")
-	private String initialOrderDate;
+	@JsonPropertyDescription("Date initial order request was raised. A default of 0000-00-00 is set when no InitialOrder is set")
+	@Pattern(regexp = "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]")
+	@NotNull
+	private String initialOrderDate = "0000-00-00";
+
 
 	@JsonProperty("receivingSiteId")
-	@JsonPropertyDescription("Defines if the receiving party is a location or a customer. Where E1EDKA1/PARVW = WE, the if E1EDKA1/Z1PR_E1EDKA1_001/VLFKZ is 'A' or'B' then set to 'Location', If the E1EDKA1/Z1PR_E1EDKA1_001/VLFKZ is 'C' then set to 'Customer', else set to NotDefined")
+	@JsonPropertyDescription("Defines if the receiving party is a location or a customer. In SAP a PO and STO can only go to a location. Sales Orders go to customers, that are currently not on I0180")
+	@NotNull
 	private ReceivingSiteId receivingSiteId;
 
 	@JsonProperty("receivingSite")
-	@JsonPropertyDescription("GLN of receiving Site. look in segment where E1EDKA1/PARVW = 'WE' and covert PARTN to a GLN ")
+	@JsonPropertyDescription("GLN of receiving Site that is receiving the dispatched stock ")
+	@Size(min = 13, max = 13)
+	@NotNull
 	private String receivingSite;
 
 	@JsonProperty("recSapSiteCode")
 	@JsonPropertyDescription("legacy site ID from SAP for applications not able to build GLN. look in segment where E1EDKA1/PARVW = 'WE' and map PARTN")
+	@Size(max = 4)
 	private String recSapSiteCode;
 
 	@JsonProperty("requestedDeliveryDate")
-	@JsonPropertyDescription("Date of requested delivery to receiving site. Mapped from  first E1EDP01/E1EDP20/EDATU where E1EDP01/ACTION does not equal 003")
+	@JsonPropertyDescription("Date of requested delivery to receiving site. Mapped from first E1EDP01/E1EDP20/EDATU where E1EDP01/ACTION does not equal 003")
+	@Pattern(regexp = "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]")
+	@NotNull
 	private String requestedDeliveryDate;
 
-	@JsonProperty("pricingDate")
-	@JsonPropertyDescription("Date at which the price was set. Mapped from ????. If the date provided is 0, then do not populate the field.")
-	private String pricingDate;
+	@JsonProperty("fobDate")
+	@JsonPropertyDescription("Date of requested FOB date. Map from E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_FOB_DATE")
+	@Pattern(regexp = "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]")
+	private String fobDate;
 
 	@JsonProperty("forwardingAgentId")
-	@JsonPropertyDescription("defines the forwading agent of the vendor. if segment where E1EDKA1/PARVW = 'ZP' exists then map PARTN")
+	@JsonPropertyDescription("defines the forwading agent of the vendor. if segment where E1EDKA1/PARVW = 'SP' exists then map PARTN")
 	private String forwardingAgentId;
 
 	@JsonProperty("invoicingPartyId")
@@ -121,7 +146,7 @@ public class Payload {
 	private String invoicingPartyId;
 
 	@JsonProperty("orderingPartyId")
-	@JsonPropertyDescription("defines the party where the order should be sent to if using this location.   if segment where E1EDKA1/PARVW = 'BA' exists then map PARTN")
+	@JsonPropertyDescription("defines the party where the order should be sent to if using this location. if segment where E1EDKA1/PARVW = 'BA' exists then map PARTN")
 	private String orderingPartyId;
 
 	@JsonProperty("rtmPartyId")
@@ -138,249 +163,288 @@ public class Payload {
 
 	@JsonProperty("lineItems")
 	@JsonPropertyDescription("The contents of the PO. As this is a mandatroy field, then it must be possible to have a quantity of zero, if looking to delete a line item")
+	@Valid
+	@NotNull
 	private List<LineItem> lineItems = null;
 
-	@JsonIgnore
-	private Map<String, Object> additionalProperties = new HashMap<String, Object>();
-
-	@JsonProperty("orderNumber")
 	public String getOrderNumber() {
 		return orderNumber;
 	}
 
-	@JsonProperty("orderNumber")
 	public void setOrderNumber(String orderNumber) {
 		this.orderNumber = orderNumber;
 	}
 
-	@JsonProperty("orderType")
 	public OrderType getOrderType() {
 		return orderType;
 	}
 
-	@JsonProperty("orderType")
 	public void setOrderType(OrderType orderType) {
 		this.orderType = orderType;
 	}
 
-	@JsonProperty("msgType")
 	public MsgType getMsgType() {
 		return msgType;
 	}
 
-	@JsonProperty("msgType")
 	public void setMsgType(MsgType msgType) {
 		this.msgType = msgType;
 	}
 
-	@JsonProperty("sendingLocationType")
 	public SendingLocationType getSendingLocationType() {
 		return sendingLocationType;
 	}
 
-	@JsonProperty("sendingLocationType")
 	public void setSendingLocationType(SendingLocationType sendingLocationType) {
 		this.sendingLocationType = sendingLocationType;
 	}
 
-	@JsonProperty("sendingLocation")
 	public String getSendingLocation() {
 		return sendingLocation;
 	}
 
-	@JsonProperty("sendingLocation")
 	public void setSendingLocation(String sendingLocation) {
 		this.sendingLocation = sendingLocation;
 	}
 
-	@JsonProperty("sendSapSiteCode")
 	public String getSendSapSiteCode() {
 		return sendSapSiteCode;
 	}
 
-	@JsonProperty("sendSapSiteCode")
 	public void setSendSapSiteCode(String sendSapSiteCode) {
 		this.sendSapSiteCode = sendSapSiteCode;
 	}
 
-	@JsonProperty("supplierFactory")
 	public String getSupplierFactory() {
 		return supplierFactory;
 	}
 
-	@JsonProperty("supplierFactory")
 	public void setSupplierFactory(String supplierFactory) {
 		this.supplierFactory = supplierFactory;
 	}
 
-	@JsonProperty("purchDept")
 	public String getPurchDept() {
 		return purchDept;
 	}
 
-	@JsonProperty("purchDept")
 	public void setPurchDept(String purchDept) {
 		this.purchDept = purchDept;
 	}
 
-	@JsonProperty("timestamp")
 	public String getTimestamp() {
 		return timestamp;
 	}
 
-	@JsonProperty("timestamp")
 	public void setTimestamp(String timestamp) {
 		this.timestamp = timestamp;
 	}
 
-	@JsonProperty("initialOrderRef")
 	public String getInitialOrderRef() {
 		return initialOrderRef;
 	}
 
-	@JsonProperty("initialOrderRef")
 	public void setInitialOrderRef(String initialOrderRef) {
 		this.initialOrderRef = initialOrderRef;
 	}
 
-	@JsonProperty("initialOrderDate")
 	public String getInitialOrderDate() {
 		return initialOrderDate;
 	}
 
-	@JsonProperty("initialOrderDate")
 	public void setInitialOrderDate(String initialOrderDate) {
 		this.initialOrderDate = initialOrderDate;
 	}
 
-	@JsonProperty("receivingSiteId")
 	public ReceivingSiteId getReceivingSiteId() {
 		return receivingSiteId;
 	}
 
-	@JsonProperty("receivingSiteId")
 	public void setReceivingSiteId(ReceivingSiteId receivingSiteId) {
 		this.receivingSiteId = receivingSiteId;
 	}
 
-	@JsonProperty("receivingSite")
 	public String getReceivingSite() {
 		return receivingSite;
 	}
 
-	@JsonProperty("receivingSite")
 	public void setReceivingSite(String receivingSite) {
 		this.receivingSite = receivingSite;
 	}
 
-	@JsonProperty("recSapSiteCode")
 	public String getRecSapSiteCode() {
 		return recSapSiteCode;
 	}
 
-	@JsonProperty("recSapSiteCode")
 	public void setRecSapSiteCode(String recSapSiteCode) {
 		this.recSapSiteCode = recSapSiteCode;
 	}
 
-	@JsonProperty("requestedDeliveryDate")
 	public String getRequestedDeliveryDate() {
 		return requestedDeliveryDate;
 	}
 
-	@JsonProperty("requestedDeliveryDate")
 	public void setRequestedDeliveryDate(String requestedDeliveryDate) {
 		this.requestedDeliveryDate = requestedDeliveryDate;
 	}
 
-	@JsonProperty("pricingDate")
-	public String getPricingDate() {
-		return pricingDate;
+	public String getFobDate() {
+		return fobDate;
 	}
 
-	@JsonProperty("pricingDate")
-	public void setPricingDate(String pricingDate) {
-		this.pricingDate = pricingDate;
+	public void setFobDate(String fobDate) {
+		this.fobDate = fobDate;
 	}
 
-	@JsonProperty("forwardingAgentId")
 	public String getForwardingAgentId() {
 		return forwardingAgentId;
 	}
 
-	@JsonProperty("forwardingAgentId")
 	public void setForwardingAgentId(String forwardingAgentId) {
 		this.forwardingAgentId = forwardingAgentId;
 	}
 
-	@JsonProperty("invoicingPartyId")
 	public String getInvoicingPartyId() {
 		return invoicingPartyId;
 	}
 
-	@JsonProperty("invoicingPartyId")
 	public void setInvoicingPartyId(String invoicingPartyId) {
 		this.invoicingPartyId = invoicingPartyId;
 	}
 
-	@JsonProperty("orderingPartyId")
 	public String getOrderingPartyId() {
 		return orderingPartyId;
 	}
 
-	@JsonProperty("orderingPartyId")
 	public void setOrderingPartyId(String orderingPartyId) {
 		this.orderingPartyId = orderingPartyId;
 	}
 
-	@JsonProperty("rtmPartyId")
 	public String getRtmPartyId() {
 		return rtmPartyId;
 	}
 
-	@JsonProperty("rtmPartyId")
 	public void setRtmPartyId(String rtmPartyId) {
 		this.rtmPartyId = rtmPartyId;
 	}
 
-	@JsonProperty("reprocessorPartyId")
 	public String getReprocessorPartyId() {
 		return reprocessorPartyId;
 	}
 
-	@JsonProperty("reprocessorPartyId")
 	public void setReprocessorPartyId(String reprocessorPartyId) {
 		this.reprocessorPartyId = reprocessorPartyId;
 	}
 
-	@JsonProperty("shippingMethod")
 	public ShippingMethod getShippingMethod() {
 		return shippingMethod;
 	}
 
-	@JsonProperty("shippingMethod")
 	public void setShippingMethod(ShippingMethod shippingMethod) {
 		this.shippingMethod = shippingMethod;
 	}
 
-	@JsonProperty("lineItems")
 	public List<LineItem> getLineItems() {
 		return lineItems;
 	}
 
-	@JsonProperty("lineItems")
 	public void setLineItems(List<LineItem> lineItems) {
 		this.lineItems = lineItems;
 	}
 
-	@JsonAnyGetter
-	public Map<String, Object> getAdditionalProperties() {
-		return this.additionalProperties;
+	@Override
+	public boolean equals(final Object o) {
+		if (this == o) {
+			return true;
+		}
+
+		if (o == null || getClass() != o.getClass()) {
+			return false;
+		}
+
+		final Payload payload = (Payload) o;
+
+		return new EqualsBuilder()
+				.append(orderNumber, payload.orderNumber)
+				.append(orderType, payload.orderType)
+				.append(msgType, payload.msgType)
+				.append(sendingLocationType, payload.sendingLocationType)
+				.append(sendingLocation, payload.sendingLocation)
+				.append(sendSapSiteCode, payload.sendSapSiteCode)
+				.append(supplierFactory, payload.supplierFactory)
+				.append(purchDept, payload.purchDept)
+				.append(timestamp, payload.timestamp)
+				.append(initialOrderRef, payload.initialOrderRef)
+				.append(initialOrderDate, payload.initialOrderDate)
+				.append(receivingSiteId, payload.receivingSiteId)
+				.append(receivingSite, payload.receivingSite)
+				.append(recSapSiteCode, payload.recSapSiteCode)
+				.append(requestedDeliveryDate, payload.requestedDeliveryDate)
+				.append(fobDate, payload.fobDate)
+				.append(forwardingAgentId, payload.forwardingAgentId)
+				.append(invoicingPartyId, payload.invoicingPartyId)
+				.append(orderingPartyId, payload.orderingPartyId)
+				.append(rtmPartyId, payload.rtmPartyId)
+				.append(reprocessorPartyId, payload.reprocessorPartyId)
+				.append(shippingMethod, payload.shippingMethod)
+				.append(lineItems, payload.lineItems)
+				.isEquals();
 	}
 
-	@JsonAnySetter
-	public void setAdditionalProperty(String name, Object value) {
-		this.additionalProperties.put(name, value);
+	@Override
+	public String toString() {
+		return "Payload{"
+				+ "orderNumber='" + orderNumber + '\''
+				+ ", orderType=" + orderType
+				+ ", msgType=" + msgType
+				+ ", sendingLocationType=" + sendingLocationType
+				+ ", sendingLocation='" + sendingLocation + '\''
+				+ ", sendSapSiteCode='" + sendSapSiteCode + '\''
+				+ ", supplierFactory='" + supplierFactory + '\''
+				+ ", purchDept='" + purchDept + '\''
+				+ ", timestamp=" + timestamp
+				+ ", initialOrderRef='" + initialOrderRef + '\''
+				+ ", initialOrderDate='" + initialOrderDate + '\''
+				+ ", receivingSiteId=" + receivingSiteId
+				+ ", receivingSite='" + receivingSite + '\''
+				+ ", recSapSiteCode='" + recSapSiteCode + '\''
+				+ ", requestedDeliveryDate='" + requestedDeliveryDate + '\''
+				+ ", fobDate='" + fobDate + '\''
+				+ ", forwardingAgentId='" + forwardingAgentId + '\''
+				+ ", invoicingPartyId='" + invoicingPartyId + '\''
+				+ ", orderingPartyId='" + orderingPartyId + '\''
+				+ ", rtmPartyId='" + rtmPartyId + '\''
+				+ ", reprocessorPartyId='" + reprocessorPartyId + '\''
+				+ ", shippingMethod=" + shippingMethod
+				+ ", lineItems=" + lineItems
+				+ '}';
 	}
 
+	@Override
+	public int hashCode() {
+		return new HashCodeBuilder(17, 37)
+				.append(orderNumber)
+				.append(orderType)
+				.append(msgType)
+				.append(sendingLocationType)
+				.append(sendingLocation)
+				.append(sendSapSiteCode)
+				.append(supplierFactory)
+				.append(purchDept)
+				.append(timestamp)
+				.append(initialOrderRef)
+				.append(initialOrderDate)
+				.append(receivingSiteId)
+				.append(receivingSite)
+				.append(recSapSiteCode)
+				.append(requestedDeliveryDate)
+				.append(fobDate)
+				.append(forwardingAgentId)
+				.append(invoicingPartyId)
+				.append(orderingPartyId)
+				.append(rtmPartyId)
+				.append(reprocessorPartyId)
+				.append(shippingMethod)
+				.append(lineItems)
+				.toHashCode();
+	}
 }

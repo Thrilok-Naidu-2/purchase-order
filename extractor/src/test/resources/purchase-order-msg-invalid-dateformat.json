@@ -11,7 +11,7 @@
   "payloadName": "Purchase Order Save",
   "payloadKey": "productId",
   "payloadVersion": "1.0",
-  "batchMessageCount": 25
+  "batchRecordCount": 25
 },
 "payload":{
   "orderNumber": "0000000011600593",
@@ -34,7 +34,6 @@
       "productId": "000000021200085001",
       "lineItemRefNumber": "18484",
       "totalQuantity": "15",
-      "cmQuantity": "08",
       "orderUnit": "000000021200085001DIS",
       "quantityPerOrderUnit": "200"
     }

@@ -14,7 +14,7 @@
         </encoder>
     </appender>
     <!-- This logger is set as TRACE so that the CustomizableTraceInterceptor is invoked. -->
-    <logger name="customer-preferences-service-extractor-aop" additivity="false" level="DEBUG">
+    <logger name="purchase-order-service-extractor-aop" additivity="false" level="DEBUG">
         <appender-ref ref="logstashConsoleAppender"/>
     </logger>
     <root level="INFO">
