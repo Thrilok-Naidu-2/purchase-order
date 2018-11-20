@@ -38,7 +38,7 @@ class WebTests(TaskSet):
                     except KeyError:
                         pass
                     j=0;
-                    for j in range(parsed_response["purchaseOrders"]["listing"]["content"][i]["lineItems"]):
+                    for key2 in parsed_response["purchaseOrders"]["listing"]["content"][i]["lineItems"]:
                       try:
                           productIds.append(parsed_response["purchaseOrders"]["listing"]["content"][i]["lineItems"][j]["productId"])
                       except KeyError:
@@ -55,7 +55,7 @@ class WebTests(TaskSet):
                 pass
 
     @task(2)
-        def purchaseOrder_Details_by_Date(self):
+    def purchaseOrder_details_by_date(self):
             lib.get_http_request(self.client, url="/api/purchaseorder/v1/listingforproductbydate/productId/" + random.choice(productIds), params={"timestamp1": startDate, "timestamp2": endDate}, name="/v1/listingforproductbydate/productId/{productId}?updatedFromDate={timestamp1}&updatedToDate={timestamp2}")
             try:
                 parsed_response = json.loads(response.content)
