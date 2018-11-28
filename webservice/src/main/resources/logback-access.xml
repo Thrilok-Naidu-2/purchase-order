@@ -21,7 +21,7 @@
                 <fieldsContentLength>[ignore]</fieldsContentLength>
                 <fieldsElapsedTime>duration</fieldsElapsedTime>
             </fieldNames>
-            <customFields>{"app": "customer-preference-webservice"}</customFields>
+            <customFields>{"app": "purchase-order-webservice"}</customFields>
         </encoder>
 
         <filter class="ch.qos.logback.core.filter.EvaluatorFilter">
