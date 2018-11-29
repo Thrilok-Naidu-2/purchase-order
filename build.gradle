@@ -182,7 +182,6 @@ configure(subprojects.findAll { it.name in ["extractor", "webservice", "dataextr
     integrationTest {
         systemProperties = System.properties
     }
-    test.dependsOn(copyGitHooks)
 }
 
 configure(subprojects.findAll { it.name in ["webservice", "dataextract"] }) {
