@@ -1,4 +1,4 @@
-
+import org.apache.tools.ant.DirectoryScanner;
 plugins {
     id "java"
     id "org.springframework.boot"               version "2.0.4.RELEASE"
@@ -39,6 +39,7 @@ subprojects {
     }
 
 }
+
 
 configure(subprojects.findAll()) {
 
@@ -88,6 +89,24 @@ configure(subprojects.findAll()) {
         // This line loads all command line arguments into gradle
         systemProperties = System.properties
     }
+
+    task copyGitHooks() {
+        doFirst {
+            DirectoryScanner.defaultExcludes.each { DirectoryScanner.removeDefaultExclude it }
+            DirectoryScanner.addDefaultExclude '/.gitignore'
+            println("git hook copy started")
+        }
+        copy {
+            from "$rootDir/git/hooks"
+            into "$rootDir/.git/hooks"
+        }
+
+        doLast {
+            DirectoryScanner.resetDefaultExcludes()
+            println("git hook copy complete")
+        }
+    }
+
 }
 
 configure(subprojects.findAll { it.name in ["extractor", "webservice", "dataextract", "webservice-meta"] }) {
@@ -163,6 +182,7 @@ configure(subprojects.findAll { it.name in ["extractor", "webservice", "dataextr
     integrationTest {
         systemProperties = System.properties
     }
+    test.dependsOn(copyGitHooks)
 }
 
 configure(subprojects.findAll { it.name in ["webservice", "dataextract"] }) {
@@ -223,3 +243,8 @@ configure(subprojects.findAll { it.name in ["webservice", "dataextract"] }) {
     acceptanceTest.finalizedBy(cleanDerefFiles)
 }
 
+allprojects {
+    afterEvaluate {
+        tasks.matching {it.name != "copyGitHooks"}.all {it.dependsOn "copyGitHooks"}
+    }
+}
