@@ -26,6 +26,7 @@ spring:
 logging:
   level.ROOT: ERROR
 logging.level.com.marksandspencer: INFO
+logging.level.purchase-order-service-webservice-meta-aop: OFF
 
 management:
   endpoint:
