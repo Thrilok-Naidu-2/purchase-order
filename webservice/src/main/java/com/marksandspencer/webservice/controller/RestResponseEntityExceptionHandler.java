@@ -1,6 +1,7 @@
 package com.marksandspencer.webservice.controller;
 
 import com.marksandspencer.webservice.domain.response.MessageResponse;
+import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
@@ -22,21 +23,30 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	private static final String SEMICOLON = "  ;  ";
 
+	private static final String COLON = "  :  ";
+
 	@ExceptionHandler(Exception.class)
 	public ResponseEntity<MessageResponse> handleException(final Exception ex) {
 		String errorRef = logError(ex);
 
-		return new ResponseEntity<>(new MessageResponse(HttpStatus.NOT_FOUND.getReasonPhrase() + SEMICOLON + errorRef), HttpStatus.NOT_FOUND);
+		return new ResponseEntity<>(new MessageResponse(HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase() + SEMICOLON + errorRef), HttpStatus.INTERNAL_SERVER_ERROR);
 	}
 
 	@Override
 	protected ResponseEntity<Object> handleExceptionInternal(Exception ex, Object body,
 															 HttpHeaders headers, HttpStatus status, WebRequest request) {
-		if (HttpStatus.NOT_FOUND.equals(status)) {
+		if (HttpStatus.INTERNAL_SERVER_ERROR.equals(status)) {
 			request.setAttribute(WebUtils.ERROR_EXCEPTION_ATTRIBUTE, ex, WebRequest.SCOPE_REQUEST);
 		}
 		String errorRef = logError(ex);
 		return new ResponseEntity<>(new MessageResponse(status.getReasonPhrase() + SEMICOLON + errorRef), headers, status);
+	}
+
+
+	@ExceptionHandler(NoPurchaseOrderFoundException.class)
+	public ResponseEntity<MessageResponse> NoPurchaseOrderFoundException(final NoPurchaseOrderFoundException ex) {
+		String errorRef = logError(ex);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), HttpStatus.NOT_FOUND);
 	}
 
 	private String logError(Exception ex) {
