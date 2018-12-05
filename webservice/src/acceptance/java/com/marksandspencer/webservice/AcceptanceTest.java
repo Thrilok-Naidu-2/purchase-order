@@ -135,7 +135,7 @@ public class AcceptanceTest {
 	@DisplayName("Testing GET /initialOrderRef API for invalid initialOrderRef")
 	public void testGetPurchaseOrderWithInvalidInitialOrderRef() {
 		final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT + "invalidInitialOrderRef";
-		RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path).then().statusCode(HttpStatus.SC_INTERNAL_SERVER_ERROR);
+		RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path).then().statusCode(HttpStatus.SC_NOT_FOUND);
 	}
 
 
@@ -173,7 +173,7 @@ public class AcceptanceTest {
 	@DisplayName("Testing GET /productId API for invalid productId")
 	public void testGetPurchaseOrderWithInvalidProductId() throws NoPurchaseOrderFoundException, ValidationException {
 		final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + "000";
-		RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path).then().statusCode(HttpStatus.SC_INTERNAL_SERVER_ERROR);
+		RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path).then().statusCode(HttpStatus.SC_NOT_FOUND);
 	}
 
 

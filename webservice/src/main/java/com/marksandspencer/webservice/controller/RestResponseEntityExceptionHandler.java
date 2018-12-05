@@ -26,13 +26,13 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 	public ResponseEntity<MessageResponse> handleException(final Exception ex) {
 		String errorRef = logError(ex);
 
-		return new ResponseEntity<>(new MessageResponse(HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase() + SEMICOLON + errorRef), HttpStatus.INTERNAL_SERVER_ERROR);
+		return new ResponseEntity<>(new MessageResponse(HttpStatus.NOT_FOUND.getReasonPhrase() + SEMICOLON + errorRef), HttpStatus.NOT_FOUND);
 	}
 
 	@Override
 	protected ResponseEntity<Object> handleExceptionInternal(Exception ex, Object body,
 															 HttpHeaders headers, HttpStatus status, WebRequest request) {
-		if (HttpStatus.INTERNAL_SERVER_ERROR.equals(status)) {
+		if (HttpStatus.NOT_FOUND.equals(status)) {
 			request.setAttribute(WebUtils.ERROR_EXCEPTION_ATTRIBUTE, ex, WebRequest.SCOPE_REQUEST);
 		}
 		String errorRef = logError(ex);
