@@ -7,6 +7,7 @@ import com.marksandspencer.extractor.repository.PurchaseOrderRepository;
 import org.dozer.DozerBeanMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -28,6 +29,7 @@ public class PurchaseOrderHandler {
 	public void processMessage(final PurchaseOrderMsg purchaseOrderMsg) {
 		PurchaseOrder purchaseOrder = new PurchaseOrder();
 		purchaseOrder = generatePurchaseOrder(purchaseOrderMsg , purchaseOrder);
+		purchaseOrder.setOffset(MDC.get("offset"));
 		savePurchaseOrder(purchaseOrder);
 	}
 

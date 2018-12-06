@@ -174,6 +174,9 @@ public class PurchaseOrder {
 	@NotNull
 	private List<LineItem> lineItems = null;
 
+	@JsonProperty("offset")
+	private String offset;
+
 	public String getOrderNumber() {
 		return orderNumber;
 	}
@@ -382,6 +385,22 @@ public class PurchaseOrder {
 		this.lineItems = lineItems;
 	}
 
+	public Instant getLastUpdated() {
+		return lastUpdated;
+	}
+
+	public void setLastUpdated(final Instant lastUpdated) {
+		this.lastUpdated = lastUpdated;
+	}
+
+	public String getOffset() {
+		return offset;
+	}
+
+	public void setOffset(final String offset) {
+		this.offset = offset;
+	}
+
 	@Override
 	public String toString() {
 		return new ToStringBuilder(this)
@@ -489,11 +508,5 @@ public class PurchaseOrder {
 				.isEquals();
 	}
 
-	public Instant getLastUpdated() {
-		return lastUpdated;
-	}
 
-	public void setLastUpdated(final Instant lastUpdated) {
-		this.lastUpdated = lastUpdated;
-	}
 }
