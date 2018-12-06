@@ -1,6 +1,7 @@
 package com.marksandspencer.webservice.controller;
 
 import com.marksandspencer.webservice.domain.response.MessageResponse;
+import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
@@ -22,6 +23,8 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	private static final String SEMICOLON = "  ;  ";
 
+	private static final String COLON = "  :  ";
+
 	@ExceptionHandler(Exception.class)
 	public ResponseEntity<MessageResponse> handleException(final Exception ex) {
 		String errorRef = logError(ex);
@@ -37,6 +40,13 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 		}
 		String errorRef = logError(ex);
 		return new ResponseEntity<>(new MessageResponse(status.getReasonPhrase() + SEMICOLON + errorRef), headers, status);
+	}
+
+
+	@ExceptionHandler(NoPurchaseOrderFoundException.class)
+	public ResponseEntity<MessageResponse> noPurchaseOrderFoundException(final NoPurchaseOrderFoundException ex) {
+		String errorRef = logError(ex);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), HttpStatus.NOT_FOUND);
 	}
 
 	private String logError(Exception ex) {
