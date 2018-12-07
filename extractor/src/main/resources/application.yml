@@ -39,6 +39,7 @@ security:
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
+logging.level.purchase-order-service-extractor-aop: OFF
 
 kafka:
   topic: I2726

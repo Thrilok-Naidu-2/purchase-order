@@ -10,11 +10,11 @@
                 <levelValue>[ignore]</levelValue>
                 <thread>[ignore]</thread>
             </fieldNames>
-            <customFields>{"app": "purchase-order-service-extractor"}</customFields>
+            <customFields>{"app": "purchase-order-service-extractor-aop"}</customFields>
         </encoder>
     </appender>
     <!-- This logger is set as TRACE so that the CustomizableTraceInterceptor is invoked. -->
-    <logger name="purchase-order-service-extractor-aop" additivity="false" level="DEBUG">
+    <logger name="purchase-order-service-extractor-aop" additivity="false" level="TRACE">
         <appender-ref ref="logstashConsoleAppender"/>
     </logger>
     <root level="INFO">
