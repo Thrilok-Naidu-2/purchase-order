@@ -21,6 +21,7 @@ import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
@@ -57,6 +58,7 @@ import java.util.List;
 		"reprocessorPartyId",
 		"shippingMethod",
 		"lineItems"})
+@Document(collection = "#{applicationConfig.getCollectionName()}")
 public class PurchaseOrder {
 
 	@JsonProperty("orderNumber")

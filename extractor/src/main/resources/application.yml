@@ -39,6 +39,7 @@ security:
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
+logging.level.purchase-order-service-extractor-aop: OFF
 
 kafka:
   topic: I2726
@@ -93,7 +94,7 @@ spring:
   kafka:
     bootstrap-servers: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
     consumer:
-      group-id: dev_purchase_order_group_1
+      group-id: dev_purchase_order_group_3
 
 kafka:
   topic: I2726_dev
@@ -109,7 +110,7 @@ spring:
       host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-02-o2trl.azure.mongodb.net:27017
       replicaSet: dev-es-azure-eun-0002-shard-0
       username: botman
-      database: stage-es-0001
+      database: prod-es-0001
       collectionName: PurchaseOrder_v1
       authentication-database: admin
   kafka:

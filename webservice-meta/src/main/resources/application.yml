@@ -26,6 +26,7 @@ spring:
 logging:
   level.ROOT: ERROR
 logging.level.com.marksandspencer: INFO
+logging.level.purchase-order-service-webservice-meta-aop: OFF
 
 management:
   endpoint:
@@ -67,9 +68,9 @@ spring:
       host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-02-o2trl.azure.mongodb.net:27017
       replicaSet: dev-es-azure-eun-0002-shard-0
       username: botman
-      database: stage-es-0001
+      database: prod-es-0001
       authentication-database: admin
-      collectionName: PurchseOrder_v1
+      collectionName: PurchaseOrder_v1
 
 security:
   azureConn: true

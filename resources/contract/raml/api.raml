@@ -87,6 +87,17 @@ traits: !include common/common-traits.yaml
     description: Retrieves the list of all purchase orders within a date range for the given product Id
     securedBy: basic
     is: [with-common-error-responses-json]
+    queryParameters:
+          updatedFromDate?:
+            displayName: updated from date
+            description: updated from date to filter by. Supported ISO DateTime version is [yyyy-MM-dd]
+            type: string
+            example: "2018-05-07"
+          updatedToDate?:
+            displayName: updated to date
+            description: updated to date to filter by. Supported ISO DateTime version is [yyyy-MM-dd]
+            type: string
+            example: "2018-05-07"
     responses:
       200:
         body:

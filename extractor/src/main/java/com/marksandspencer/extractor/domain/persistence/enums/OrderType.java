@@ -8,7 +8,7 @@ import java.util.Map;
 
 public enum OrderType {
 
-	PURCHASE_ORDER("PurchaseOrderMsg"),
+	PURCHASE_ORDER("PurchaseOrder"),
 	STO("STO"),
 	NOT_DEFINED("NotDefined");
 

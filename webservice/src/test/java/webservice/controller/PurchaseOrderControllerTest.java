@@ -28,8 +28,8 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
-import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_OK;
+import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.times;
@@ -113,7 +113,7 @@ public class PurchaseOrderControllerTest {
 				.when()
 				.get("/api/purchaseorder/v1/initialOrderRef/{initialOrderRef}", "000")
 				.then()
-				.statusCode(SC_INTERNAL_SERVER_ERROR);
+				.statusCode(SC_NOT_FOUND);
 	}
 
 
@@ -163,7 +163,7 @@ public class PurchaseOrderControllerTest {
 				.when()
 				.get(LISTING_BY_DATE_PATH, "000")
 				.then()
-				.statusCode(SC_INTERNAL_SERVER_ERROR);
+				.statusCode(SC_NOT_FOUND);
 
 		verify(purchaseOrderService, times(1)).getPurchaseOrderListingsByDate(anyString(), any(Pageable.class), any(), any());
 	}
