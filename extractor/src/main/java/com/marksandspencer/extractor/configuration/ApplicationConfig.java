@@ -31,4 +31,8 @@ public class ApplicationConfig implements WebMvcConfigurer {
 				.allowedOrigins("*")
 				.allowedMethods("GET", "POST");
 	}
+
+	public String getCollectionName() {
+		return collectionName;
+	}
 }
