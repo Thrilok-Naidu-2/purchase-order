@@ -1,78 +1,81 @@
+
 package com.marksandspencer.extractor.domain.persistence.kafka;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
-import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
-import org.apache.commons.lang.builder.EqualsBuilder;
-import org.apache.commons.lang.builder.HashCodeBuilder;
-import org.apache.commons.lang.builder.ToStringBuilder;
 
 import javax.validation.constraints.Pattern;
-import java.time.LocalDate;
+import javax.validation.constraints.Size;
 
 
 /**
- * used for any customer order specific information - e.g. text on a birthday cake
+ * used for any customer order specific information - e.g. text on a birthday cake.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder( {
 		"custOrderNumber",
+		"outloadDate",
 		"collectionDate",
 		"celebrationDate",
 		"custMessage"})
 public class CustomerOrder {
 
 	@JsonProperty("custOrderNumber")
-	@JsonPropertyDescription("mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = ")
+	@JsonPropertyDescription("mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = F11")
 	private String custOrderNumber;
 
-	@JsonProperty("collectionDate")
-	@JsonPropertyDescription("date provided to customer for collection. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = ")
-	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
-	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+	@JsonProperty("outloadDate")
+	@JsonPropertyDescription("date provided to customer for collection. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = F07 ")
 	@Pattern(regexp = "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]")
-	private LocalDate collectionDate;
+	private String outloadDate;
+
+	@JsonProperty("collectionDate")
+	@JsonPropertyDescription("date provided to customer for collection. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = F14")
+	@Pattern(regexp = "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]")
+	private String collectionDate;
 
 	@JsonProperty("celebrationDate")
-	@JsonPropertyDescription("date of customer celebration. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = ")
-	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
-	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+	@JsonPropertyDescription("date of customer celebration. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = F15")
 	@Pattern(regexp = "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]")
-	private LocalDate celebrationDate;
+	private String celebrationDate;
 
-	/**
-	 * free text message from customer. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID =
-	 */
 	@JsonProperty("custMessage")
-	@JsonPropertyDescription("free text message from customer. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = ")
+	@JsonPropertyDescription("free text message from customer. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = F16")
+	@Size(max = 132)
 	private String custMessage;
 
 	public String getCustOrderNumber() {
 		return custOrderNumber;
 	}
 
+	@JsonProperty("custOrderNumber")
 	public void setCustOrderNumber(String custOrderNumber) {
 		this.custOrderNumber = custOrderNumber;
 	}
 
-	public LocalDate getCollectionDate() {
+	public String getOutloadDate() {
+		return outloadDate;
+	}
+
+	public void setOutloadDate(String outloadDate) {
+		this.outloadDate = outloadDate;
+	}
+
+	public String getCollectionDate() {
 		return collectionDate;
 	}
 
-	public void setCollectionDate(LocalDate collectionDate) {
+	public void setCollectionDate(String collectionDate) {
 		this.collectionDate = collectionDate;
 	}
 
-	public LocalDate getCelebrationDate() {
+	public String getCelebrationDate() {
 		return celebrationDate;
 	}
 
-	public void setCelebrationDate(LocalDate celebrationDate) {
+	public void setCelebrationDate(String celebrationDate) {
 		this.celebrationDate = celebrationDate;
 	}
 
@@ -82,42 +85,6 @@ public class CustomerOrder {
 
 	public void setCustMessage(String custMessage) {
 		this.custMessage = custMessage;
-	}
-
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this)
-				.append("custOrderNumber", custOrderNumber)
-				.append("collectionDate", collectionDate)
-				.append("celebrationDate", celebrationDate)
-				.append("custMessage", custMessage)
-				.toString();
-	}
-
-	@Override
-	public int hashCode() {
-		return new HashCodeBuilder()
-				.append(custMessage).append(collectionDate)
-				.append(custOrderNumber)
-				.append(celebrationDate)
-				.toHashCode();
-	}
-
-	@Override
-	public boolean equals(Object other) {
-		if (other == this) {
-			return true;
-		}
-		if ((other instanceof CustomerOrder) == false) {
-			return false;
-		}
-		CustomerOrder rhs = ((CustomerOrder) other);
-		return new EqualsBuilder()
-				.append(custMessage, rhs.custMessage)
-				.append(collectionDate, rhs.collectionDate)
-				.append(custOrderNumber, rhs.custOrderNumber)
-				.append(celebrationDate, rhs.celebrationDate)
-				.isEquals();
 	}
 
 }

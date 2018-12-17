@@ -1,31 +1,29 @@
 package com.marksandspencer.extractor.domain.persistence.enums;
 
+
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public enum BoxHandingInd {
+public enum ReceivingLocationType {
 
-	STANDARD_BOX_DISPLAY_HANGING("StandardBoxDisplayHanging"),
-	FREIGHT_BOX_STANDARD_HANGING("FreightBoxStandardHanging"),
-	BOXED("Boxed"),
-	HANGING("Hanging"),
-	NOT_DEFINED("NotDefined"),
-	FOODS("Foods");
+	LOCATION("Location"),
+	CUSTOMER("Customer"),
+	NOT_DEFINED("NotDefined");
 
 	private final String value;
 
-	private static final Map<String, BoxHandingInd> CONSTANTS = new HashMap<String, BoxHandingInd>();
+	private static final Map<String, ReceivingLocationType> CONSTANTS = new HashMap<>();
 
 	static {
-		for (BoxHandingInd c : values()) {
+		for (ReceivingLocationType c : values()) {
 			CONSTANTS.put(c.value, c);
 		}
 	}
 
-	private BoxHandingInd(String value) {
+	ReceivingLocationType(String value) {
 		this.value = value;
 	}
 
@@ -40,8 +38,8 @@ public enum BoxHandingInd {
 	}
 
 	@JsonCreator
-	public static BoxHandingInd fromValue(String value) {
-		BoxHandingInd constant = CONSTANTS.get(value);
+	public static ReceivingLocationType fromValue(String value) {
+		ReceivingLocationType constant = CONSTANTS.get(value);
 		if (constant == null) {
 			throw new IllegalArgumentException(value);
 		} else {
@@ -50,3 +48,5 @@ public enum BoxHandingInd {
 	}
 
 }
+
+
