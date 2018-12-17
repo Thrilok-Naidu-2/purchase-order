@@ -73,11 +73,11 @@ public class PurchaseOrderController {
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
 	public ResponseEntity<PurchaseOrderList> getAllPurchaseOrdersForPid(@PathVariable final String productId, final Pageable pageable,
-																		@RequestParam(value = "updatedFromDate", required = false) final String updatedFromDate,
-																		@RequestParam(value = "updatedToDate", required = false) final String updatedToDate
+																		@RequestParam(value = "DeliveryDateFrom", required = false) final String DeliveryDateFrom,
+																		@RequestParam(value = "DeliveryDateTo", required = false) final String DeliveryDateTo
 
 	) {
-		return new ResponseEntity(new PurchaseOrderDetailsListWrapper((PageImpl<PurchaseOrderDetailsList>) purchaseOrderService.getPurchaseOrderListingsByDate(productId, pageable, updatedFromDate, updatedToDate)), HttpStatus.OK);
+		return new ResponseEntity(new PurchaseOrderDetailsListWrapper((PageImpl<PurchaseOrderDetailsList>) purchaseOrderService.getPurchaseOrderListingsByDate(productId, pageable, DeliveryDateFrom, DeliveryDateTo)), HttpStatus.OK);
 	}
 
 }

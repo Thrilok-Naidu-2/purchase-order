@@ -30,15 +30,15 @@ public class PurchaseOrderRepositoryImpl implements PurchaseOrderRepositorySearc
     }
 
     @Override
-    public Page<PurchaseOrder> listPurchaseOrdersByProductIdAndDates(String productId, LocalDate updatedFrom, LocalDate updatedTo, final Pageable pageable) {
+    public Page<PurchaseOrder> listPurchaseOrdersByProductIdAndDates(String productId, LocalDate deliveryDateFrom, LocalDate deliveryDateTo, final Pageable pageable) {
         Criteria criteria = new Criteria();
         criteria = criteria.where("lineItems.productId").regex(productId);
-        if (updatedFrom != null && updatedTo != null) {
-            criteria = criteria.and(PURCHASE_ORDER_FIELD_DELIVERY_DATE).gte(updatedFrom).lte(updatedTo);
-        } else if (updatedFrom != null) {
-            criteria = criteria.and(PURCHASE_ORDER_FIELD_DELIVERY_DATE).gte(updatedFrom);
-        } else if (updatedTo != null) {
-            criteria = criteria.and(PURCHASE_ORDER_FIELD_DELIVERY_DATE).lte(updatedTo);
+        if (deliveryDateFrom != null && deliveryDateTo != null) {
+            criteria = criteria.and(PURCHASE_ORDER_FIELD_DELIVERY_DATE).gte(deliveryDateFrom).lte(deliveryDateTo);
+        } else if (deliveryDateFrom != null) {
+            criteria = criteria.and(PURCHASE_ORDER_FIELD_DELIVERY_DATE).gte(deliveryDateFrom);
+        } else if (deliveryDateTo != null) {
+            criteria = criteria.and(PURCHASE_ORDER_FIELD_DELIVERY_DATE).lte(deliveryDateTo);
         }
 
 

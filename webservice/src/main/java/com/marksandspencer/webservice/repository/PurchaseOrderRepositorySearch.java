@@ -9,6 +9,6 @@ import java.time.LocalDate;
 
 public interface PurchaseOrderRepositorySearch {
 
-    Page<PurchaseOrder> listPurchaseOrdersByProductIdAndDates(String productId, LocalDate updatedFrom, LocalDate updatedTo, final Pageable pageable);
+    Page<PurchaseOrder> listPurchaseOrdersByProductIdAndDates(String productId, LocalDate deliveryDateFrom, LocalDate deliveryDateTo, final Pageable pageable);
 
 }

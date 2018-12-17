@@ -181,8 +181,8 @@ public class AcceptanceTest {
 	@DisplayName("Testing GET listingforproductbydate/productId with date range")
 	public void testGetPurchaseOrderListingByProductIdAndDates() throws InterruptedException, NoPurchaseOrderFoundException, ValidationException {
 
-		final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + purchaseOrderList.get(0).getLineItems().get(0).getProductId() + "?updatedFromDate=" + purchaseOrderList.get(0).getRequestedDeliveryDate()
-				+ "&updatedToDate=" + purchaseOrderList.get(0).getRequestedDeliveryDate();
+		final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + purchaseOrderList.get(0).getLineItems().get(0).getProductId() + "?DeliveryDateFrom=" + purchaseOrderList.get(0).getRequestedDeliveryDate()
+				+ "&DeliveryDateTo=" + purchaseOrderList.get(0).getRequestedDeliveryDate();
 
 		Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
 
@@ -199,7 +199,7 @@ public class AcceptanceTest {
 	public void testGetPurchaseOrderListingByProductIdAndToDate() throws InterruptedException, NoPurchaseOrderFoundException, ValidationException {
 
 		final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + purchaseOrderList.get(0).getLineItems().get(0).getProductId()
-				+ "?updatedToDate=" + purchaseOrderList.get(0).getRequestedDeliveryDate();
+				+ "?DeliveryDateTo=" + purchaseOrderList.get(0).getRequestedDeliveryDate();
 		Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
 		assertAll(
 				() -> Assert.assertTrue(STATUS_ERROR, response.getStatusCode() == HttpStatus.SC_OK),
@@ -212,7 +212,7 @@ public class AcceptanceTest {
 	@DisplayName("Testing GET listingforproductbydate/productId with todate empty")
 	public void testGetPurchaseOrderListingByProductIdAndFromDate() throws InterruptedException, NoPurchaseOrderFoundException, ValidationException {
 
-		final String path = baseUrl + port + purchaseOrderServiceUri + "listingforproductbydate/productId/" + purchaseOrderList.get(0).getLineItems().get(0).getProductId() + "?updatedFromDate=" + purchaseOrderList.get(0).getRequestedDeliveryDate();
+		final String path = baseUrl + port + purchaseOrderServiceUri + "listingforproductbydate/productId/" + purchaseOrderList.get(0).getLineItems().get(0).getProductId() + "?DeliveryDateFrom=" + purchaseOrderList.get(0).getRequestedDeliveryDate();
 		Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
 
 		assertAll(
