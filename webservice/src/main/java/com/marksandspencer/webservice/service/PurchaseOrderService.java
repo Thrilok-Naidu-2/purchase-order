@@ -14,7 +14,7 @@ public interface PurchaseOrderService {
 
     Page<PurchaseOrderList> getPurchaseOrderListings(final Pageable pageable);
 
-    Page<PurchaseOrderDetailsList> getPurchaseOrderListingsByDate(String productId, final Pageable pageable, final String updatedFromDate, String updatedToDate);
+    Page<PurchaseOrderDetailsList> getPurchaseOrderListingsByDate(String productId, final Pageable pageable, final String deliveryDateFrom, String deliveryDateTo);
 
 
 }

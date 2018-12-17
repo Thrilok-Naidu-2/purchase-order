@@ -56,7 +56,7 @@ class WebTests(TaskSet):
 
     @task(2)
     def purchaseOrder_details_by_date(self):
-            lib.get_http_request(self.client, url="/api/purchaseorder/v1/listingforproductbydate/productId/" + random.choice(productIds), params={"timestamp1": startDate, "timestamp2": endDate}, name="/v1/listingforproductbydate/productId/{productId}?updatedFromDate={timestamp1}&updatedToDate={timestamp2}")
+            lib.get_http_request(self.client, url="/api/purchaseorder/v1/listingforproductbydate/productId/" + random.choice(productIds), params={"timestamp1": startDate, "timestamp2": endDate}, name="/v1/listingforproductbydate/productId/{productId}?DeliveryDateFrom={timestamp1}&DeliveryDateTo={timestamp2}")
             try:
                 parsed_response = json.loads(response.content)
             except KeyError:

@@ -47,24 +47,24 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
 
 
 	@Override
-	public Page<PurchaseOrderDetailsList> getPurchaseOrderListingsByDate(String productId, final Pageable pageable, final String updatedFromDate, String updatedToDate) throws ValidationException, NoPurchaseOrderFoundException {
+	public Page<PurchaseOrderDetailsList> getPurchaseOrderListingsByDate(String productId, final Pageable pageable, final String deliveryDateFrom, String deliveryDateTo) throws ValidationException, NoPurchaseOrderFoundException {
 		Page<PurchaseOrder> pagePurchaseOrder = null;
-		if (isNotEmpty(updatedFromDate) || isNotEmpty(updatedToDate)) {
+		if (isNotEmpty(deliveryDateFrom) || isNotEmpty(deliveryDateTo)) {
 
-			LocalDate updatedFrom = null;
-			LocalDate updatedTo = null;
+			LocalDate deliveryFromDate = null;
+			LocalDate deliveryToDate = null;
 			try {
-				if (updatedFromDate != null) {
-					updatedFrom = dateParser(updatedFromDate);
+				if (deliveryDateFrom != null) {
+					deliveryFromDate = dateParser(deliveryDateFrom);
 				}
-				if (updatedToDate != null) {
-					updatedTo = dateParser(updatedToDate);
+				if (deliveryDateTo != null) {
+					deliveryToDate = dateParser(deliveryDateTo);
 				}
 
 			} catch (DateTimeParseException dateException) {
 				throw new ValidationException("Given input date is an unsupported Date Format. Only [yyyy-MM-dd] format is supported.");
 			}
-			pagePurchaseOrder = purchaseOrderRepository.listPurchaseOrdersByProductIdAndDates(productId, updatedFrom, updatedTo, pageable);
+			pagePurchaseOrder = purchaseOrderRepository.listPurchaseOrdersByProductIdAndDates(productId, deliveryFromDate, deliveryToDate, pageable);
 
 
 		} else {
