@@ -7,7 +7,7 @@ import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.domain.enums.ChangeIndicator;
 import com.marksandspencer.webservice.domain.enums.MsgType;
 import com.marksandspencer.webservice.domain.enums.OrderType;
-import com.marksandspencer.webservice.domain.enums.ReceivingSiteId;
+import com.marksandspencer.webservice.domain.enums.ReceivingLocationType;
 import com.marksandspencer.webservice.domain.enums.SendingLocationType;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderDetailsList;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
@@ -42,13 +42,13 @@ public class PurchaseOrderFactory {
 		po.setOrderNumber(purchaseOrderId);
 		po.setMsgType(MsgType.CREATE);
 		po.setSendingLocationType(SendingLocationType.NOT_DEFINED);
-		po.setSendingLocation(MARBLE_ARCHIE);
+		po.setSendingLocationId(MARBLE_ARCHIE);
 		po.setPurchDept(DEPARTMENT);
 		po.setTimestamp(InstantUtils.fromIsoDateTime(timestamp));
 		po.setInitialOrderRef("030");
 		po.setInitialOrderDate(LocalDate.parse(LOCAL_DATE1, formatter));
-		po.setReceivingSiteId(ReceivingSiteId.LOCATION);
-		po.setReceivingSite(OXFORD_STREET);
+		po.setReceivingLocationType(ReceivingLocationType.LOCATION);
+		po.setReceivingLocationId(OXFORD_STREET);
 		po.setRequestedDeliveryDate(LocalDate.parse(LOCAL_DATE2, formatter));
 		po.setOrderingPartyId(ES);
 		po.setOrderType(OrderType.NOT_DEFINED);
@@ -73,11 +73,11 @@ public class PurchaseOrderFactory {
 		po.setOrderNumber(purchaseOrderId);
 		po.setOrderType(OrderType.NOT_DEFINED);
 		po.setPurchDept(DEPARTMENT);
-		po.setReceivingSite(OXFORD_STREET);
-		po.setReceivingSiteId(ReceivingSiteId.LOCATION);
+		po.setReceivingLocationId(OXFORD_STREET);
+		po.setReceivingLocationType(ReceivingLocationType.LOCATION);
 		LocalDate date2 = LocalDate.parse(LOCAL_DATE2);
 		po.setRequestedDeliveryDate(date2);
-		po.setSendingLocation(MARBLE_ARCHIE);
+		po.setSendingLocationId(MARBLE_ARCHIE);
 		po.setSendingLocationType(SendingLocationType.NOT_DEFINED);
 		po.setTimestamp(Instant.parse(timeStamp));
 		return po;
@@ -91,6 +91,7 @@ public class PurchaseOrderFactory {
 		lineItem.setLineItemRefNumber("18484");
 		lineItem.setOrderUnit("000000021200085001DIS");
 		lineItem.setQuantityPerOrderUnit("200");
+		lineItem.setUltimateReceivingLocationId("0000000000000");
 		lineItem.setTotalQuantity("15");
 		return lineItem;
 	}
@@ -105,6 +106,7 @@ public class PurchaseOrderFactory {
 		lineItem.setLineItemRefNumber("18484");
 		lineItem.setOrderUnit("000000021200085001DIS");
 		lineItem.setQuantityPerOrderUnit("200");
+		lineItem.setUltimateReceivingLocationId("0000000000000");
 		lineItem.setTotalQuantity("15");
 		lineItemList.add(lineItem);
 		return lineItemList;
@@ -126,11 +128,11 @@ public class PurchaseOrderFactory {
 		po.setOrderNumber("0000000011600593");
 		po.setOrderType(OrderType.NOT_DEFINED);
 		po.setPurchDept(DEPARTMENT);
-		po.setReceivingSite(OXFORD_STREET);
-		po.setReceivingSiteId(ReceivingSiteId.LOCATION);
+		po.setReceivingLocationId(OXFORD_STREET);
+		po.setReceivingLocationType(ReceivingLocationType.LOCATION);
 		LocalDate date2 = LocalDate.parse(LOCAL_DATE2);
 		po.setRequestedDeliveryDate(date2);
-		po.setSendingLocation(MARBLE_ARCHIE);
+		po.setSendingLocationId(MARBLE_ARCHIE);
 		po.setSendingLocationType(SendingLocationType.NOT_DEFINED);
 		po.setTimestamp(Instant.parse(timeStamp));
 
@@ -143,7 +145,7 @@ public class PurchaseOrderFactory {
 
 		List<LineItem> lineItemList = createLineItemList();
 		PurchaseOrderList purchaseOrderList = new PurchaseOrderList("0000000011600593", OrderType.NOT_DEFINED, MsgType.CREATE, SendingLocationType.NOT_DEFINED, MARBLE_ARCHIE, DEPARTMENT, Instant.parse(timeStamp),
-				"030", LocalDate.parse(LOCAL_DATE1), ReceivingSiteId.LOCATION, OXFORD_STREET, LocalDate.parse(LOCAL_DATE2), ES, lineItemList);
+				"030", LocalDate.parse(LOCAL_DATE1), ReceivingLocationType.LOCATION, OXFORD_STREET, LocalDate.parse(LOCAL_DATE2), ES, lineItemList);
 		List<PurchaseOrderList> purchaseOrderLists = new ArrayList(1);
 		purchaseOrderLists.add(purchaseOrderList);
 		return purchaseOrderLists;
@@ -152,7 +154,7 @@ public class PurchaseOrderFactory {
 	public static List<PurchaseOrderDetailsList> getPurchaseOrderDetailsListing() {
 
 		PurchaseOrderDetailsList purchaseOrderList = new PurchaseOrderDetailsList("0000000011600593", OrderType.NOT_DEFINED, SendingLocationType.NOT_DEFINED, MARBLE_ARCHIE, "supplierFacto", DEPARTMENT, Instant.parse(timeStamp),
-				"030", LocalDate.parse(LOCAL_DATE1), ReceivingSiteId.LOCATION, OXFORD_STREET, LocalDate.parse(LOCAL_DATE2), LocalDate.parse(LOCAL_DATE2), ES);
+				"030", LocalDate.parse(LOCAL_DATE1), ReceivingLocationType.LOCATION, OXFORD_STREET, LocalDate.parse(LOCAL_DATE2), LocalDate.parse(LOCAL_DATE2), ES);
 		List<PurchaseOrderDetailsList> purchaseOrderLists = new ArrayList(1);
 		purchaseOrderLists.add(purchaseOrderList);
 		return purchaseOrderLists;

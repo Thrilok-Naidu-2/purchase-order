@@ -1,60 +1,56 @@
+
 package com.marksandspencer.stack.domain;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.marksandspencer.stack.domain.enums.BoxHandingInd;
+import com.marksandspencer.stack.domain.enums.BoxHangingInd;
 import com.marksandspencer.stack.domain.enums.ChangeIndicator;
-import com.marksandspencer.stack.domain.enums.KnittedWoven;
+import com.marksandspencer.stack.domain.enums.Season;
 
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
+import javax.validation.Valid;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder({
+@JsonPropertyOrder( {
 		"lineItemId",
 		"changeIndicator",
 		"productId",
 		"legacyProductId",
 		"recStorageLocation",
-		"ultimateReceivingSite",
-		"ultRecSapSiteCode",
+		"ultimateReceivingLocationId",
+		"ultRecSapCode",
 		"lineItemRefNumber",
 		"totalQuantity",
-		"wholesaleQuantity",
-		"cmQuantity",
 		"orderUnit",
 		"quantityPerOrderUnit",
 		"netweight",
 		"unitsOfWeight",
 		"season",
 		"year",
-		"deliveryDateTime",
 		"contractID",
 		"contractLineItem",
 		"dispatchPriority",
-		"allocationDateTime",
-		"boxHandingInd",
+		"boxHangingInd",
 		"updateReason",
-		"knittedWoven",
-		"bestBeforeDate",
-		"customerOrder"})
-
+		"customerOrder" })
 public class LineItem {
 
 	@JsonProperty("lineItemId")
 	@JsonPropertyDescription("unique reference of the line item. Mapped from E1EDP01/POSEX")
+	@NotNull
 	private String lineItemId;
 
 	@JsonProperty("changeIndicator")
 	@JsonPropertyDescription("unique reference of the line item. Mapped from E1EDP01/ACTION. If 001 the map to Create, if 002 map to Change, if 003 map to Delete")
+	@NotNull
 	private ChangeIndicator changeIndicator;
 
 	@JsonProperty("productId")
 	@JsonPropertyDescription("unique ID of the product. Mapped from E1EDP19/IDTNR where QUALF='001'")
+	@NotNull
 	private String productId;
 
 	@JsonProperty("legacyProductId")
@@ -65,36 +61,34 @@ public class LineItem {
 	@JsonPropertyDescription("Receiving storage location. Mapped from E1EDP01/LGORT")
 	private String recStorageLocation;
 
-	@JsonProperty("ultimateReceivingSite")
-	@JsonPropertyDescription("GLN of final destination mapped from E1EDP01/WERKS and converted to GLN")
-	private String ultimateReceivingSite;
+	@JsonProperty("ultimateReceivingLocationId")
+	@JsonPropertyDescription("GLN of final destination mapped from E1EDP01/WERKS and converted to GLN. ")
+	@Size(min = 13, max = 13)
+	@NotNull
+	private String ultimateReceivingLocationId;
 
-	@JsonProperty("ultRecSapSiteCode")
+	@JsonProperty("ultRecSapCode")
 	@JsonPropertyDescription("legacy site ID from SAP for applications mapped from E1EDP01/WERKS")
-	private String ultRecSapSiteCode;
+	@Size(max = 4)
+	private String ultRecSapCode;
 
 	@JsonProperty("lineItemRefNumber")
-	@JsonPropertyDescription("this is an reference to the line item in the initial order. For JDA E1EDP01/Z1PR_GM_E1EDP01/ZZ_WORKL_NUM what about other apps - why not PO2 ZIELE")
+	@JsonPropertyDescription("this is an reference to the line item in the initial order request. ")
 	private String lineItemRefNumber;
 
 	@JsonProperty("totalQuantity")
 	@JsonPropertyDescription("total quantity of the product ordered. Mapped from E1EDP01/MENGE. if null then set to 0")
+	@NotNull
 	private String totalQuantity;
 
-	@JsonProperty("wholesaleQuantity")
-	@JsonPropertyDescription("amount of quantity apportioned to wholesale. Only relevant in some POs destined to mainchain. No validation as SAP assumes the initial allocation system does that validation. mapped from E1EDP01/E1EDP20/WMENG")
-	private String wholesaleQuantity;
-
-	@JsonProperty("cmQuantity")
-	@JsonPropertyDescription("amount of quantity apportioned to centrally managed (main chain). Only relevant in some POs destined to mainchain. No validation as SAP assumes the initial allocation system does that validation. mapped from E1EDP01/E1EDP20/AMENG")
-	private String cmQuantity;
-
 	@JsonProperty("orderUnit")
-	@JsonPropertyDescription("packID of the product ordered (or EA for each).  Mapping  E1EDP19/IDTNR where QUALF='001' concatenated with E1EDP01/MENEE (e.g. 000000021200085001DIS) where UOM not equal to KG, EA or POR - else just  E1EDP19/IDTNR where QUALF='001' ")
+	@JsonPropertyDescription("packID of the product ordered (or EA for each).  Mapping  E1EDP19/IDTNR where QUALF='001' concatenated with E1EDP01/MENEE (e.g. 000000021200085001DIS) where UOM not equal to KG, EA or POR - else just  map the base UoM ")
+	@NotNull
 	private String orderUnit;
 
 	@JsonProperty("quantityPerOrderUnit")
-	@JsonPropertyDescription("quantity of the product in the order unit. Equivalent to E1EDP01/Z1PR_E1EDP01_001/ZZ_UMREZ - needs to be there based on UoM not UPT")
+	@JsonPropertyDescription("quantity of the product in the order unit - i.e. number of eaches in a pack. Equivalent to conversation factor - map the value of (UoMToBaseUoMNominator divided by UoMToBaseUoMDenumerator")
+	@NotNull
 	private String quantityPerOrderUnit;
 
 	@JsonProperty("netweight")
@@ -106,55 +100,37 @@ public class LineItem {
 	private String unitsOfWeight;
 
 	@JsonProperty("season")
-	@JsonPropertyDescription("The selling super-season for the product ordered. SpringSumer or AutumnWinter. Map  from E1EDP01/Z1PR_E1EDP01_001/ZZ_SAISON, where SP = SpringSummer, AU = AutumnWinter")
-	private String season;
+	@JsonPropertyDescription("The selling super-season for the product ordered. SpringSumer or AutumnWinter. Fetch first 2 char E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_SEASON and \r\nIf SP then SpringSummer else if AU then AutumnWinter")
+	private Season season;
 
 	@JsonProperty("year")
-	@JsonPropertyDescription("The selling year for the product ordered. Map from E1EDP01/Z1PR_E1EDP01_001/ZZ_SAISJ")
+	@JsonPropertyDescription("The selling year for the product ordered. Map from E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_SEASON_YEAR")
 	private String year;
 
-	@JsonProperty("deliveryDateTime")
-	@JsonPropertyDescription("This gives provision to define a definite date for a line, if it is scheduled and must be delivered on a certain date")
-	private Date deliveryDateTime;
-
 	@JsonProperty("contractID")
-	@JsonPropertyDescription("contract number for which conditions are derived from. doesn't this use E1EDP01/E1EDP02/BELNR where E1EDP01/E1EDP02/QUALF='006'")
+	@JsonPropertyDescription("contract number for which conditions are derived from. Map from E1EDP01/E1EDP02/BELNR where E1EDP01/E1EDP02/QUALF='005'")
 	private String contractID;
 
 	@JsonProperty("contractLineItem")
-	@JsonPropertyDescription("line item within contract. doesn't this use E1EDP01/E1EDP02/ZIELE where E1EDP01/E1EDP02/QUALF='006'")
+	@JsonPropertyDescription("line item within contract. doesn't this use Map from E1EDP01/E1EDP02/ZIELE where E1EDP01/E1EDP02/QUALF='005'")
 	private String contractLineItem;
 
 	@JsonProperty("dispatchPriority")
-	@JsonPropertyDescription("Priority of dispatch")
+	@JsonPropertyDescription("Priority of dispatch. Map from E1EDP01/Z1PR_GM_E1EDP01/ZZDESP_PRTY")
 	private String dispatchPriority;
 
-	@JsonProperty("allocationDateTime")
-	@JsonPropertyDescription("expected dispatch time from sending location")
-	private Date allocationDateTime;
-
-	@JsonProperty("boxHandingInd")
-	@JsonPropertyDescription("for C&H and indicates if product should be dispatched as boxed o hanging. Z001= Boxed, Z002= Hanging, Z003 = FreightBoxStandardHanging, Z004 = StandardBoxDisplayHanging, Z005 = Foods.")
-	private BoxHandingInd boxHandingInd;
+	@JsonProperty("boxHangingInd")
+	@JsonPropertyDescription("for C&H and indicates if product should be dispatched as boxed or hanging.")
+	private BoxHangingInd boxHangingInd;
 
 	@JsonProperty("updateReason")
-	@JsonPropertyDescription("reason for order change, this includes the status")
+	@JsonPropertyDescription("reason for order change, this includes the status. Map  from E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_REASON")
 	private String updateReason;
-
-	@JsonProperty("knittedWoven")
-	@JsonPropertyDescription("whether the product is knitted or woven. TECH Debt, as this is a product attribute. K = Kniited, W = Woven")
-	private KnittedWoven knittedWoven;
-
-	@JsonProperty("bestBeforeDate")
-	@JsonPropertyDescription("This gives provision to define a ")
-	private Date bestBeforeDate;
 
 	@JsonProperty("customerOrder")
 	@JsonPropertyDescription("used for any customer order specific information - e.g. text on a birthday cake")
+	@Valid
 	private CustomerOrder customerOrder;
-
-	@JsonIgnore
-	private Map<String, Object> additionalProperties = new HashMap<String, Object>();
 
 	public String getLineItemId() {
 		return lineItemId;
@@ -196,20 +172,20 @@ public class LineItem {
 		this.recStorageLocation = recStorageLocation;
 	}
 
-	public String getUltimateReceivingSite() {
-		return ultimateReceivingSite;
+	public String getUltimateReceivingLocationId() {
+		return ultimateReceivingLocationId;
 	}
 
-	public void setUltimateReceivingSite(String ultimateReceivingSite) {
-		this.ultimateReceivingSite = ultimateReceivingSite;
+	public void setUltimateReceivingLocationId(String ultimateReceivingLocationId) {
+		this.ultimateReceivingLocationId = ultimateReceivingLocationId;
 	}
 
-	public String getUltRecSapSiteCode() {
-		return ultRecSapSiteCode;
+	public String getUltRecSapCode() {
+		return ultRecSapCode;
 	}
 
-	public void setUltRecSapSiteCode(String ultRecSapSiteCode) {
-		this.ultRecSapSiteCode = ultRecSapSiteCode;
+	public void setUltRecSapCode(String ultRecSapCode) {
+		this.ultRecSapCode = ultRecSapCode;
 	}
 
 	public String getLineItemRefNumber() {
@@ -226,22 +202,6 @@ public class LineItem {
 
 	public void setTotalQuantity(String totalQuantity) {
 		this.totalQuantity = totalQuantity;
-	}
-
-	public String getWholesaleQuantity() {
-		return wholesaleQuantity;
-	}
-
-	public void setWholesaleQuantity(String wholesaleQuantity) {
-		this.wholesaleQuantity = wholesaleQuantity;
-	}
-
-	public String getCmQuantity() {
-		return cmQuantity;
-	}
-
-	public void setCmQuantity(String cmQuantity) {
-		this.cmQuantity = cmQuantity;
 	}
 
 	public String getOrderUnit() {
@@ -276,11 +236,11 @@ public class LineItem {
 		this.unitsOfWeight = unitsOfWeight;
 	}
 
-	public String getSeason() {
+	public Season getSeason() {
 		return season;
 	}
 
-	public void setSeason(String season) {
+	public void setSeason(Season season) {
 		this.season = season;
 	}
 
@@ -290,14 +250,6 @@ public class LineItem {
 
 	public void setYear(String year) {
 		this.year = year;
-	}
-
-	public Date getDeliveryDateTime() {
-		return deliveryDateTime;
-	}
-
-	public void setDeliveryDateTime(Date deliveryDateTime) {
-		this.deliveryDateTime = deliveryDateTime;
 	}
 
 	public String getContractID() {
@@ -324,20 +276,12 @@ public class LineItem {
 		this.dispatchPriority = dispatchPriority;
 	}
 
-	public Date getAllocationDateTime() {
-		return allocationDateTime;
+	public BoxHangingInd getBoxHangingInd() {
+		return boxHangingInd;
 	}
 
-	public void setAllocationDateTime(Date allocationDateTime) {
-		this.allocationDateTime = allocationDateTime;
-	}
-
-	public BoxHandingInd getBoxHandingInd() {
-		return boxHandingInd;
-	}
-
-	public void setBoxHandingInd(BoxHandingInd boxHandingInd) {
-		this.boxHandingInd = boxHandingInd;
+	public void setBoxHangingInd(BoxHangingInd boxHangingInd) {
+		this.boxHangingInd = boxHangingInd;
 	}
 
 	public String getUpdateReason() {
@@ -348,36 +292,12 @@ public class LineItem {
 		this.updateReason = updateReason;
 	}
 
-	public KnittedWoven getKnittedWoven() {
-		return knittedWoven;
-	}
-
-	public void setKnittedWoven(KnittedWoven knittedWoven) {
-		this.knittedWoven = knittedWoven;
-	}
-
-	public Date getBestBeforeDate() {
-		return bestBeforeDate;
-	}
-
-	public void setBestBeforeDate(Date bestBeforeDate) {
-		this.bestBeforeDate = bestBeforeDate;
-	}
-
 	public CustomerOrder getCustomerOrder() {
 		return customerOrder;
 	}
 
 	public void setCustomerOrder(CustomerOrder customerOrder) {
 		this.customerOrder = customerOrder;
-	}
-
-	public Map<String, Object> getAdditionalProperties() {
-		return this.additionalProperties;
-	}
-
-	public void setAdditionalProperty(String name, Object value) {
-		this.additionalProperties.put(name, value);
 	}
 
 }

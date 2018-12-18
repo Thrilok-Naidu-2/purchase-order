@@ -58,8 +58,7 @@
     },
     "timestamp": {
       "description": "creation timestamp. Map from concatenation of  EDI_DC40/CREDAT and EDI_DC40/CRETIM and add timezone reference. should include timezone",
-      "type": "string",
-      "format": "date-time"
+      "type": "string"
     },
     "initialOrderRef": {
       "description": "Used to defined the id of the order demand that triggered the PO, or STO. This applies to all PO scenarios (JDA, Quantum, SSI, RP, Spreadsheets etc), including ones raised in SAP. A default of zero is set, if there is no initialOrderRef.If document type = 'ZP8' then map E1EDP01.Z1PR_E1EDP01_001.ZZ_BEDNR, else if document type ='ZP11' then map E1EDK01.BELNR, else if document type ='ZP2' or 'ZS13' or 'ZS16' then map E1EDP01.Z1PR_GM_E1EDP01.ZZ_ALLOC_NUM, else if document type ='ZS19' then map E1EDK02.BELNR where qualifier = '002', else if document type ='ZP1' then map first 16 char of E1EDP01.Z1PR_GM_E1EDP01.ZZ_ALLOC_NUM",
@@ -133,19 +132,6 @@
         "SeaAir",
         "NotDefined"
       ]
-    },
-    "messageId": {
-      "description": "A unique identifier of the payload data object provided by source application, Map from EDI_DC40/DOCNUM",
-      "type": "string"
-    },
-    "correlationId": {
-      "description": "Sending application defined and used for correlating bi-directional transactions or related messages (it could be an alternative message ID - e.g. PO request number). The correlation id is unique by source system and is not guaranteed to be unique across multiple systems",
-      "type": "string"
-    },
-    "createdTimestamp": {
-      "description": "The created timestamp is held to provide the timestamp when the data object is created by the sending application in milliseconds. Application creating the envelope must specify the time in GMT or include the time-zone e.g.  2002-05-30T09:30:10.342Z or 2002-05-30T09:30:10.343-06:00. Mao from concatenation of  EDI_DC40/CREDAT and EDI_DC40/CRETIM and add timezone reference",
-      "type": "string",
-      "format": "date-time"
     },
     "lineItems": {
       "description": "The contents of the PO. As this is a mandatroy field, then it must be possible to have a quantity of zero, if looking to delete a line item",
@@ -310,8 +296,6 @@
     "receivingLocationType",
     "receivingLocationId",
     "requestedDeliveryDate",
-    "lineItems",
-    "messageId",
-    "createdTimestamp"
+    "lineItems"
   ]
 }

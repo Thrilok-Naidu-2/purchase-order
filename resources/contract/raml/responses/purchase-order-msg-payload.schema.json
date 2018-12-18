@@ -58,8 +58,7 @@
 		},
 		"timestamp": {
 			"description": "creation timestamp. Map from concatenation of  EDI_DC40/CREDAT and EDI_DC40/CRETIM and add timezone reference. should include timezone",
-			"type": "string",
-			"format": "date-time"
+			"type": "string"
 		},
 		"initialOrderRef": {
 			"description": "Used to defined the id of the order demand that triggered the PO, or STO. This applies to all PO scenarios (JDA, Quantum, SSI, RP, Spreadsheets etc), including ones raised in SAP. A default of zero is set, if there is no initialOrderRef.If document type = 'ZP8' then map E1EDP01.Z1PR_E1EDP01_001.ZZ_BEDNR, else if document type ='ZP11' then map E1EDK01.BELNR, else if document type ='ZP2' or 'ZS13' or 'ZS16' then map E1EDP01.Z1PR_GM_E1EDP01.ZZ_ALLOC_NUM, else if document type ='ZS19' then map E1EDK02.BELNR where qualifier = '002', else if document type ='ZP1' then map first 16 char of E1EDP01.Z1PR_GM_E1EDP01.ZZ_ALLOC_NUM",

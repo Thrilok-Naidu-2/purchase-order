@@ -8,13 +8,13 @@ import java.util.Map;
 
 public enum OrderType {
 
-	PURCHASE_ORDER("PurchaseOrderMsg"),
+	PURCHASE_ORDER("PurchaseOrder"),
 	STO("STO"),
 	NOT_DEFINED("NotDefined");
 
 	private final String value;
 
-	private static final Map<String, OrderType> CONSTANTS = new HashMap<>();
+	private static final Map<String, OrderType> CONSTANTS = new HashMap<String, OrderType>();
 
 	static {
 		for (OrderType c : values()) {

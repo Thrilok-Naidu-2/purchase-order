@@ -13,7 +13,7 @@ import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import com.marksandspencer.webservice.domain.LineItem;
 import com.marksandspencer.webservice.domain.enums.MsgType;
 import com.marksandspencer.webservice.domain.enums.OrderType;
-import com.marksandspencer.webservice.domain.enums.ReceivingSiteId;
+import com.marksandspencer.webservice.domain.enums.ReceivingLocationType;
 import com.marksandspencer.webservice.domain.enums.SendingLocationType;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -31,13 +31,13 @@ import java.util.List;
         "orderType",
         "msgType",
         "sendingLocationType",
-        "sendingLocation",
+        "sendingLocationId",
         "purchDept",
         "timestamp",
         "initialOrderRef",
         "initialOrderDate",
-        "receivingSiteId",
-        "receivingSite",
+        "receivingLocationIdId",
+        "receivingLocationId",
         "requestedDeliveryDate",
         "orderingPartyId",
         "lineItems"})
@@ -59,8 +59,8 @@ public class PurchaseOrderList {
     @JsonProperty("sendingLocationType")
     private SendingLocationType sendingLocationType;
 
-    @JsonProperty("sendingLocation")
-    private String sendingLocation;
+    @JsonProperty("sendingLocationId")
+    private String sendingLocationId;
 
 
     @JsonProperty("purchDept")
@@ -79,11 +79,11 @@ public class PurchaseOrderList {
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     private LocalDate initialOrderDate;
 
-    @JsonProperty("receivingSiteId")
-    private ReceivingSiteId receivingSiteId;
+    @JsonProperty("receivingLocationType")
+    private ReceivingLocationType receivingLocationType;
 
-    @JsonProperty("receivingSite")
-    private String receivingSite;
+    @JsonProperty("receivingLocationId")
+    private String receivingLocationId;
 
 
     @JsonProperty("requestedDeliveryDate")
@@ -98,19 +98,19 @@ public class PurchaseOrderList {
     private List<LineItem> lineItems = null;
 
 
-    public PurchaseOrderList(String orderNumber, OrderType orderType, MsgType msgType, SendingLocationType sendingLocationType, String sendingLocation, String purchDept, Instant timestamp, String initialOrderRef,
-                             LocalDate initialOrderDate, ReceivingSiteId receivingSiteId, String receivingSite, LocalDate requestedDeliveryDate, String orderingPartyId, List<LineItem> lineItems) {
+    public PurchaseOrderList(String orderNumber, OrderType orderType, MsgType msgType, SendingLocationType sendingLocationType, String sendingLocationId, String purchDept, Instant timestamp, String initialOrderRef,
+                             LocalDate initialOrderDate, ReceivingLocationType receivingLocationType, String receivingLocationId, LocalDate requestedDeliveryDate, String orderingPartyId, List<LineItem> lineItems) {
         this.orderNumber = orderNumber;
         this.orderType = orderType;
         this.msgType = msgType;
         this.sendingLocationType = sendingLocationType;
-        this.sendingLocation = sendingLocation;
+        this.sendingLocationId = sendingLocationId;
         this.purchDept = purchDept;
         this.timestamp = timestamp;
         this.initialOrderRef = initialOrderRef;
         this.initialOrderDate = initialOrderDate;
-        this.receivingSiteId = receivingSiteId;
-        this.receivingSite = receivingSite;
+        this.receivingLocationType = receivingLocationType;
+        this.receivingLocationId = receivingLocationId;
         this.requestedDeliveryDate = requestedDeliveryDate;
         this.orderingPartyId = orderingPartyId;
         this.lineItems = lineItems;
@@ -148,12 +148,12 @@ public class PurchaseOrderList {
         this.sendingLocationType = sendingLocationType;
     }
 
-    public String getSendingLocation() {
-        return sendingLocation;
+    public String getSendingLocationId() {
+        return sendingLocationId;
     }
 
-    public void setSendingLocation(String sendingLocation) {
-        this.sendingLocation = sendingLocation;
+    public void setSendingLocationId(String sendingLocationId) {
+        this.sendingLocationId = sendingLocationId;
     }
 
     public String getPurchDept() {
@@ -188,20 +188,20 @@ public class PurchaseOrderList {
         this.initialOrderDate = initialOrderDate;
     }
 
-    public ReceivingSiteId getReceivingSiteId() {
-        return receivingSiteId;
+    public ReceivingLocationType getreceivingLocationIdId() {
+        return receivingLocationType;
     }
 
-    public void setReceivingSiteId(ReceivingSiteId receivingSiteId) {
-        this.receivingSiteId = receivingSiteId;
+    public void setreceivingLocationIdId(ReceivingLocationType receivingLocationType) {
+        this.receivingLocationType = receivingLocationType;
     }
 
-    public String getReceivingSite() {
-        return receivingSite;
+    public String getreceivingLocationId() {
+        return receivingLocationId;
     }
 
-    public void setReceivingSite(String receivingSite) {
-        this.receivingSite = receivingSite;
+    public void setreceivingLocationId(String receivingLocationId) {
+        this.receivingLocationId = receivingLocationId;
     }
 
     public LocalDate getRequestedDeliveryDate() {
@@ -242,13 +242,13 @@ public class PurchaseOrderList {
                 .append(orderType, purchaseOrderDetails.orderType)
                 .append(msgType, purchaseOrderDetails.msgType)
                 .append(sendingLocationType, purchaseOrderDetails.sendingLocationType)
-                .append(sendingLocation, purchaseOrderDetails.sendingLocation)
+                .append(sendingLocationId, purchaseOrderDetails.sendingLocationId)
                 .append(purchDept, purchaseOrderDetails.purchDept)
                 .append(timestamp, purchaseOrderDetails.timestamp)
                 .append(initialOrderRef, purchaseOrderDetails.initialOrderRef)
                 .append(initialOrderDate, purchaseOrderDetails.initialOrderDate)
-                .append(receivingSiteId, purchaseOrderDetails.receivingSiteId)
-                .append(receivingSite, purchaseOrderDetails.receivingSite)
+                .append(receivingLocationType, purchaseOrderDetails.receivingLocationType)
+                .append(receivingLocationId, purchaseOrderDetails.receivingLocationId)
                 .append(requestedDeliveryDate, purchaseOrderDetails.requestedDeliveryDate)
                 .append(orderingPartyId, purchaseOrderDetails.orderingPartyId)
                 .append(lineItems, purchaseOrderDetails.lineItems)
@@ -262,13 +262,13 @@ public class PurchaseOrderList {
                 .append(orderType)
                 .append(msgType)
                 .append(sendingLocationType)
-                .append(sendingLocation)
+                .append(sendingLocationId)
                 .append(purchDept)
                 .append(timestamp)
                 .append(initialOrderRef)
                 .append(initialOrderDate)
-                .append(receivingSiteId)
-                .append(receivingSite)
+                .append(receivingLocationType)
+                .append(receivingLocationId)
                 .append(requestedDeliveryDate)
                 .append(orderingPartyId)
                 .append(lineItems)
@@ -282,13 +282,13 @@ public class PurchaseOrderList {
                 .append("orderType", orderType)
                 .append("msgType", msgType)
                 .append("sendingLocationType", sendingLocationType)
-                .append("sendingLocation", sendingLocation)
+                .append("sendingLocationId", sendingLocationId)
                 .append("purchDept", purchDept)
                 .append("timestamp", timestamp)
                 .append("initialOrderRef", initialOrderRef)
                 .append("initialOrderDate", initialOrderDate)
-                .append("receivingSiteId", receivingSiteId)
-                .append("receivingSite", receivingSite)
+                .append("receivingLocationType", receivingLocationType)
+                .append("receivingLocationId", receivingLocationId)
                 .append("requestedDeliveryDate", requestedDeliveryDate)
                 .append("orderingPartyId", orderingPartyId)
                 .append("lineItems", lineItems)

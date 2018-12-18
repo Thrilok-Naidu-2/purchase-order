@@ -2,7 +2,7 @@
   "header": {
     "envelopeVersion": 2.0,
     "messageId": "0000002231217780",
-    "createdTimestamp": "2018-12-17T00:32:07",
+    "createdTimestamp": "2018-12-17T00:32:07Z",
     "sourceApplicationName": "cSAP",
     "interfaceId": "I0180",
     "interfaceName": "OutboundPOandSTO",

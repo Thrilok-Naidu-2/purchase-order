@@ -26,13 +26,13 @@
         "NotDefined"
       ]
     },
-    "sendingLocation": {
+    "sendingLocationId": {
       "description": "GLN of Sending location (if location) or Supplier.",
       "type": "string",
       "minLength": 13,
       "maxLength": 13
     },
-    "supplierFactory": {
+    "supplierFactoryId": {
       "description": "Id of supplying Factory Only if sendingLocationType = Supplier. Look for a segment where PARVW = 'ZF' - mapped from PARTN",
       "type": "string",
       "minLength": 13,
@@ -58,7 +58,7 @@
       "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]",
       "default": "0000-00-00"
     },
-    "receivingSiteId": {
+    "receivingLocationType": {
       "description": "Defines if the receiving party is a location or a customer. In SAP a PO and STO can only go to a location. Sales Orders go to customers, that are currently not on I0180",
       "type": "string",
       "enum": [
@@ -67,7 +67,7 @@
         "NotDefined"
       ]
     },
-    "receivingSite": {
+    "receivingLocationId": {
       "description": "GLN of receiving Site that is receiving the dispatched stock ",
       "type": "string",
       "minLength": 13,
@@ -92,13 +92,13 @@
     "orderNumber",
     "orderType",
     "sendingLocationType",
-    "sendingLocation",
+    "sendingLocationId",
     "purchDept",
     "timestamp",
     "initialOrderRef",
     "initialOrderDate",
-    "receivingSiteId",
-    "receivingSite",
+    "receivingLocationType",
+    "receivingLocationId",
     "requestedDeliveryDate",
     "fobDate",
     "orderingPartyId"
