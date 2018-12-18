@@ -21,6 +21,7 @@ import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
@@ -57,6 +58,7 @@ import java.util.List;
 		"reprocessorPartyId",
 		"shippingMethod",
 		"lineItems"})
+@Document(collection = "#{applicationConfig.getCollectionName()}")
 public class PurchaseOrder {
 
 	@JsonProperty("orderNumber")
@@ -173,6 +175,9 @@ public class PurchaseOrder {
 	@Valid
 	@NotNull
 	private List<LineItem> lineItems = null;
+
+	@JsonProperty("offset")
+	private String offset;
 
 	public String getOrderNumber() {
 		return orderNumber;
@@ -382,6 +387,22 @@ public class PurchaseOrder {
 		this.lineItems = lineItems;
 	}
 
+	public Instant getLastUpdated() {
+		return lastUpdated;
+	}
+
+	public void setLastUpdated(final Instant lastUpdated) {
+		this.lastUpdated = lastUpdated;
+	}
+
+	public String getOffset() {
+		return offset;
+	}
+
+	public void setOffset(final String offset) {
+		this.offset = offset;
+	}
+
 	@Override
 	public String toString() {
 		return new ToStringBuilder(this)
@@ -489,11 +510,5 @@ public class PurchaseOrder {
 				.isEquals();
 	}
 
-	public Instant getLastUpdated() {
-		return lastUpdated;
-	}
 
-	public void setLastUpdated(final Instant lastUpdated) {
-		this.lastUpdated = lastUpdated;
-	}
 }

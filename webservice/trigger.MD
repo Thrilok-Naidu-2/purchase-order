@@ -5,3 +5,4 @@
 * for pipeline changes
 * for pipeline changes
 * after concourse resumed
+* retriggering build
