@@ -5,9 +5,17 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 
 import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
+import java.time.LocalDate;
 
 
 /**
@@ -28,63 +36,66 @@ public class CustomerOrder {
 
 	@JsonProperty("outloadDate")
 	@JsonPropertyDescription("date provided to customer for collection. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = F07 ")
+	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	@Pattern(regexp = "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]")
-	private String outloadDate;
+	private LocalDate outloadDate;
 
 	@JsonProperty("collectionDate")
 	@JsonPropertyDescription("date provided to customer for collection. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = F14")
+	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	@Pattern(regexp = "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]")
-	private String collectionDate;
+	private LocalDate collectionDate;
 
 	@JsonProperty("celebrationDate")
 	@JsonPropertyDescription("date of customer celebration. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = F15")
+	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	@Pattern(regexp = "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]")
-	private String celebrationDate;
+	private LocalDate celebrationDate;
 
 	@JsonProperty("custMessage")
 	@JsonPropertyDescription("free text message from customer. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = F16")
 	@Size(max = 132)
 	private String custMessage;
 
-	public String getCustOrderNumber() {
-		return custOrderNumber;
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) return true;
+
+		if (o == null || getClass() != o.getClass()) return false;
+
+		CustomerOrder that = (CustomerOrder) o;
+
+		return new EqualsBuilder()
+				.append(custOrderNumber, that.custOrderNumber)
+				.append(outloadDate, that.outloadDate)
+				.append(collectionDate, that.collectionDate)
+				.append(celebrationDate, that.celebrationDate)
+				.append(custMessage, that.custMessage)
+				.isEquals();
 	}
 
-	@JsonProperty("custOrderNumber")
-	public void setCustOrderNumber(String custOrderNumber) {
-		this.custOrderNumber = custOrderNumber;
+	@Override
+	public int hashCode() {
+		return new HashCodeBuilder(17, 37)
+				.append(custOrderNumber)
+				.append(outloadDate)
+				.append(collectionDate)
+				.append(celebrationDate)
+				.append(custMessage)
+				.toHashCode();
 	}
 
-	public String getOutloadDate() {
-		return outloadDate;
+	@Override
+	public String toString() {
+		return new ToStringBuilder(this)
+				.append("custOrderNumber", custOrderNumber)
+				.append("outloadDate", outloadDate)
+				.append("collectionDate", collectionDate)
+				.append("celebrationDate", celebrationDate)
+				.append("custMessage", custMessage)
+				.toString();
 	}
-
-	public void setOutloadDate(String outloadDate) {
-		this.outloadDate = outloadDate;
-	}
-
-	public String getCollectionDate() {
-		return collectionDate;
-	}
-
-	public void setCollectionDate(String collectionDate) {
-		this.collectionDate = collectionDate;
-	}
-
-	public String getCelebrationDate() {
-		return celebrationDate;
-	}
-
-	public void setCelebrationDate(String celebrationDate) {
-		this.celebrationDate = celebrationDate;
-	}
-
-	public String getCustMessage() {
-		return custMessage;
-	}
-
-	public void setCustMessage(String custMessage) {
-		this.custMessage = custMessage;
-	}
-
 }

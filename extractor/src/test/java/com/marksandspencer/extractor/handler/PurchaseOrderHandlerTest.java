@@ -43,7 +43,7 @@ public class PurchaseOrderHandlerTest {
 
 	private static final String ORDER_NUMBER = "0000000011600593";
 
-	private static final String TIMESTAMP = "2018-10-05T15:16:21.341Z";
+	private static final String TIMESTAMP = "2018-12-17T00:32:07Z";
 
 	@Test
 	@DisplayName("Test case to verify purchaseOrderHandler.processMessage is working as expected")

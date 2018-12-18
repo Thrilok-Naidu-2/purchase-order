@@ -57,9 +57,9 @@ public class AcceptanceTest {
 
     private static KafkaTemplate<PurchaseOrderMsg, String> template;
 
-    private static final String PURCHASE_ORDER_ID = "0000000011600593";
+    private static final String PURCHASE_ORDER_ID = "4033565746";
 
-    private static final String PURCHASE_ORDER_ID_2 = "0000000011600564";
+    private static final String PURCHASE_ORDER_ID_2 = "4033565747";
 
     private PurchaseOrder expectedPurchaseOrder;
 
@@ -79,9 +79,11 @@ public class AcceptanceTest {
 
     private static final String PO_SAMPLE_JSON_OUT_OF_SEQUENCE = "purchase-order-msg-old-timestamp.json";
 
-    private static final String UPDATED_CORELATION_ID = "000000001588853";
+    private static final String UPDATED_CORELATION_ID = "0000000011600594";
 
-    private static final String TIMESTAMP = "2018-10-05T04:22:56Z";
+    private static final String UPDATED_MESSAGE_ID = "0000002231217781";
+
+    private static final String TIMESTAMP = "2018-12-17T00:32:07Z";
 
     private KafkaTemplate<PurchaseOrderMsg, String> buildKafkaTemplate() {
         Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
@@ -121,6 +123,7 @@ public class AcceptanceTest {
         assertAll("Testing Purchase Order message to be Updated",
                 () -> assertEquals(expectedPurchaseOrder.getOrderNumber(), purchaseOrderFromDb.getOrderNumber()),
                 () -> assertEquals(UPDATED_CORELATION_ID, purchaseOrderFromDb.getCorrelationId()),
+                () -> assertEquals(UPDATED_MESSAGE_ID, purchaseOrderFromDb.getMessageId()),
                 () -> assertEquals(1, getPurchaseOrderCountFromDB()));
     }
 

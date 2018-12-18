@@ -8,6 +8,9 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.marksandspencer.extractor.domain.persistence.enums.BoxHangingInd;
 import com.marksandspencer.extractor.domain.persistence.enums.ChangeIndicator;
 import com.marksandspencer.extractor.domain.persistence.enums.Season;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
@@ -132,12 +135,10 @@ public class LineItem {
 	@Valid
 	private CustomerOrder customerOrder;
 
-	@JsonProperty("lineItemId")
 	public String getLineItemId() {
 		return lineItemId;
 	}
 
-	@JsonProperty("lineItemId")
 	public void setLineItemId(String lineItemId) {
 		this.lineItemId = lineItemId;
 	}
@@ -246,113 +247,146 @@ public class LineItem {
 		this.season = season;
 	}
 
-	/**
-	 * The selling year for the product ordered. Map from E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_SEASON_YEAR
-	 */
-	@JsonProperty("year")
 	public String getYear() {
 		return year;
 	}
 
-	/**
-	 * The selling year for the product ordered. Map from E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_SEASON_YEAR
-	 */
-	@JsonProperty("year")
 	public void setYear(String year) {
 		this.year = year;
 	}
 
-	/**
-	 * contract number for which conditions are derived from. Map from E1EDP01/E1EDP02/BELNR where E1EDP01/E1EDP02/QUALF='005'
-	 */
-	@JsonProperty("contractID")
 	public String getContractID() {
 		return contractID;
 	}
 
-	/**
-	 * contract number for which conditions are derived from. Map from E1EDP01/E1EDP02/BELNR where E1EDP01/E1EDP02/QUALF='005'
-	 */
-	@JsonProperty("contractID")
 	public void setContractID(String contractID) {
 		this.contractID = contractID;
 	}
 
-	/**
-	 * line item within contract. doesn't this use Map from E1EDP01/E1EDP02/ZIELE where E1EDP01/E1EDP02/QUALF='005'
-	 */
-	@JsonProperty("contractLineItem")
 	public String getContractLineItem() {
 		return contractLineItem;
 	}
 
-	/**
-	 * line item within contract. doesn't this use Map from E1EDP01/E1EDP02/ZIELE where E1EDP01/E1EDP02/QUALF='005'
-	 */
-	@JsonProperty("contractLineItem")
 	public void setContractLineItem(String contractLineItem) {
 		this.contractLineItem = contractLineItem;
 	}
 
-	/**
-	 * Priority of dispatch. Map from E1EDP01/Z1PR_GM_E1EDP01/ZZDESP_PRTY
-	 */
-	@JsonProperty("dispatchPriority")
 	public String getDispatchPriority() {
 		return dispatchPriority;
 	}
 
-	/**
-	 * Priority of dispatch. Map from E1EDP01/Z1PR_GM_E1EDP01/ZZDESP_PRTY
-	 */
-	@JsonProperty("dispatchPriority")
 	public void setDispatchPriority(String dispatchPriority) {
 		this.dispatchPriority = dispatchPriority;
 	}
 
-	/**
-	 * for C&H and indicates if product should be dispatched as boxed or hanging. Potentially TECH Debt depending on whether the product is defined by boxed/hanging or this is a type of transport in the PO (currently it is both)  Z001= Boxed, Z002= Hanging, Z003 = FreightBoxStandardHanging, Z004 = StandardBoxDisplayHanging, Z005 = Foods. Mapped from E1EDP01/E1EDP19/Z1PR_GM_E1EDP19/ZZ_GM_BH_IND where E1EDP19/QUALF='001'
-	 */
 	public BoxHangingInd getBoxHangingInd() {
 		return boxHangingInd;
 	}
-
 
 	public void setBoxHangingInd(BoxHangingInd boxHangingInd) {
 		this.boxHangingInd = boxHangingInd;
 	}
 
-	/**
-	 * reason for order change, this includes the status. Map  from E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_REASON
-	 */
-	@JsonProperty("updateReason")
 	public String getUpdateReason() {
 		return updateReason;
 	}
 
-	/**
-	 * reason for order change, this includes the status. Map  from E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_REASON
-	 */
-	@JsonProperty("updateReason")
 	public void setUpdateReason(String updateReason) {
 		this.updateReason = updateReason;
 	}
 
-	/**
-	 * used for any customer order specific information - e.g. text on a birthday cake
-	 */
-	@JsonProperty("customerOrder")
 	public CustomerOrder getCustomerOrder() {
 		return customerOrder;
 	}
 
-	/**
-	 * used for any customer order specific information - e.g. text on a birthday cake
-	 */
-	@JsonProperty("customerOrder")
 	public void setCustomerOrder(CustomerOrder customerOrder) {
 		this.customerOrder = customerOrder;
 	}
 
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) return true;
 
+		if (o == null || getClass() != o.getClass()) return false;
+
+		LineItem lineItem = (LineItem) o;
+
+		return new EqualsBuilder()
+				.append(lineItemId, lineItem.lineItemId)
+				.append(changeIndicator, lineItem.changeIndicator)
+				.append(productId, lineItem.productId)
+				.append(legacyProductId, lineItem.legacyProductId)
+				.append(recStorageLocation, lineItem.recStorageLocation)
+				.append(ultimateReceivingLocationId, lineItem.ultimateReceivingLocationId)
+				.append(ultRecSapCode, lineItem.ultRecSapCode)
+				.append(lineItemRefNumber, lineItem.lineItemRefNumber)
+				.append(totalQuantity, lineItem.totalQuantity)
+				.append(orderUnit, lineItem.orderUnit)
+				.append(quantityPerOrderUnit, lineItem.quantityPerOrderUnit)
+				.append(netweight, lineItem.netweight)
+				.append(unitsOfWeight, lineItem.unitsOfWeight)
+				.append(season, lineItem.season)
+				.append(year, lineItem.year)
+				.append(contractID, lineItem.contractID)
+				.append(contractLineItem, lineItem.contractLineItem)
+				.append(dispatchPriority, lineItem.dispatchPriority)
+				.append(boxHangingInd, lineItem.boxHangingInd)
+				.append(updateReason, lineItem.updateReason)
+				.append(customerOrder, lineItem.customerOrder)
+				.isEquals();
+	}
+
+	@Override
+	public int hashCode() {
+		return new HashCodeBuilder(17, 37)
+				.append(lineItemId)
+				.append(changeIndicator)
+				.append(productId)
+				.append(legacyProductId)
+				.append(recStorageLocation)
+				.append(ultimateReceivingLocationId)
+				.append(ultRecSapCode)
+				.append(lineItemRefNumber)
+				.append(totalQuantity)
+				.append(orderUnit)
+				.append(quantityPerOrderUnit)
+				.append(netweight)
+				.append(unitsOfWeight)
+				.append(season)
+				.append(year)
+				.append(contractID)
+				.append(contractLineItem)
+				.append(dispatchPriority)
+				.append(boxHangingInd)
+				.append(updateReason)
+				.append(customerOrder)
+				.toHashCode();
+	}
+
+	@Override
+	public String toString() {
+		return new ToStringBuilder(this)
+				.append("lineItemId", lineItemId)
+				.append("changeIndicator", changeIndicator)
+				.append("productId", productId)
+				.append("legacyProductId", legacyProductId)
+				.append("recStorageLocation", recStorageLocation)
+				.append("ultimateReceivingLocationId", ultimateReceivingLocationId)
+				.append("ultRecSapCode", ultRecSapCode)
+				.append("lineItemRefNumber", lineItemRefNumber)
+				.append("totalQuantity", totalQuantity)
+				.append("orderUnit", orderUnit)
+				.append("quantityPerOrderUnit", quantityPerOrderUnit)
+				.append("netweight", netweight)
+				.append("unitsOfWeight", unitsOfWeight)
+				.append("season", season)
+				.append("year", year)
+				.append("contractID", contractID)
+				.append("contractLineItem", contractLineItem)
+				.append("dispatchPriority", dispatchPriority)
+				.append("boxHangingInd", boxHangingInd)
+				.append("updateReason", updateReason)
+				.append("customerOrder", customerOrder)
+				.toString();
+	}
 }

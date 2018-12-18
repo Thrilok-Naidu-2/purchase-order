@@ -18,7 +18,6 @@ import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
-import java.util.Date;
 import java.util.List;
 
 
@@ -97,7 +96,7 @@ public class Payload {
 	@JsonProperty("timestamp")
 	@JsonPropertyDescription("creation timestamp. Map from concatenation of  EDI_DC40/CREDAT and EDI_DC40/CRETIM and add timezone reference. should include timezone")
 	@NotNull
-	public Date timestamp;
+	public String timestamp;
 
 	@JsonProperty("initialOrderRef")
 	@JsonPropertyDescription("Used to defined the id of the order demand that triggered the PO, or STO")
@@ -231,11 +230,11 @@ public class Payload {
 		this.purchDept = purchDept;
 	}
 
-	public Date getTimestamp() {
+	public String getTimestamp() {
 		return timestamp;
 	}
 
-	public void setTimestamp(final Date timestamp) {
+	public void setTimestamp(final String timestamp) {
 		this.timestamp = timestamp;
 	}
 
