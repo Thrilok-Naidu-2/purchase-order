@@ -7,7 +7,7 @@ RUN apk add --update bash && rm -rf /var/cache/apk/*
 #
 # install Node & Git
 #
-RUN apk add --update nodejs=10.14.0-r0 npm=10.14.0-r0 git --repository http://dl-3.alpinelinux.org/alpine/edge/main/ --allow-untrusted \
+RUN apk add --update nodejs npm git --repository http://dl-3.alpinelinux.org/alpine/edge/main/ --allow-untrusted \
         && rm -rf /var/cache/apk/*
 
 # Install
