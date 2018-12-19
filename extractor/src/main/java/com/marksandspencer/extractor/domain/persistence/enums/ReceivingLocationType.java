@@ -7,21 +7,23 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.HashMap;
 import java.util.Map;
 
-public enum KnittedWoven {
+public enum ReceivingLocationType {
 
-	KNITTED("Knitted"),
-	WOVEN("Woven"),
+	LOCATION("Location"),
+	CUSTOMER("Customer"),
 	NOT_DEFINED("NotDefined");
+
 	private final String value;
-	private static final Map<String, KnittedWoven> CONSTANTS = new HashMap<String, KnittedWoven>();
+
+	private static final Map<String, ReceivingLocationType> CONSTANTS = new HashMap<>();
 
 	static {
-		for (KnittedWoven c: values()) {
+		for (ReceivingLocationType c : values()) {
 			CONSTANTS.put(c.value, c);
 		}
 	}
 
-	private KnittedWoven(String value) {
+	ReceivingLocationType(String value) {
 		this.value = value;
 	}
 
@@ -36,8 +38,8 @@ public enum KnittedWoven {
 	}
 
 	@JsonCreator
-	public static KnittedWoven fromValue(String value) {
-		KnittedWoven constant = CONSTANTS.get(value);
+	public static ReceivingLocationType fromValue(String value) {
+		ReceivingLocationType constant = CONSTANTS.get(value);
 		if (constant == null) {
 			throw new IllegalArgumentException(value);
 		} else {
@@ -46,3 +48,5 @@ public enum KnittedWoven {
 	}
 
 }
+
+

@@ -1,43 +1,49 @@
 {
-"header":{
-  "envelopeVersion": 2.0,
-  "messageId": "58C5FE66B1B62510E10080000A9020E8",
-  "correlationId": "0000000011600593",
-  "createdTimestamp": "2018-10-05T15:16:21.341Z",
-  "sourceApplicationName": "SAP",
-  "interfaceId": "I0180",
-  "interfaceName": "Purchase Order Distribution ",
-  "securityClassification": "Classified",
-  "payloadName": "Purchase Order Save",
-  "payloadKey": "productId",
-  "payloadVersion": "1.0",
-  "batchMessageCount": 25
-},
-"payload":{
-  "orderNumber": "0000000011600593",
-  "orderType": "NotDefined",
-  "msgType": "Invalid",
-  "sendingLocationType": "NotDefined",
-  "sendingLocation": "MARBLE ARCHIE",
-  "purchDept": "department",
-  "timestamp": "2018-10-05T04:22:56.250Z",
-  "initialOrderRef": "030",
-  "initialOrderDate": "2018-07-08",
-  "receivingSiteId": "Location",
-  "receivingSite": "Oxford Street",
-  "requestedDeliveryDate": "2018-09-15",
-  "orderingPartyId": "ES",
-  "lineItems": [
-    {
-      "lineItemId": "7008848455669",
-      "changeIndicator": "Delete",
-      "productId": "000000021200085001",
-      "lineItemRefNumber": "18484",
-      "totalQuantity": "15",
-      "cmQuantity": "08",
-      "orderUnit": "000000021200085001DIS",
-      "quantityPerOrderUnit": "200"
-    }
-  ]
-}
+  "header": {
+    "envelopeVersion": 2.0,
+    "messageId": "0000002231217780",
+    "correlationId": "0000000011600593",
+    "createdTimestamp": "2018-12-17T00:32:07",
+    "sourceApplicationName": "cSAP",
+    "interfaceId": "I0180",
+    "interfaceName": "OutboundPOandSTO",
+    "securityClassification": "Internal",
+    "payloadName": "SCSTOCreate",
+    "payloadKey": "4033565746",
+    "payloadVersion": "2.0",
+    "batchRecordCount": 1,
+    "filter": {"Level1": ""}
+  },
+  "payload": {
+    "orderNumber": "4033565746",
+    "orderType": "STO",
+    "msgType": "Create",
+    "sendingLocationType": "Location",
+    "sendingLocationId": "0000000000000",
+    "sendSapCode": "0000004624",
+    "purchDept": "ZGM",
+    "timestamp": "2018-12-17T00:32:07",
+    "initialOrderRef": "F181217AUTO",
+    "initialOrderDate": "2018-12-17",
+    "receivingLocationType": "Location",
+    "receivingLocationId": "5012068059536",
+    "requestedDeliveryDate": "2018-12-18",
+    "fobDate": "2018-12-18",
+    "lineItems": [{
+      "lineItemId": "00010",
+      "changeIndicator": "Create",
+      "productId": "000000060222338014",
+      "legacyProductId": "03746325",
+      "recStorageLocation": "0007",
+      "ultimateReceivingLocationId": "0000000000000",
+      "ultRecSapCode": "3641",
+      "totalQuantity": "1.000",
+      "orderUnit": "EA",
+      "quantityPerOrderUnit": "1",
+      "netweight": "999",
+      "unitsOfWeight": "KGM",
+      "season": "AutumnWinter",
+      "boxHangingInd": "Hanging"
+    }]
+  }
 }

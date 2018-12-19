@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"description": "Purchase order meta data within event. Version 0.5",
+	"description": "Purchase order meta data within event. Version 1.01 - rebaselined release 14/12/2018",
 	"type": "object",
 	"properties": {
 		"orderNumber": {
@@ -27,7 +27,7 @@
 			]
 		},
 		"sendingLocationType": {
-			"description": "Determine if the Location refers to a site or supplier. This is because we have not decided if a GLN would be used instead of a supplier. Based on the SAP definition that POs are only sent to suppliers and STO are sent to locations use orderType",
+			"description": "Determine if the Location refers to a site or supplier. if the first 2 chars of E1EDK01/BSART are 'ZP' then \r\nSupplier else if the first 2 chars are 'ZS' or 'ZI' then Location else NotDefined",
 			"type": "string",
 			"enum": [
 				"Location",
@@ -35,19 +35,19 @@
 				"NotDefined"
 			]
 		},
-		"sendingLocation": {
-			"description": "GLN of Sending location (if location) or Supplier.",
+		"sendingLocationId": {
+			"description": "GLN of Sending location (if location) or Supplier. if a Supplier, then look in segment where E1EDKA1/PARVW = 'LF' and map PARTN and convert to GLN (tactically this will be PRTN padded with leading zeros, until GLN is available).\r\nIf a Location then look for a segment where PARVW = 'LW' - mapped from PARTN after converting to GLN (lookup)",
 			"type": "string",
 			"minLength": 13,
 			"maxLength": 13
 		},
-		"sendSapSiteCode": {
-			"description": "legacy site ID from SAP for applications not able to build GLN. Only if sendingLocationType = Location. Look for a segment where PARVW = 'LW' - mapped from PARTN",
+		"sendSapCode": {
+			"description": "legacy site/supplier ID from SAP for applications not able to build GLN. if sendingLocationType = Location. Look for a segment where PARVW = 'LW' - mapped from PARTN.  if sendingLocationType= Supplier, then look in segment where E1EDKA1/PARVW = 'LF' and map PARTN. ",
 			"type": "string",
-			"maxLength": 4
+			"maxLength": 10
 		},
-		"supplierFactory": {
-			"description": "Id of supplying Factory Only if sendingLocationType = Supplier. Look for a segment where PARVW = 'ZF' - mapped from PARTN",
+		"supplierFactoryId": {
+			"description": "Id of supplying Factory Only if sendingLocationType = Supplier. Look for a segment where PARVW = 'ZF' - mapped from PARTN and convert to GLN",
 			"type": "string",
 			"minLength": 13,
 			"maxLength": 13
@@ -57,23 +57,22 @@
 			"type": "string"
 		},
 		"timestamp": {
-			"description": "creation timestamp. Mao from concatenation of  EDI_DC40/CREDAT and EDI_DC40/CRETIM and add timezone reference",
-			"type": "string",
-			"format": "date-time"
+			"description": "creation timestamp. Map from concatenation of  EDI_DC40/CREDAT and EDI_DC40/CRETIM and add timezone reference. should include timezone",
+			"type": "string"
 		},
 		"initialOrderRef": {
-			"description": "Used to defined the id of the order demand that triggered the PO. This applies to all PO scenarios, including ones raised in SAP. A default of zero is set, if there is no initialOrderRef.",
+			"description": "Used to defined the id of the order demand that triggered the PO, or STO. This applies to all PO scenarios (JDA, Quantum, SSI, RP, Spreadsheets etc), including ones raised in SAP. A default of zero is set, if there is no initialOrderRef.If document type = 'ZP8' then map E1EDP01.Z1PR_E1EDP01_001.ZZ_BEDNR, else if document type ='ZP11' then map E1EDK01.BELNR, else if document type ='ZP2' or 'ZS13' or 'ZS16' then map E1EDP01.Z1PR_GM_E1EDP01.ZZ_ALLOC_NUM, else if document type ='ZS19' then map E1EDK02.BELNR where qualifier = '002', else if document type ='ZP1' then map first 16 char of E1EDP01.Z1PR_GM_E1EDP01.ZZ_ALLOC_NUM",
 			"type": "string",
 			"default": "0"
 		},
 		"initialOrderDate": {
-			"description": "Date initial order request was raised. A default of 0000-00-00 is set when no InitialOrder is set",
+			"description": "Date initial order request was raised - all scenarios. A default of 0000-00-00 is set when no InitialOrder is set",
 			"type": "string",
 			"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]",
 			"default": "0000-00-00"
 		},
-		"receivingSiteId": {
-			"description": "Defines if the receiving party is a location or a customer. In SAP a PO and STO can only go to a location. Sales Orders go to customers, that are currently not on I0180",
+		"receivingLocationType": {
+			"description": "Defines if the receiving party is a location or a customer. In SAP a PO and STO can only go to a location. Sales Orders go to customers, that are currently not on I0180. Look for segment E1EDK01/BSART, \r\nwhere if the first 2 chars are 'ZP' or 'ZS' or 'ZI' then location",
 			"type": "string",
 			"enum": [
 				"Location",
@@ -81,13 +80,13 @@
 				"NotDefined"
 			]
 		},
-		"receivingSite": {
-			"description": "GLN of receiving Site that is receiving the dispatched stock ",
+		"receivingLocationId": {
+			"description": "GLN of receiving Site that is receiving the dispatched stock. look in segment where E1EDKA1/PARVW = 'WE' and map Z1PR_E1EDKA1_001.PARTN and convert to GLN",
 			"type": "string",
 			"minLength": 13,
 			"maxLength": 13
 		},
-		"recSapSiteCode": {
+		"recSapCode": {
 			"description": "legacy site ID from SAP for applications not able to build GLN. look in segment where E1EDKA1/PARVW = 'WE' and map PARTN",
 			"type": "string",
 			"maxLength": 4
@@ -164,22 +163,21 @@
 					},
 					"recStorageLocation": {
 						"description": "Receiving storage location. Mapped from E1EDP01/LGORT",
-						"description": "Receiving storage location. Mapped from E1EDP01/LGORT",
 						"type": "string"
 					},
-					"ultimateReceivingSite": {
-						"description": "GLN of final destination mapped from E1EDP01/WERKS and converted to GLN. If the ultimate destination is the same as the Reeiving Site this doesn't need to be filled",
+					"ultimateReceivingLocationId": {
+						"description": "GLN of final destination mapped from E1EDP01/WERKS and converted to GLN. ",
 						"type": "string",
 						"minLength": 13,
 						"maxLength": 13
 					},
-					"ultRecSapSiteCode": {
+					"ultRecSapCode": {
 						"description": "legacy site ID from SAP for applications mapped from E1EDP01/WERKS",
 						"type": "string",
 						"maxLength": 4
 					},
 					"lineItemRefNumber": {
-						"description": "this is an reference to the line item in the initial order. ",
+						"description": "this is an reference to the line item in the initial order request. ",
 						"type": "string"
 					},
 					"totalQuantity": {
@@ -203,7 +201,7 @@
 						"type": "string"
 					},
 					"season": {
-						"description": "The selling super-season for the product ordered. SpringSumer or AutumnWinter. Map  from E1EDP01/Z1PR_E1EDP01_001/ZZ_SAISON, where SP = SpringSummer, AU = AutumnWinter",
+						"description": "The selling super-season for the product ordered. SpringSumer or AutumnWinter. Fetch first 2 char E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_SEASON and \r\nIf SP then SpringSummer else if AU then AutumnWinter",
 						"type": "string",
 						"enum": [
 							"SpringSummer",
@@ -211,23 +209,23 @@
 						]
 					},
 					"year": {
-						"description": "The selling year for the product ordered. Map from E1EDP01/Z1PR_E1EDP01_001/ZZ_SAISJ",
+						"description": "The selling year for the product ordered. Map from E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_SEASON_YEAR",
 						"type": "string"
 					},
 					"contractID": {
-						"description": "contract number for which conditions are derived from. doesn't this use E1EDP01/E1EDP02/BELNR where E1EDP01/E1EDP02/QUALF='006'",
+						"description": "contract number for which conditions are derived from. Map from E1EDP01/E1EDP02/BELNR where E1EDP01/E1EDP02/QUALF='005'",
 						"type": "string"
 					},
 					"contractLineItem": {
-						"description": "line item within contract. doesn't this use E1EDP01/E1EDP02/ZIELE where E1EDP01/E1EDP02/QUALF='006'",
+						"description": "line item within contract. doesn't this use Map from E1EDP01/E1EDP02/ZIELE where E1EDP01/E1EDP02/QUALF='005'",
 						"type": "string"
 					},
 					"dispatchPriority": {
-						"description": "Priority of dispatch",
+						"description": "Priority of dispatch. Map from E1EDP01/Z1PR_GM_E1EDP01/ZZDESP_PRTY",
 						"type": "string"
 					},
-					"boxHandingInd": {
-						"description": "for C&H and indicates if product should be dispatched as boxed o hanging. Potentially TECH Debt depending on whether the product is defined by boxed/hanging or this is a type of transport in the PO (currently it is both)  Z001= Boxed, Z002= Hanging, Z003 = FreightBoxStandardHanging, Z004 = StandardBoxDisplayHanging, Z005 = Foods. Maooed from E1EDP19/QUALF='001'  E1EDP01/E1EDP19/Z1PR_GM_E1EDP19/ZZ_GM_BH_IND where E1EDP19/QUALF='001'  E1EDP01/E1EDP19/QUALF='001'  ",
+					"boxHangingInd": {
+						"description": "for C&H and indicates if product should be dispatched as boxed or hanging. Potentially TECH Debt depending on whether the product is defined by boxed/hanging or this is a type of transport in the PO (currently it is both)  Z001= Boxed, Z002= Hanging, Z003 = FreightBoxStandardHanging, Z004 = StandardBoxDisplayHanging, Z005 = Foods. Mapped from E1EDP01/E1EDP19/Z1PR_GM_E1EDP19/ZZ_GM_BH_IND where E1EDP19/QUALF='001'",
 						"type": "string",
 						"enum": [
 							"StandardBoxDisplayHanging",
@@ -239,39 +237,36 @@
 						]
 					},
 					"updateReason": {
-						"description": "reason for order change, this includes the status",
+						"description": "reason for order change, this includes the status. Map  from E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_REASON",
 						"type": "string"
-					},
-					"knittedWoven": {
-						"description": "whether the product is knitted or woven. TECH Debt, as this is a product attribute. K = Kniited, W = Woven",
-						"type": "string",
-						"enum": [
-							"Knitted",
-							"Woven",
-							"NotDefined"
-						]
 					},
 					"customerOrder": {
 						"description": "used for any customer order specific information - e.g. text on a birthday cake",
 						"type": "object",
 						"properties": {
 							"custOrderNumber": {
-								"description": "mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = ",
+								"description": "mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = F11",
 								"type": "string"
 							},
+							"outloadDate": {
+								"description": "date provided to customer for collection. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = F07 ",
+								"type": "string",
+								"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+							},
 							"collectionDate": {
-								"description": "date provided to customer for collection. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = ",
+								"description": "date provided to customer for collection. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = F14",
 								"type": "string",
 								"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
 							},
 							"celebrationDate": {
-								"description": "date of customer celebration. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = ",
+								"description": "date of customer celebration. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = F15",
 								"type": "string",
 								"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
 							},
 							"custMessage": {
-								"description": "free text message from customer. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = ",
-								"type": "string"
+								"description": "free text message from customer. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = F16",
+								"type": "string",
+								"maxLength": 132
 							}
 						}
 					}
@@ -280,6 +275,7 @@
 					"lineItemId",
 					"changeIndicator",
 					"productId",
+					"ultimateReceivingLocationId",
 					"totalQuantity",
 					"orderUnit",
 					"quantityPerOrderUnit"
@@ -292,13 +288,13 @@
 		"orderType",
 		"msgType",
 		"sendingLocationType",
-		"sendingLocation",
+		"sendingLocationId",
 		"purchDept",
 		"timestamp",
 		"initialOrderRef",
 		"initialOrderDate",
-		"receivingSiteId",
-		"receivingSite",
+		"receivingLocationType",
+		"receivingLocationId",
 		"requestedDeliveryDate",
 		"lineItems"
 	]

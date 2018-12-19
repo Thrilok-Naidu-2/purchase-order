@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor.domain.persistence.enums;
+package com.marksandspencer.webservice.domain.enums;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -7,7 +7,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.HashMap;
 import java.util.Map;
 
-public enum ReceivingSiteId {
+public enum ReceivingLocationType {
 
 	LOCATION("Location"),
 	CUSTOMER("Customer"),
@@ -15,15 +15,15 @@ public enum ReceivingSiteId {
 
 	private final String value;
 
-	private static final Map<String, ReceivingSiteId> CONSTANTS = new HashMap<>();
+	private static final Map<String, ReceivingLocationType> CONSTANTS = new HashMap<>();
 
 	static {
-		for (ReceivingSiteId c : values()) {
+		for (ReceivingLocationType c : values()) {
 			CONSTANTS.put(c.value, c);
 		}
 	}
 
-	private ReceivingSiteId(String value) {
+	ReceivingLocationType(String value) {
 		this.value = value;
 	}
 
@@ -38,8 +38,8 @@ public enum ReceivingSiteId {
 	}
 
 	@JsonCreator
-	public static ReceivingSiteId fromValue(String value) {
-		ReceivingSiteId constant = CONSTANTS.get(value);
+	public static ReceivingLocationType fromValue(String value) {
+		ReceivingLocationType constant = CONSTANTS.get(value);
 		if (constant == null) {
 			throw new IllegalArgumentException(value);
 		} else {
@@ -48,4 +48,5 @@ public enum ReceivingSiteId {
 	}
 
 }
+
 

@@ -94,7 +94,7 @@ spring:
   kafka:
     bootstrap-servers: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
     consumer:
-      group-id: dev_purchase_order_group_3
+      group-id: dev_purchase_order_group_4
 
 kafka:
   topic: I2726_dev

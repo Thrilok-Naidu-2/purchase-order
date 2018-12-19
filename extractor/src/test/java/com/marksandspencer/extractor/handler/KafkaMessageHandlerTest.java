@@ -40,8 +40,6 @@ public class KafkaMessageHandlerTest {
 
 	private static final String TIMESTAMP_NEW = "2018-10-11T04:22:56Z";
 
-	private static final String TIMESTAMP = "2018-10-10T04:22:56Z";
-
 	@InjectMocks
 	private KafkaMessageHandler kafkaMessageHandler;
 

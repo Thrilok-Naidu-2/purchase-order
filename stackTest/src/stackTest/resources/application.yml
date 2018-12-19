@@ -6,6 +6,7 @@ spring:
     mongodb:
       database: regDB
       collectionName: PurchaseOrder
+      maxConnectionIdleTimeInMs: 1740000
 purchaseorder:
   apiKey: DummyKey
 mq:
@@ -25,11 +26,11 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: PurchaseOrder
+      collectionName: PurchaseOrder_v1
 purchaseorder:
   endpoint: https://purchase-order-service.dev.platform.mnscorp.net
 mq:
-  queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.ERQ
+  queue: ES.I2726.PO_I0180V2_FROM_MS.LCQ
 ---
 spring:
   profiles: stage
@@ -44,4 +45,4 @@ spring:
 purchaseorder:
   endpoint: https://purchase-order-service-stage.dev.platform.mnscorp.net
 mq:
-  queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.STAGE.ERQ
+  queue: ES.I2726.PO_I0180V2_FROM_MS.LCQ

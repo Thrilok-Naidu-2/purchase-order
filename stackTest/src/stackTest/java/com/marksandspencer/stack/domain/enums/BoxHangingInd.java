@@ -1,27 +1,31 @@
 package com.marksandspencer.stack.domain.enums;
 
-
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public enum ReceivingSiteId {
+public enum BoxHangingInd {
 
-	LOCATION("Location"),
-	CUSTOMER("Customer"),
-	NOT_DEFINED("NotDefined");
+	STANDARD_BOX_DISPLAY_HANGING("StandardBoxDisplayHanging"),
+	FREIGHT_BOX_STANDARD_HANGING("FreightBoxStandardHanging"),
+	BOXED("Boxed"),
+	HANGING("Hanging"),
+	NOT_DEFINED("NotDefined"),
+	FOODS("Foods");
+
 	private final String value;
-	private static final Map<String, ReceivingSiteId> CONSTANTS = new HashMap<String, ReceivingSiteId>();
+
+	private static final Map<String, BoxHangingInd> CONSTANTS = new HashMap<>();
 
 	static {
-		for (ReceivingSiteId c: values()) {
+		for (BoxHangingInd c : values()) {
 			CONSTANTS.put(c.value, c);
 		}
 	}
 
-	private ReceivingSiteId(String value) {
+	BoxHangingInd(String value) {
 		this.value = value;
 	}
 
@@ -36,8 +40,8 @@ public enum ReceivingSiteId {
 	}
 
 	@JsonCreator
-	public static ReceivingSiteId fromValue(String value) {
-		ReceivingSiteId constant = CONSTANTS.get(value);
+	public static BoxHangingInd fromValue(String value) {
+		BoxHangingInd constant = CONSTANTS.get(value);
 		if (constant == null) {
 			throw new IllegalArgumentException(value);
 		} else {
@@ -46,4 +50,3 @@ public enum ReceivingSiteId {
 	}
 
 }
-

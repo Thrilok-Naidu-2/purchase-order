@@ -76,7 +76,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: PurchaseOrder
+      collectionName: PurchaseOrder_v1
 
 security:
   azureConn: true

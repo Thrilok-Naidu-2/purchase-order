@@ -12,7 +12,7 @@ import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import com.marksandspencer.webservice.domain.enums.OrderType;
-import com.marksandspencer.webservice.domain.enums.ReceivingSiteId;
+import com.marksandspencer.webservice.domain.enums.ReceivingLocationType;
 import com.marksandspencer.webservice.domain.enums.SendingLocationType;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -28,14 +28,14 @@ import java.time.LocalDate;
 		"orderNumber",
 		"orderType",
 		"sendingLocationType",
-		"sendingLocation",
-		"supplierFactory",
+		"sendingLocationId",
+		"supplierFactoryId",
 		"purchDept",
 		"timestamp",
 		"initialOrderRef",
 		"initialOrderDate",
-		"receivingSiteId",
-		"receivingSite",
+		"receivingLocationType",
+		"receivingLocationId",
 		"requestedDeliveryDate",
 		"fobDate",
 		"orderingPartyId"})
@@ -53,12 +53,12 @@ public class PurchaseOrderDetailsList {
 	@JsonProperty("sendingLocationType")
 	private SendingLocationType sendingLocationType;
 
-	@JsonProperty("sendingLocation")
-	private String sendingLocation;
+	@JsonProperty("sendingLocationId")
+	private String sendingLocationId;
 
-	@JsonProperty("supplierFactory")
+	@JsonProperty("supplierFactoryId")
 	@Size(min = 13, max = 13)
-	private String supplierFactory;
+	private String supplierFactoryId;
 
 	@JsonProperty("purchDept")
 	private String purchDept;
@@ -76,11 +76,11 @@ public class PurchaseOrderDetailsList {
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	private LocalDate initialOrderDate;
 
-	@JsonProperty("receivingSiteId")
-	private ReceivingSiteId receivingSiteId;
+	@JsonProperty("receivingLocationType")
+	private ReceivingLocationType receivingLocationType;
 
-	@JsonProperty("receivingSite")
-	private String receivingSite;
+	@JsonProperty("receivingLocationId")
+	private String receivingLocationId;
 
 	@JsonProperty("fobDate")
 	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
@@ -96,21 +96,21 @@ public class PurchaseOrderDetailsList {
 	private String orderingPartyId;
 
 	public PurchaseOrderDetailsList(String orderNumber, OrderType orderType, SendingLocationType sendingLocationType,
-									String sendingLocation, String supplierFactory, String purchDept, Instant timestamp,
-									String initialOrderRef, LocalDate initialOrderDate, ReceivingSiteId receivingSiteId,
-									String receivingSite, LocalDate fobDate, LocalDate requestedDeliveryDate,
+									String sendingLocationId, String supplierFactoryId, String purchDept, Instant timestamp,
+									String initialOrderRef, LocalDate initialOrderDate, ReceivingLocationType receivingLocationType,
+									String receivingLocationId, LocalDate fobDate, LocalDate requestedDeliveryDate,
 									String orderingPartyId) {
 		this.orderNumber = orderNumber;
 		this.orderType = orderType;
 		this.sendingLocationType = sendingLocationType;
-		this.sendingLocation = sendingLocation;
-		this.supplierFactory = supplierFactory;
+		this.sendingLocationId = sendingLocationId;
+		this.supplierFactoryId = supplierFactoryId;
 		this.purchDept = purchDept;
 		this.timestamp = timestamp;
 		this.initialOrderRef = initialOrderRef;
 		this.initialOrderDate = initialOrderDate;
-		this.receivingSiteId = receivingSiteId;
-		this.receivingSite = receivingSite;
+		this.receivingLocationType = receivingLocationType;
+		this.receivingLocationId = receivingLocationId;
 		this.fobDate = fobDate;
 		this.requestedDeliveryDate = requestedDeliveryDate;
 		this.orderingPartyId = orderingPartyId;
@@ -140,12 +140,12 @@ public class PurchaseOrderDetailsList {
 		this.sendingLocationType = sendingLocationType;
 	}
 
-	public String getSendingLocation() {
-		return sendingLocation;
+	public String getSendingLocationId() {
+		return sendingLocationId;
 	}
 
-	public void setSendingLocation(String sendingLocation) {
-		this.sendingLocation = sendingLocation;
+	public void setSendingLocationId(String sendingLocationId) {
+		this.sendingLocationId = sendingLocationId;
 	}
 
 	public String getPurchDept() {
@@ -180,20 +180,20 @@ public class PurchaseOrderDetailsList {
 		this.initialOrderDate = initialOrderDate;
 	}
 
-	public ReceivingSiteId getReceivingSiteId() {
-		return receivingSiteId;
+	public ReceivingLocationType getReceivingLocationType() {
+		return receivingLocationType;
 	}
 
-	public void setReceivingSiteId(ReceivingSiteId receivingSiteId) {
-		this.receivingSiteId = receivingSiteId;
+	public void setReceivingLocationType(ReceivingLocationType receivingLocationType) {
+		this.receivingLocationType = receivingLocationType;
 	}
 
-	public String getReceivingSite() {
-		return receivingSite;
+	public String getreceivingLocationId() {
+		return receivingLocationId;
 	}
 
-	public void setReceivingSite(String receivingSite) {
-		this.receivingSite = receivingSite;
+	public void setreceivingLocationId(String receivingLocationId) {
+		this.receivingLocationId = receivingLocationId;
 	}
 
 	public LocalDate getRequestedDeliveryDate() {
@@ -229,16 +229,16 @@ public class PurchaseOrderDetailsList {
 				.append(orderNumber, purchaseOrderDetails.orderNumber)
 				.append(orderType, purchaseOrderDetails.orderType)
 				.append(sendingLocationType, purchaseOrderDetails.sendingLocationType)
-				.append(sendingLocation, purchaseOrderDetails.sendingLocation)
+				.append(sendingLocationId, purchaseOrderDetails.sendingLocationId)
 				.append(purchDept, purchaseOrderDetails.purchDept)
 				.append(timestamp, purchaseOrderDetails.timestamp)
 				.append(initialOrderRef, purchaseOrderDetails.initialOrderRef)
 				.append(initialOrderDate, purchaseOrderDetails.initialOrderDate)
-				.append(receivingSiteId, purchaseOrderDetails.receivingSiteId)
-				.append(receivingSite, purchaseOrderDetails.receivingSite)
+				.append(receivingLocationType, purchaseOrderDetails.receivingLocationType)
+				.append(receivingLocationId, purchaseOrderDetails.receivingLocationId)
 				.append(requestedDeliveryDate, purchaseOrderDetails.requestedDeliveryDate)
 				.append(orderingPartyId, purchaseOrderDetails.orderingPartyId)
-				.append(supplierFactory, purchaseOrderDetails.supplierFactory)
+				.append(supplierFactoryId, purchaseOrderDetails.supplierFactoryId)
 				.append(fobDate, purchaseOrderDetails.fobDate)
 				.isEquals();
 	}
@@ -249,16 +249,16 @@ public class PurchaseOrderDetailsList {
 				.append(orderNumber)
 				.append(orderType)
 				.append(sendingLocationType)
-				.append(sendingLocation)
+				.append(sendingLocationId)
 				.append(purchDept)
 				.append(timestamp)
 				.append(initialOrderRef)
 				.append(initialOrderDate)
-				.append(receivingSiteId)
-				.append(receivingSite)
+				.append(receivingLocationType)
+				.append(receivingLocationId)
 				.append(requestedDeliveryDate)
 				.append(orderingPartyId)
-				.append(supplierFactory)
+				.append(supplierFactoryId)
 				.append(fobDate)
 				.toHashCode();
 	}
@@ -269,17 +269,17 @@ public class PurchaseOrderDetailsList {
 				.append("orderNumber", orderNumber)
 				.append("orderType", orderType)
 				.append("sendingLocationType", sendingLocationType)
-				.append("sendingLocation", sendingLocation)
+				.append("sendingLocationId", sendingLocationId)
 				.append("purchDept", purchDept)
 				.append("timestamp", timestamp)
 				.append("initialOrderRef", initialOrderRef)
 				.append("initialOrderDate", initialOrderDate)
-				.append("receivingSiteId", receivingSiteId)
-				.append("receivingSite", receivingSite)
+				.append("receivingLocationType", receivingLocationType)
+				.append("receivingLocationId", receivingLocationId)
 				.append("requestedDeliveryDate", requestedDeliveryDate)
 				.append("orderingPartyId", orderingPartyId)
 				.append("fobDate", fobDate)
-				.append("supplierFactory", supplierFactory)
+				.append("supplierFactoryId", supplierFactoryId)
 				.toString();
 	}
 
@@ -292,11 +292,11 @@ public class PurchaseOrderDetailsList {
 		this.fobDate = fobDate;
 	}
 
-	public String getSupplierFactory() {
-		return supplierFactory;
+	public String getSupplierFactoryId() {
+		return supplierFactoryId;
 	}
 
-	public void setSupplierFactory(final String supplierFactory) {
-		this.supplierFactory = supplierFactory;
+	public void setSupplierFactoryId(final String supplierFactoryId) {
+		this.supplierFactoryId = supplierFactoryId;
 	}
 }
