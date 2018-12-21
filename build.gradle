@@ -1,7 +1,7 @@
 import org.apache.tools.ant.DirectoryScanner;
 plugins {
     id "java"
-    id "org.springframework.boot"               version "2.0.4.RELEASE"
+    id "org.springframework.boot"               version "2.1.1.RELEASE"
     id "io.spring.dependency-management"        version "1.0.6.RELEASE"
     id "com.marksandspencer.acceptance-test"    version "1.0.2"
     id "com.marksandspencer.integration-test"   version "1.0.1"
@@ -10,7 +10,7 @@ plugins {
     id "com.moowork.node"                       version "1.2.0"
 }
 
-def springBootVersion = '2.0.4.RELEASE'
+def springBootVersion = '2.1.1.RELEASE'
 def prometheusVersion = '0.5.0'
 def restAssuredVersion = '3.1.1'
 
@@ -116,7 +116,7 @@ configure(subprojects.findAll { it.name in ["extractor", "webservice", "dataextr
     apply plugin: "com.marksandspencer.acceptance-test"
 
     dependencies {
-        compile "org.springframework.boot:spring-boot-starter-actuator:2.0.4.RELEASE"
+        compile "org.springframework.boot:spring-boot-starter-actuator:2.1.1.RELEASE"
         compile "io.micrometer:micrometer-registry-prometheus:1.0.6"
         compile "io.micrometer:micrometer-core:1.0.6"
 
