@@ -54,7 +54,7 @@ public class DozerConfig {
 					.fields("payload.rtmPartyId", "rtmPartyId")
 					.fields("payload.reprocessorPartyId", "reprocessorPartyId")
 					.fields("payload.shippingMethod", "shippingMethod")
-					.fields("payload.lineItems", "lineItems");
+					.fields("payload.lineItems", "lineItems", FieldsMappingOptions.copyByReference());
 		}
 	};
 
