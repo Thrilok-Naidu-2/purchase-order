@@ -11,7 +11,7 @@ public class DozerLocalDateConverter implements CustomConverter {
 	public Object convert(Object destination, Object source, Class destClass, Class sourceClass) {
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 		if (source instanceof String) {
-			String sourceTime = (String) source;
+			String sourceTime = ((String) source).equals("0000-00-00") ? "0001-01-01" : (String) source;
 			return LocalDate.parse(sourceTime, formatter);
 		} else if (source instanceof LocalDate) {
 			LocalDate sourceTime = (LocalDate) source;
