@@ -86,7 +86,8 @@
       "pageable": {
         "sort": {
           "sorted": false,
-          "unsorted": true
+          "unsorted": true,
+          "empty": true
         },
         "offset": 0,
         "pageSize": 7,
@@ -101,10 +102,12 @@
       "number": 0,
       "sort": {
         "sorted": false,
-        "unsorted": true
+        "unsorted": true,
+        "empty": true
       },
       "numberOfElements": 5,
-      "first": true
+      "first": true,
+      "empty": false
     }
   }
 }

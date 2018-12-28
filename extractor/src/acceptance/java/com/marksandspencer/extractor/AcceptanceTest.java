@@ -17,8 +17,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.core.ProducerFactory;
+import org.springframework.kafka.test.EmbeddedKafkaBroker;
 import org.springframework.kafka.test.context.EmbeddedKafka;
-import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
@@ -47,7 +47,7 @@ public class AcceptanceTest {
     private PurchaseOrderRepository purchaseOrderRepository;
 
     @Autowired
-    private KafkaEmbedded embeddedKafka;
+    private EmbeddedKafkaBroker embeddedKafka;
 
     @Value("${kafka.topic}")
     private String topic;
