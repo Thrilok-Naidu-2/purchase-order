@@ -29,7 +29,7 @@ dependencies {
     compile group: 'com.thoughtworks.xstream', name: 'xstream', version: '1.4.10'
     compile group: 'com.marksandspencer', name: 'common-utils', version: '1.0.28'
 
-    compile group: 'org.springframework.kafka', name: 'spring-kafka', version: '2.1.10.RELEASE'
+    compile group: 'org.springframework.kafka', name: 'spring-kafka', version: '2.2.0.RELEASE'
     compile group:'javax.jms', name:'javax.jms-api',version:'2.0.1'
     compile group:'javax.jms', name:'jms-api',version:'1.1-rev-1'
     compile group:'com.ibm', name:'com.ibm.mqjms'
@@ -40,7 +40,7 @@ dependencies {
     // https://mvnrepository.com/artifact/net.sf.dozer/dozer
     compile group: 'net.sf.dozer', name: 'dozer', version: '5.5.1'
 
-    testCompile group: 'org.springframework.kafka', name: 'spring-kafka-test', version: '2.1.10.RELEASE'
+    testCompile group: 'org.springframework.kafka', name: 'spring-kafka-test', version: '2.2.0.RELEASE'
     testCompile group: 'log4j', name: 'log4j', version: '1.2.17'
     testCompile group: 'de.flapdoodle.embed', name: 'de.flapdoodle.embed.mongo', version: '2.1.1'
     testCompile group: 'org.awaitility', name: 'awaitility', version: '3.1.2'

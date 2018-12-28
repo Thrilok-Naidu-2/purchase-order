@@ -55,7 +55,7 @@ import java.util.List;
         "reprocessorPartyId",
         "shippingMethod",
         "lineItems"})
-@Document(collection = "#{applicationConfig.getCollectionName()}")
+@Document(collection = "#{@applicationConfig.getCollectionName()}")
 public class PurchaseOrder {
 
     @JsonProperty("orderNumber")
