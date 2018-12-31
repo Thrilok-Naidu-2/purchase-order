@@ -66,10 +66,10 @@
 			"default": "0"
 		},
 		"initialOrderDate": {
-			"description": "Date initial order request was raised - all scenarios. A default of 0000-00-00 is set when no InitialOrder is set",
+			"description": "Date initial order request was raised - all scenarios. A default of 0001-01-01 is set when no InitialOrder is set",
 			"type": "string",
 			"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]",
-			"default": "0000-00-00"
+			"default": "0001-01-01"
 		},
 		"receivingLocationType": {
 			"description": "Defines if the receiving party is a location or a customer. In SAP a PO and STO can only go to a location. Sales Orders go to customers, that are currently not on I0180. Look for segment E1EDK01/BSART, \r\nwhere if the first 2 chars are 'ZP' or 'ZS' or 'ZI' then location",
