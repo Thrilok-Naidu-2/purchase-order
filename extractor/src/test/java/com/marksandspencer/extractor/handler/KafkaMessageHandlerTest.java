@@ -23,12 +23,12 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.io.IOException;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
 @ExtendWith(MockitoExtension.class)
@@ -36,9 +36,11 @@ public class KafkaMessageHandlerTest {
 
 	private ValidationJsonUtils validationJsonUtils = new ValidationJsonUtils("resource:/contract/raml/responses/purchase-order-msg.schema.json");
 
-	private static final String ORDER_NUMBER = "0000000011600593";
+	private static final String ORDER_NUMBER = "4033565746";
 
-	private static final String TIMESTAMP_NEW = "2018-10-11T04:22:56Z";
+	private static final String TIMESTAMP_NEW = "2018-12-17T01:32:07Z";
+
+	private static final String MESSAGE_TIMESTAMP = "2018-12-17T00:32:07Z";
 
 	@InjectMocks
 	private KafkaMessageHandler kafkaMessageHandler;
@@ -109,7 +111,7 @@ public class KafkaMessageHandlerTest {
 	@DisplayName("Test case to verify kafkaMessageHandler.process Ignores Out of Sequence messages")
 	public void testProcessForOutOfSequenceMsg() throws IOException {
 		final PurchaseOrderMsg outOfSequencePurchaseOrderMsg = PurchaseOrderMsgCreator.createBareMinimumPurchaseOrderMsg();
-		final PurchaseOrder purchaseOrderFromDB = PurchaseOrderFactory.createPurchaseOrderForIdAndTimestamp(ORDER_NUMBER, TIMESTAMP_NEW);
+		final PurchaseOrder purchaseOrderFromDB = PurchaseOrderFactory.createPurchaseOrderForIdTimestampAndMessageId(ORDER_NUMBER, TIMESTAMP_NEW, "0000002231217780");
 		when(kafkaMessageParser.unmarshal(consumerRecord)).thenReturn(outOfSequencePurchaseOrderMsg);
 		when(purchaseOrderRepository.findByOrderNumber(ORDER_NUMBER)).thenReturn(purchaseOrderFromDB);
 
@@ -119,4 +121,39 @@ public class KafkaMessageHandlerTest {
 		verify(purchaseOrderRepository, times(1)).findByOrderNumber(any(String.class));
 		verify(purchaseOrderHandler, times(0)).processMessage(any(PurchaseOrderMsg.class));
 	}
+
+	@Test
+	@DisplayName("Test case to verify kafkaMessageHandler.process Ignores Out of Sequence messages based on messageId")
+	public void testProcessForOutOfSequenceMsgBasedOnMessageId() throws IOException {
+		final PurchaseOrderMsg outOfSequencePurchaseOrderMsg = PurchaseOrderMsgCreator.createBareMinimumPurchaseOrderMsg();
+		final PurchaseOrder purchaseOrderFromDB = PurchaseOrderFactory.createPurchaseOrderForIdTimestampAndMessageId(ORDER_NUMBER, TIMESTAMP_NEW, "0000002231217781");
+		when(kafkaMessageParser.unmarshal(consumerRecord)).thenReturn(outOfSequencePurchaseOrderMsg);
+		when(purchaseOrderRepository.findByOrderNumber(ORDER_NUMBER)).thenReturn(purchaseOrderFromDB);
+
+		kafkaMessageHandler.process(consumerRecord);
+
+		verify(kafkaMessageParser, times(1)).unmarshal(consumerRecord);
+		verify(purchaseOrderRepository, times(1)).findByOrderNumber(any(String.class));
+		verify(purchaseOrderHandler, times(0)).processMessage(any(PurchaseOrderMsg.class));
+	}
+
+	@Test
+	@DisplayName("Test case to verify kafkaMessageHandler.process messages based on messageId for same timestamp")
+	public void testProcessForOlderTimestampBasedOnIdocNumber() throws IOException, ProcessingException {
+		final PurchaseOrderMsg purchaseOrderMsg = PurchaseOrderMsgCreator.createBareMinimumPurchaseOrderMsg();
+		final PurchaseOrder purchaseOrderFromDB = PurchaseOrderFactory.createPurchaseOrderForIdTimestampAndMessageId(ORDER_NUMBER, MESSAGE_TIMESTAMP, "0000002231217779");
+		when(kafkaMessageParser.unmarshal(consumerRecord)).thenReturn(purchaseOrderMsg);
+		when(purchaseOrderRepository.findByOrderNumber(ORDER_NUMBER)).thenReturn(purchaseOrderFromDB);
+
+		kafkaMessageHandler.process(consumerRecord);
+
+		verify(kafkaMessageParser, times(1)).unmarshal(consumerRecord);
+		verify(purchaseOrderRepository, times(1)).findByOrderNumber(purchaseOrderMsg.getPayload().getOrderNumber());
+		verify(purchaseOrderHandler, times(1)).processMessage(purchaseOrderMsg);
+
+		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(purchaseOrderMsg);
+
+		assertTrue(result.isSuccess(), ReportResponseGenerator.getReportResponse(result));
+	}
+
 }
