@@ -4,7 +4,6 @@ import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderDetailsList;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailsListWrapper;
-import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderListWrapper;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.service.PurchaseOrderService;
 import io.swagger.annotations.ApiImplicitParam;
@@ -38,12 +37,13 @@ public class PurchaseOrderController {
 		this.purchaseOrderService = purchaseOrderService;
 	}
 
-	@RequestMapping(value = "/v1/initialOrderRef/{initialOrderRef}", method = RequestMethod.GET, produces = "application/json")
+	@RequestMapping(value = "/v1/details/{initialOrderRef}", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<List<PurchaseOrder>> getPurchaseOrderByInitialOrderRef(@PathVariable final String initialOrderRef) throws IOException, URISyntaxException, NoPurchaseOrderFoundException {
 		List<PurchaseOrder> polist = purchaseOrderService.getPurchaseOrderByInitialOrderRef(initialOrderRef);
 		logger.info("Service has been called {} ", initialOrderRef);
 		return new ResponseEntity<>(polist, HttpStatus.OK);
 	}
+
 
 
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET, produces = "application/json")
@@ -56,23 +56,8 @@ public class PurchaseOrderController {
 					value = "Sorting criteria in the format: property(,asc|desc). "
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
-
-	public ResponseEntity<PurchaseOrderListWrapper> getAllPurchaseOrders(final Pageable pageable) {
-		return new ResponseEntity(new PurchaseOrderListWrapper((PageImpl<PurchaseOrderList>) purchaseOrderService.getPurchaseOrderListings(pageable)), HttpStatus.OK);
-	}
-
-
-	@RequestMapping(value = "/v1/listingforproductbydate/productId/{productId}", method = RequestMethod.GET, produces = "application/json")
-	@ApiImplicitParams( {
-			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
-					value = "Results page you want to retrieve (0..N)"),
-			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
-					value = "Number of records per page."),
-			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
-					value = "Sorting criteria in the format: property(,asc|desc). "
-							+ "Default sort order is ascending. "
-							+ "Multiple sort criteria are supported.")})
-	public ResponseEntity<PurchaseOrderList> getAllPurchaseOrdersForPid(@PathVariable final String productId, final Pageable pageable,
+	public ResponseEntity<PurchaseOrderList> getAllPurchaseOrdersForPid(final Pageable pageable,
+                                                                        @RequestParam(value = "ProductId", required = false) final String productId,
 																		@RequestParam(value = "DeliveryDateFrom", required = false) final String deliveryDateFrom,
 																		@RequestParam(value = "DeliveryDateTo", required = false) final String deliveryDateTo
 

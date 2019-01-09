@@ -42,7 +42,7 @@ documentation:
 resourceTypes:
   general-types: !include common/header-resourcetypes-trait.yaml
 traits: !include common/common-traits.yaml
-/initialOrderRef/{initialOrderRef}:
+/details/{initialOrderRef}:
   description: Interact with a purchase order details based on InitialOrderRef
   type: general-types
   uriParameters:
@@ -62,24 +62,8 @@ traits: !include common/common-traits.yaml
             type: !include responses/get-purchase-orders-by-initial-order-ref-200.schema.json
             example: !include responses/get-purchase-orders-by-initial-order-ref-200.example.json
 
+
 /listing:
-  description: Retrieves the list of all purchase orders
-  type: general-types
-  get:
-    displayName: GET_purchase_order_List
-    description: Retrieves the list of all purchase orders
-    securedBy: basic
-    is: [with-common-error-responses-json]
-    responses:
-      200:
-        body:
-          application/json:
-            type: !include responses/get-purchase-order-listing-paging-200.schema.json
-            example: !include responses/get-purchase-order-listing-paging-200.example.json
-
-
-
-/listingforproductbydate/productId/{productId}:
   description: Retrieves the list of all purchase orders within a requested delivery date range for the given product Id
   type: general-types
   get:
@@ -88,6 +72,11 @@ traits: !include common/common-traits.yaml
     securedBy: basic
     is: [with-common-error-responses-json]
     queryParameters:
+          ProductId?:
+            displayName: Product ID
+            description: Product ID to filter by.
+            type: string
+            example: "000000000021042033"
           DeliveryDateFrom?:
             displayName: Requested delivery from date
             description: Requested delivery from date to filter by. Supported ISO DateTime version is [yyyy-MM-dd]

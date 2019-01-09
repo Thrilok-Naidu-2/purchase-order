@@ -2,7 +2,6 @@ package com.marksandspencer.webservice.service.impl;
 
 import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderDetailsList;
-import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ValidationException;
 import com.marksandspencer.webservice.repository.PurchaseOrderRepository;
@@ -49,6 +48,7 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
     @Override
     public Page<PurchaseOrderDetailsList> getPurchaseOrderListingsByDate(String productId, final Pageable pageable, final String deliveryDateFrom, String deliveryDateTo) throws ValidationException, NoPurchaseOrderFoundException {
         Page<PurchaseOrder> pagePurchaseOrder = null;
+
         if (isNotEmpty(deliveryDateFrom) || isNotEmpty(deliveryDateTo)) {
 
             LocalDate deliveryFromDate = null;
@@ -67,30 +67,20 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
             pagePurchaseOrder = purchaseOrderRepository.listPurchaseOrdersByProductIdAndDates(productId, deliveryFromDate, deliveryToDate, pageable);
 
 
-        } else {
+        } else if (isNotEmpty(productId)) {
 
             pagePurchaseOrder = purchaseOrderRepository.findByProductId(pageable, productId);
+        } else {
+
+            pagePurchaseOrder = purchaseOrderRepository.findAll(pageable);
         }
+
         if (isEmpty(pagePurchaseOrder.getContent())) {
             throw new NoPurchaseOrderFoundException("No purchase orders found");
         }
         return pagePurchaseOrder.map(this::getPurchaseOrderDetailsListingFromPurchaseOrder);
     }
 
-
-    @Override
-    public Page<PurchaseOrderList> getPurchaseOrderListings(final Pageable pageable) {
-        final Page<PurchaseOrder> pagePurchaseOrder = purchaseOrderRepository.findAll(pageable);
-        return pagePurchaseOrder.map(this::getPurchaseOrderListingFromPurchaseOrder);
-    }
-
-    private PurchaseOrderList getPurchaseOrderListingFromPurchaseOrder(PurchaseOrder purchaseOrder) {
-        PurchaseOrderList purchaseOrderlisting = new PurchaseOrderList(purchaseOrder.getOrderNumber(), purchaseOrder.getOrderType(), purchaseOrder.getMsgType(),
-                purchaseOrder.getSendingLocationType(), purchaseOrder.getSendingLocationId(), purchaseOrder.getPurchDept(), purchaseOrder.getTimestamp(),
-                purchaseOrder.getInitialOrderRef(), purchaseOrder.getInitialOrderDate(), purchaseOrder.getReceivingLocationType(), purchaseOrder.getReceivingLocationId(),
-                purchaseOrder.getRequestedDeliveryDate(), purchaseOrder.getOrderingPartyId(), purchaseOrder.getLineItems());
-        return purchaseOrderlisting;
-    }
 
     private PurchaseOrderDetailsList getPurchaseOrderDetailsListingFromPurchaseOrder(PurchaseOrder purchaseOrder) {
         PurchaseOrderDetailsList purchaseOrderDetailsList = new PurchaseOrderDetailsList(purchaseOrder.getOrderNumber(), purchaseOrder.getOrderType(), purchaseOrder.getSendingLocationType(),
