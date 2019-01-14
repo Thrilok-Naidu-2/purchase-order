@@ -32,7 +32,9 @@ public class PurchaseOrderRepositoryImpl implements PurchaseOrderRepositorySearc
     @Override
     public Page<PurchaseOrder> listPurchaseOrdersByProductIdAndDates(String productId, LocalDate deliveryDateFrom, LocalDate deliveryDateTo, final Pageable pageable) {
         Criteria criteria = new Criteria();
-        criteria = criteria.where("lineItems.productId").regex(productId);
+        if (productId != null) {
+            criteria = criteria.where("lineItems.productId").regex(productId);
+        }
         if (deliveryDateFrom != null && deliveryDateTo != null) {
             criteria = criteria.and(PURCHASE_ORDER_FIELD_DELIVERY_DATE).gte(deliveryDateFrom).lte(deliveryDateTo);
         } else if (deliveryDateFrom != null) {
@@ -40,7 +42,6 @@ public class PurchaseOrderRepositoryImpl implements PurchaseOrderRepositorySearc
         } else if (deliveryDateTo != null) {
             criteria = criteria.and(PURCHASE_ORDER_FIELD_DELIVERY_DATE).lte(deliveryDateTo);
         }
-
 
         Query query = new Query().addCriteria(criteria).with(pageable);
 
