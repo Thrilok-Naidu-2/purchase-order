@@ -24,10 +24,16 @@ securitySchemes:
 securedBy: [basic]
 protocols: [HTTP, HTTPS]
 types:
+  PurchaseOrder:
+      type: !include responses/get-purchase-order-listing-paging-200.schema.json
+      example: !include responses/get-purchase-order-listing-paging-200.example.json
+  PurchaseOrderDetails:
+      type: !include responses/get-purchase-orders-by-initial-order-ref-200.schema.json
+      example: !include responses/get-purchase-orders-by-initial-order-ref-200.example.json
+  PurchaseOrderListing:
+      type: !include responses/get-purchase-order-listing-by-product-id-paging-200.schema.json
+      example: !include responses/get-purchase-order-listing-by-product-id-paging-200.example.json
   common-error-response-json: !include common/common-error-response.schema.json
-  BasicPurchaseOrder:
-      type: !include responses/purchase-order.schema.json
-      example: !include responses/purchase-order.example.json
 documentation:
   - title: Overview
     content: |
@@ -43,7 +49,7 @@ resourceTypes:
   general-types: !include common/header-resourcetypes-trait.yaml
 traits: !include common/common-traits.yaml
 /details/{initialOrderRef}:
-  description: Interact with a purchase order details based on InitialOrderRef
+  description: Returns the Basic PO details using the originating system identifier
   type: general-types
   uriParameters:
     initialOrderRef:
@@ -52,7 +58,7 @@ traits: !include common/common-traits.yaml
       example: "030"
   get:
     displayName: GET_purchase_order_details_initialOrderRef
-    description: Returns the Basic PO details
+    description: Returns the Basic PO details using the originating system identifier
     securedBy: basic
     is: [with-common-error-responses-json]
     responses:
@@ -64,11 +70,11 @@ traits: !include common/common-traits.yaml
 
 
 /listing:
-  description: Retrieves the list of all purchase orders within a requested delivery date range for the given product Id
+  description: Retrieves the list of all purchase orders within an optional requested delivery date range and/or for the given product Id
   type: general-types
   get:
     displayName: GET_purchase_order_List_by_Date_For_ProductId
-    description: Retrieves the list of all purchase orders within a requested delivery date range for the given product Id
+    description: Retrieves the list of all purchase orders within an optional requested delivery date range and/or for the given product Id
     securedBy: basic
     is: [with-common-error-responses-json]
     queryParameters:
