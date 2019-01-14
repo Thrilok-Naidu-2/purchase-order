@@ -75,6 +75,8 @@ public class AcceptanceTest {
 
     private static final String PO_SAMPLE_JSON_UPDATED = "purchase-order-msg-updated.json";
 
+    private static final String PO_SAMPLE_JSON_UPDATED_SAME_TIMESTAMP = "purchase-order-msg-updated-same-timestamp.json";
+
     private static final String PO_SAMPLE_JSON_2 = "purchase-order-msg-2.json";
 
     private static final String PO_SAMPLE_JSON_OUT_OF_SEQUENCE = "purchase-order-msg-old-timestamp.json";
@@ -119,6 +121,19 @@ public class AcceptanceTest {
     public void shouldUpdatePurchaseOrderRecord() throws InterruptedException {
         addMessageToKafkaFromFile(PO_SAMPLE_JSON);
         addMessageToKafkaFromFile(PO_SAMPLE_JSON_UPDATED);
+        PurchaseOrder purchaseOrderFromDb = getPurchaseOrderFromDb(PURCHASE_ORDER_ID);
+        assertAll("Testing Purchase Order message to be Updated",
+                () -> assertEquals(expectedPurchaseOrder.getOrderNumber(), purchaseOrderFromDb.getOrderNumber()),
+                () -> assertEquals(UPDATED_CORELATION_ID, purchaseOrderFromDb.getCorrelationId()),
+                () -> assertEquals(UPDATED_MESSAGE_ID, purchaseOrderFromDb.getMessageId()),
+                () -> assertEquals(1, getPurchaseOrderCountFromDB()));
+    }
+
+    @Test
+    @DisplayName("Test case to verify Record saved and then updated for valid PurchaseOrder JSON With Same Timestamp, higher messageId")
+    public void shouldUpdatePurchaseOrderRecordForSameTimestamp() throws InterruptedException {
+        addMessageToKafkaFromFile(PO_SAMPLE_JSON);
+        addMessageToKafkaFromFile(PO_SAMPLE_JSON_UPDATED_SAME_TIMESTAMP);
         PurchaseOrder purchaseOrderFromDb = getPurchaseOrderFromDb(PURCHASE_ORDER_ID);
         assertAll("Testing Purchase Order message to be Updated",
                 () -> assertEquals(expectedPurchaseOrder.getOrderNumber(), purchaseOrderFromDb.getOrderNumber()),
@@ -193,6 +208,7 @@ public class AcceptanceTest {
                 () -> assertEquals(expectedPurchaseOrder.getCorrelationId(), purchaseOrderFromDb.getCorrelationId()),
                 () -> assertEquals(1, getPurchaseOrderCountFromDB()));
     }
+
 
     private int getPurchaseOrderCountFromDB() {
         return purchaseOrderRepository.findAll().size();
