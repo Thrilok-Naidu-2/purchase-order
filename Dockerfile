@@ -11,7 +11,7 @@ RUN apk add --update nodejs npm git --repository http://dl-3.alpinelinux.org/alp
         && rm -rf /var/cache/apk/*
 
 # Install
-RUN npm install -g api-console-cli@1.0.8
+RUN npm install -g api-console-cli@1.0.11
 
 # Define working directory.
 WORKDIR /data
