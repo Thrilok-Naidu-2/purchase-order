@@ -24,9 +24,9 @@ securitySchemes:
 securedBy: [basic]
 protocols: [HTTP, HTTPS]
 types:
-  PurchaseOrderDetails:
-      type: !include responses/get-purchase-orders-by-initial-order-ref-200.schema.json
-      example: !include responses/get-purchase-orders-by-initial-order-ref-200.example.json
+  PurchaseOrderListing:
+      type: !include responses/get-purchase-order-listing-by-product-id-paging-200.schema.json
+      example: !include responses/get-purchase-order-listing-by-product-id-paging-200.example.json
 documentation:
   - title: Overview
     content: |
