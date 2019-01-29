@@ -8,7 +8,7 @@
           required: false
           example: |
             EFBKC62H8B649D95218C6E8BC6E8DGRP?:
-     get?:
+    get?:
       headers:
         x-transaction-id:
           description: |
