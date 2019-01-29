@@ -1,7 +1,7 @@
 package com.marksandspencer.webservice.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
-import com.marksandspencer.webservice.logging.LoggingFilter;
+import com.marksandspencer.utils.logging.LoggingFilter;
 import io.prometheus.client.CollectorRegistry;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
