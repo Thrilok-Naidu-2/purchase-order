@@ -20,7 +20,7 @@ import org.springframework.data.web.config.EnableSpringDataWebSupport;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import java.util.List;
 
@@ -29,10 +29,13 @@ import java.util.List;
 @EnableCaching
 @EnableSpringDataWebSupport
 @Order(0)
-public class ApplicationConfig extends WebMvcConfigurerAdapter {
+public class ApplicationConfig implements WebMvcConfigurer {
 
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
+
+    @Value("${uuid.key:x-transaction-id}")
+    private String appUuidKey;
 
 	public String getCollectionName() {
 		return collectionName;
@@ -54,7 +57,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Override
 	public void addArgumentResolvers(final List<HandlerMethodArgumentResolver> argumentResolvers) {
 		final PageableHandlerMethodArgumentResolver resolver = new PageableHandlerMethodArgumentResolver();
-		resolver.setFallbackPageable(new PageRequest(0, 7));
+		resolver.setFallbackPageable(PageRequest.of(0, 7));
 		argumentResolvers.add(resolver);
 	}
 
@@ -62,7 +65,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Bean
 	public FilterRegistrationBean filterBean() {
 		final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
-		filterRegBean.setFilter(new LoggingFilter());
+        filterRegBean.setFilter(new LoggingFilter(appUuidKey));
 		filterRegBean.addUrlPatterns("/api/purchaseorder/v1/*");
 		filterRegBean.setEnabled(Boolean.TRUE);
 		filterRegBean.setName("Requestloggingfilter");
@@ -77,11 +80,6 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		tomcat.addContextValves(logbackValve);
 		return tomcat;
 	}
-
-	/*@Bean
-	public ProductService productService(final ProductRepository repo) {
-		return new ProductServiceImpl(repo);
-	}*/
 
 	@Bean
 	public CollectorRegistry collectorRegistry() {

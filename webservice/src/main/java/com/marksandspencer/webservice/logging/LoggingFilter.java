@@ -18,6 +18,12 @@ public class LoggingFilter implements Filter {
 
     Logger logger = LoggerFactory.getLogger(LoggingFilter.class);
 
+    private String appUuidKey;
+
+    public LoggingFilter(String appUuidKey) {
+        this.appUuidKey = appUuidKey;
+    }
+
     public void init(final FilterConfig filterConfig) throws ServletException { }
 
     public void doFilter(final ServletRequest servletRequest, final ServletResponse servletResponse,
