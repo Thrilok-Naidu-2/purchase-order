@@ -23,7 +23,7 @@ dependencies {
     compile "com.thoughtworks.xstream:xstream:1.4.9"
     compile "org.javers:javers-core:3.1.0"
     compile "org.apache.httpcomponents:httpclient:4.5.2"
-    compile "com.marksandspencer:common-utils:1.0.9"
+    compile "com.marksandspencer:common-utils:1.0.61"
     compile "org.codehaus.janino:janino:3.0.7"
 
     testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"

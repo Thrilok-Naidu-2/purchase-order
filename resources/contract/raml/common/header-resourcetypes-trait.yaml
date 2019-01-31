@@ -1,6 +1,22 @@
     usage: This resourceType should be used for any collection of items
+    post?:
+      headers:
+        x-transaction-id:
+          description: |
+            This is to trace the request/response transactions.
+          type: string
+          required: false
+          example: |
+            EFBKC62H8B649D95218C6E8BC6E8DGRP?:
     get?:
       headers:
+        x-transaction-id:
+          description: |
+            This is to trace the request/response transactions.
+          type: string
+          required: false
+          example: |
+            EFBKC62H8B649D95218C6E8BC6E8DGRP
         Accept?:
           description: |
              This will specify the format of the response that the client wants as the response to the invocation. The supported types now are json, xml, csv.
