@@ -83,15 +83,15 @@ public class KafkaMessageHandler {
 	private boolean shouldProcessMessage(final PurchaseOrderMsg purchaseOrderMsg) {
 		// Say all po's are in the db. We only process message if db date is older or same as new date.
 		PurchaseOrder purchaseOrder = purchaseOrderRepository.findByOrderNumber(purchaseOrderMsg.getPayload().getOrderNumber());
-		if (null != purchaseOrder && purchaseOrderIsOlderOrSameAsArticle(purchaseOrder, purchaseOrderMsg)) {
+		if (null != purchaseOrder && purchaseOrderIsOlderOrSame(purchaseOrder, purchaseOrderMsg)) {
 			return false;
 		}
 		return true;
 	}
 
-	private boolean purchaseOrderIsOlderOrSameAsArticle(final PurchaseOrder purchaseOrder, final PurchaseOrderMsg message) {
+	private boolean purchaseOrderIsOlderOrSame(final PurchaseOrder purchaseOrder, final PurchaseOrderMsg message) {
 		// if message later than PO, result will be greater than 0
-		return purchaseOrder.getCreatedTimestamp().isAfter(InstantUtils.fromIsoDateTime(message.getHeader().getCreatedTimestamp()));
+		return purchaseOrder.getCreatedTimestamp().isAfter(InstantUtils.fromIsoDateTime(message.getHeader().getCreatedTimestamp())) && Long.parseLong(purchaseOrder.getMessageId()) >= Long.parseLong(message.getHeader().getMessageId());
 	}
 
 }

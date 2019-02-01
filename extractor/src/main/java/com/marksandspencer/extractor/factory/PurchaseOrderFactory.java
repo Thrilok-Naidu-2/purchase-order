@@ -17,45 +17,51 @@ import java.util.List;
 
 public class PurchaseOrderFactory {
 
-    public static DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+	public static DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
-    public static PurchaseOrder createPurchaseOrderForIdAndTimestamp(String purchaseOrderId, String timestamp) {
-        PurchaseOrder po = new PurchaseOrder();
+	public static PurchaseOrder createPurchaseOrderForIdTimestampAndMessageId(String purchaseOrderId, String timestamp, String messageId) {
+		PurchaseOrder po = createPurchaseOrderForIdAndTimestamp(purchaseOrderId, timestamp);
+		po.setMessageId(messageId);
+		return po;
+	}
 
-        po.setOrderNumber(purchaseOrderId);
-        po.setMsgType(MsgType.CREATE);
-        po.setSendingLocationType(SendingLocationType.NOT_DEFINED);
-        po.setSendingLocationId("0000000000000");
-        po.setPurchDept("department");
-        po.setTimestamp(InstantUtils.fromIsoDateTime(timestamp));
-        po.setInitialOrderRef("030");
-        po.setInitialOrderDate(LocalDate.parse("2018-07-08", formatter));
-        po.setReceivingLocationType(ReceivingLocationType.LOCATION);
-        po.setReceivingLocationId("5012068059536");
-        po.setRequestedDeliveryDate(LocalDate.parse("2018-09-15", formatter));
-        po.setOrderingPartyId("ES");
-        po.setOrderType(OrderType.NOT_DEFINED);
-        List<LineItem> lineItems = new ArrayList<>();
-        lineItems.add(createLineItem());
-        po.setLineItems(lineItems);
-        po.setMessageId("0000002231217780");
-        po.setCorrelationId("0000000011600593");
-        po.setCreatedTimestamp(InstantUtils.fromIsoDateTime(timestamp));
-        return po;
-    }
+	public static PurchaseOrder createPurchaseOrderForIdAndTimestamp(String purchaseOrderId, String timestamp) {
+		PurchaseOrder po = new PurchaseOrder();
 
-    private static LineItem createLineItem() {
-        LineItem lineItem = new LineItem();
-        lineItem.setLineItemId("7008848455669");
-        lineItem.setChangeIndicator(ChangeIndicator.DELETE);
-        lineItem.setProductId("000000021200085001");
-        lineItem.setLineItemRefNumber("18484");
-        lineItem.setOrderUnit("000000021200085001DIS");
-        lineItem.setUltimateReceivingLocationId("0000000000000");
-        lineItem.setQuantityPerOrderUnit("200");
-        lineItem.setTotalQuantity("15");
-        return lineItem;
-    }
+		po.setOrderNumber(purchaseOrderId);
+		po.setMsgType(MsgType.CREATE);
+		po.setSendingLocationType(SendingLocationType.NOT_DEFINED);
+		po.setSendingLocationId("0000000000000");
+		po.setPurchDept("department");
+		po.setTimestamp(InstantUtils.fromIsoDateTime(timestamp));
+		po.setInitialOrderRef("030");
+		po.setInitialOrderDate(LocalDate.parse("2018-07-08", formatter));
+		po.setReceivingLocationType(ReceivingLocationType.LOCATION);
+		po.setReceivingLocationId("5012068059536");
+		po.setRequestedDeliveryDate(LocalDate.parse("2018-09-15", formatter));
+		po.setOrderingPartyId("ES");
+		po.setOrderType(OrderType.NOT_DEFINED);
+		List<LineItem> lineItems = new ArrayList<>();
+		lineItems.add(createLineItem());
+		po.setLineItems(lineItems);
+		po.setMessageId("0000002231217780");
+		po.setCorrelationId("0000000011600593");
+		po.setCreatedTimestamp(InstantUtils.fromIsoDateTime(timestamp));
+		return po;
+	}
+
+	private static LineItem createLineItem() {
+		LineItem lineItem = new LineItem();
+		lineItem.setLineItemId("7008848455669");
+		lineItem.setChangeIndicator(ChangeIndicator.DELETE);
+		lineItem.setProductId("000000021200085001");
+		lineItem.setLineItemRefNumber("18484");
+		lineItem.setOrderUnit("000000021200085001DIS");
+		lineItem.setUltimateReceivingLocationId("0000000000000");
+		lineItem.setQuantityPerOrderUnit("200");
+		lineItem.setTotalQuantity("15");
+		return lineItem;
+	}
 }
 
 
