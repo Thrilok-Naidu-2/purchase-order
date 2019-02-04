@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectReader;
 import com.marksandspencer.utils.files.FileUtils;
+import com.marksandspencer.utils.raml.RamlValidator;
 import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ValidationException;
@@ -38,6 +39,7 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static org.junit.Assert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+import static org.junit.Assert.assertTrue;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT, classes = Application.class)
@@ -225,13 +227,13 @@ public class AcceptanceTest {
      * If you have made a change and rerun from this method you won't see the changes reflected.
      * Instead, run the cleanDerefFiles task and the derefSchema task before rerunning this test.
      */
-  /*  @Test
+    @Test
     @DisplayName("Testing API RAML for schema and example validation")
     public void shouldValidateRamlForApiConsole() {
         final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
         validationResults.forEach(validationResult -> System.out.println(validationResult));
         assertTrue(validationResults.isEmpty());
-    } */
+    }
 
 }
 
