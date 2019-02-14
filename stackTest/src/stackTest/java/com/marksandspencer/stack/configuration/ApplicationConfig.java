@@ -3,9 +3,6 @@ package com.marksandspencer.stack.configuration;
 import com.ibm.mq.jms.MQConnectionFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
 import com.marksandspencer.stack.helper.HttpUtils;
-import com.mongodb.MongoClient;
-import com.mongodb.MongoClientOptions;
-import com.mongodb.MongoClientURI;
 import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
 import org.apache.http.conn.ssl.SSLContexts;
 import org.apache.http.conn.ssl.TrustSelfSignedStrategy;
@@ -133,15 +130,4 @@ public class ApplicationConfig {
 		return sslsf;
 	}
 
-	public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig) {
-		return new MongoClientURI(databaseConfig.getUri(),
-				MongoClientOptions
-						.builder()
-						.sslEnabled(true));
-	}
-
-	@Bean
-	public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
-		return new MongoClient(mongoClientURI(databaseConfig));
-	}
 }

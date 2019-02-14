@@ -8,6 +8,7 @@ plugins {
     id "com.bmuschko.docker-remote-api"         version "3.6.0"
     id "com.bmuschko.docker-java-application"   version "3.6.0"
     id "com.moowork.node"                       version "1.2.0"
+    id "com.github.ManifestClasspath"           version "0.1.0-RELEASE"
 }
 
 def springBootVersion = '2.1.1.RELEASE'
@@ -15,6 +16,7 @@ def prometheusVersion = '0.5.0'
 def restAssuredVersion = '3.1.1'
 
 apply from: 'gradleHelper/utils.gradle'
+apply plugin: "com.github.ManifestClasspath"
 
 sourceCompatibility = 1.8
 
@@ -42,7 +44,6 @@ subprojects {
 
 
 configure(subprojects.findAll()) {
-
     apply plugin: "application"
     apply plugin: "java"
     apply plugin: 'checkstyle'
