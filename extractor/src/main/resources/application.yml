@@ -78,23 +78,24 @@ spring:
   mongodb:
     embedded:
       features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 3.6.4
+      version: 4.0.2
 
 ---
 spring:
   profiles: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       replicaSet: dev-es-azure-eun-0001-shard-0
       username: botman
       database: dev-es-0001
       collectionName: PurchaseOrder_v1
       authentication-database: admin
+      port: 27017
   kafka:
     bootstrap-servers: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
     consumer:
-      group-id: dev_purchase_order_group_7
+      group-id: dev_purchase_order_group_8
 
 kafka:
   topic: I2726_dev
@@ -107,16 +108,17 @@ spring:
   profiles: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-02-o2trl.azure.mongodb.net:27017
+      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
       replicaSet: dev-es-azure-eun-0002-shard-0
       username: botman
       database: prod-es-0001
       collectionName: PurchaseOrder_v1
       authentication-database: admin
+      port: 27017
   kafka:
       bootstrap-servers: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
       consumer:
-        group-id: stage_purchase_order_group_1
+        group-id: stage_purchase_order_group_2
 
 kafka:
   topic: I2726
@@ -132,12 +134,13 @@ spring:
   profiles: prod
   data:
     mongodb:
-      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net:27017,prod-es-azure-eun-0001-shard-00-01-ycaky.azure.mongodb.net:27017,prod-es-azure-eun-0001-shard-00-02-ycaky.azure.mongodb.net:27017
+      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
       replicaSet: prod-es-azure-eun-0001-shard-0
       username: botman
       database: prod-es-0001
       collectionName: PurchaseOrder_v1
       authentication-database: admin
+      port: 27017
   kafka:
     bootstrap-servers: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
     consumer:
