@@ -6,3 +6,4 @@
 * for pipeline changes
 * after concourse resumed
 * retriggering build
+* trigger webservice build
