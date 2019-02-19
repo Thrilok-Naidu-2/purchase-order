@@ -41,3 +41,4 @@ npm-debug.log
 /resources/contract/raml-deref
 
 **/application-credentials.yml
+/stackTest/src/stackTest/resources/keystore.jks
