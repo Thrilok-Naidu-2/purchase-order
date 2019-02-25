@@ -10,7 +10,7 @@ spring:
 purchaseorder:
   apiKey: DummyKey
 mq:
-  broker: 10.105.116.25
+  broker: 10.105.116.26
   queueManager: AZMQES01
   channel: CONNECT.SVRCONN
   port: 9414

@@ -38,6 +38,12 @@ task stackTest(type : Test) {
     mainClassName = "com.marksandspencer.stack.StackTest"
 }
 mainClassName = "com.marksandspencer.stack.StackTest"
+
+test {
+    systemProperties = System.properties
+    useJUnitPlatform()
+}
+
 stackTest {
     systemProperties = System.properties
     useJUnitPlatform()
