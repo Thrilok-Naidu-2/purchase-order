@@ -8,3 +8,4 @@
 * retriggering build
 * trigger webservice build
 * trigger stackTest
+* trigger stackTest
