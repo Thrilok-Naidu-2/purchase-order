@@ -148,7 +148,7 @@ public class StackTest {
     }
 
     private String getPurchaseOrderNumber() {
-        return expected.get(FIELD_ID).asText();
+        return expected.get(0).get(FIELD_ID).asText();
     }
 
     private void sendRequest(final String path) throws AuthenticationException, IOException {
