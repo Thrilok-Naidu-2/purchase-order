@@ -7,3 +7,9 @@
 * after concourse resumed
 * retriggering build
 * trigger webservice build
+* trigger stackTest
+* trigger stackTest
+* Re-trigger stackTest
+* Re-trigger stackTest
+* Re-trigger stackTest
+* Re-trigger stackTest

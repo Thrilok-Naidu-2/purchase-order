@@ -19,7 +19,9 @@ configurations {
 dependencies {
     stackTestCompile "org.apache.httpcomponents:httpclient:4.3.6"
     stackTestCompile "org.springframework:spring-jms:4.3.8.RELEASE"
-    stackTestCompile "junit:junit:4.12"
+    stackTestCompile "org.junit.jupiter:junit-jupiter-engine:5.2.0"
+    stackTestCompile "org.junit.platform:junit-platform-launcher:1.2.0"
+    stackTestCompile "org.junit.vintage:junit-vintage-engine:5.2.0"
     stackTestCompile "javax.jms:jms-api:1.1-rev-1"
     stackTestCompile "com.ibm:com.ibm.mqjms"
     stackTestCompile "com.ibm:com.ibm.mq"
@@ -27,15 +29,16 @@ dependencies {
     stackTestCompile "com.ibm:com.ibm.mq.headers"
     stackTestCompile "org.skyscreamer:jsonassert:1.5.0"
     stackTestCompile group: 'com.marksandspencer', name: 'common-utils', version: '1.0.28'
-    stackTestCompile "org.springframework.boot:spring-boot-starter-test:1.5.12.RELEASE"
+    stackTestCompile "org.springframework.boot:spring-boot-starter-test:2.1.1.RELEASE"
 }
 
-task stackTest(type: Test) {
-    testClassesDir = sourceSets.stackTest.output.classesDir
+task stackTest(type : Test) {
+    testClassesDirs = sourceSets.stackTest.output
     classpath = sourceSets.stackTest.runtimeClasspath
     mainClassName = "com.marksandspencer.stack.StackTest"
 }
-mainClassName = "com.marksandspencer.stack.StackTest"
+
 stackTest {
     systemProperties = System.properties
+    useJUnitPlatform()
 }

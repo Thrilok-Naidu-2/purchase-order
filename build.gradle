@@ -110,7 +110,7 @@ configure(subprojects.findAll()) {
 
 }
 
-configure(subprojects.findAll { it.name in ["extractor", "webservice", "dataextract", "webservice-meta"] }) {
+configure(subprojects.findAll { it.name in ["extractor", "webservice", "dataextract", "webservice-meta", "stackTest"] }) {
     apply plugin: "com.bmuschko.docker-remote-api"
     apply plugin: "com.bmuschko.docker-java-application"
     apply plugin: "com.marksandspencer.integration-test"

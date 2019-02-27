@@ -56,7 +56,7 @@ public class ApplicationConfig {
 	private String apiKey;
 
 	@NotNull
-	private String packendpoint;
+	private String endpoint;
 
 	public void setApiKey(final String key) {
 		this.apiKey = key;
@@ -74,12 +74,12 @@ public class ApplicationConfig {
 		this.collectionName = collectionName;
 	}
 
-	public String getPackendpoint() {
-		return packendpoint;
+	public String getEndpoint() {
+		return endpoint;
 	}
 
-	public void setPackendpoint(String packendpoint) {
-		this.packendpoint = packendpoint;
+	public void setEndpoint(String endpoint) {
+		this.endpoint = endpoint;
 	}
 
 	@Bean
