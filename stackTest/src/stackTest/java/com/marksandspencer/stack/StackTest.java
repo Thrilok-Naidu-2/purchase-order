@@ -120,7 +120,6 @@ public class StackTest {
     }
 
     private void sendToPurchaseOrderMq() throws TransformerException {
-        System.out.println("Message to MQ - " + jsonMessage);
         jmsTemplate.send(session -> session.createTextMessage(jsonMessage));
     }
 
@@ -173,7 +172,6 @@ public class StackTest {
 
     private void assertResponseFieldsAsExpected() throws IOException, JSONException {
         final JsonNode json = getJsonFromHttpResponse(response);
-        System.out.println("json " + json.toString());
         //  No extra attributes, and non-strict array ordering
         JSONAssert.assertEquals(expected, json.toString(), JSONCompareMode.NON_EXTENSIBLE);
     }
