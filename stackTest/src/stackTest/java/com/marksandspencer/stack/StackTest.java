@@ -116,6 +116,8 @@ public class StackTest {
     private void expectFromFile(final String fileName) {
         expected = getJsonFromFile(fileName);
         expectedId = getPurchaseOrderNumber();
+        System.out.println("expected - " + expected);
+        System.out.println("expectedId - " + expectedId);
     }
 
     private void useJsonFromFile(final String fileName) throws ParserConfigurationException, SAXException, IOException {
@@ -124,6 +126,7 @@ public class StackTest {
 
     private void sendToPurchaseOrderMq() throws TransformerException {
         final String message = jsonMessage.asText();
+        System.out.println("Message to MQ - " + message);
         jmsTemplate.send(session -> session.createTextMessage(message));
     }
 
