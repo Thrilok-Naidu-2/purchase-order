@@ -8,6 +8,7 @@ import com.marksandspencer.stack.configuration.SecurityConfig;
 import com.marksandspencer.stack.domain.PurchaseOrder;
 import com.marksandspencer.stack.helper.HttpUtils;
 import com.marksandspencer.stack.repository.PurchaseOrderRepository;
+import com.marksandspencer.utils.files.FileUtils;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
 import org.json.JSONException;
@@ -33,7 +34,6 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Optional;
 
-import static com.marksandspencer.stack.helper.FileUtils.getJsonFromFile;
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.Assert.assertTrue;
@@ -50,8 +50,6 @@ public class StackTest {
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
 
     private static final String PO_JSON_FILENAME = "purchase-order-msg.json";
-
-    private static final String FIELD_ID = "orderNumber";
 
     private static final String PATH_BASE = "/api/purchaseorder/v1/";
 
@@ -78,13 +76,13 @@ public class StackTest {
 
     private String baseApiPath;
 
-    private JsonNode expected;
+    private String expected;
 
     private String expectedId = "11111111";
 
     private String expectedInitialOrderRef = "F111111TEST";
 
-    private JsonNode jsonMessage;
+    private String jsonMessage;
 
 
     private HttpResponse response;
@@ -114,20 +112,16 @@ public class StackTest {
 
 
     private void expectFromFile(final String fileName) {
-        expected = getJsonFromFile(fileName);
-        expectedId = getPurchaseOrderNumber();
-        System.out.println("expected - " + expected);
-        System.out.println("expectedId - " + expectedId);
+        expected = FileUtils.readFile(fileName);
     }
 
     private void useJsonFromFile(final String fileName) throws ParserConfigurationException, SAXException, IOException {
-        jsonMessage = getJsonFromFile(fileName);
+        jsonMessage = FileUtils.readFile(fileName);
     }
 
     private void sendToPurchaseOrderMq() throws TransformerException {
-        final String message = jsonMessage.asText();
-        System.out.println("Message to MQ - " + message);
-        jmsTemplate.send(session -> session.createTextMessage(message));
+        System.out.println("Message to MQ - " + jsonMessage);
+        jmsTemplate.send(session -> session.createTextMessage(jsonMessage));
     }
 
     private void pollRequests(final String path) throws InterruptedException, AuthenticationException, IOException {
@@ -150,9 +144,6 @@ public class StackTest {
         return response != null && isResponseStatusSuccess();
     }
 
-    private String getPurchaseOrderNumber() {
-        return expected.get(0).get(FIELD_ID).asText();
-    }
 
     private void sendRequest(final String path) throws AuthenticationException, IOException {
         response = httpUtils.sendRequest(baseApiPath + path);
@@ -182,8 +173,9 @@ public class StackTest {
 
     private void assertResponseFieldsAsExpected() throws IOException, JSONException {
         final JsonNode json = getJsonFromHttpResponse(response);
+        System.out.println("json " + json.toString());
         //  No extra attributes, and non-strict array ordering
-        JSONAssert.assertEquals(expected.toString(), json.toString(), JSONCompareMode.NON_EXTENSIBLE);
+        JSONAssert.assertEquals(expected, json.toString(), JSONCompareMode.NON_EXTENSIBLE);
     }
 
     private boolean isResponseStatusSuccess() {
