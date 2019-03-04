@@ -120,14 +120,7 @@ configure(subprojects.findAll { it.name in ["extractor", "webservice", "dataextr
         compile "org.springframework.boot:spring-boot-starter-actuator:2.1.1.RELEASE"
         compile "io.micrometer:micrometer-registry-prometheus:1.0.6"
         compile "io.micrometer:micrometer-core:1.0.6"
-
-        compile "io.prometheus:simpleclient:$prometheusVersion"
-        compile "io.prometheus:simpleclient_hotspot:$prometheusVersion"
-        compile "io.prometheus:simpleclient_servlet:$prometheusVersion"
-        compile "io.prometheus:simpleclient_pushgateway:$prometheusVersion"
-        compile "io.prometheus:simpleclient_spring_boot:$prometheusVersion"
-
-        compile "org.codehaus.janino:janino:3.0.8"
+        compile "org.aspectj:aspectjweaver:1.9.2"
         compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
 
         compile "commons-lang:commons-lang:2.6"
