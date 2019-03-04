@@ -1,9 +1,7 @@
 package com.marksandspencer.extractor.configuration;
 
-import io.prometheus.client.CollectorRegistry;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.annotation.EnableCaching;
-import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.mongodb.config.EnableMongoAuditing;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
@@ -18,11 +16,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
-
-	@Bean
-	public CollectorRegistry collectorRegistry() {
-		return CollectorRegistry.defaultRegistry;
-	}
 
 	@Override
 	public void addCorsMappings(CorsRegistry registry) {
