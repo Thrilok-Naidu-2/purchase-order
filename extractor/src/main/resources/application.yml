@@ -49,7 +49,7 @@ management:
     prometheus:
       enabled: true
   endpoints:
-    enabled-by-default: true
+    enabled-by-default: false
     #Don’t need to explicitly exclude exposure for JMX here as ‘enabled-by-default‘ is set to false. It disables all endpoints entirely from the application context,
     #we have enabled only prometheus which is not applicable for JMX. But kept the configuration to show possible config options.
     #For more info ref: https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#production-ready-endpoints-enabling-endpoints
