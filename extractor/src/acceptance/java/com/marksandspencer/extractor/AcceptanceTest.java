@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.factory.PurchaseOrderFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PurchaseOrderRepository;
 import com.marksandspencer.utils.files.FileUtils;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.AfterEach;
@@ -91,6 +92,12 @@ public class AcceptanceTest {
         Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
         ProducerFactory<PurchaseOrderMsg, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
         return new KafkaTemplate<>(pf);
+    }
+
+    @BeforeAll
+    public static void beforeAll() {
+        System.setProperty("appender", "logstashConsoleAppender");
+        System.setProperty("elasticSearchUrl", "");
     }
 
     @BeforeEach
