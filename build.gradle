@@ -9,7 +9,6 @@ plugins {
     id "com.bmuschko.docker-java-application"   version "3.6.0"
     id "com.moowork.node"                       version "1.2.0"
     id "com.github.ManifestClasspath"           version "0.1.0-RELEASE"
-    id "org.sonarqube"                          version "2.7"
 }
 
 def springBootVersion = '2.1.1.RELEASE'
@@ -234,9 +233,6 @@ configure(subprojects.findAll { it.name in ["webservice", "dataextract"] }) {
     derefSchema.dependsOn npmInstall
     acceptanceTest.dependsOn derefSchema
     acceptanceTest.finalizedBy(cleanDerefFiles)
-}
-configure(subprojects.findAll { it.name in ["webservice", "extractor", "webservice-meta"] }) {
-    apply plugin: "org.sonarqube"
 }
 allprojects {
     afterEvaluate {
