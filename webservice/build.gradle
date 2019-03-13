@@ -2,6 +2,12 @@ plugins{
     id "org.sonarqube" version "2.7"
 }
 mainClassName = 'com.marksandspencer.webservice.Application'
+apply plugin: "jacoco"
+
+jacoco {
+    toolVersion = "0.8.2"
+    reportsDir = file("$buildDir/customJacocoReportDir")
+}
 
 jar {
     enabled = true
@@ -44,12 +50,33 @@ bootJar {
 
 test {
     useJUnitPlatform()
+    systemProperties['user.dir'] = workingDir
 }
 
 acceptanceTest {
     useJUnitPlatform()
+    systemProperties['user.dir'] = workingDir
 }
 
 integrationTest {
     useJUnitPlatform()
+    systemProperties['user.dir'] = workingDir
+}
+
+
+jacocoTestReport {
+    reports {
+        xml.enabled false
+        csv.enabled false
+        html.destination file("${buildDir}/jacocoHtml")
+    }
+}
+
+sonarqube {
+    properties {
+        property 'sonar.coverage.exclusions',
+                "**/com/marksandspencer/webservice/configuration/*," +
+                        "**/com/marksandspencer/webservice/domain/**/*," +
+                        "**/com/marksandspencer/webservice/logging/*"
+    }
 }
