@@ -5,10 +5,12 @@ import com.marksandspencer.webservice.controller.PurchaseOrderController;
 import com.marksandspencer.webservice.controller.RestResponseEntityExceptionHandler;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderDetailsList;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
+import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ValidationException;
 import com.marksandspencer.webservice.factory.PurchaseOrderFactory;
 import com.marksandspencer.webservice.service.impl.PurchaseOrderServiceImpl;
+import io.restassured.http.ContentType;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -23,8 +25,12 @@ import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.test.web.servlet.MockMvcBuilder;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
+import java.util.Arrays;
+import java.util.Collections;
+
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.mockito.ArgumentMatchers.any;
@@ -43,6 +49,8 @@ public class PurchaseOrderControllerTest {
     private static final String CONTRACT_RAML_PATH = "contract/raml";
 
     private static final String INITIAL_ORDER_REF = "030";
+
+    private static final String INITIAL_ORDER_REF_2 = "031";
 
     private static final String PRODUCT_ID = "000000021200085001";
 
@@ -63,7 +71,7 @@ public class PurchaseOrderControllerTest {
 
     private static final int PAGE_TOTAL_ELEMENTS = 10;
 
-    private final PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE);
+    private final PageRequest pageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE);
 
     private final PageImpl<PurchaseOrderList> defaultPurchaseOrderList = new PageImpl<PurchaseOrderList>(PurchaseOrderFactory.getPurchaseOrderListing(), pageRequest, PAGE_TOTAL_ELEMENTS);
 
@@ -111,6 +119,52 @@ public class PurchaseOrderControllerTest {
                 .get("/api/purchaseorder/v1/details/{initialOrderRef}", "000")
                 .then()
                 .statusCode(SC_NOT_FOUND);
+    }
+
+    @Test
+    public void shouldGet200ForValidMultipleInitialOrderRef() {
+        InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
+        initialOrderRefs.setInitialOrderRefs(Arrays.asList(INITIAL_ORDER_REF, INITIAL_ORDER_REF_2));
+
+        when(purchaseOrderService.getPurchaseOrderByInitialOrderRefs(initialOrderRefs)).thenReturn(PurchaseOrderFactory.createPurchaseOrderListForInitialOrderRef(INITIAL_ORDER_REF, INITIAL_ORDER_REF_2));
+
+        given()
+                .accept(APPLICATION_JSON_VALUE)
+                .contentType(ContentType.JSON).body(initialOrderRefs)
+                .when()
+                .post("/api/purchaseorder/v1/details")
+                .then()
+                .statusCode(SC_OK)
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_SCHEMA_JSON));
+    }
+
+
+    @Test
+    public void shouldGet404ForInvalidMultipleInitialOrderRef() {
+        InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
+        initialOrderRefs.setInitialOrderRefs(Arrays.asList("000"));
+
+        when(purchaseOrderService.getPurchaseOrderByInitialOrderRefs(initialOrderRefs)).thenThrow(new NoPurchaseOrderFoundException("No PO found for the given InitialOrderRef"));
+        given()
+                .accept(APPLICATION_JSON_VALUE)
+                .contentType(ContentType.JSON).body(initialOrderRefs)
+                .when()
+                .post("/api/purchaseorder/v1/details")
+                .then()
+                .statusCode(SC_NOT_FOUND);
+    }
+
+    @Test
+    public void shouldGet400ForEmptyInitialOrderRef() {
+        InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
+        initialOrderRefs.setInitialOrderRefs(Collections.emptyList());
+        given()
+                .accept(APPLICATION_JSON_VALUE)
+                .contentType(ContentType.JSON).body(initialOrderRefs)
+                .when()
+                .post("/api/purchaseorder/v1/details")
+                .then()
+                .statusCode(SC_BAD_REQUEST);
     }
 
 

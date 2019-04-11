@@ -4,6 +4,7 @@ package webservice.service;
 import com.marksandspencer.webservice.controller.RestResponseEntityExceptionHandler;
 import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderDetailsList;
+import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ValidationException;
 import com.marksandspencer.webservice.factory.PurchaseOrderFactory;
@@ -28,6 +29,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -49,6 +51,8 @@ public class PurchaseOrderServiceTest {
 
 	private static final String INITIAL_ORDER_REF = "030";
 
+	private static final String INITIAL_ORDER_REF_2 = "031";
+
 	private static final String ORDER_NO = "0000000011600593";
 
 	private static final String PRODUCT_ID = "000000021200085001";
@@ -61,7 +65,7 @@ public class PurchaseOrderServiceTest {
 
 	private final PurchaseOrder defaultPurchaseOrder = PurchaseOrderFactory.createPurchaseOrderForId(ORDER_NO);
 
-	private final PageRequest defaultPageRequest = new PageRequest(PAGE_NO, PAGE_SIZE);
+	private final PageRequest defaultPageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE);
 
 	private static final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
@@ -133,6 +137,45 @@ public class PurchaseOrderServiceTest {
 
 	}
 
+	@Test
+	public void shouldGetPurchaseOrderListByMultipleInitialOrderRef() {
+
+		InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
+		initialOrderRefs.setInitialOrderRefs(Arrays.asList(INITIAL_ORDER_REF, INITIAL_ORDER_REF_2));
+		when(purchaseOrderRepository.findByInitialOrderRefIn(initialOrderRefs.getInitialOrderRefs())).thenReturn(PurchaseOrderFactory.createPurchaseOrderListForInitialOrderRef(INITIAL_ORDER_REF, INITIAL_ORDER_REF_2));
+
+		final List<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByInitialOrderRefs(initialOrderRefs);
+
+		assertNotNull(poList);
+		assertEquals(INITIAL_ORDER_REF, poList.get(0).getInitialOrderRef());
+		assertEquals(INITIAL_ORDER_REF_2, poList.get(1).getInitialOrderRef());
+		assertEquals("0000000011600593", poList.get(0).getOrderNumber());
+
+	}
+
+	@Test
+	public void shouldThrowNoPurchaseOrderFoundExceptionForInvalidInitialOrderRefs() {
+		InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
+		initialOrderRefs.setInitialOrderRefs(Collections.singletonList(INVALID_ID));
+
+		when(purchaseOrderRepository.findByInitialOrderRefIn(initialOrderRefs.getInitialOrderRefs())).thenReturn(null);
+
+		assertThrows(NoPurchaseOrderFoundException.class,
+				() -> purchaseOrderService.getPurchaseOrderByInitialOrderRefs(initialOrderRefs));
+
+	}
+
+	@Test
+	public void shouldThrowNoPurchaseOrderFoundExceptionForEmptyInitialOrderRefs() {
+		InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
+		initialOrderRefs.setInitialOrderRefs(Collections.emptyList());
+
+		when(purchaseOrderRepository.findByInitialOrderRefIn(initialOrderRefs.getInitialOrderRefs())).thenReturn(Collections.emptyList());
+
+		assertThrows(NoPurchaseOrderFoundException.class,
+				() -> purchaseOrderService.getPurchaseOrderByInitialOrderRefs(initialOrderRefs));
+
+	}
 
 	@Test
 	public void shouldGetPurchaseOrderListingWhenDeliveryFromDateIsNull() {

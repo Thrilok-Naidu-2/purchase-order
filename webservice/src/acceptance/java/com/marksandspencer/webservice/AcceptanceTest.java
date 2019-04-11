@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.ObjectReader;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.raml.RamlValidator;
 import com.marksandspencer.webservice.domain.PurchaseOrder;
+import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ValidationException;
 import com.marksandspencer.webservice.repository.PurchaseOrderRepository;
@@ -32,6 +33,8 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import static io.restassured.RestAssured.basic;
@@ -68,6 +71,8 @@ public class AcceptanceTest {
 
     private static final String INITIAL_ORDER_REF = "030";
 
+    private static final String INITIAL_ORDER_REF_2 = "043";
+
     private static final String INITIAL_ORDER_REF_END_POINT = "details/";
 
     private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
@@ -86,6 +91,8 @@ public class AcceptanceTest {
     private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_PAGED_200_EXAMPLE_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-order-listing-paging-200.example.json";
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_EXAMPLE_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-initial-order-ref-200.example.json";
+
+    private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_MULTIPLE_200_EXAMPLE_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-initial-order-ref-multiple-200.example.json";
 
     private static final String PURCHASE_ORDER_LISTING_PAGED_200_FOR_PRODUCT_ID_EXAMPLE_JSON = "purchase-order-list-by-product-id.example.json";
 
@@ -138,6 +145,39 @@ public class AcceptanceTest {
         RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path).then().statusCode(HttpStatus.SC_NOT_FOUND);
     }
 
+    @Test
+    @DisplayName("Testing POST /initialOrderRef for valid response")
+    public void testGetPurchaseOrderAPIByMultipleInitialOrderRef() throws InterruptedException {
+        InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
+        initialOrderRefs.setInitialOrderRefs(Arrays.asList(INITIAL_ORDER_REF, INITIAL_ORDER_REF_2));
+        final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT;
+        Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(initialOrderRefs).post(path);
+
+        assertAll(
+                () -> Assert.assertTrue(STATUS_ERROR, response.getStatusCode() == HttpStatus.SC_OK),
+                () -> assertThat(SCHEMA_ERROR, response.body().asString(), matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_SCHEMA_JSON))
+        );
+        JSONAssert.assertEquals(FileUtils.readFile(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_MULTIPLE_200_EXAMPLE_JSON), response.getBody().asString(), JSONCompareMode.LENIENT);
+
+    }
+
+    @Test
+    @DisplayName("Testing POST /initialOrderRef API for invalid initialOrderRef")
+    public void testGetPurchaseOrderWithInvalidMultipleInitialOrderRef() {
+        InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
+        initialOrderRefs.setInitialOrderRefs(Arrays.asList("invalidInitialOrderRef"));
+        final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT ;
+        RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(initialOrderRefs).post(path).then().statusCode(HttpStatus.SC_NOT_FOUND);
+    }
+
+    @Test
+    @DisplayName("Testing POST /initialOrderRef API for Empty initialOrderRef")
+    public void testGetPurchaseOrderWithEmptyInitialOrderRef() {
+        InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
+        initialOrderRefs.setInitialOrderRefs(Collections.emptyList());
+        final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT ;
+        RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(initialOrderRefs).post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST);
+    }
 
     private List<PurchaseOrder> givenPurchaseOrderList(String path) throws IOException {
         List<PurchaseOrder> expectedPurchaseOrder = getPurchaseOrderListFromFile(path);
