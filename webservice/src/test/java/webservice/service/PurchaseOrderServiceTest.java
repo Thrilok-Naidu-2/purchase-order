@@ -3,7 +3,6 @@ package webservice.service;
 
 import com.marksandspencer.webservice.controller.RestResponseEntityExceptionHandler;
 import com.marksandspencer.webservice.domain.PurchaseOrder;
-import com.marksandspencer.webservice.domain.response.PurchaseOrderDetailsList;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ValidationException;
 import com.marksandspencer.webservice.factory.PurchaseOrderFactory;
@@ -37,15 +36,14 @@ import static org.junit.Assert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 
 @ExtendWith(MockitoExtension.class)
 public class PurchaseOrderServiceTest {
 
-
-	@Rule
-	public ExpectedException thrown = ExpectedException.none();
 
 	private static final String INITIAL_ORDER_REF = "030";
 
@@ -58,10 +56,6 @@ public class PurchaseOrderServiceTest {
 	private static final int PAGE_NO = 0;
 
 	private static final int PAGE_SIZE = 2;
-
-	private final PurchaseOrder defaultPurchaseOrder = PurchaseOrderFactory.createPurchaseOrderForId(ORDER_NO);
-
-	private final PageRequest defaultPageRequest = new PageRequest(PAGE_NO, PAGE_SIZE);
 
 	private static final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
@@ -77,6 +71,12 @@ public class PurchaseOrderServiceTest {
 
 	private static final String DATE_INVALID_STRING = "invalid";
 
+	private final PurchaseOrder defaultPurchaseOrder = PurchaseOrderFactory.createPurchaseOrderForId(ORDER_NO);
+
+	private final PageRequest defaultPageRequest = new PageRequest(PAGE_NO, PAGE_SIZE);
+
+	@Rule
+	public ExpectedException thrown = ExpectedException.none();
 
 	@Mock
 	private PurchaseOrderRepository purchaseOrderRepository;
@@ -147,7 +147,7 @@ public class PurchaseOrderServiceTest {
 				DELIVERY_TO_ISO_DATE,
 				defaultPageRequest)).thenReturn(pagepurchaseOrder);
 
-		final Page<PurchaseOrderDetailsList> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, null, DELIVERY_TO_ISO_DATE_STRING);
+		final Page<PurchaseOrder> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, null, DELIVERY_TO_ISO_DATE_STRING);
 
 		assertEquals(listing.getContent().size(), 1);
 		assertEquals(listing.getContent().get(0).getOrderNumber(), ORDER_NO);
@@ -174,7 +174,7 @@ public class PurchaseOrderServiceTest {
 				null,
 				defaultPageRequest)).thenReturn(pagepurchaseOrder);
 
-		final Page<PurchaseOrderDetailsList> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, DELIVERY_FROM_ISO_DATE_STRING, null);
+		final Page<PurchaseOrder> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, DELIVERY_FROM_ISO_DATE_STRING, null);
 
 		assertEquals(listing.getContent().size(), 1);
 		assertEquals(listing.getContent().get(0).getOrderNumber(), ORDER_NO);
@@ -193,13 +193,15 @@ public class PurchaseOrderServiceTest {
 	@Test
 	public void shouldGetPurchaseOrderListingWhenAllOptionalParametersAreNull() {
 
-		when(purchaseOrderRepository.findByProductId(defaultPageRequest, PRODUCT_ID)).thenReturn(new PageImpl<>(Collections.singletonList(defaultPurchaseOrder)));
+		when(purchaseOrderRepository.findAll(defaultPageRequest)).thenReturn(new PageImpl<>(Collections.singletonList(defaultPurchaseOrder)));
 
-		final Page<PurchaseOrderDetailsList> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, null, null);
+		final Page<PurchaseOrder> listing = purchaseOrderService.getPurchaseOrderListingsByDate(null, defaultPageRequest, null, null);
 
 		assertEquals(listing.getContent().size(), 1);
 		assertEquals(listing.getContent().get(0).getOrderNumber(), ORDER_NO);
 		assertEquals(listing.getContent().get(0).getInitialOrderRef(), INITIAL_ORDER_REF);
+
+		verify(purchaseOrderRepository, times(1)).findAll(defaultPageRequest);
 	}
 
 
@@ -213,7 +215,7 @@ public class PurchaseOrderServiceTest {
 				DELIVERY_TO_ISO_DATE,
 				defaultPageRequest)).thenReturn(pagepurchaseOrder);
 
-		final Page<PurchaseOrderDetailsList> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, DELIVERY_FROM_ISO_DATE_STRING, DELIVERY_TO_ISO_DATE_STRING);
+		final Page<PurchaseOrder> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, DELIVERY_FROM_ISO_DATE_STRING, DELIVERY_TO_ISO_DATE_STRING);
 
 		assertEquals(listing.getContent().size(), 1);
 		assertEquals(listing.getContent().get(0).getOrderNumber(), ORDER_NO);
