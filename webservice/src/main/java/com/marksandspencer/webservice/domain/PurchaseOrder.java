@@ -138,7 +138,7 @@ public class PurchaseOrder {
     @NotNull
     @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-    @Indexed
+    @Indexed(name = "requestedDelivery_1", background = true)
     private LocalDate requestedDeliveryDate;
 
     @JsonProperty("fobDate")
