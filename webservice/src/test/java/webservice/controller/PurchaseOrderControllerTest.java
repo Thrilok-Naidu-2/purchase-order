@@ -30,7 +30,6 @@ import java.util.Collections;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
-import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
@@ -212,7 +211,7 @@ public class PurchaseOrderControllerTest {
 				.when()
 				.get(LISTING_BY_DATE_PATH)
 				.then()
-				.statusCode(SC_INTERNAL_SERVER_ERROR);
+				.statusCode(SC_BAD_REQUEST);
 	}
 
 }
