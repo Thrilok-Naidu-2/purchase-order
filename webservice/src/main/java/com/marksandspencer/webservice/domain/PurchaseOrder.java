@@ -18,6 +18,7 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import javax.validation.Valid;
@@ -137,6 +138,7 @@ public class PurchaseOrder {
     @NotNull
     @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    @Indexed(name = "requestedDelivery_1", background = true)
     private LocalDate requestedDeliveryDate;
 
     @JsonProperty("fobDate")

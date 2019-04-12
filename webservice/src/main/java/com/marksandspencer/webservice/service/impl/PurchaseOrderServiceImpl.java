@@ -1,7 +1,6 @@
 package com.marksandspencer.webservice.service.impl;
 
 import com.marksandspencer.webservice.domain.PurchaseOrder;
-import com.marksandspencer.webservice.domain.response.PurchaseOrderDetailsList;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ValidationException;
@@ -26,61 +25,58 @@ import static org.springframework.util.ObjectUtils.isEmpty;
 @Service
 public class PurchaseOrderServiceImpl implements PurchaseOrderService {
 
-    private final PurchaseOrderRepository purchaseOrderRepository;
+	private final PurchaseOrderRepository purchaseOrderRepository;
 
     private final PageRequest defaultPageRequest = PageRequest.of(0, 2);
 
-    @Autowired
-    public PurchaseOrderServiceImpl(final PurchaseOrderRepository purchaseOrderRepository) {
-        this.purchaseOrderRepository = purchaseOrderRepository;
-    }
+	@Autowired
+	public PurchaseOrderServiceImpl(final PurchaseOrderRepository purchaseOrderRepository) {
+		this.purchaseOrderRepository = purchaseOrderRepository;
+	}
 
 
-    @Override
-    public List<PurchaseOrder> getPurchaseOrderByInitialOrderRef(final String initialOrderRef) {
-        final List<PurchaseOrder> polist = purchaseOrderRepository.findByInitialOrderRef(initialOrderRef);
-        if (CollectionUtils.isEmpty(polist)) {
-            throw new NoPurchaseOrderFoundException("PurchaseOrder with initial order reference id " + initialOrderRef + " could not be found");
-        }
-        return polist;
-    }
+	@Override
+	public List<PurchaseOrder> getPurchaseOrderByInitialOrderRef(final String initialOrderRef) {
+		final List<PurchaseOrder> polist = purchaseOrderRepository.findByInitialOrderRef(initialOrderRef);
+		if (CollectionUtils.isEmpty(polist)) {
+			throw new NoPurchaseOrderFoundException("PurchaseOrder with initial order reference id " + initialOrderRef + " could not be found");
+		}
+		return polist;
+	}
 
 
-    @Override
-    public Page<PurchaseOrderDetailsList> getPurchaseOrderListingsByDate(String productId, final Pageable pageable, final String deliveryDateFrom, String deliveryDateTo) throws ValidationException, NoPurchaseOrderFoundException {
-        Page<PurchaseOrder> pagePurchaseOrder = null;
+	@Override
+	public Page<PurchaseOrder> getPurchaseOrderListingsByDate(String productId, final Pageable pageable, final String deliveryDateFrom, String deliveryDateTo) throws ValidationException, NoPurchaseOrderFoundException {
+		Page<PurchaseOrder> pagePurchaseOrder = null;
 
-        if (isNotEmpty(deliveryDateFrom) || isNotEmpty(deliveryDateTo)) {
+		if (isNotEmpty(deliveryDateFrom) || isNotEmpty(deliveryDateTo) || isNotEmpty(productId)) {
 
-            LocalDate deliveryFromDate = null;
-            LocalDate deliveryToDate = null;
-            try {
-                if (deliveryDateFrom != null) {
-                    deliveryFromDate = dateParser(deliveryDateFrom);
-                }
-                if (deliveryDateTo != null) {
-                    deliveryToDate = dateParser(deliveryDateTo);
-                }
+			LocalDate deliveryFromDate = null;
+			LocalDate deliveryToDate = null;
+			try {
+				if (deliveryDateFrom != null) {
+					deliveryFromDate = dateParser(deliveryDateFrom);
+				}
+				if (deliveryDateTo != null) {
+					deliveryToDate = dateParser(deliveryDateTo);
+				}
 
-            } catch (DateTimeParseException dateException) {
-                throw new ValidationException("Given input date is an unsupported Date Format. Only [yyyy-MM-dd] format is supported.");
-            }
-            pagePurchaseOrder = purchaseOrderRepository.listPurchaseOrdersByProductIdAndDates(productId, deliveryFromDate, deliveryToDate, pageable);
+			} catch (DateTimeParseException dateException) {
+				throw new ValidationException("Given input date is an unsupported Date Format. Only [yyyy-MM-dd] format is supported.");
+			}
+			pagePurchaseOrder = purchaseOrderRepository.listPurchaseOrdersByProductIdAndDates(productId, deliveryFromDate, deliveryToDate, pageable);
 
 
-        } else if (isNotEmpty(productId)) {
+		} else {
 
-            pagePurchaseOrder = purchaseOrderRepository.findByProductId(pageable, productId);
-        } else {
+			pagePurchaseOrder = purchaseOrderRepository.findAll(pageable);
+		}
 
-            pagePurchaseOrder = purchaseOrderRepository.findAll(pageable);
-        }
-
-        if (isEmpty(pagePurchaseOrder.getContent())) {
-            throw new NoPurchaseOrderFoundException("No purchase orders found");
-        }
-        return pagePurchaseOrder.map(this::getPurchaseOrderDetailsListingFromPurchaseOrder);
-    }
+		if (pagePurchaseOrder == null || isEmpty(pagePurchaseOrder.getContent())) {
+			throw new NoPurchaseOrderFoundException("No purchase orders found");
+		}
+		return pagePurchaseOrder;
+	}
 
     @Override
     public List<PurchaseOrder> getPurchaseOrderByInitialOrderRefs(InitialOrderRefs initialOrderRefs) {
@@ -92,18 +88,10 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
     }
 
 
-    private PurchaseOrderDetailsList getPurchaseOrderDetailsListingFromPurchaseOrder(PurchaseOrder purchaseOrder) {
-        PurchaseOrderDetailsList purchaseOrderDetailsList = new PurchaseOrderDetailsList(purchaseOrder.getOrderNumber(), purchaseOrder.getOrderType(), purchaseOrder.getSendingLocationType(),
-                purchaseOrder.getSendingLocationId(), purchaseOrder.getSupplierFactoryId(), purchaseOrder.getPurchDept(), purchaseOrder.getTimestamp(), purchaseOrder.getInitialOrderRef(),
-                purchaseOrder.getInitialOrderDate(), purchaseOrder.getReceivingLocationType(), purchaseOrder.getReceivingLocationId(), purchaseOrder.getFobDate(), purchaseOrder.getRequestedDeliveryDate(),
-                purchaseOrder.getOrderingPartyId());
-        return purchaseOrderDetailsList;
-    }
-
-    private LocalDate dateParser(String date) {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-        return LocalDate.parse(date, formatter);
-    }
+	private LocalDate dateParser(String date) {
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+		return LocalDate.parse(date, formatter);
+	}
 
 }
 

@@ -9,7 +9,6 @@ import com.marksandspencer.webservice.domain.enums.MsgType;
 import com.marksandspencer.webservice.domain.enums.OrderType;
 import com.marksandspencer.webservice.domain.enums.ReceivingLocationType;
 import com.marksandspencer.webservice.domain.enums.SendingLocationType;
-import com.marksandspencer.webservice.domain.response.PurchaseOrderDetailsList;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
 
 import java.time.Instant;
@@ -21,11 +20,11 @@ import java.util.stream.IntStream;
 
 public class PurchaseOrderFactory {
 
-	private static final String timeStamp = "2018-10-05T04:22:56.250Z";
-
 	public static final String MARBLE_ARCHIE = "MARBLE ARCHIE";
 
 	public static final String DEPARTMENT = "department";
+
+	private static final String timeStamp = "2018-10-05T04:22:56.250Z";
 
 	private static final String LOCAL_DATE1 = "2018-07-08";
 
@@ -153,15 +152,33 @@ public class PurchaseOrderFactory {
 		return purchaseOrderLists;
 	}
 
-	public static List<PurchaseOrderDetailsList> getPurchaseOrderDetailsListing() {
+	public static List<PurchaseOrder> getPurchaseOrderList() {
 
-		PurchaseOrderDetailsList purchaseOrderList = new PurchaseOrderDetailsList("0000000011600593", OrderType.NOT_DEFINED, SendingLocationType.NOT_DEFINED, MARBLE_ARCHIE, "supplierFacto", DEPARTMENT, Instant.parse(timeStamp),
-				"030", LocalDate.parse(LOCAL_DATE1), ReceivingLocationType.LOCATION, OXFORD_STREET, LocalDate.parse(LOCAL_DATE2), LocalDate.parse(LOCAL_DATE2), ES);
-		List<PurchaseOrderDetailsList> purchaseOrderLists = new ArrayList(1);
-		purchaseOrderLists.add(purchaseOrderList);
-		return purchaseOrderLists;
+		List<PurchaseOrder> polist = new ArrayList<PurchaseOrder>();
+		PurchaseOrder po = new PurchaseOrder();
+		LocalDate date1 = LocalDate.parse(LOCAL_DATE1);
+		po.setInitialOrderDate(date1);
+		po.setInitialOrderRef("030");
+		List<LineItem> lineItems = new ArrayList<>();
+		lineItems.add(createLineItem());
+		po.setLineItems(lineItems);
+		po.setMsgType(MsgType.CREATE);
+		po.setOrderingPartyId(ES);
+		po.setOrderNumber("0000000011600593");
+		po.setOrderType(OrderType.NOT_DEFINED);
+		po.setPurchDept(DEPARTMENT);
+		po.setReceivingLocationId(OXFORD_STREET);
+		po.setReceivingLocationType(ReceivingLocationType.LOCATION);
+		LocalDate date2 = LocalDate.parse(LOCAL_DATE2);
+		po.setRequestedDeliveryDate(date2);
+		po.setSendingLocationId(MARBLE_ARCHIE);
+		po.setSendingLocationType(SendingLocationType.NOT_DEFINED);
+		po.setTimestamp(Instant.parse(timeStamp));
+		po.setFobDate(date2);
+
+		polist.add(po);
+		return polist;
 	}
-
 }
 
 
