@@ -3,7 +3,7 @@ package webservice.controller;
 
 import com.marksandspencer.webservice.controller.PurchaseOrderController;
 import com.marksandspencer.webservice.controller.RestResponseEntityExceptionHandler;
-import com.marksandspencer.webservice.domain.response.PurchaseOrderDetailsList;
+import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ValidationException;
@@ -25,6 +25,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.mockito.ArgumentMatchers.any;
@@ -32,7 +33,6 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 
@@ -40,114 +40,125 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 public class PurchaseOrderControllerTest {
 
 
-    private static final String CONTRACT_RAML_PATH = "contract/raml";
+	private static final String CONTRACT_RAML_PATH = "contract/raml";
 
-    private static final String INITIAL_ORDER_REF = "030";
+	private static final String INITIAL_ORDER_REF = "030";
 
-    private static final String PRODUCT_ID = "000000021200085001";
+	private static final String PRODUCT_ID = "000000021200085001";
 
-    private static final String LISTING_BY_DATE_PATH = "/api/purchaseorder/v1/listing";
+	private static final String LISTING_BY_DATE_PATH = "/api/purchaseorder/v1/listing";
 
+	private static final String CONTRACT_RAML_RESPONSES_PATH = CONTRACT_RAML_PATH + "/responses";
 
-    @Mock
-    private PurchaseOrderServiceImpl purchaseOrderService;
+	private static final String PARAMETER_PAGE_NO = "page";
 
-    @InjectMocks
-    private PurchaseOrderController purchaseOrderController;
+	private static final String PARAMETER_PAGE_SIZE = "size";
 
-    private static final String CONTRACT_RAML_RESPONSES_PATH = CONTRACT_RAML_PATH + "/responses";
+	private static final int PAGE_TOTAL_ELEMENTS = 10;
 
-    private static final String PARAMETER_PAGE_NO = "page";
+	private static final int PAGE_NO = 0;
 
-    private static final String PARAMETER_PAGE_SIZE = "size";
+	private static final int PAGE_SIZE = 100;
 
-    private static final int PAGE_TOTAL_ELEMENTS = 10;
+	private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_FOR_PRODUCT_ID_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-order-listing-by-product-id-paging-200.schema.json";
 
-    private final PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE);
+	private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-initial-order-ref-200.schema.json";
 
-    private final PageImpl<PurchaseOrderList> defaultPurchaseOrderList = new PageImpl<PurchaseOrderList>(PurchaseOrderFactory.getPurchaseOrderListing(), pageRequest, PAGE_TOTAL_ELEMENTS);
+	private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-order-listing-paging-200.schema.json";
 
-    private final PageImpl<PurchaseOrderDetailsList> defaultPurchaseOrderDetailsList = new PageImpl<PurchaseOrderDetailsList>(PurchaseOrderFactory.getPurchaseOrderDetailsListing(), pageRequest, PAGE_TOTAL_ELEMENTS);
+	private final PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE);
 
-    private static final int PAGE_NO = 0;
+	private final PageImpl<PurchaseOrderList> defaultPurchaseOrderList = new PageImpl<PurchaseOrderList>(PurchaseOrderFactory.getPurchaseOrderListing(), pageRequest, PAGE_TOTAL_ELEMENTS);
 
-    private static final int PAGE_SIZE = 2;
+	private final PageImpl<PurchaseOrder> defaultPurchaseOrderDetailsList = new PageImpl<PurchaseOrder>(PurchaseOrderFactory.getPurchaseOrderList(), pageRequest, PAGE_TOTAL_ELEMENTS);
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_FOR_PRODUCT_ID_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-order-listing-by-product-id-paging-200.schema.json";
+	@Mock
+	private PurchaseOrderServiceImpl purchaseOrderService;
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-initial-order-ref-200.schema.json";
+	@InjectMocks
+	private PurchaseOrderController purchaseOrderController;
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-order-listing-paging-200.schema.json";
+	@BeforeEach
+	public void setup() {
+		final MockMvcBuilder mockMvcBuilder = MockMvcBuilders.standaloneSetup(purchaseOrderController)
+				.setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
+		RestAssuredMockMvc.standaloneSetup(mockMvcBuilder);
 
-
-    @BeforeEach
-    public void setup() {
-        final MockMvcBuilder mockMvcBuilder = MockMvcBuilders.standaloneSetup(purchaseOrderController)
-                .setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
-        RestAssuredMockMvc.standaloneSetup(mockMvcBuilder);
-
-    }
+	}
 
 
-    @Test
-    public void shouldGet200ForValidInitialOrderRef() {
-        when(purchaseOrderService.getPurchaseOrderByInitialOrderRef(INITIAL_ORDER_REF)).thenReturn(PurchaseOrderFactory.createPurchaseOrderListForInitialOrderRef(INITIAL_ORDER_REF));
-        given()
-                .accept(APPLICATION_JSON_VALUE)
-                .when()
-                .get("/api/purchaseorder/v1/details/{initialOrderRef}", INITIAL_ORDER_REF)
-                .then()
-                .statusCode(SC_OK)
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_SCHEMA_JSON));
-    }
+	@Test
+	public void shouldGet200ForValidInitialOrderRef() {
+		when(purchaseOrderService.getPurchaseOrderByInitialOrderRef(INITIAL_ORDER_REF)).thenReturn(PurchaseOrderFactory.createPurchaseOrderListForInitialOrderRef(INITIAL_ORDER_REF));
+		given()
+				.accept(APPLICATION_JSON_VALUE)
+				.when()
+				.get("/api/purchaseorder/v1/details/{initialOrderRef}", INITIAL_ORDER_REF)
+				.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_SCHEMA_JSON));
+	}
 
 
-    @Test
-    public void shouldGet404ForInvalidInitialOrderRef() {
-        when(purchaseOrderService.getPurchaseOrderByInitialOrderRef("000")).thenThrow(new NoPurchaseOrderFoundException("No PO found for the given InitialOrderRef"));
-        given()
-                .accept(APPLICATION_JSON_VALUE)
-                .when()
-                .get("/api/purchaseorder/v1/details/{initialOrderRef}", "000")
-                .then()
-                .statusCode(SC_NOT_FOUND);
-    }
+	@Test
+	public void shouldGet404ForInvalidInitialOrderRef() {
+		when(purchaseOrderService.getPurchaseOrderByInitialOrderRef("000")).thenThrow(new NoPurchaseOrderFoundException("No PO found for the given InitialOrderRef"));
+		given()
+				.accept(APPLICATION_JSON_VALUE)
+				.when()
+				.get("/api/purchaseorder/v1/details/{initialOrderRef}", "000")
+				.then()
+				.statusCode(SC_NOT_FOUND);
+	}
 
 
-    @Test
-    public void shouldGetPurchaseOrderListingForProductIdJson() throws Exception {
-        when(purchaseOrderService.getPurchaseOrderListingsByDate(anyString(), any(Pageable.class), any(), any())).thenReturn(defaultPurchaseOrderDetailsList);
+	@Test
+	public void shouldGetPurchaseOrderListingForProductIdJson() throws Exception {
+		when(purchaseOrderService.getPurchaseOrderListingsByDate(anyString(), any(Pageable.class), any(), any())).thenReturn(defaultPurchaseOrderDetailsList);
 
-        given()
-                .accept(APPLICATION_JSON_VALUE)
-                .queryParam("ProductId", PRODUCT_ID)
-                .queryParam(PARAMETER_PAGE_NO, PAGE_NO)
-                .queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
-                .when()
-                .get(LISTING_BY_DATE_PATH)
-                .then()
-                .statusCode(SC_OK)
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_FOR_PRODUCT_ID_200_SCHEMA_JSON));
+		given()
+				.accept(APPLICATION_JSON_VALUE)
+				.queryParam("ProductId", PRODUCT_ID)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+				.when()
+				.get(LISTING_BY_DATE_PATH)
+				.then()
+				.statusCode(SC_OK)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_FOR_PRODUCT_ID_200_SCHEMA_JSON));
 
-        verify(purchaseOrderService, times(1)).getPurchaseOrderListingsByDate(anyString(), any(Pageable.class), any(), any());
-    }
+		verify(purchaseOrderService, times(1)).getPurchaseOrderListingsByDate(anyString(), any(Pageable.class), any(), any());
+	}
 
-    @Test
-    public void shouldGetErrorForInvalidProductId() throws NoPurchaseOrderFoundException, ValidationException {
-        when(purchaseOrderService.getPurchaseOrderListingsByDate(anyString(), any(Pageable.class), any(), any())).thenThrow(new NoPurchaseOrderFoundException("No PO found for the given Product Id"));
+	@Test
+	public void shouldGetErrorForInvalidProductId() throws NoPurchaseOrderFoundException, ValidationException {
+		when(purchaseOrderService.getPurchaseOrderListingsByDate(anyString(), any(Pageable.class), any(), any())).thenThrow(new NoPurchaseOrderFoundException("No PO found for the given Product Id"));
 
-        given()
-                .accept(APPLICATION_JSON_VALUE)
-                .queryParam("ProductId", 000)
-                .queryParam(PARAMETER_PAGE_NO, PAGE_NO)
-                .queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
-                .when()
-                .get(LISTING_BY_DATE_PATH)
-                .then()
-                .statusCode(SC_NOT_FOUND);
+		given()
+				.accept(APPLICATION_JSON_VALUE)
+				.queryParam("ProductId", 000)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+				.when()
+				.get(LISTING_BY_DATE_PATH)
+				.then()
+				.statusCode(SC_NOT_FOUND);
 
-        verify(purchaseOrderService, times(1)).getPurchaseOrderListingsByDate(anyString(), any(Pageable.class), any(), any());
-    }
+		verify(purchaseOrderService, times(1)).getPurchaseOrderListingsByDate(anyString(), any(Pageable.class), any(), any());
+	}
 
+	@Test
+	public void shouldThrowExceptionForGetPurchaseOrderListingForInvalidPageSize() throws Exception {
+
+		given()
+				.accept(APPLICATION_JSON_VALUE)
+				.queryParam("ProductId", PRODUCT_ID)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, 101)
+				.when()
+				.get(LISTING_BY_DATE_PATH)
+				.then()
+				.statusCode(SC_INTERNAL_SERVER_ERROR);
+	}
 
 }

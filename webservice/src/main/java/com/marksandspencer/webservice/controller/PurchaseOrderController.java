@@ -1,10 +1,10 @@
 package com.marksandspencer.webservice.controller;
 
 import com.marksandspencer.webservice.domain.PurchaseOrder;
-import com.marksandspencer.webservice.domain.response.PurchaseOrderDetailsList;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailsListWrapper;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
+import com.marksandspencer.webservice.exception.ValidationException;
 import com.marksandspencer.webservice.service.PurchaseOrderService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -32,6 +32,8 @@ public class PurchaseOrderController {
 
 	private PurchaseOrderService purchaseOrderService;
 
+	private Integer maximumPageSizeForPo = 100;
+
 	@Autowired
 	public PurchaseOrderController(PurchaseOrderService purchaseOrderService) {
 		this.purchaseOrderService = purchaseOrderService;
@@ -45,24 +47,26 @@ public class PurchaseOrderController {
 	}
 
 
-
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET, produces = "application/json")
 	@ApiImplicitParams( {
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
 					value = "Results page you want to retrieve (0..N)"),
 			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
-					value = "Number of records per page."),
+					value = "Number of records per page (1..100)"),
 			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
 					value = "Sorting criteria in the format: property(,asc|desc). "
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
 	public ResponseEntity<PurchaseOrderList> getAllPurchaseOrdersForPid(final Pageable pageable,
-                                                                        @RequestParam(value = "ProductId", required = false) final String productId,
+																		@RequestParam(value = "ProductId", required = false) final String productId,
 																		@RequestParam(value = "DeliveryDateFrom", required = false) final String deliveryDateFrom,
 																		@RequestParam(value = "DeliveryDateTo", required = false) final String deliveryDateTo
 
 	) {
-		return new ResponseEntity(new PurchaseOrderDetailsListWrapper((PageImpl<PurchaseOrderDetailsList>) purchaseOrderService.getPurchaseOrderListingsByDate(productId, pageable, deliveryDateFrom, deliveryDateTo)), HttpStatus.OK);
+		if (pageable.getPageSize() > maximumPageSizeForPo) {
+			throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForPo);
+		}
+		return new ResponseEntity(new PurchaseOrderDetailsListWrapper((PageImpl<PurchaseOrder>) purchaseOrderService.getPurchaseOrderListingsByDate(productId, pageable, deliveryDateFrom, deliveryDateTo)), HttpStatus.OK);
 	}
 
 }
