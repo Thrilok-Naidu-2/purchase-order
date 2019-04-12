@@ -16,6 +16,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.IntStream;
 
 public class PurchaseOrderFactory {
 
@@ -112,9 +113,13 @@ public class PurchaseOrderFactory {
 	}
 
 
-	public static List<PurchaseOrder> createPurchaseOrderListForInitialOrderRef(String initialOrderRef) {
+	public static List<PurchaseOrder> createPurchaseOrderListForInitialOrderRef(String... initialOrderRefs) {
+		List<PurchaseOrder> poList = new ArrayList<PurchaseOrder>(initialOrderRefs.length);
+		IntStream.range(0, initialOrderRefs.length).forEach((i) -> poList.add(createPurchaseOrderForInitialOrderRef(initialOrderRefs[i])));
+		return poList;
+	}
 
-		List<PurchaseOrder> polist = new ArrayList<PurchaseOrder>();
+	private static PurchaseOrder createPurchaseOrderForInitialOrderRef(String initialOrderRef) {
 		PurchaseOrder po = new PurchaseOrder();
 		LocalDate date1 = LocalDate.parse(LOCAL_DATE1);
 		po.setInitialOrderDate(date1);
@@ -134,10 +139,7 @@ public class PurchaseOrderFactory {
 		po.setSendingLocationId(MARBLE_ARCHIE);
 		po.setSendingLocationType(SendingLocationType.NOT_DEFINED);
 		po.setTimestamp(Instant.parse(timeStamp));
-
-		polist.add(po);
-		return polist;
-
+		return po;
 	}
 
 	public static List<PurchaseOrderList> getPurchaseOrderListing() {

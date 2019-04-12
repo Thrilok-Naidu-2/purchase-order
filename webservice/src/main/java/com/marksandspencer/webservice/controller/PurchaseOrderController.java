@@ -2,6 +2,7 @@ package com.marksandspencer.webservice.controller;
 
 import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
+import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailsListWrapper;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ValidationException;
@@ -16,14 +17,15 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.io.IOException;
-import java.net.URISyntaxException;
 import java.util.List;
+
+import static org.springframework.util.CollectionUtils.isEmpty;
 
 @RestController
 @RequestMapping(value = "/api/purchaseorder", produces = {"application/json"})
@@ -40,12 +42,22 @@ public class PurchaseOrderController {
 	}
 
 	@RequestMapping(value = "/v1/details/{initialOrderRef}", method = RequestMethod.GET, produces = "application/json")
-	public ResponseEntity<List<PurchaseOrder>> getPurchaseOrderByInitialOrderRef(@PathVariable final String initialOrderRef) throws IOException, URISyntaxException, NoPurchaseOrderFoundException {
+	public ResponseEntity<List<PurchaseOrder>> getPurchaseOrderByInitialOrderRef(@PathVariable final String initialOrderRef) throws NoPurchaseOrderFoundException {
 		List<PurchaseOrder> polist = purchaseOrderService.getPurchaseOrderByInitialOrderRef(initialOrderRef);
 		logger.info("Service has been called {} ", initialOrderRef);
 		return new ResponseEntity<>(polist, HttpStatus.OK);
 	}
 
+    @RequestMapping(value = "/v1/details", method = RequestMethod.POST, consumes = {"application/json"}, produces = "application/json")
+    public ResponseEntity<List<PurchaseOrder>> getPurchaseOrderByInitialOrderRef(@RequestBody final InitialOrderRefs initialOrderRefs) throws NoPurchaseOrderFoundException {
+
+        if (isEmpty(initialOrderRefs.getInitialOrderRefs())) {
+            throw new ValidationException("initialOrderRefs: must have at least 1 elements");
+        }
+        List<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByInitialOrderRefs(initialOrderRefs);
+        logger.info("Service has been called {} ", initialOrderRefs);
+        return new ResponseEntity<>(poList, HttpStatus.OK);
+    }
 
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET, produces = "application/json")
 	@ApiImplicitParams( {

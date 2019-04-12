@@ -1,6 +1,7 @@
 package com.marksandspencer.webservice.service.impl;
 
 import com.marksandspencer.webservice.domain.PurchaseOrder;
+import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ValidationException;
 import com.marksandspencer.webservice.repository.PurchaseOrderRepository;
@@ -26,7 +27,7 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
 
 	private final PurchaseOrderRepository purchaseOrderRepository;
 
-	private final PageRequest defaultPageRequest = new PageRequest(0, 2);
+    private final PageRequest defaultPageRequest = PageRequest.of(0, 2);
 
 	@Autowired
 	public PurchaseOrderServiceImpl(final PurchaseOrderRepository purchaseOrderRepository) {
@@ -76,6 +77,15 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
 		}
 		return pagePurchaseOrder;
 	}
+
+    @Override
+    public List<PurchaseOrder> getPurchaseOrderByInitialOrderRefs(InitialOrderRefs initialOrderRefs) {
+        final List<PurchaseOrder> poList = purchaseOrderRepository.findByInitialOrderRefIn(initialOrderRefs.getInitialOrderRefs());
+        if (CollectionUtils.isEmpty(poList)) {
+            throw new NoPurchaseOrderFoundException("PurchaseOrder with initial order reference ids " + initialOrderRefs + " could not be found");
+        }
+        return poList;
+    }
 
 
 	private LocalDate dateParser(String date) {
