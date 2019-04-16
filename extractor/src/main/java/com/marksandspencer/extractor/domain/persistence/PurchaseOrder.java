@@ -21,6 +21,7 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import javax.validation.Valid;
@@ -117,6 +118,7 @@ public class PurchaseOrder {
 
     @JsonProperty("initialOrderRef")
     @NotNull
+    @Indexed(name = "initialOrderRef_1", background = true)
     public String initialOrderRef = "0";
 
     @JsonProperty("initialOrderDate")

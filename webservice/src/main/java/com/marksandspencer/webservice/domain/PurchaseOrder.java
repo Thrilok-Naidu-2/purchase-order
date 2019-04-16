@@ -113,7 +113,6 @@ public class PurchaseOrder {
 
     @JsonProperty("initialOrderRef")
     @NotNull
-
     @Indexed(name = "initialOrderRef_1", background = true)
     public String initialOrderRef = "0";
 
