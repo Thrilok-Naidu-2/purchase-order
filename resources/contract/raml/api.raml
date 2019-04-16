@@ -64,8 +64,24 @@ traits: !include common/common-traits.yaml
           application/json:
             type: !include responses/get-purchase-orders-by-initial-order-ref-200.schema.json
             example: !include responses/get-purchase-orders-by-initial-order-ref-200.example.json
-
-
+/details:
+  description: Returns the Basic PO details using the originating system identifier
+  type: general-types
+  post:
+    displayName: POST_purchase_order_details_initialOrderRefs
+    description: Returns the Basic PO details using the originating system identifier
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    body:
+      application/json:
+        type: !include requests/request-initial-order-ref.schema.json
+        example: !include requests/request-initial-order-ref.example.json
+    responses:
+      200:
+        body:
+          application/json:
+            type: !include responses/get-purchase-orders-by-initial-order-ref-200.schema.json
+            example: !include responses/get-purchase-orders-by-initial-order-ref-200.example.json
 /listing:
   description: Retrieves the list of all purchase orders within an optional requested delivery date range and/or for the given product Id
   type: general-types
