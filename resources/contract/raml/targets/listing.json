@@ -1,0 +1,139 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "description": "Purchase order meta data within event. Version 0.5",
+  "type": "object",
+  "properties": {
+    "orderNumber": {
+      "description": "This is the PO number mapped from E1EDK01/BELNR",
+      "type": "string",
+      "maxLength": 35
+    },
+    "orderType": {
+      "description": "This is the type of order mapped from E1EDK01/BSART, where if the first 2 chars are 'ZP' then PurchaseOrder and if the first 2 chars are 'ZS' then STO",
+      "type": "string",
+      "enum": [
+        "PurchaseOrder",
+        "STO",
+        "NotDefined"
+      ]
+    },
+    "sendingLocationType": {
+      "description": "Determine if the Location refers to a site or supplier. This is because we have not decided if a GLN would be used instead of a supplier. Based on the SAP definition that POs are only sent to suppliers and STO are sent to locations use orderType",
+      "type": "string",
+      "enum": [
+        "Location",
+        "Supplier",
+        "NotDefined"
+      ]
+    },
+    "sendingLocationId": {
+      "description": "GLN of Sending location (if location) or Supplier.",
+      "type": "string",
+      "minLength": 13,
+      "maxLength": 13
+    },
+    "supplierFactoryId": {
+      "description": "Id of supplying Factory Only if sendingLocationType = Supplier. Look for a segment where PARVW = 'ZF' - mapped from PARTN",
+      "type": "string",
+      "minLength": 13,
+      "maxLength": 13
+    },
+    "purchDept": {
+      "description": "currently POs can only be raised on a per dept basis, and this is used to define the department.Look for a segment where PARVW = 'AG' - mapped from PAGRU",
+      "type": "string"
+    },
+    "timestamp": {
+      "description": "creation timestamp. Mao from concatenation of  EDI_DC40/CREDAT and EDI_DC40/CRETIM and add timezone reference",
+      "type": "string",
+      "format": "date-time"
+    },
+    "initialOrderRef": {
+      "description": "Used to defined the id of the order demand that triggered the PO. This applies to all PO scenarios, including ones raised in SAP. A default of zero is set, if there is no initialOrderRef.",
+      "type": "string",
+      "default": "0"
+    },
+    "initialOrderDate": {
+      "description": "Date initial order request was raised. A default of 0001-01-01 is set when no InitialOrder is set",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]",
+      "default": "0001-01-01"
+    },
+    "receivingLocationType": {
+      "description": "Defines if the receiving party is a location or a customer. In SAP a PO and STO can only go to a location. Sales Orders go to customers, that are currently not on I0180",
+      "type": "string",
+      "enum": [
+        "Location",
+        "Customer",
+        "NotDefined"
+      ]
+    },
+    "receivingLocationId": {
+      "description": "GLN of receiving Site that is receiving the dispatched stock ",
+      "type": "string",
+      "minLength": 13,
+      "maxLength": 13
+    },
+    "requestedDeliveryDate": {
+      "description": "Date of requested delivery to receiving site. Mapped from  first E1EDP01/E1EDP20/EDATU where E1EDP01/ACTION does not equal 003",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+    },
+    "fobDate": {
+      "description": "Date of requested FOB date. Map from E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_FOB_DATE",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+    },
+    "orderingPartyId": {
+      "description": "defines the party where the order should be sent to if using this location.   if segment where E1EDKA1/PARVW = 'BA' exists then map PARTN",
+      "type": "string"
+    },
+    "shippingMethod": {
+			"description": "defines how the goods are shipped. Mapped from E1EDK01/Z1PR_GM_E1EDK01/ZZ_GM_SHIPMENT_METHOD where 1=Sea, 2=Rail, 3=Road, 4=Air, Z=SeaAir, else NotDefined",
+			"type": "string",
+			"enum": [
+				"Sea",
+				"Rail",
+				"Road",
+				"Air",
+				"SeaAir",
+				"NotDefined"
+			]
+		},
+  
+  "season": {
+						"description": "The selling super-season for the product ordered. SpringSumer or AutumnWinter. Taken from first line item as assumed all line items are for the same season",
+						"type": "string",
+						"enum": [
+							"SpringSummer",
+							"AutumnsWinter"
+						]
+					},
+					"year": {
+						"description": "The selling year for the product ordered. Taken from first line item as assumed all line items are for the same year (might be an issue where year is being used for wine vintage)",
+						"type": "string"
+					},
+					"orderTotalQuantity": {
+						"description": "total quantity of all the product ordered. sum of all the totalQuanity for each lineItem ",
+						"type": "string"
+					},
+					"countryOfOrigin": {
+			"description": "Description of the Country Of Origin at PO level. Not using ISO codes",
+			"type": "string"
+		}
+  },
+  "required": [
+    "orderNumber",
+    "orderType",
+    "sendingLocationType",
+    "sendingLocationId",
+    "purchDept",
+    "timestamp",
+    "initialOrderRef",
+    "initialOrderDate",
+    "receivingLocationType",
+    "receivingLocationId",
+    "requestedDeliveryDate",
+    "fobDate",
+    "orderingPartyId"
+  ]
+}
