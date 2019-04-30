@@ -14,8 +14,8 @@ startDate = endDate.replace(endDate.year - 5)
 class WebTests(TaskSet):
 
     def on_start(self):
-        self.purchase_order_listing_for_intitialorderref()
-        self.purchase_order_listing()
+        self.purchase_order_listing_for_initialorderref()
+        #self.purchase_order_listing()
 
 
 
@@ -23,47 +23,52 @@ class WebTests(TaskSet):
     def purchase_order_listing_for_initialorderref(self):
             response = lib.get_http_request(self.client, url="/api/purchaseorder/v1/listing")
             parsed_response = json.loads(response.content)
-               i=0;
-               for key in parsed_response.items():
-                   try:
-                       initialOrderRefs.append(parsed_response["purchaseOrders"]["listing"]["content"][i]["initialOrderRef"])
-                   except KeyError:
-                       pass
-                   i=i+1
-
-
+            try:
+                for purchase_order in parsed_response["purchaseOrders"]["listing"]["content"]:
+                    try:
+                        if purchase_order["initialOrderRef"] is not "0":
+                            initialOrderRefs.append(purchase_order["initialOrderRef"])
+                    except KeyError:
+                        pass
+            except KeyError:
+                pass
 
     @task(12)
     def purchaseOrder_details_initialOrderRef(self):
-            response = lib.get_http_request(self.client, url="/api/purchaseorder/v1/details/" + random.choice(initialOrderRefs), name="/api/purchaseorder/v1/details/{initialOrderRef}")
-            if orderNumbers.__len__() is 0:
-                parsed_response = json.loads(response.content)
-                i=0;
-                for key in parsed_response.items():
-                try:
-                    orderNumbers.append(parsed_response["purchaseOrders"]["listing"]["content"][i]["orderNumber"])
-                except KeyError:
-                    pass
-                    j=0;
-                        for key2 in parsed_response["purchaseOrders"]["listing"]["content"][i]["lineItems"]:
-                             try:
-                                 productIds.append(parsed_response["purchaseOrders"]["listing"]["content"][i]["lineItems"][j]["productId"])
-                             except KeyError:
-                                 pass
-                             j=j+1
-                    i=i+1
-            try:
-                parsed_response = json.loads(response.content)
-            except KeyError:
-                pass
+             response = lib.get_http_request(self.client, url="/api/purchaseorder/v1/details/" + random.choice(initialOrderRefs), name="/api/purchaseorder/v1/details/{initialOrderRef}")
+             if orderNumbers.__len__() is 0:
+                 parsed_response = json.loads(response.content)
+                 i=0;
+                 for key in parsed_response:
+                     try:
+                         orderNumbers.append(parsed_response["purchaseOrders"]["listing"]["content"][i]["orderNumber"])
+                     except KeyError:
+                         pass
+                         j=0;
+                         for key2 in parsed_response["purchaseOrders"]["listing"]["content"][i]["lineItems"]:
+                              try:
+                                  productIds.append(parsed_response["purchaseOrders"]["listing"]["content"][i]["lineItems"][j]["productId"])
+                              except KeyError:
+                                  pass
+                              j=j+1
+                         i=i+1
+             try:
+                 parsed_response = json.loads(response.content)
+             except KeyError:
+                 pass
+
+    @task(7)
+    def purchaseOrder_details_initialOrderRefs(self):
+         lib.post_http_request(self.client, url="/api/purchaseorder/v1/details", data=json.dumps({"initialOrderRefs": initialOrderRefs}))
+
 
     @task(2)
     def purchaseOrder_details_by_date(self):
-            lib.get_http_request(self.client, url="/api/purchaseorder/v1/listing", params={"productId": random.choice(productIds), "timestamp1": startDate, "timestamp2": endDate}, name="/v1/listing?ProductId={productId}&DeliveryDateFrom={timestamp1}&DeliveryDateTo={timestamp2}")
-            try:
-                parsed_response = json.loads(response.content)
-            except KeyError:
-                pass
+             lib.get_http_request(self.client, url="/api/purchaseorder/v1/listing", params={"productId": random.choice(productIds), "timestamp1": startDate, "timestamp2": endDate}, name="/v1/listing?ProductId={productId}&DeliveryDateFrom={timestamp1}&DeliveryDateTo={timestamp2}")
+             try:
+                 parsed_response = json.loads(response.content)
+             except KeyError:
+                 pass
 
 
 class WebsiteUser(HttpLocust):

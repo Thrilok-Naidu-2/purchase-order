@@ -43,6 +43,9 @@ public class PurchaseOrderController {
 
 	@RequestMapping(value = "/v1/details/{initialOrderRef}", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<List<PurchaseOrder>> getPurchaseOrderByInitialOrderRef(@PathVariable final String initialOrderRef) throws NoPurchaseOrderFoundException {
+		if ("0".equals(initialOrderRef.trim())) {
+			throw new ValidationException("Zero cannot used to get purchase order");
+		}
 		List<PurchaseOrder> polist = purchaseOrderService.getPurchaseOrderByInitialOrderRef(initialOrderRef);
 		logger.info("Service has been called {} ", initialOrderRef);
 		return new ResponseEntity<>(polist, HttpStatus.OK);
@@ -51,6 +54,9 @@ public class PurchaseOrderController {
     @RequestMapping(value = "/v1/details", method = RequestMethod.POST, consumes = {"application/json"}, produces = "application/json")
     public ResponseEntity<List<PurchaseOrder>> getPurchaseOrderByInitialOrderRef(@RequestBody final InitialOrderRefs initialOrderRefs) throws NoPurchaseOrderFoundException {
 
+		if (initialOrderRefs.getInitialOrderRefs() != null) {
+			initialOrderRefs.getInitialOrderRefs().removeIf(initialOrderRef -> "0".equals(initialOrderRef.trim()));
+		}
         if (isEmpty(initialOrderRefs.getInitialOrderRefs())) {
             throw new ValidationException("initialOrderRefs: must have at least 1 elements");
         }
