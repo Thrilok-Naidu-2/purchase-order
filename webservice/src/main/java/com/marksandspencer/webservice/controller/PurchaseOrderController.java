@@ -43,23 +43,19 @@ public class PurchaseOrderController {
 
 	@RequestMapping(value = "/v1/details/{initialOrderRef}", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<List<PurchaseOrder>> getPurchaseOrderByInitialOrderRef(@PathVariable final String initialOrderRef) throws NoPurchaseOrderFoundException {
-		if ("0".equals(initialOrderRef.trim())) {
-			throw new ValidationException("Zero cannot used to get purchase order");
-		}
-		List<PurchaseOrder> polist = purchaseOrderService.getPurchaseOrderByInitialOrderRef(initialOrderRef);
+
+		validateInitialOrderRef(initialOrderRef);
+
+		List<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByInitialOrderRef(initialOrderRef);
 		logger.info("Service has been called {} ", initialOrderRef);
-		return new ResponseEntity<>(polist, HttpStatus.OK);
+		return new ResponseEntity<>(poList, HttpStatus.OK);
 	}
 
     @RequestMapping(value = "/v1/details", method = RequestMethod.POST, consumes = {"application/json"}, produces = "application/json")
     public ResponseEntity<List<PurchaseOrder>> getPurchaseOrderByInitialOrderRef(@RequestBody final InitialOrderRefs initialOrderRefs) throws NoPurchaseOrderFoundException {
 
-		if (initialOrderRefs.getInitialOrderRefs() != null) {
-			initialOrderRefs.getInitialOrderRefs().removeIf(initialOrderRef -> "0".equals(initialOrderRef.trim()));
-		}
-        if (isEmpty(initialOrderRefs.getInitialOrderRefs())) {
-            throw new ValidationException("initialOrderRefs: must have at least 1 elements");
-        }
+		validateInitialOrderRef(initialOrderRefs);
+
         List<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByInitialOrderRefs(initialOrderRefs);
         logger.info("Service has been called {} ", initialOrderRefs);
         return new ResponseEntity<>(poList, HttpStatus.OK);
@@ -85,6 +81,21 @@ public class PurchaseOrderController {
 			throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForPo);
 		}
 		return new ResponseEntity(new PurchaseOrderDetailsListWrapper((PageImpl<PurchaseOrder>) purchaseOrderService.getPurchaseOrderListingsByDate(productId, pageable, deliveryDateFrom, deliveryDateTo)), HttpStatus.OK);
+	}
+
+	private void validateInitialOrderRef(final String initialOrderRef) {
+		if ("0".equals(initialOrderRef)) {
+			throw new ValidationException("Zero cannot used to get purchase order");
+		}
+	}
+
+	private void validateInitialOrderRef(final InitialOrderRefs initialOrderRefs) {
+		if (initialOrderRefs.getInitialOrderRefs() != null) {
+			initialOrderRefs.getInitialOrderRefs().removeIf("0"::equals);
+		}
+		if (isEmpty(initialOrderRefs.getInitialOrderRefs())) {
+			throw new ValidationException("initialOrderRefs: must have at least 1 elements");
+		}
 	}
 
 }

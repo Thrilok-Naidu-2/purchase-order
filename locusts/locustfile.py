@@ -20,7 +20,7 @@ class WebTests(TaskSet):
 
 
     @task(10)
-    def purchase_order_listing_for_initialorderref(self):
+    def purchase_order_listing_for_nonzero_initialorderref(self):
             response = lib.get_http_request(self.client, url="/api/purchaseorder/v1/listing")
             parsed_response = json.loads(response.content)
             try:
