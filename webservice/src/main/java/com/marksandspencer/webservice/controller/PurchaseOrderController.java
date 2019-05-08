@@ -90,8 +90,8 @@ public class PurchaseOrderController {
 	}
 
 	private void validateInitialOrderRef(final InitialOrderRefs initialOrderRefs) {
-		if (initialOrderRefs.getInitialOrderRefs() != null) {
-			initialOrderRefs.getInitialOrderRefs().removeIf("0"::equals);
+		if (initialOrderRefs.getInitialOrderRefs() != null && initialOrderRefs.getInitialOrderRefs().contains("0")) {
+			throw new ValidationException("Zero cannot used to get purchase order");
 		}
 		if (isEmpty(initialOrderRefs.getInitialOrderRefs())) {
 			throw new ValidationException("initialOrderRefs: must have at least 1 elements");

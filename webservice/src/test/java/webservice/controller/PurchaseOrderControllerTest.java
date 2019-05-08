@@ -175,9 +175,9 @@ public class PurchaseOrderControllerTest {
     }
 
     @Test
-    public void shouldGet400ForZeroOnlyInitialOrderRefs() {
+    public void shouldGet400ForZeroIncludedInitialOrderRefs() {
         InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
-        initialOrderRefs.setInitialOrderRefs(Collections.singletonList("0"));
+        initialOrderRefs.setInitialOrderRefs(Arrays.asList(INITIAL_ORDER_REF, "0"));
         given()
                 .accept(APPLICATION_JSON_VALUE)
                 .contentType(ContentType.JSON).body(initialOrderRefs)
