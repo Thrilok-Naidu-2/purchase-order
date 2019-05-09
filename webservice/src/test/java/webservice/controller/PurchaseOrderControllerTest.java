@@ -118,6 +118,16 @@ public class PurchaseOrderControllerTest {
 				.statusCode(SC_NOT_FOUND);
 	}
 
+	@Test
+	public void shouldGet400ForInitialOrderRefZero() {
+		given()
+				.accept(APPLICATION_JSON_VALUE)
+				.when()
+				.get("/api/purchaseorder/v1/details/{initialOrderRef}", "0")
+				.then()
+				.statusCode(SC_BAD_REQUEST);
+	}
+
     @Test
     public void shouldGet200ForValidMultipleInitialOrderRef() {
         InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
@@ -155,6 +165,19 @@ public class PurchaseOrderControllerTest {
     public void shouldGet400ForEmptyInitialOrderRef() {
         InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
         initialOrderRefs.setInitialOrderRefs(Collections.emptyList());
+        given()
+                .accept(APPLICATION_JSON_VALUE)
+                .contentType(ContentType.JSON).body(initialOrderRefs)
+                .when()
+                .post("/api/purchaseorder/v1/details")
+                .then()
+                .statusCode(SC_BAD_REQUEST);
+    }
+
+    @Test
+    public void shouldGet400ForZeroIncludedInitialOrderRefs() {
+        InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
+        initialOrderRefs.setInitialOrderRefs(Arrays.asList(INITIAL_ORDER_REF, "0"));
         given()
                 .accept(APPLICATION_JSON_VALUE)
                 .contentType(ContentType.JSON).body(initialOrderRefs)
