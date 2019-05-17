@@ -14,24 +14,22 @@ startDate = endDate.replace(endDate.year - 5)
 class WebTests(TaskSet):
 
     def on_start(self):
-        self.purchase_order_listing_for_initialorderref()
-        #self.purchase_order_listing()
+        self.purchase_order_listing()
 
 
-
-    @task(10)
-    def purchase_order_listing_for_nonzero_initialorderref(self):
-            response = lib.get_http_request(self.client, url="/api/purchaseorder/v1/listing")
-            parsed_response = json.loads(response.content)
-            try:
-                for purchase_order in parsed_response["purchaseOrders"]["listing"]["content"]:
-                    try:
-                        if purchase_order["initialOrderRef"] is not "0":
-                            initialOrderRefs.append(purchase_order["initialOrderRef"])
-                    except KeyError:
-                        pass
-            except KeyError:
-                pass
+    def purchase_order_listing(self):
+            response = lib.get_http_request(self.client, url="/api/purchaseorder/v1/listing?size=100")
+            if initialOrderRefs.__len__() is 0:
+                parsed_response = json.loads(response.content)
+                try:
+                    for purchase_order in parsed_response["purchaseOrders"]["listing"]["content"]:
+                        try:
+                            if purchase_order["initialOrderRef"] is not "0":
+                                initialOrderRefs.append(purchase_order["initialOrderRef"])
+                        except KeyError:
+                            pass
+                except KeyError:
+                    pass
 
     @task(12)
     def purchaseOrder_details_initialOrderRef(self):
@@ -59,6 +57,8 @@ class WebTests(TaskSet):
 
     @task(7)
     def purchaseOrder_details_initialOrderRefs(self):
+         print("###################################")
+         print(initialOrderRefs.__len__())
          lib.post_http_request(self.client, url="/api/purchaseorder/v1/details", data=json.dumps({"initialOrderRefs": initialOrderRefs}))
 
 
