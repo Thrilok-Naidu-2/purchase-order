@@ -1,10 +1,14 @@
 package com.marksandspencer.webservice.controller;
 
+import com.github.fge.jsonschema.core.exceptions.ProcessingException;
+import com.github.fge.jsonschema.core.report.ProcessingReport;
+import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailsListWrapper;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
+import com.marksandspencer.webservice.exception.ServerException;
 import com.marksandspencer.webservice.exception.ValidationException;
 import com.marksandspencer.webservice.service.PurchaseOrderService;
 import io.swagger.annotations.ApiImplicitParam;
@@ -23,9 +27,8 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.io.IOException;
 import java.util.List;
-
-import static org.springframework.util.CollectionUtils.isEmpty;
 
 @RestController
 @RequestMapping(value = "/api/purchaseorder", produces = {"application/json"})
@@ -35,6 +38,8 @@ public class PurchaseOrderController {
 	private PurchaseOrderService purchaseOrderService;
 
 	private Integer maximumPageSizeForPo = 100;
+
+	private static final String  initialOrderRefsPostRequestSchema = "/contract/raml/requests/request-initial-order-ref.schema.json";
 
 	@Autowired
 	public PurchaseOrderController(PurchaseOrderService purchaseOrderService) {
@@ -93,8 +98,14 @@ public class PurchaseOrderController {
 		if (initialOrderRefs.getInitialOrderRefs() != null && initialOrderRefs.getInitialOrderRefs().contains("0")) {
 			throw new ValidationException("Zero cannot used to get purchase order");
 		}
-		if (isEmpty(initialOrderRefs.getInitialOrderRefs())) {
-			throw new ValidationException("initialOrderRefs: must have at least 1 elements");
+
+		try {
+			final ProcessingReport report = ValidationJsonUtils.getJsonValidationReport(initialOrderRefs, "resource:" + initialOrderRefsPostRequestSchema);
+			if (!report.isSuccess()) {
+				throw new ValidationException(report.toString());
+			}
+		} catch (IOException | ProcessingException e) {
+			throw new ServerException("Unable to load json schema");
 		}
 	}
 
