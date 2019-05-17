@@ -57,7 +57,6 @@ class WebTests(TaskSet):
 
     @task(7)
     def purchaseOrder_details_initialOrderRefs(self):
-         print("###################################")
          print(initialOrderRefs.__len__())
          lib.post_http_request(self.client, url="/api/purchaseorder/v1/details", data=json.dumps({"initialOrderRefs": initialOrderRefs}))
 
