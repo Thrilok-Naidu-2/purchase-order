@@ -2,6 +2,7 @@ package com.marksandspencer.webservice.service.impl;
 
 import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
+import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderWrapper;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ValidationException;
 import com.marksandspencer.webservice.repository.PurchaseOrderRepository;
@@ -45,8 +46,8 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
 
 
     @Override
-    public Page<PurchaseOrder> getPurchaseOrderListingsByDate(String productId, final Pageable pageable, final String deliveryDateFrom, String deliveryDateTo) throws ValidationException, NoPurchaseOrderFoundException {
-        Page<PurchaseOrder> pagePurchaseOrder = null;
+    public Page<PurchaseOrderWrapper> getPurchaseOrderListingsByDate(String productId, final Pageable pageable, final String deliveryDateFrom, String deliveryDateTo) throws ValidationException, NoPurchaseOrderFoundException {
+        Page<PurchaseOrderWrapper> pagePurchaseOrder = null;
 
         LocalDate deliveryFromDate = null;
         LocalDate deliveryToDate = null;

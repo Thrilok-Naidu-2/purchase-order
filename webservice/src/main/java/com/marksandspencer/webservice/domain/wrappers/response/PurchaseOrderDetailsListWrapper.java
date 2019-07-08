@@ -23,21 +23,21 @@ public class PurchaseOrderDetailsListWrapper {
 
 
 	@JsonProperty("listing")
-	private PageImpl<PurchaseOrder> listing;
+	private PageImpl<PurchaseOrderWrapper> listing;
 
 	public PurchaseOrderDetailsListWrapper() {
 	}
 
-	public PurchaseOrderDetailsListWrapper(final PageImpl<PurchaseOrder> listing) {
+	public PurchaseOrderDetailsListWrapper(final PageImpl<PurchaseOrderWrapper> listing) {
 		this.listing = listing;
 	}
 
-	public PageImpl<PurchaseOrder> getListing() {
+	public PageImpl<PurchaseOrderWrapper> getListing() {
 		return this.listing;
 	}
 
 
-	public void setListing(final PageImpl<PurchaseOrder> listing) {
+	public void setListing(final PageImpl<PurchaseOrderWrapper> listing) {
 		this.listing = listing;
 	}
 
