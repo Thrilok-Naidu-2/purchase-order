@@ -1,6 +1,5 @@
 package com.marksandspencer.webservice.domain.wrappers.response;
 
-import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -37,14 +36,9 @@ import java.util.List;
 @JsonPropertyOrder({
         "orderNumber",
         "orderType",
-       // "msgType",
-       // "messageId",
-       // "correlationId",
-       // "createdTimestamp",
         "sendingLocationType",
         "sendingLocationId",
-       // "sendSapCode",
-       "supplierFactoryId",
+        "supplierFactoryId",
        "purchDept",
         "timestamp",
         "initialOrderRef",
@@ -57,9 +51,6 @@ import java.util.List;
         "forwardingAgentId",
         "invoicingPartyId",
         "orderingPartyId",
-       // "rtmPartyId",
-       // "reprocessorPartyId",
-        //"shippingMethod",
         "season",
         "year"})
 @Document(collection = "#{@applicationConfig.getCollectionName()}")
@@ -394,7 +385,7 @@ public class PurchaseOrderWrapper {
 
     public Season getSeason() {
         Season matchedSeason = null;
-        if(lineItems.size() > 0) {
+        if (lineItems.size() > 0) {
             matchedSeason = lineItems.get(0).getSeason();
         }
         return matchedSeason;
@@ -407,7 +398,7 @@ public class PurchaseOrderWrapper {
     public String getYear() {
 
         String matchedYear = null;
-        if(lineItems.size() > 0) {
+        if (lineItems.size() > 0) {
             matchedYear = lineItems.get(0).getYear();
         }
         return matchedYear;
