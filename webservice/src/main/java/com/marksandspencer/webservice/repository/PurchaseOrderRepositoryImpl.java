@@ -1,7 +1,6 @@
 package com.marksandspencer.webservice.repository;
 
 
-import com.marksandspencer.webservice.domain.LineItem;
 import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderWrapper;
 import org.slf4j.Logger;
@@ -65,11 +64,8 @@ public class PurchaseOrderRepositoryImpl implements PurchaseOrderRepositorySearc
 //				.include("lineItems");
 		long total = mongoTemplate.count(query, PurchaseOrder.class);
 
-	//	List<LineItem> lineItem = mongoTemplate.find(query, LineItem.class);
 		List<PurchaseOrderWrapper> purchaseOrders = mongoTemplate.find(query, PurchaseOrderWrapper.class);
-		for (PurchaseOrderWrapper purchaseOrderWrapper : purchaseOrders) {
 
-		}
 		return new PageImpl<>(purchaseOrders, pageable, total);
 
 	}

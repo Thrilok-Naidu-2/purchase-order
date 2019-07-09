@@ -3,7 +3,9 @@ package webservice.service;
 
 import com.marksandspencer.webservice.controller.RestResponseEntityExceptionHandler;
 import com.marksandspencer.webservice.domain.PurchaseOrder;
+import com.marksandspencer.webservice.domain.enums.Season;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
+import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderWrapper;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ValidationException;
 import com.marksandspencer.webservice.factory.PurchaseOrderFactory;
@@ -55,7 +57,9 @@ public class PurchaseOrderServiceTest {
 
     private static final String PRODUCT_ID = "000000021200085001";
 
-    private static final String INVALID_ID = "000";
+	private static final Season SEASON = Season.AUTUMNS_WINTER;
+
+	private static final String INVALID_ID = "000";
 
     private static final int PAGE_NO = 0;
 
@@ -76,7 +80,7 @@ public class PurchaseOrderServiceTest {
 
     private static final String DATE_INVALID_STRING = "invalid";
 
-    private final PurchaseOrder defaultPurchaseOrder = PurchaseOrderFactory.createPurchaseOrderForId(ORDER_NO);
+    private final PurchaseOrderWrapper defaultPurchaseOrder = PurchaseOrderFactory.createPurchaseOrderForId(ORDER_NO);
 
 	private final PageRequest defaultPageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE);
 
@@ -184,14 +188,14 @@ public class PurchaseOrderServiceTest {
         defaultPurchaseOrder.setRequestedDeliveryDate(ISO_DATE);
         defaultPurchaseOrder.getLineItems().get(0).setProductId(PRODUCT_ID);
 
-        final Page<PurchaseOrder> pagepurchaseOrder = new PageImpl<>(Collections.singletonList(defaultPurchaseOrder));
+        final Page<PurchaseOrderWrapper> pagepurchaseOrder = new PageImpl<>(Collections.singletonList(defaultPurchaseOrder));
         when(purchaseOrderRepository.listPurchaseOrdersByProductIdAndDates(
                 PRODUCT_ID,
                 null,
                 DELIVERY_TO_ISO_DATE,
                 defaultPageRequest)).thenReturn(pagepurchaseOrder);
 
-        final Page<PurchaseOrder> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, null, DELIVERY_TO_ISO_DATE_STRING);
+        final Page<PurchaseOrderWrapper> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, null, DELIVERY_TO_ISO_DATE_STRING);
 
         assertEquals(listing.getContent().size(), 1);
         assertEquals(listing.getContent().get(0).getOrderNumber(), ORDER_NO);
@@ -211,19 +215,21 @@ public class PurchaseOrderServiceTest {
     public void shouldGetPurchaseOrderListingWhenDeliveryToDateIsNull() {
         defaultPurchaseOrder.setRequestedDeliveryDate(ISO_DATE);
         defaultPurchaseOrder.getLineItems().get(0).setProductId(PRODUCT_ID);
-        final Page<PurchaseOrder> pagepurchaseOrder = new PageImpl<>(Collections.singletonList(defaultPurchaseOrder));
+        final Page<PurchaseOrderWrapper> pagepurchaseOrder = new PageImpl<>(Collections.singletonList(defaultPurchaseOrder));
         when(purchaseOrderRepository.listPurchaseOrdersByProductIdAndDates(
                 PRODUCT_ID,
                 DELIVERY_FROM_ISO_DATE,
                 null,
                 defaultPageRequest)).thenReturn(pagepurchaseOrder);
 
-        final Page<PurchaseOrder> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, DELIVERY_FROM_ISO_DATE_STRING, null);
+        final Page<PurchaseOrderWrapper> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, DELIVERY_FROM_ISO_DATE_STRING, null);
 
         assertEquals(listing.getContent().size(), 1);
         assertEquals(listing.getContent().get(0).getOrderNumber(), ORDER_NO);
         assertEquals(listing.getContent().get(0).getInitialOrderRef(), INITIAL_ORDER_REF);
         assertThat(listing.getContent().get(0).getRequestedDeliveryDate(), greaterThanOrEqualTo(DELIVERY_FROM_ISO_DATE));
+		String season = listing.getContent().get(0).getSeason().value();
+		assertEquals(listing.getContent().get(0).getSeason().value(), season);
     }
 
 
@@ -239,7 +245,7 @@ public class PurchaseOrderServiceTest {
 
         when(purchaseOrderRepository.listPurchaseOrdersByProductIdAndDates(null, null, null, defaultPageRequest)).thenReturn(new PageImpl<>(Collections.singletonList(defaultPurchaseOrder)));
 
-        final Page<PurchaseOrder> listing = purchaseOrderService.getPurchaseOrderListingsByDate(null, defaultPageRequest, null, null);
+        final Page<PurchaseOrderWrapper> listing = purchaseOrderService.getPurchaseOrderListingsByDate(null, defaultPageRequest, null, null);
 
         assertEquals(listing.getContent().size(), 1);
         assertEquals(listing.getContent().get(0).getOrderNumber(), ORDER_NO);
@@ -252,20 +258,21 @@ public class PurchaseOrderServiceTest {
     @Test
     public void shouldGetPurchaseOrderListingWhenAllOptionalParametersAreProvided() {
         defaultPurchaseOrder.setRequestedDeliveryDate(ISO_DATE);
-        final Page<PurchaseOrder> pagepurchaseOrder = new PageImpl<>(Collections.singletonList(defaultPurchaseOrder));
+        final Page<PurchaseOrderWrapper> pagepurchaseOrder = new PageImpl<>(Collections.singletonList(defaultPurchaseOrder));
         when(purchaseOrderRepository.listPurchaseOrdersByProductIdAndDates(
                 PRODUCT_ID,
                 DELIVERY_FROM_ISO_DATE,
                 DELIVERY_TO_ISO_DATE,
                 defaultPageRequest)).thenReturn(pagepurchaseOrder);
 
-        final Page<PurchaseOrder> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, DELIVERY_FROM_ISO_DATE_STRING, DELIVERY_TO_ISO_DATE_STRING);
+        final Page<PurchaseOrderWrapper> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, DELIVERY_FROM_ISO_DATE_STRING, DELIVERY_TO_ISO_DATE_STRING);
 
         assertEquals(listing.getContent().size(), 1);
         assertEquals(listing.getContent().get(0).getOrderNumber(), ORDER_NO);
         assertEquals(listing.getContent().get(0).getInitialOrderRef(), INITIAL_ORDER_REF);
         assertThat(listing.getContent().get(0).getRequestedDeliveryDate(), greaterThanOrEqualTo(DELIVERY_FROM_ISO_DATE));
         assertThat(listing.getContent().get(0).getRequestedDeliveryDate(), lessThanOrEqualTo(DELIVERY_TO_ISO_DATE));
+
     }
 
 }

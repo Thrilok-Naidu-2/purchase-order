@@ -8,8 +8,11 @@ import com.marksandspencer.webservice.domain.enums.ChangeIndicator;
 import com.marksandspencer.webservice.domain.enums.MsgType;
 import com.marksandspencer.webservice.domain.enums.OrderType;
 import com.marksandspencer.webservice.domain.enums.ReceivingLocationType;
+import com.marksandspencer.webservice.domain.enums.Season;
 import com.marksandspencer.webservice.domain.enums.SendingLocationType;
+import com.marksandspencer.webservice.domain.enums.ShippingMethod;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
+import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderWrapper;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -58,17 +61,16 @@ public class PurchaseOrderFactory {
 		return po;
 	}
 
-	public static PurchaseOrder createPurchaseOrderForId(String purchaseOrderId) {
+	public static PurchaseOrderWrapper createPurchaseOrderForId(String purchaseOrderId) {
 
 
-		PurchaseOrder po = new PurchaseOrder();
+		PurchaseOrderWrapper po = new PurchaseOrderWrapper();
 		LocalDate date1 = LocalDate.parse(LOCAL_DATE1);
 		po.setInitialOrderDate(date1);
 		po.setInitialOrderRef("030");
 		List<LineItem> lineItems = new ArrayList<>();
 		lineItems.add(createLineItem());
 		po.setLineItems(lineItems);
-		po.setMsgType(MsgType.CREATE);
 		po.setOrderingPartyId(ES);
 		po.setOrderNumber(purchaseOrderId);
 		po.setOrderType(OrderType.NOT_DEFINED);
@@ -80,6 +82,9 @@ public class PurchaseOrderFactory {
 		po.setSendingLocationId(MARBLE_ARCHIE);
 		po.setSendingLocationType(SendingLocationType.NOT_DEFINED);
 		po.setTimestamp(Instant.parse(timeStamp));
+		po.setShippingMethod(ShippingMethod.SEA);
+		po.setSeason(Season.AUTUMNS_WINTER);
+		//todo
 		return po;
 	}
 
@@ -93,6 +98,7 @@ public class PurchaseOrderFactory {
 		lineItem.setQuantityPerOrderUnit("200");
 		lineItem.setUltimateReceivingLocationId("0000000000000");
 		lineItem.setTotalQuantity("15");
+		lineItem.setSeason(Season.AUTUMNS_WINTER);
 		return lineItem;
 	}
 
@@ -152,17 +158,16 @@ public class PurchaseOrderFactory {
 		return purchaseOrderLists;
 	}
 
-	public static List<PurchaseOrder> getPurchaseOrderList() {
+	public static List<PurchaseOrderWrapper> getPurchaseOrderList() {
 
-		List<PurchaseOrder> polist = new ArrayList<PurchaseOrder>();
-		PurchaseOrder po = new PurchaseOrder();
+		List<PurchaseOrderWrapper> polist = new ArrayList<PurchaseOrderWrapper>();
+		PurchaseOrderWrapper po = new PurchaseOrderWrapper();
 		LocalDate date1 = LocalDate.parse(LOCAL_DATE1);
 		po.setInitialOrderDate(date1);
 		po.setInitialOrderRef("030");
 		List<LineItem> lineItems = new ArrayList<>();
 		lineItems.add(createLineItem());
 		po.setLineItems(lineItems);
-		po.setMsgType(MsgType.CREATE);
 		po.setOrderingPartyId(ES);
 		po.setOrderNumber("0000000011600593");
 		po.setOrderType(OrderType.NOT_DEFINED);
@@ -175,7 +180,9 @@ public class PurchaseOrderFactory {
 		po.setSendingLocationType(SendingLocationType.NOT_DEFINED);
 		po.setTimestamp(Instant.parse(timeStamp));
 		po.setFobDate(date2);
-
+		po.setShippingMethod(ShippingMethod.SEA);
+		po.setSeason(Season.AUTUMNS_WINTER);
+		po.setYear("2019");
 		polist.add(po);
 		return polist;
 	}
