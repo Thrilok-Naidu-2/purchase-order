@@ -46,22 +46,7 @@ public class PurchaseOrderRepositoryImpl implements PurchaseOrderRepositorySearc
 
 		Query query = new Query().addCriteria(criteria)
 				.with(pageable);
-//		query.fields()
-//				.include("orderNumber")
-//				.include("orderType")
-//				.include("sendingLocationType")
-//				.include("sendingLocationId")
-//				.include("purchDept")
-//				.include("timestamp")
-//				.include("initialOrderRef")
-//				.include("initialOrderDate")
-//				.include("receivingLocationType")
-//				.include("receivingLocationId")
-//				.include("supplierFactoryId")
-//				.include("fobDate")
-//				.include("requestedDeliveryDate")
-//				.include("orderingPartyId")
-//				.include("lineItems");
+
 		long total = mongoTemplate.count(query, PurchaseOrder.class);
 
 		List<PurchaseOrderWrapper> purchaseOrders = mongoTemplate.find(query, PurchaseOrderWrapper.class);
