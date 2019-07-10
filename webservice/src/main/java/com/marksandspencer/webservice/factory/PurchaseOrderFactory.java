@@ -84,7 +84,7 @@ public class PurchaseOrderFactory {
 		po.setTimestamp(Instant.parse(timeStamp));
 		po.setShippingMethod(ShippingMethod.SEA);
 		po.setSeason(Season.AUTUMNS_WINTER);
-		//todo
+		po.setYear("2018");
 		return po;
 	}
 

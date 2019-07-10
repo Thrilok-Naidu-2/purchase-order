@@ -228,8 +228,6 @@ public class PurchaseOrderServiceTest {
         assertEquals(listing.getContent().get(0).getOrderNumber(), ORDER_NO);
         assertEquals(listing.getContent().get(0).getInitialOrderRef(), INITIAL_ORDER_REF);
         assertThat(listing.getContent().get(0).getRequestedDeliveryDate(), greaterThanOrEqualTo(DELIVERY_FROM_ISO_DATE));
-		String season = listing.getContent().get(0).getSeason().value();
-		assertEquals(listing.getContent().get(0).getSeason().value(), season);
     }
 
 
