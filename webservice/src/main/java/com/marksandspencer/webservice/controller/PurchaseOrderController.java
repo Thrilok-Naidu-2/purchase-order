@@ -7,6 +7,7 @@ import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailsListWrapper;
+import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderWrapper;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ServerException;
 import com.marksandspencer.webservice.exception.ValidationException;
@@ -85,7 +86,7 @@ public class PurchaseOrderController {
 		if (pageable.getPageSize() > maximumPageSizeForPo) {
 			throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForPo);
 		}
-		return new ResponseEntity(new PurchaseOrderDetailsListWrapper((PageImpl<PurchaseOrder>) purchaseOrderService.getPurchaseOrderListingsByDate(productId, pageable, deliveryDateFrom, deliveryDateTo)), HttpStatus.OK);
+		return new ResponseEntity(new PurchaseOrderDetailsListWrapper((PageImpl<PurchaseOrderWrapper>) purchaseOrderService.getPurchaseOrderListingsByDate(productId, pageable, deliveryDateFrom, deliveryDateTo)), HttpStatus.OK);
 	}
 
 	private void validateInitialOrderRef(final String initialOrderRef) {

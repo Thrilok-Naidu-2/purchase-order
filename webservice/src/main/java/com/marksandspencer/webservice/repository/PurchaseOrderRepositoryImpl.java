@@ -2,6 +2,7 @@ package com.marksandspencer.webservice.repository;
 
 
 import com.marksandspencer.webservice.domain.PurchaseOrder;
+import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderWrapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,7 +30,7 @@ public class PurchaseOrderRepositoryImpl implements PurchaseOrderRepositorySearc
 	}
 
 	@Override
-	public Page<PurchaseOrder> listPurchaseOrdersByProductIdAndDates(String productId, LocalDate deliveryDateFrom, LocalDate deliveryDateTo, final Pageable pageable) {
+	public Page<PurchaseOrderWrapper> listPurchaseOrdersByProductIdAndDates(String productId, LocalDate deliveryDateFrom, LocalDate deliveryDateTo, final Pageable pageable) {
 		Criteria criteria = new Criteria();
 		if (productId != null) {
 			criteria = criteria.where("lineItems.productId").is(productId);
@@ -42,26 +43,14 @@ public class PurchaseOrderRepositoryImpl implements PurchaseOrderRepositorySearc
 			criteria = criteria.and(PURCHASE_ORDER_FIELD_DELIVERY_DATE).lte(deliveryDateTo);
 		}
 
+
 		Query query = new Query().addCriteria(criteria)
 				.with(pageable);
-		query.fields()
-				.include("orderNumber")
-				.include("orderType")
-				.include("sendingLocationType")
-				.include("sendingLocationId")
-				.include("purchDept")
-				.include("timestamp")
-				.include("initialOrderRef")
-				.include("initialOrderDate")
-				.include("receivingLocationType")
-				.include("receivingLocationId")
-				.include("supplierFactoryId")
-				.include("fobDate")
-				.include("requestedDeliveryDate")
-				.include("orderingPartyId");
 
 		long total = mongoTemplate.count(query, PurchaseOrder.class);
-		List<PurchaseOrder> purchaseOrders = mongoTemplate.find(query, PurchaseOrder.class);
+
+		List<PurchaseOrderWrapper> purchaseOrders = mongoTemplate.find(query, PurchaseOrderWrapper.class);
+
 		return new PageImpl<>(purchaseOrders, pageable, total);
 
 	}

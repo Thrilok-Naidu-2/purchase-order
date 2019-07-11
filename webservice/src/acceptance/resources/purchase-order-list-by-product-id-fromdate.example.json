@@ -16,7 +16,10 @@
           "receivingLocationId": "Oxford Street",
           "requestedDeliveryDate": "2018-09-15",
           "fobDate": "2018-12-08",
-          "orderingPartyId": "ES"
+          "orderingPartyId": "ES",
+          "shippingMethod": "Road",
+          "season": "AutumnsWinter",
+          "year": "2018"
         },
         {
           "orderNumber": "0000000011600594",
@@ -32,7 +35,10 @@
           "receivingLocationId": "Oxford Street",
           "requestedDeliveryDate": "2018-09-15",
           "fobDate": "2018-12-08",
-          "orderingPartyId": "ES"
+          "orderingPartyId": "ES",
+          "shippingMethod": "Road",
+          "season": "AutumnsWinter",
+          "year": "2018"
         },
         {
           "orderNumber": "0000000011600595",
@@ -48,7 +54,10 @@
           "receivingLocationId": "Oxford Street",
           "requestedDeliveryDate": "2018-09-16",
           "fobDate": "2018-12-08",
-          "orderingPartyId": "ES"
+          "orderingPartyId": "ES",
+          "shippingMethod": "Road",
+          "season": "AutumnsWinter",
+          "year": "2018"
         },
         {
           "orderNumber": "0000000011600596",
@@ -64,7 +73,10 @@
           "receivingLocationId": "Oxford Street",
           "requestedDeliveryDate": "2018-10-14",
           "fobDate": "2018-12-08",
-          "orderingPartyId": "ES"
+          "orderingPartyId": "ES",
+          "shippingMethod": "Road",
+          "season": "AutumnsWinter",
+          "year": "2018"
         },
         {
           "orderNumber": "0000000011600597",
@@ -80,7 +92,10 @@
           "receivingLocationId": "Oxford Street",
           "requestedDeliveryDate": "2018-10-15",
           "fobDate": "2018-12-08",
-          "orderingPartyId": "ES"
+          "orderingPartyId": "ES",
+          "shippingMethod": "Road",
+          "season": "AutumnsWinter",
+          "year": "2018"
         }
       ],
       "pageable": {

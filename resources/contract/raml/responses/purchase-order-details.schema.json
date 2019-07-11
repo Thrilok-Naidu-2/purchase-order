@@ -86,6 +86,30 @@
     "orderingPartyId": {
       "description": "defines the party where the order should be sent to if using this location.   if segment where E1EDKA1/PARVW = 'BA' exists then map PARTN",
       "type": "string"
+    },
+    "shippingMethod": {
+      "description": "defines how the goods are shipped. Mapped from E1EDK01/Z1PR_GM_E1EDK01/ZZ_GM_SHIPMENT_METHOD where 1=Sea, 2=Rail, 3=Road, 4=Air, Z=SeaAir, else NotDefined",
+      "type": "string",
+      "enum": [
+        "Sea",
+        "Rail",
+        "Road",
+        "Air",
+        "SeaAir",
+        "NotDefined"
+      ]
+    },
+    "season": {
+      "description": "The selling super-season for the product ordered. SpringSumer or AutumnWinter. Taken from first line item as assumed all line items are for the same season",
+      "type": "string",
+      "enum": [
+        "SpringSummer",
+        "AutumnsWinter"
+      ]
+    },
+    "year": {
+      "description": "The selling year for the product ordered. Taken from first line item as assumed all line items are for the same year (might be an issue where year is being used for wine vintage)",
+      "type": "string"
     }
   },
   "required": [

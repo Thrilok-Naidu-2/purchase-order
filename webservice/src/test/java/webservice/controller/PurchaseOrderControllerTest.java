@@ -3,9 +3,9 @@ package webservice.controller;
 
 import com.marksandspencer.webservice.controller.PurchaseOrderController;
 import com.marksandspencer.webservice.controller.RestResponseEntityExceptionHandler;
-import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
+import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderWrapper;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ValidationException;
 import com.marksandspencer.webservice.factory.PurchaseOrderFactory;
@@ -77,7 +77,7 @@ public class PurchaseOrderControllerTest {
 
 	private final PageImpl<PurchaseOrderList> defaultPurchaseOrderList = new PageImpl<PurchaseOrderList>(PurchaseOrderFactory.getPurchaseOrderListing(), pageRequest, PAGE_TOTAL_ELEMENTS);
 
-	private final PageImpl<PurchaseOrder> defaultPurchaseOrderDetailsList = new PageImpl<PurchaseOrder>(PurchaseOrderFactory.getPurchaseOrderList(), pageRequest, PAGE_TOTAL_ELEMENTS);
+	private final PageImpl<PurchaseOrderWrapper> defaultPurchaseOrderDetailsList = new PageImpl<PurchaseOrderWrapper>(PurchaseOrderFactory.getPurchaseOrderList(), pageRequest, PAGE_TOTAL_ELEMENTS);
 
 	@Mock
 	private PurchaseOrderServiceImpl purchaseOrderService;
