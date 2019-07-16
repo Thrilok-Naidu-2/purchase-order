@@ -4,6 +4,7 @@ import com.github.fge.jsonschema.core.exceptions.ProcessingException;
 import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.webservice.domain.PurchaseOrder;
+import com.marksandspencer.webservice.domain.request.enums.OrderType;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailsListWrapper;
@@ -80,13 +81,14 @@ public class PurchaseOrderController {
 	public ResponseEntity<PurchaseOrderList> getAllPurchaseOrdersForPid(final Pageable pageable,
 																		@RequestParam(value = "ProductId", required = false) final String productId,
 																		@RequestParam(value = "DeliveryDateFrom", required = false) final String deliveryDateFrom,
-																		@RequestParam(value = "DeliveryDateTo", required = false) final String deliveryDateTo
+																		@RequestParam(value = "DeliveryDateTo", required = false) final String deliveryDateTo,
+																		@RequestParam(value = "OrderType", required = false) final OrderType orderType
 
 	) {
 		if (pageable.getPageSize() > maximumPageSizeForPo) {
 			throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForPo);
 		}
-		return new ResponseEntity(new PurchaseOrderDetailsListWrapper((PageImpl<PurchaseOrderWrapper>) purchaseOrderService.getPurchaseOrderListingsByDate(productId, pageable, deliveryDateFrom, deliveryDateTo)), HttpStatus.OK);
+		return new ResponseEntity(new PurchaseOrderDetailsListWrapper((PageImpl<PurchaseOrderWrapper>) purchaseOrderService.getPurchaseOrderListingsByDate(productId, pageable, deliveryDateFrom, deliveryDateTo, orderType)), HttpStatus.OK);
 	}
 
 	private void validateInitialOrderRef(final String initialOrderRef) {

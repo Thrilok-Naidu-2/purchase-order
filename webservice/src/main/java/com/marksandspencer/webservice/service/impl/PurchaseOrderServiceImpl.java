@@ -1,6 +1,7 @@
 package com.marksandspencer.webservice.service.impl;
 
 import com.marksandspencer.webservice.domain.PurchaseOrder;
+import com.marksandspencer.webservice.domain.request.enums.OrderType;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderWrapper;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
@@ -46,7 +47,7 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
 
 
     @Override
-    public Page<PurchaseOrderWrapper> getPurchaseOrderListingsByDate(String productId, final Pageable pageable, final String deliveryDateFrom, String deliveryDateTo) throws ValidationException, NoPurchaseOrderFoundException {
+    public Page<PurchaseOrderWrapper> getPurchaseOrderListingsByDate(String productId, final Pageable pageable, final String deliveryDateFrom, String deliveryDateTo, OrderType orderType) throws ValidationException, NoPurchaseOrderFoundException {
         Page<PurchaseOrderWrapper> pagePurchaseOrder = null;
 
         LocalDate deliveryFromDate = null;
@@ -62,7 +63,7 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
         } catch (DateTimeParseException dateException) {
             throw new ValidationException("Given input date is an unsupported Date Format. Only [yyyy-MM-dd] format is supported.");
         }
-        pagePurchaseOrder = purchaseOrderRepository.listPurchaseOrdersByProductIdAndDates(productId, deliveryFromDate, deliveryToDate, pageable);
+        pagePurchaseOrder = purchaseOrderRepository.listPurchaseOrdersByProductIdOrderTypeAndDates(productId, deliveryFromDate, deliveryToDate, orderType, pageable);
 
         if (pagePurchaseOrder == null || isEmpty(pagePurchaseOrder.getContent())) {
             throw new NoPurchaseOrderFoundException("No purchase orders found");

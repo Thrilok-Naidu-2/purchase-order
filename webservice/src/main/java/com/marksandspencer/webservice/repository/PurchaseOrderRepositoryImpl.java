@@ -2,6 +2,7 @@ package com.marksandspencer.webservice.repository;
 
 
 import com.marksandspencer.webservice.domain.PurchaseOrder;
+import com.marksandspencer.webservice.domain.request.enums.OrderType;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderWrapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -29,8 +30,7 @@ public class PurchaseOrderRepositoryImpl implements PurchaseOrderRepositorySearc
 		this.mongoTemplate = mongoTemplate;
 	}
 
-	@Override
-	public Page<PurchaseOrderWrapper> listPurchaseOrdersByProductIdAndDates(String productId, LocalDate deliveryDateFrom, LocalDate deliveryDateTo, final Pageable pageable) {
+	public Page<PurchaseOrderWrapper> listPurchaseOrdersByProductIdOrderTypeAndDates(String productId, LocalDate deliveryDateFrom, LocalDate deliveryDateTo, OrderType orderType, final Pageable pageable) {
 		Criteria criteria = new Criteria();
 		if (productId != null) {
 			criteria = criteria.where("lineItems.productId").is(productId);
@@ -43,6 +43,9 @@ public class PurchaseOrderRepositoryImpl implements PurchaseOrderRepositorySearc
 			criteria = criteria.and(PURCHASE_ORDER_FIELD_DELIVERY_DATE).lte(deliveryDateTo);
 		}
 
+		if ( null != orderType) {
+			criteria = criteria.and("orderType").is(orderType.getOrderType());
+		}
 
 		Query query = new Query().addCriteria(criteria)
 				.with(pageable);
