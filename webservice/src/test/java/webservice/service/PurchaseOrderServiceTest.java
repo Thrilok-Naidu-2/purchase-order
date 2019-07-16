@@ -277,4 +277,25 @@ public class PurchaseOrderServiceTest {
 
     }
 
+    @Test
+    public void shouldGetPurchaseOrderListingForOrderTypeSto() {
+        defaultPurchaseOrder.setRequestedDeliveryDate(ISO_DATE);
+        defaultPurchaseOrder.setOrderType(com.marksandspencer.webservice.domain.enums.OrderType.STO);
+        final Page<PurchaseOrderWrapper> pagepurchaseOrder = new PageImpl<>(Collections.singletonList(defaultPurchaseOrder));
+        when(purchaseOrderRepository.listPurchaseOrdersByProductIdOrderTypeAndDates(
+                PRODUCT_ID,
+                DELIVERY_FROM_ISO_DATE,
+                DELIVERY_TO_ISO_DATE,
+                OrderType.STO,
+                defaultPageRequest)).thenReturn(pagepurchaseOrder);
+
+        final Page<PurchaseOrderWrapper> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, DELIVERY_FROM_ISO_DATE_STRING, DELIVERY_TO_ISO_DATE_STRING, OrderType.STO);
+
+        assertEquals(listing.getContent().size(), 1);
+        assertEquals(listing.getContent().get(0).getOrderNumber(), ORDER_NO);
+        assertEquals(listing.getContent().get(0).getInitialOrderRef(), INITIAL_ORDER_REF);
+        assertThat(listing.getContent().get(0).getRequestedDeliveryDate(), greaterThanOrEqualTo(DELIVERY_FROM_ISO_DATE));
+        assertThat(listing.getContent().get(0).getRequestedDeliveryDate(), lessThanOrEqualTo(DELIVERY_TO_ISO_DATE));
+    }
+
 }
