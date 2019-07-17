@@ -106,6 +106,11 @@ traits: !include common/common-traits.yaml
             description: Requested delivery to date to filter by. Supported ISO DateTime version is [yyyy-MM-dd]
             type: string
             example: "2018-05-07"
+          OrderType?:
+            displayName: OrderType
+            description: Order Type to filter by.
+            type: enum [STO, PurchaseOrder]
+            example: "STO"
     responses:
       200:
         body:
