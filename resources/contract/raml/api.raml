@@ -109,7 +109,7 @@ traits: !include common/common-traits.yaml
           OrderType?:
             displayName: OrderType
             description: Order Type to filter by.
-            type: enum [STO, PurchaseOrder]
+            enum: ["STO", "PurchaseOrder"]
             example: "STO"
     responses:
       200:
