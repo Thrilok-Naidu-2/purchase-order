@@ -33,9 +33,6 @@ import java.util.List;
         "orderNumber",
         "orderType",
         "msgType",
-        "messageId",
-        "correlationId",
-        "createdTimestamp",
         "sendingLocationType",
         "sendingLocationId",
         "sendSapCode",
@@ -72,17 +69,6 @@ public class PurchaseOrder {
     @JsonProperty("msgType")
     @NotNull
     public MsgType msgType;
-
-    @JsonProperty("messageId")
-    private String messageId;
-
-    @JsonProperty("correlationId")
-    private String correlationId;
-
-    @JsonProperty("createdTimestamp")
-    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-    @JsonSerialize(using = CustomInstantIsoSerializer.class)
-    private Instant createdTimestamp;
 
     @JsonProperty("sendingLocationType")
     @NotNull
@@ -192,30 +178,6 @@ public class PurchaseOrder {
 
     public void setMsgType(MsgType msgType) {
         this.msgType = msgType;
-    }
-
-    public String getMessageId() {
-        return messageId;
-    }
-
-    public void setMessageId(String messageId) {
-        this.messageId = messageId;
-    }
-
-    public String getCorrelationId() {
-        return correlationId;
-    }
-
-    public void setCorrelationId(String correlationId) {
-        this.correlationId = correlationId;
-    }
-
-    public Instant getCreatedTimestamp() {
-        return createdTimestamp;
-    }
-
-    public void setCreatedTimestamp(Instant createdTimestamp) {
-        this.createdTimestamp = createdTimestamp;
     }
 
     public SendingLocationType getSendingLocationType() {
@@ -390,9 +352,6 @@ public class PurchaseOrder {
                 .append(orderNumber, that.orderNumber)
                 .append(orderType, that.orderType)
                 .append(msgType, that.msgType)
-                .append(messageId, that.messageId)
-                .append(correlationId, that.correlationId)
-                .append(createdTimestamp, that.createdTimestamp)
                 .append(sendingLocationType, that.sendingLocationType)
                 .append(sendingLocationId, that.sendingLocationId)
                 .append(sendSapCode, that.sendSapCode)
@@ -422,9 +381,6 @@ public class PurchaseOrder {
                 .append(orderNumber)
                 .append(orderType)
                 .append(msgType)
-                .append(messageId)
-                .append(correlationId)
-                .append(createdTimestamp)
                 .append(sendingLocationType)
                 .append(sendingLocationId)
                 .append(sendSapCode)
@@ -454,9 +410,6 @@ public class PurchaseOrder {
                 .append("orderNumber", orderNumber)
                 .append("orderType", orderType)
                 .append("msgType", msgType)
-                .append("messageId", messageId)
-                .append("correlationId", correlationId)
-                .append("createdTimestamp", createdTimestamp)
                 .append("sendingLocationType", sendingLocationType)
                 .append("sendingLocationId", sendingLocationId)
                 .append("sendSapCode", sendSapCode)
