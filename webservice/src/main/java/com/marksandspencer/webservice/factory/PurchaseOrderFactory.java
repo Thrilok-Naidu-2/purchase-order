@@ -83,7 +83,7 @@ public class PurchaseOrderFactory {
 		po.setSendingLocationType(SendingLocationType.NOT_DEFINED);
 		po.setTimestamp(Instant.parse(timeStamp));
 		po.setShippingMethod(ShippingMethod.SEA);
-		po.setSeason(Season.AUTUMNS_WINTER);
+		po.setSeason(Season.AUTUMN_WINTER);
 		po.setYear("2018");
 		return po;
 	}
@@ -98,7 +98,7 @@ public class PurchaseOrderFactory {
 		lineItem.setQuantityPerOrderUnit("200");
 		lineItem.setUltimateReceivingLocationId("0000000000000");
 		lineItem.setTotalQuantity("15");
-		lineItem.setSeason(Season.AUTUMNS_WINTER);
+		lineItem.setSeason(Season.AUTUMN_WINTER);
 		return lineItem;
 	}
 
@@ -181,7 +181,7 @@ public class PurchaseOrderFactory {
 		po.setTimestamp(Instant.parse(timeStamp));
 		po.setFobDate(date2);
 		po.setShippingMethod(ShippingMethod.SEA);
-		po.setSeason(Season.AUTUMNS_WINTER);
+		po.setSeason(Season.AUTUMN_WINTER);
 		po.setYear("2019");
 		polist.add(po);
 		return polist;
