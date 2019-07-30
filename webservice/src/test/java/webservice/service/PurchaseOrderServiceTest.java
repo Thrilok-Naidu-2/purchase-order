@@ -58,7 +58,7 @@ public class PurchaseOrderServiceTest {
 
     private static final String PRODUCT_ID = "000000021200085001";
 
-	private static final Season SEASON = Season.AUTUMNS_WINTER;
+	private static final Season SEASON = Season.AUTUMN_WINTER;
 
 	private static final String INVALID_ID = "000";
 
