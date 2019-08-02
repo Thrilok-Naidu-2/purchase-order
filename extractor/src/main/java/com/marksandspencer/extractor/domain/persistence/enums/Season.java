@@ -10,7 +10,8 @@ import java.util.Map;
 public enum Season {
 
 	SPRING_SUMMER("SpringSummer"),
-	AUTUMN_WINTER("AutumnWinter");
+	AUTUMN_WINTER("AutumnWinter"),
+	AUTUMNS_WINTER("AutumnsWinter");
 
 	private final String value;
 

@@ -42,7 +42,7 @@
       "quantityPerOrderUnit": "1",
       "netweight": "999",
       "unitsOfWeight": "KGM",
-      "season": "AutumnsWinter",
+      "season": "invalidEnum",
       "boxHangingInd": "Hanging"
     }]
   }
