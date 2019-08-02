@@ -101,11 +101,12 @@
 		},
   
   "season": {
-						"description": "The selling super-season for the product ordered. SpringSumer or AutumnWinter. Taken from first line item as assumed all line items are for the same season",
+						"description": "The selling super-season for the product ordered. SpringSumer or AutumnWinter/AutumnsWinter. Taken from first line item as assumed all line items are for the same season",
 						"type": "string",
 						"enum": [
 							"SpringSummer",
-							"AutumnWinter"
+							"AutumnWinter",
+                            "AutumnsWinter"
 						]
 					},
 					"year": {
