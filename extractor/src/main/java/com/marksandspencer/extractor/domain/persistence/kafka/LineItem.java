@@ -11,6 +11,7 @@ import com.marksandspencer.extractor.domain.persistence.enums.Season;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.springframework.data.mongodb.core.index.Indexed;
 
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
@@ -54,6 +55,7 @@ public class LineItem {
 	@JsonProperty("productId")
 	@JsonPropertyDescription("unique ID of the product. Mapped from E1EDP19/IDTNR where QUALF='001'")
 	@NotNull
+	@Indexed(name = "productId_1", background = true)
 	private String productId;
 
 	@JsonProperty("legacyProductId")
