@@ -99,7 +99,6 @@ public class PurchaseOrder {
 
     @JsonProperty("initialOrderRef")
     @NotNull
-    @Indexed(name = "initialOrderRef_1", background = true)
     public String initialOrderRef = "0";
 
     @JsonProperty("initialOrderDate")
@@ -125,7 +124,6 @@ public class PurchaseOrder {
     @NotNull
     @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-    @Indexed(name = "requestedDelivery_1", background = true)
     private LocalDate requestedDeliveryDate;
 
     @JsonProperty("fobDate")

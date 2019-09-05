@@ -55,7 +55,6 @@ public class LineItem {
     @JsonProperty("productId")
     @JsonPropertyDescription("unique ID of the product. Mapped from E1EDP19/IDTNR where QUALF='001'")
     @NotNull
-    @Indexed(name = "productId_1", background = true)
     private String productId;
 
     @JsonProperty("legacyProductId")
