@@ -122,6 +122,7 @@ configure(subprojects.findAll { it.name in ["extractor", "webservice", "dataextr
         compile "org.aspectj:aspectjweaver:1.9.2"
         compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
 
+        compile "org.codehaus.janino:janino:3.0.8"
         compile "commons-lang:commons-lang:2.6"
         compile "commons-collections:commons-collections:3.2"
         compile "org.apache.commons:commons-lang3:3.7"
