@@ -11,7 +11,8 @@ public enum MsgType {
 
 	NOT_DEFINED("NotDefined"),
 	CREATE("Create"),
-	CHANGE("Change");
+	CHANGE("Change"),
+	CANCELLED("Cancelled");
 
 	private final String value;
 
