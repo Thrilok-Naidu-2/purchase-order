@@ -3,9 +3,9 @@ package com.marksandspencer.extractor;
 import com.marksandspencer.extractor.domain.persistence.PurchaseOrder;
 import com.marksandspencer.extractor.repository.PurchaseOrderRepository;
 import com.marksandspencer.helper.DataReconciliationHelper;
-import org.junit.Before;
-import org.junit.Test;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -63,27 +63,29 @@ public class PurchaseOrderDataIntegrityAcceptanceTest {
     public static final List<String> IDOCS_LIST_FROM_SAP = Arrays.asList(idocNumber);
 
 
-    @BeforeAll
-    public static void beforeAll() {
-        System.setProperty("appender", "logstashConsoleAppender");
-        System.setProperty("elasticSearchUrl", "");
-    }
-
     private KafkaTemplate<PurchaseOrder, String> buildKafkaTemplate() {
         Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
         ProducerFactory<PurchaseOrder, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
         return new KafkaTemplate<>(pf);
     }
 
-    @Before
-    public void setup() throws Exception {
-        purchaseOrderRepository.save(populatePurchaseOrder());
+    @BeforeAll
+    public static void beforeAll() {
+        System.setProperty("appender", "logstashConsoleAppender");
+        System.setProperty("elasticSearchUrl", "");
     }
+
 
     @BeforeEach
     public void setUp() throws Exception {
         this.template = buildKafkaTemplate();
         this.template.setDefaultTopic(topic);
+        purchaseOrderRepository.save(populatePurchaseOrder());
+    }
+
+    @AfterEach
+    public void tearDown() {
+        purchaseOrderRepository.deleteAll();
     }
 
     @Test

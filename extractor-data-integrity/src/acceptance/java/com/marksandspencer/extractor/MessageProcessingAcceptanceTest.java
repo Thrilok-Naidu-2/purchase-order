@@ -5,9 +5,9 @@ import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import com.marksandspencer.utils.files.FileUtils;
-import org.junit.After;
-import org.junit.Test;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -56,6 +57,9 @@ public class MessageProcessingAcceptanceTest {
 
 	@Value("${kafka.topic}")
 	private String topic;
+
+	@Value("${spring.kafka.listener.poll-timeout}")
+	private int kafkaTimeout;
 
 	@Autowired
 	private KafkaMessageParser kafkaMessageParser;
@@ -93,7 +97,7 @@ public class MessageProcessingAcceptanceTest {
 		this.template.setDefaultTopic(topic);
 	}
 
-    @After
+    @AfterEach
 	public void tearDown() {
 		final Set<String> ids = getUniqueSourceTransactionIdsFromMessages();
 		for (String id : ids) {
@@ -146,7 +150,7 @@ public class MessageProcessingAcceptanceTest {
 	private void assertPurcahseorderData() {
 		assertEquals(INTERFACE_NAME, dataIntegrityResults.get(0).getInterfaceType());
 		assertEquals("ORDERS05_0000001972123330", dataIntegrityResults.get(0).getSourceTransactionId());
-		assertEquals(2, dataIntegrityResults.get(0).getMissingIdocsInEs().size());
+		assertEquals(3, dataIntegrityResults.get(0).getMissingIdocsInEs().size());
 	}
 
 
@@ -161,9 +165,9 @@ public class MessageProcessingAcceptanceTest {
 
 
 	private void putMessageOnKafka(final String message) throws InterruptedException {
-		purchaseOrderExtractor.resetLatch();
 		template.send(topic, message);
-		purchaseOrderExtractor.getLatch().await();
+		purchaseOrderExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+		purchaseOrderExtractor.resetLatch();
 
 	}
 
