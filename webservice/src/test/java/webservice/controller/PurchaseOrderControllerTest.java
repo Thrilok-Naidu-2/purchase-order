@@ -80,9 +80,9 @@ public class PurchaseOrderControllerTest {
 
 	private final PageImpl<PurchaseOrderList> defaultPurchaseOrderList = new PageImpl<PurchaseOrderList>(PurchaseOrderFactory.getPurchaseOrderListing(), pageRequest, PAGE_TOTAL_ELEMENTS);
 
-	private final PageImpl<PurchaseOrderWrapper> defaultPurchaseOrderDetailsList = new PageImpl<PurchaseOrderWrapper>(PurchaseOrderFactory.getPurchaseOrderList(), pageRequest, PAGE_TOTAL_ELEMENTS);
+	private final PageImpl<PurchaseOrderWrapper> defaultPurchaseOrderDetailsList = new PageImpl<PurchaseOrderWrapper>(PurchaseOrderFactory.getPurchaseOrderWrapperList(), pageRequest, PAGE_TOTAL_ELEMENTS);
 
-	private final PageImpl<PurchaseOrder> purchaseOrderDetailsListPage = new PageImpl<PurchaseOrder>(PurchaseOrderFactory.getPurchaseOrderListOf2(Arrays.asList("0123", "0456")), pageRequest, PAGE_TOTAL_ELEMENTS);
+	private final PageImpl<PurchaseOrder> purchaseOrderDetailsListPage = new PageImpl<PurchaseOrder>(PurchaseOrderFactory.getPurchaseOrderList(Arrays.asList("0123", "0456")), pageRequest, PAGE_TOTAL_ELEMENTS);
 
 
 	@Mock
