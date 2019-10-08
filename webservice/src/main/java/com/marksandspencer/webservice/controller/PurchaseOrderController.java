@@ -8,7 +8,7 @@ import com.marksandspencer.webservice.domain.request.enums.OrderType;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailsListWrapper;
-import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderListWrapper;
+import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderListingWrapper;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderWrapper;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ServerException;
@@ -74,7 +74,7 @@ public class PurchaseOrderController {
 		validateInitialOrderRef(initialOrderRefs);
 		Page<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByInitialOrderRefs(pageable, initialOrderRefs);
 		logger.info("Service has been called {} ", initialOrderRefs);
-		return new ResponseEntity(new PurchaseOrderListWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
+		return new ResponseEntity(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
     }
 
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET, produces = "application/json")
