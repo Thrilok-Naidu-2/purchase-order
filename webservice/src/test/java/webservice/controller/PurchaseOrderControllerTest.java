@@ -3,6 +3,7 @@ package webservice.controller;
 
 import com.marksandspencer.webservice.controller.PurchaseOrderController;
 import com.marksandspencer.webservice.controller.RestResponseEntityExceptionHandler;
+import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderWrapper;
@@ -71,13 +72,18 @@ public class PurchaseOrderControllerTest {
 
 	private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-initial-order-ref-200.schema.json";
 
-	private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-order-listing-paging-200.schema.json";
+	private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_PAGED_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-initial-order-ref-paging-200.schema.json";
+
+	private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_PAGED_200_SCHEMA_JSON = "contract/raml/responses/get-purchase-order-listing-paging-200.schema.json";
 
 	private final PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE);
 
 	private final PageImpl<PurchaseOrderList> defaultPurchaseOrderList = new PageImpl<PurchaseOrderList>(PurchaseOrderFactory.getPurchaseOrderListing(), pageRequest, PAGE_TOTAL_ELEMENTS);
 
 	private final PageImpl<PurchaseOrderWrapper> defaultPurchaseOrderDetailsList = new PageImpl<PurchaseOrderWrapper>(PurchaseOrderFactory.getPurchaseOrderList(), pageRequest, PAGE_TOTAL_ELEMENTS);
+
+	private final PageImpl<PurchaseOrder> purchaseOrderDetailsListPage = new PageImpl<PurchaseOrder>(PurchaseOrderFactory.getPurchaseOrderListOf2(Arrays.asList("0123", "0456")), pageRequest, PAGE_TOTAL_ELEMENTS);
+
 
 	@Mock
 	private PurchaseOrderServiceImpl purchaseOrderService;
@@ -133,25 +139,26 @@ public class PurchaseOrderControllerTest {
         InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
         initialOrderRefs.setInitialOrderRefs(Arrays.asList(INITIAL_ORDER_REF, INITIAL_ORDER_REF_2));
 
-        when(purchaseOrderService.getPurchaseOrderByInitialOrderRefs(initialOrderRefs)).thenReturn(PurchaseOrderFactory.createPurchaseOrderListForInitialOrderRef(INITIAL_ORDER_REF, INITIAL_ORDER_REF_2));
+		when(purchaseOrderService.getPurchaseOrderByInitialOrderRefs(any(Pageable.class), any(InitialOrderRefs.class))).thenReturn(purchaseOrderDetailsListPage);
 
-        given()
+		given()
                 .accept(APPLICATION_JSON_VALUE)
                 .contentType(ContentType.JSON).body(initialOrderRefs)
+				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
                 .when()
                 .post("/api/purchaseorder/v1/details")
                 .then()
                 .statusCode(SC_OK)
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_SCHEMA_JSON));
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_PAGED_200_SCHEMA_JSON));
     }
-
 
     @Test
     public void shouldGet404ForInvalidMultipleInitialOrderRef() {
         InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
         initialOrderRefs.setInitialOrderRefs(Arrays.asList("000"));
 
-        when(purchaseOrderService.getPurchaseOrderByInitialOrderRefs(initialOrderRefs)).thenThrow(new NoPurchaseOrderFoundException("No PO found for the given InitialOrderRef"));
+        when(purchaseOrderService.getPurchaseOrderByInitialOrderRefs(any(Pageable.class), any(InitialOrderRefs.class))).thenThrow(new NoPurchaseOrderFoundException("No PO found for the given InitialOrderRef"));
         given()
                 .accept(APPLICATION_JSON_VALUE)
                 .contentType(ContentType.JSON).body(initialOrderRefs)

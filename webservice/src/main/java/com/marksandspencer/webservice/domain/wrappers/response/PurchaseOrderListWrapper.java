@@ -7,7 +7,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonRootName;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonTypeName;
-import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
+import com.marksandspencer.webservice.domain.PurchaseOrder;
 import org.springframework.data.domain.PageImpl;
 
 
@@ -25,21 +25,21 @@ public class PurchaseOrderListWrapper {
 
 
 	@JsonProperty("listing")
-	private PageImpl<PurchaseOrderList> listing;
+	private PageImpl<PurchaseOrder> listing;
 
 	public PurchaseOrderListWrapper() {
 	}
 
-	public PurchaseOrderListWrapper(final PageImpl<PurchaseOrderList> listing) {
+	public PurchaseOrderListWrapper(final PageImpl<PurchaseOrder> listing) {
 		this.listing = listing;
 	}
 
-	public PageImpl<PurchaseOrderList> getListing() {
+	public PageImpl<PurchaseOrder> getListing() {
 		return this.listing;
 	}
 
 
-	public void setListing(final PageImpl<PurchaseOrderList> listing) {
+	public void setListing(final PageImpl<PurchaseOrder> listing) {
 		this.listing = listing;
 	}
 

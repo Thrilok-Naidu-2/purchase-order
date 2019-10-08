@@ -8,6 +8,7 @@ import com.marksandspencer.webservice.domain.request.enums.OrderType;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailsListWrapper;
+import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderListWrapper;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderWrapper;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ServerException;
@@ -18,6 +19,7 @@ import io.swagger.annotations.ApiImplicitParams;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -59,13 +61,20 @@ public class PurchaseOrderController {
 	}
 
     @RequestMapping(value = "/v1/details", method = RequestMethod.POST, consumes = {"application/json"}, produces = "application/json")
-    public ResponseEntity<List<PurchaseOrder>> getPurchaseOrderByInitialOrderRef(@RequestBody final InitialOrderRefs initialOrderRefs) throws NoPurchaseOrderFoundException {
-
+				@ApiImplicitParams( {
+			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
+					value = "Results page you want to retrieve (0..N)"),
+			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
+					value = "Number of records per page (1..100)"),
+			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
+					value = "Sorting criteria in the format: property(,asc|desc). "
+							+ "Default sort order is ascending. "
+							+ "Multiple sort criteria are supported.")})
+    public ResponseEntity<PurchaseOrderWrapper> getPurchaseOrderByInitialOrderRef(final Pageable pageable, @RequestBody final InitialOrderRefs initialOrderRefs) throws NoPurchaseOrderFoundException {
 		validateInitialOrderRef(initialOrderRefs);
-
-        List<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByInitialOrderRefs(initialOrderRefs);
-        logger.info("Service has been called {} ", initialOrderRefs);
-        return new ResponseEntity<>(poList, HttpStatus.OK);
+		Page<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByInitialOrderRefs(pageable, initialOrderRefs);
+		logger.info("Service has been called {} ", initialOrderRefs);
+		return new ResponseEntity(new PurchaseOrderListWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
     }
 
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET, produces = "application/json")

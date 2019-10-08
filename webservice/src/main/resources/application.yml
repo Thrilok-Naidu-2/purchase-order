@@ -60,7 +60,7 @@ spring:
       replicaSet: dev-es-azure-eun-0002-shard-0
       username: botman
       database: prod-es-0001
-      collectionName: PurchaseOrder_v2
+      collectionName: PurchaseOrder_v6
       authentication-database: admin
       port: 27017
 

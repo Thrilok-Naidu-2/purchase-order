@@ -13,6 +13,8 @@ import com.marksandspencer.webservice.domain.enums.SendingLocationType;
 import com.marksandspencer.webservice.domain.enums.ShippingMethod;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderWrapper;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -35,6 +37,8 @@ public class PurchaseOrderFactory {
 
 	private static final String ES = "ES";
 
+	private static final String thirty = "030";
+
 	private static final String OXFORD_STREET = "Oxford Street";
 
 	public static DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
@@ -48,7 +52,7 @@ public class PurchaseOrderFactory {
 		po.setSendingLocationId(MARBLE_ARCHIE);
 		po.setPurchDept(DEPARTMENT);
 		po.setTimestamp(InstantUtils.fromIsoDateTime(timestamp));
-		po.setInitialOrderRef("030");
+		po.setInitialOrderRef(thirty);
 		po.setInitialOrderDate(LocalDate.parse(LOCAL_DATE1, formatter));
 		po.setReceivingLocationType(ReceivingLocationType.LOCATION);
 		po.setReceivingLocationId(OXFORD_STREET);
@@ -67,7 +71,7 @@ public class PurchaseOrderFactory {
 		PurchaseOrderWrapper po = new PurchaseOrderWrapper();
 		LocalDate date1 = LocalDate.parse(LOCAL_DATE1);
 		po.setInitialOrderDate(date1);
-		po.setInitialOrderRef("030");
+		po.setInitialOrderRef(thirty);
 		List<LineItem> lineItems = new ArrayList<>();
 		lineItems.add(createLineItem());
 		po.setLineItems(lineItems);
@@ -119,6 +123,12 @@ public class PurchaseOrderFactory {
 	}
 
 
+	public static Page<PurchaseOrder> createPaginatedPurchaseOrderListForInitialOrderRef(String... initialOrderRefs) {
+		Page<PurchaseOrder> purchaseOrderPageImpl = new PageImpl<PurchaseOrder>(createPurchaseOrderListForInitialOrderRef(initialOrderRefs));
+		return purchaseOrderPageImpl;
+	}
+
+
 	public static List<PurchaseOrder> createPurchaseOrderListForInitialOrderRef(String... initialOrderRefs) {
 		List<PurchaseOrder> poList = new ArrayList<PurchaseOrder>(initialOrderRefs.length);
 		IntStream.range(0, initialOrderRefs.length).forEach((i) -> poList.add(createPurchaseOrderForInitialOrderRef(initialOrderRefs[i])));
@@ -152,7 +162,7 @@ public class PurchaseOrderFactory {
 
 		List<LineItem> lineItemList = createLineItemList();
 		PurchaseOrderList purchaseOrderList = new PurchaseOrderList("0000000011600593", OrderType.NOT_DEFINED, MsgType.CREATE, SendingLocationType.NOT_DEFINED, MARBLE_ARCHIE, DEPARTMENT, Instant.parse(timeStamp),
-				"030", LocalDate.parse(LOCAL_DATE1), ReceivingLocationType.LOCATION, OXFORD_STREET, LocalDate.parse(LOCAL_DATE2), ES, lineItemList);
+				thirty, LocalDate.parse(LOCAL_DATE1), ReceivingLocationType.LOCATION, OXFORD_STREET, LocalDate.parse(LOCAL_DATE2), ES, lineItemList);
 		List<PurchaseOrderList> purchaseOrderLists = new ArrayList(1);
 		purchaseOrderLists.add(purchaseOrderList);
 		return purchaseOrderLists;
@@ -164,7 +174,7 @@ public class PurchaseOrderFactory {
 		PurchaseOrderWrapper po = new PurchaseOrderWrapper();
 		LocalDate date1 = LocalDate.parse(LOCAL_DATE1);
 		po.setInitialOrderDate(date1);
-		po.setInitialOrderRef("030");
+		po.setInitialOrderRef(thirty);
 		List<LineItem> lineItems = new ArrayList<>();
 		lineItems.add(createLineItem());
 		po.setLineItems(lineItems);
@@ -185,6 +195,43 @@ public class PurchaseOrderFactory {
 		po.setYear("2019");
 		polist.add(po);
 		return polist;
+	}
+
+	public static List<PurchaseOrder> getPurchaseOrderListOf2(List<String> orderIds) {
+		List<PurchaseOrder> polist = new ArrayList<PurchaseOrder>();
+		for (String id: orderIds) {
+			polist.add(createPurchaseOrderFromId(id));
+		}
+		return polist;
+	}
+
+	private static PurchaseOrder createPurchaseOrderFromId(String orderId) {
+		List<PurchaseOrder> polist = new ArrayList<PurchaseOrder>();
+		PurchaseOrder po = new PurchaseOrder();
+		LocalDate date1 = LocalDate.parse(LOCAL_DATE1);
+		po.setInitialOrderDate(date1);
+		po.setInitialOrderRef(thirty);
+		List<LineItem> lineItems = new ArrayList<>();
+		lineItems.add(createLineItem());
+		po.setLineItems(lineItems);
+		po.setOrderingPartyId(ES);
+		po.setOrderNumber("0000000011600593");
+		po.setOrderType(OrderType.NOT_DEFINED);
+		po.setPurchDept(DEPARTMENT);
+		po.setReceivingLocationId(OXFORD_STREET);
+		po.setReceivingLocationType(ReceivingLocationType.LOCATION);
+		LocalDate date2 = LocalDate.parse(LOCAL_DATE2);
+		po.setRequestedDeliveryDate(date2);
+		po.setSendingLocationId(MARBLE_ARCHIE);
+		po.setSendingLocationType(SendingLocationType.NOT_DEFINED);
+		po.setTimestamp(Instant.parse(timeStamp));
+		po.setFobDate(date2);
+		po.setShippingMethod(ShippingMethod.SEA);
+		po.setMsgType(MsgType.CREATE);
+		//po.setSeason(Season.AUTUMN_WINTER);
+		//po.setYear("2019");
+		//polist.add(po);
+		return po;
 	}
 }
 
