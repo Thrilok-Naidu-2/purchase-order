@@ -168,7 +168,7 @@ public class PurchaseOrderFactory {
 		return purchaseOrderLists;
 	}
 
-	public static List<PurchaseOrderWrapper> getPurchaseOrderList() {
+	public static List<PurchaseOrderWrapper> getPurchaseOrderWrapperList() {
 
 		List<PurchaseOrderWrapper> polist = new ArrayList<PurchaseOrderWrapper>();
 		PurchaseOrderWrapper po = new PurchaseOrderWrapper();
@@ -197,7 +197,7 @@ public class PurchaseOrderFactory {
 		return polist;
 	}
 
-	public static List<PurchaseOrder> getPurchaseOrderListOf2(List<String> orderIds) {
+	public static List<PurchaseOrder> getPurchaseOrderList(List<String> orderIds) {
 		List<PurchaseOrder> polist = new ArrayList<PurchaseOrder>();
 		for (String id: orderIds) {
 			polist.add(createPurchaseOrderFromId(id));
@@ -215,7 +215,7 @@ public class PurchaseOrderFactory {
 		lineItems.add(createLineItem());
 		po.setLineItems(lineItems);
 		po.setOrderingPartyId(ES);
-		po.setOrderNumber("0000000011600593");
+		po.setOrderNumber(orderId);
 		po.setOrderType(OrderType.NOT_DEFINED);
 		po.setPurchDept(DEPARTMENT);
 		po.setReceivingLocationId(OXFORD_STREET);
@@ -228,9 +228,6 @@ public class PurchaseOrderFactory {
 		po.setFobDate(date2);
 		po.setShippingMethod(ShippingMethod.SEA);
 		po.setMsgType(MsgType.CREATE);
-		//po.setSeason(Season.AUTUMN_WINTER);
-		//po.setYear("2019");
-		//polist.add(po);
 		return po;
 	}
 }
