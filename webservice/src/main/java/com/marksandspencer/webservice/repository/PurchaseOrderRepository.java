@@ -19,5 +19,6 @@ public interface PurchaseOrderRepository extends MongoRepository<PurchaseOrder, 
     @Query(value = "{'lineItems.productId' : {$eq : ?0}}")
     Page<PurchaseOrder> findByProductId(final Pageable pageable, final String productId);
 
-    List<PurchaseOrder> findByInitialOrderRefIn(final List<String> initialOrderRefs);
+    Page<PurchaseOrder> findByInitialOrderRefIn(final Pageable pageable, final List<String> initialOrderRefs);
+
 }

@@ -15,5 +15,5 @@ public interface PurchaseOrderService {
 
     Page<PurchaseOrderWrapper> getPurchaseOrderListingsByDate(String productId, final Pageable pageable, final String deliveryDateFrom, String deliveryDateTo, OrderType orderType);
 
-    List<PurchaseOrder> getPurchaseOrderByInitialOrderRefs(InitialOrderRefs initialOrderRefs);
+    Page<PurchaseOrder> getPurchaseOrderByInitialOrderRefs(final Pageable pageable, InitialOrderRefs initialOrderRefs);
 }

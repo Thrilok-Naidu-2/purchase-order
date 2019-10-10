@@ -148,9 +148,11 @@ public class PurchaseOrderServiceTest {
 
 		InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
 		initialOrderRefs.setInitialOrderRefs(Arrays.asList(INITIAL_ORDER_REF, INITIAL_ORDER_REF_2));
-		when(purchaseOrderRepository.findByInitialOrderRefIn(initialOrderRefs.getInitialOrderRefs())).thenReturn(PurchaseOrderFactory.createPurchaseOrderListForInitialOrderRef(INITIAL_ORDER_REF, INITIAL_ORDER_REF_2));
+		when(purchaseOrderRepository.findByInitialOrderRefIn(null, initialOrderRefs.getInitialOrderRefs())).thenReturn(PurchaseOrderFactory.createPaginatedPurchaseOrderListForInitialOrderRef(INITIAL_ORDER_REF, INITIAL_ORDER_REF_2));
 
-		final List<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByInitialOrderRefs(initialOrderRefs);
+		final Page<PurchaseOrder> poPaginated = purchaseOrderService.getPurchaseOrderByInitialOrderRefs(null, initialOrderRefs);
+
+		List<PurchaseOrder> poList = poPaginated.getContent();
 
 		assertNotNull(poList);
 		assertEquals(INITIAL_ORDER_REF, poList.get(0).getInitialOrderRef());
@@ -164,10 +166,10 @@ public class PurchaseOrderServiceTest {
 		InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
 		initialOrderRefs.setInitialOrderRefs(Collections.singletonList(INVALID_ID));
 
-		when(purchaseOrderRepository.findByInitialOrderRefIn(initialOrderRefs.getInitialOrderRefs())).thenReturn(null);
+		when(purchaseOrderRepository.findByInitialOrderRefIn(null, initialOrderRefs.getInitialOrderRefs())).thenReturn(null);
 
 		assertThrows(NoPurchaseOrderFoundException.class,
-				() -> purchaseOrderService.getPurchaseOrderByInitialOrderRefs(initialOrderRefs));
+				() -> purchaseOrderService.getPurchaseOrderByInitialOrderRefs(null, initialOrderRefs));
 
 	}
 
@@ -176,10 +178,10 @@ public class PurchaseOrderServiceTest {
 		InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
 		initialOrderRefs.setInitialOrderRefs(Collections.emptyList());
 
-		when(purchaseOrderRepository.findByInitialOrderRefIn(initialOrderRefs.getInitialOrderRefs())).thenReturn(Collections.emptyList());
+		when(purchaseOrderRepository.findByInitialOrderRefIn(null, initialOrderRefs.getInitialOrderRefs())).thenReturn(new PageImpl(Collections.emptyList()));
 
 		assertThrows(NoPurchaseOrderFoundException.class,
-				() -> purchaseOrderService.getPurchaseOrderByInitialOrderRefs(initialOrderRefs));
+				() -> purchaseOrderService.getPurchaseOrderByInitialOrderRefs(null, initialOrderRefs));
 
 	}
 
