@@ -38,6 +38,7 @@ public class DozerConfigTest {
 		assertAll("Testing Purchase Order message to be saved",
 				() -> assertEquals(payload.getOrderNumber(), purchaseOrder.getOrderNumber()),
 				() -> assertEquals(payload.getMsgType(), purchaseOrder.getMsgType()),
+				() -> assertEquals(payload.getBusinessUnit(), purchaseOrder.getBusinessUnit()),
 				() -> assertTrue(EqualsBuilder.reflectionEquals(payload.getLineItems(), purchaseOrder.getLineItems())));
 	}
 

@@ -119,6 +119,7 @@ public class AcceptanceTest {
         PurchaseOrder purchaseOrderFromDb = getPurchaseOrderFromDb(PURCHASE_ORDER_ID);
         assertAll("Testing Purchase Order message to be saved",
                 () -> assertEquals(expectedPurchaseOrder.getOrderNumber(), purchaseOrderFromDb.getOrderNumber()),
+                () -> assertEquals(expectedPurchaseOrder.getBusinessUnit(), purchaseOrderFromDb.getBusinessUnit()),
                 () -> assertEquals(expectedPurchaseOrder.getCorrelationId(), purchaseOrderFromDb.getCorrelationId()),
                 () -> assertEquals(1, getPurchaseOrderCountFromDB()));
     }
