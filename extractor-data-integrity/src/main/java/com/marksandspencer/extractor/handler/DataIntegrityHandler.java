@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 @Component
@@ -41,7 +42,7 @@ public class DataIntegrityHandler {
 	}
 
 	public List<DataIntegrityResult> getDataIntegrityResultsFromMessage(final I0882Message message) {
-		List<DataIntegrityResult> dataIntegrityResults = new ArrayList<DataIntegrityResult>();
+		List<DataIntegrityResult> dataIntegrityResults = Collections.emptyList();
 		try {
 			dataIntegrityResults = i0882Parser.parseMessageToDataIntegrityResult(message);
 			logger.info("Successfully parsed record for saving");

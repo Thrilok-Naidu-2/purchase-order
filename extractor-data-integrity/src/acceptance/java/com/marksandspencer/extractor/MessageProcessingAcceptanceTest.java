@@ -106,7 +106,7 @@ public class MessageProcessingAcceptanceTest {
 	}
 
 	@Test
-	public void shouldAddOneDataIntegrityResultsForPriceFromKafkaMessage() throws InterruptedException {
+	public void shouldAddOneDataIntegrityResultsForPurchaseOrderFromKafkaMessage() throws InterruptedException {
 		addMessageToKafkaFromFile(FILE_NAME_PURCHASE_ORDER_MANIFEST);
 		getDataIntegrityResultsList();
 		assertNumberOfRepositoryEntries(1);

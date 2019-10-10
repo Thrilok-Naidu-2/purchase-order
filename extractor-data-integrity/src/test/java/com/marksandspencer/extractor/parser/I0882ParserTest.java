@@ -8,16 +8,16 @@ import com.marksandspencer.extractor.processor.DataIntegrityProcessor;
 import com.marksandspencer.extractor.processor.PurchaseOrderDataIntegrityProcessor;
 import com.marksandspencer.extractor.util.I0882MessageCreator;
 import com.marksandspencer.utils.xstream.CommonUtils;
-import org.junit.BeforeClass;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.ExpectedException;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
 
 import java.time.Instant;
 import java.util.List;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -30,14 +30,9 @@ public class I0882ParserTest {
 
 	private final I0882Parser i0882Parser = new I0882Parser(commonUtils, purchaseOrderDataIntegrityProcessor);
 
-	@Rule
-	public ExpectedException expectedEx = ExpectedException.none();
-
 	final List<DataIntegrityResult> defaultDataIntegrityResultsList = DataIntegrityResultFactory.createDataIntegrityResultsListForI0180();
 
 	public static I0882Message message;
-
-	public static I0882Message locationMessage;
 
 	public static I0882Message messageWithoutMdInterface;
 
@@ -47,14 +42,18 @@ public class I0882ParserTest {
 
 	public static I0882Message messageWithDateRangeExceedsMaximum;
 
+	public static I0882Message messageWithoutFranchise;
 
-	@BeforeClass
+
+	@BeforeAll
 	public static void getMessage() {
 		message = I0882MessageCreator.createBareMinimumI0882MessageForI0180();
 		messageWithoutMdInterface = I0882MessageCreator.createI0882MessageWithoutMdInterface();
 		messageWithoutMdHeader = I0882MessageCreator.createI0882MessageWithoutMdHeader();
 		messageWithInvalidDateRange = I0882MessageCreator.createI0882MessageWithInvalidDateRange();
 		messageWithDateRangeExceedsMaximum = I0882MessageCreator.createI0882MessageWithDateRangeExceedsMaximum();
+		messageWithoutFranchise = I0882MessageCreator.createI0882MessageWithoutFranchise();
+
 	}
 
 	@Test
@@ -68,48 +67,44 @@ public class I0882ParserTest {
 	}
 
 	@Test
-	public void testParseMessageToDataIntegrityResultWithoutMdHeader() throws Exception {
+	public void testParseMessageToDataIntegrityResultWithoutMdHeader()  {
 		when(purchaseOrderDataIntegrityProcessor.getDataIntegrityResult(
 				any(I0882Message.MdInterface.class), any(Instant.class), any(Instant.class)
 		)).thenReturn(defaultDataIntegrityResultsList.get(0));
-		expectedEx.expect(Exception.class);
-		expectedEx.expectMessage(DataIntegrityConstants.MSG_MD_HEADER_IS_NULL_OR_EMPTY);
-		final List<DataIntegrityResult> actualResults = i0882Parser.parseMessageToDataIntegrityResult(messageWithoutMdHeader);
-		assertNull(actualResults);
+		Exception exception = Assertions.assertThrows(Exception.class,
+				() -> i0882Parser.parseMessageToDataIntegrityResult(messageWithoutMdHeader));
+		assertEquals(DataIntegrityConstants.MSG_MD_HEADER_IS_NULL_OR_EMPTY, exception.getMessage());
 	}
 
 	@Test
-	public void testParseMessageToDataIntegrityResultWithoutMdInterface() throws Exception {
+	public void testParseMessageToDataIntegrityResultWithoutMdInterface() {
 		when(purchaseOrderDataIntegrityProcessor.getDataIntegrityResult(
 				any(I0882Message.MdInterface.class), any(Instant.class), any(Instant.class)
 		)).thenReturn(defaultDataIntegrityResultsList.get(0));
-		expectedEx.expect(Exception.class);
-		expectedEx.expectMessage(DataIntegrityConstants.MSG_MD_INTERFACE_IS_NULL_OR_EMPTY);
-		final List<DataIntegrityResult> actualResults = i0882Parser.parseMessageToDataIntegrityResult(messageWithoutMdInterface);
-		assertNull(actualResults);
+		Exception exception = Assertions.assertThrows(Exception.class,
+				() -> i0882Parser.parseMessageToDataIntegrityResult(messageWithoutMdInterface));
+		assertEquals(DataIntegrityConstants.MSG_MD_INTERFACE_IS_NULL_OR_EMPTY, exception.getMessage());
 	}
 
 
 	@Test
-	public void testParseMessageToDataIntegrityResultWithInvalidDateRange() throws Exception {
+	public void testParseMessageToDataIntegrityResultWithInvalidDateRange() {
 		when(purchaseOrderDataIntegrityProcessor.getDataIntegrityResult(
 				any(I0882Message.MdInterface.class), any(Instant.class), any(Instant.class)
 		)).thenReturn(defaultDataIntegrityResultsList.get(0));
-		expectedEx.expect(Exception.class);
-		expectedEx.expectMessage(DataIntegrityConstants.MSG_AS_DATE_RANGE_EXCEEDS_MAXIMUM_DAYS_OR_IS_INVALID);
-		final List<DataIntegrityResult> actualResults = i0882Parser.parseMessageToDataIntegrityResult(messageWithInvalidDateRange);
-		assertNull(actualResults);
+		Exception exception = Assertions.assertThrows(Exception.class,
+				() -> i0882Parser.parseMessageToDataIntegrityResult(messageWithInvalidDateRange));
+		assertEquals(DataIntegrityConstants.MSG_AS_DATE_RANGE_EXCEEDS_MAXIMUM_DAYS_OR_IS_INVALID, exception.getMessage());
 	}
 
 	@Test
-	public void testParseMessageToDataIntResultWithDateRangeExceedsMax() throws Exception {
+	public void testParseMessageToDataIntResultWithDateRangeExceedsMax() {
 		when(purchaseOrderDataIntegrityProcessor.getDataIntegrityResult(
 				any(I0882Message.MdInterface.class), any(Instant.class), any(Instant.class)
 		)).thenReturn(defaultDataIntegrityResultsList.get(0));
-		expectedEx.expect(Exception.class);
-		expectedEx.expectMessage(DataIntegrityConstants.MSG_AS_DATE_RANGE_EXCEEDS_MAXIMUM_DAYS_OR_IS_INVALID);
-		final List<DataIntegrityResult> actualResults = i0882Parser.parseMessageToDataIntegrityResult(messageWithDateRangeExceedsMaximum);
-		assertNull(actualResults);
+		Exception exception = Assertions.assertThrows(Exception.class,
+				() -> i0882Parser.parseMessageToDataIntegrityResult(messageWithDateRangeExceedsMaximum));
+		assertEquals(DataIntegrityConstants.MSG_AS_DATE_RANGE_EXCEEDS_MAXIMUM_DAYS_OR_IS_INVALID, exception.getMessage());
 	}
 
 	@Test
@@ -117,11 +112,8 @@ public class I0882ParserTest {
 		when(purchaseOrderDataIntegrityProcessor.getDataIntegrityResult(
 				any(I0882Message.MdInterface.class), any(Instant.class), any(Instant.class)
 		)).thenReturn(defaultDataIntegrityResultsList.get(0));
-		expectedEx.expect(Exception.class);
-		expectedEx.expectMessage(DataIntegrityConstants.MSG_AS_FRANCHISE_NAME_INVALID);
-		I0882Message i0882Message = message;
-		i0882Message.getPayload().getFranchiseDataSet().getIdoc().getMdHeader().setFranchiseName("NOT_ES");
-		final List<DataIntegrityResult> actualResults = i0882Parser.parseMessageToDataIntegrityResult(i0882Message);
-		assertNull(actualResults);
+		Exception exception = Assertions.assertThrows(Exception.class,
+				() -> i0882Parser.parseMessageToDataIntegrityResult(messageWithoutFranchise));
+		assertEquals(DataIntegrityConstants.MSG_AS_FRANCHISE_NAME_INVALID, exception.getMessage());
 	}
 }

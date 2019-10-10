@@ -45,8 +45,8 @@
                 </EDI_DC40>
                 <Z1MD_HEADER_FP SEGMENT="1">
                     <FP_SITE_CAT>ES</FP_SITE_CAT>
-                    <STATIM>30.04.2019 02:00:04</STATIM>
-                    <ENDTIM>03.03.2019 01:27:35</ENDTIM>
+                    <STATIM>30.08.2019 02:00:04</STATIM>
+                    <ENDTIM>03.09.2019 01:27:35</ENDTIM>
                     <Z1MD_INTERFACE SEGMENT="1">
                         <INTERFACE>I0180</INTERFACE>
                         <MESTYP>ORDERS</MESTYP>

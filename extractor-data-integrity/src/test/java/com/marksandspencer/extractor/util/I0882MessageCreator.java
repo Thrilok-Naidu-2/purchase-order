@@ -20,6 +20,8 @@ public class I0882MessageCreator {
 
 	private static final String FILE_NAME_PURCHASE_ORDER_DATE_RANGE_EXCEEDS_MAXIMUM = "sample-I0180-daterange-exceeds-maximum.xml";
 
+	private static final String FILE_NAME_PURCHASE_ORDER_INVALID_FRANCHISE = "sample-I0180-invalid-franchise.xml";
+
 	public static XStream xStream = XStreamFactory.buildXStream(I0882Message.class);
 
 	public static I0882Message createBareMinimumI0882MessageForI0180() {
@@ -54,4 +56,9 @@ public class I0882MessageCreator {
 	public static I0882Message.MdInterface getMdInterface(final I0882Message productMessage, final int index) {
 		return ParserUtils.getMdHeaderFromI0882Message(productMessage).getMdInterfaces().get(index);
 	}
+
+    public static I0882Message createI0882MessageWithoutFranchise() {
+		String xml = FileUtils.readFile(FILE_NAME_PURCHASE_ORDER_INVALID_FRANCHISE);
+		return (I0882Message) xStream.fromXML(xml);
+    }
 }

@@ -2,6 +2,7 @@
   "credentials" : {
     "webservice/src/main/resources/application-credentials.yml":"projects/mainframeservices/purchase-order-service-webservice-credentials",
     "extractor/src/main/resources/application-credentials.yml":"projects/mainframeservices/purchase-order-service-extractor-credentials",
+    "extractor-data-integrity/src/main/resources/application-credentials.yml":"projects/mainframeservices/purchase-order-service-extractor-data-integrity-credentials",
     "stackTest/src/stackTest/resources/application-credentials.yml":"projects/mainframeservices/purchase-order-service-stackTest-credentials",
     "webservice-meta/src/main/resources/application-credentials.yml":"projects/mainframeservices/purchase-order-service-webservice-meta-credentials"
   },

@@ -89,7 +89,7 @@ public class PurchaseOrderDataIntegrityAcceptanceTest {
     }
 
     @Test
-    public void testPriceDataIntegrityResult() {
+    public void testPurchaseOrderDataIntegrityResult() {
         List<PurchaseOrder> purchaseOrderResultSetList = purchaseOrderRepository.findByMessageIdIn(IDOCS_LIST_FROM_SAP);
         assertEquals(purchaseOrderResultSetList.get(0).getMessageId(), idocNumber);
     }

@@ -42,7 +42,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Bean
 	@Profile("!test")
 	public MongoClientURI mongoClientUri(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
-		return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+		return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).applicationName("purchase-order-service-extractor-data-integrity").maxConnectionIdleTime(maxConnectionIdleTimeInMs));
 	}
 
 	@Bean
@@ -54,7 +54,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Bean
 	@Profile("test")
 	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
-		return MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
+		return MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).applicationName("purchase-order-service-extractor-data-integrity").maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
 	}
 
 
