@@ -54,7 +54,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Bean
 	@Profile("test")
 	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
-		return MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).applicationName("purchase-order-service-extractor-data-integrity").maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
+		return MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).applicationName("purchase-order-service-extractor-data-integrity-test").maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
 	}
 
 
