@@ -72,10 +72,10 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
     }
 
     @Override
-    public List<PurchaseOrder> getPurchaseOrderByInitialOrderRefs(InitialOrderRefs initialOrderRefs) {
-        final List<PurchaseOrder> poList = purchaseOrderRepository.findByInitialOrderRefIn(initialOrderRefs.getInitialOrderRefs());
-        if (CollectionUtils.isEmpty(poList)) {
-            throw new NoPurchaseOrderFoundException("PurchaseOrder with initial order reference ids " + initialOrderRefs + " could not be found");
+    public Page<PurchaseOrder> getPurchaseOrderByInitialOrderRefs(final Pageable pageable, InitialOrderRefs initialOrderRefs) {
+        final Page<PurchaseOrder> poList = purchaseOrderRepository.findByInitialOrderRefIn(pageable, initialOrderRefs.getInitialOrderRefs());
+        if (poList == null || isEmpty(poList.getContent())) {
+            throw new NoPurchaseOrderFoundException("No purchase orders found");
         }
         return poList;
     }
