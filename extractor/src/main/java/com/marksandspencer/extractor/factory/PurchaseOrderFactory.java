@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.factory;
 
 
 import com.marksandspencer.extractor.domain.persistence.PurchaseOrder;
+import com.marksandspencer.extractor.domain.persistence.enums.BusinessUnit;
 import com.marksandspencer.extractor.domain.persistence.enums.ChangeIndicator;
 import com.marksandspencer.extractor.domain.persistence.enums.MsgType;
 import com.marksandspencer.extractor.domain.persistence.enums.OrderType;
@@ -29,6 +30,7 @@ public class PurchaseOrderFactory {
 		PurchaseOrder po = new PurchaseOrder();
 
 		po.setOrderNumber(purchaseOrderId);
+		po.setBusinessUnit(BusinessUnit.C_AND_H);
 		po.setMsgType(MsgType.CREATE);
 		po.setSendingLocationType(SendingLocationType.NOT_DEFINED);
 		po.setSendingLocationId("0000000000000");

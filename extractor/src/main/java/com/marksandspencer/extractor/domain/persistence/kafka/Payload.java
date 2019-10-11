@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.marksandspencer.extractor.domain.persistence.enums.BusinessUnit;
 import com.marksandspencer.extractor.domain.persistence.enums.MsgType;
 import com.marksandspencer.extractor.domain.persistence.enums.OrderType;
 import com.marksandspencer.extractor.domain.persistence.enums.ReceivingLocationType;
@@ -61,6 +62,9 @@ public class Payload {
 	@JsonPropertyDescription("This is the type of order mapped from E1EDK01/BSART, where if the first 2 chars are 'ZP' then PurchaseOrder and if the first 2 chars are 'ZS' then STO")
 	@NotNull
 	public OrderType orderType;
+
+	@JsonProperty("businessUnit")
+	public BusinessUnit  businessUnit;
 
 	@JsonProperty("msgType")
 	@JsonPropertyDescription("This is the type of PO mapped from EDI_DC40/MESTYP ORDERS = create, ORDCHG = change. Delete is setting quantity to zero via a change")
@@ -165,6 +169,14 @@ public class Payload {
 	@Valid
 	@NotNull
 	public List<LineItem> lineItems = null;
+
+	public BusinessUnit getBusinessUnit() {
+		return businessUnit;
+	}
+
+	public void setBusinessUnit(BusinessUnit businessUnit) {
+		this.businessUnit = businessUnit;
+	}
 
 	public String getOrderNumber() {
 		return orderNumber;

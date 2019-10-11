@@ -17,6 +17,7 @@
   "payload": {
     "orderNumber": "4033565747",
     "orderType": "STO",
+    "businessUnit": "CnH",
     "msgType": "Create",
     "sendingLocationType": "Location",
     "sendingLocationId": "0000000000000",
