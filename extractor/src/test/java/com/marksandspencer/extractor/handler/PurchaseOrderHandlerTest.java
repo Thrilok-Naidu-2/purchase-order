@@ -2,12 +2,10 @@ package com.marksandspencer.extractor.handler;
 
 import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.marksandspencer.extractor.domain.persistence.PurchaseOrder;
-import com.marksandspencer.extractor.domain.persistence.PurchaseOrderRecon;
 import com.marksandspencer.extractor.domain.persistence.kafka.Payload;
 import com.marksandspencer.extractor.domain.persistence.kafka.PurchaseOrderMsg;
 import com.marksandspencer.extractor.exception.PurchaseOrderHandlerException;
 import com.marksandspencer.extractor.factory.PurchaseOrderFactory;
-import com.marksandspencer.extractor.repository.PurchaseOrderReconRepository;
 import com.marksandspencer.extractor.repository.PurchaseOrderRepository;
 import com.marksandspencer.extractor.util.PurchaseOrderMsgCreator;
 import com.marksandspencer.extractor.util.ReportResponseGenerator;
@@ -38,9 +36,6 @@ public class PurchaseOrderHandlerTest {
     private PurchaseOrderRepository purchaseOrderRepository;
 
     @Mock
-    private PurchaseOrderReconRepository purchaseOrderReconRepository;
-
-    @Mock
     private DozerBeanMapper dozerBeanMapper;
 
     @InjectMocks
@@ -57,12 +52,10 @@ public class PurchaseOrderHandlerTest {
     public void testProcessMessage() throws Exception {
         PurchaseOrderMsg purchaseOrderMsg = PurchaseOrderMsgCreator.createBareMinimumPurchaseOrderMsg();
         PurchaseOrder purchaseOrder = new PurchaseOrder();
-        PurchaseOrderRecon purchaseOrderRecon = new PurchaseOrderRecon();
+
         when(purchaseOrderRepository.save(any(PurchaseOrder.class))).thenReturn(purchaseOrder);
-        when(purchaseOrderReconRepository.save(any(PurchaseOrderRecon.class))).thenReturn(purchaseOrderRecon);
         purchaseOrderHandler.processMessage(purchaseOrderMsg);
         verify(purchaseOrderRepository, times(1)).save(any(PurchaseOrder.class));
-        verify(purchaseOrderReconRepository, times(1)).save(any(PurchaseOrderRecon.class));
 
     }
 

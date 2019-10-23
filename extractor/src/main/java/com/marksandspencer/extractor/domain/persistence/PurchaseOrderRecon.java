@@ -13,6 +13,7 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import javax.validation.constraints.NotNull;
@@ -34,7 +35,6 @@ public class PurchaseOrderRecon {
     @NotNull
     @Id
     private String messageId;
-
 
     @JsonProperty("orderNumber")
     @Size(max = 35)
@@ -61,6 +61,20 @@ public class PurchaseOrderRecon {
 
     @JsonProperty("offset")
     private String offset;
+
+    @NotNull
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    @LastModifiedDate
+    private Instant lastUpdated;
+
+    public Instant getLastUpdated() {
+        return lastUpdated;
+    }
+
+    public void setLastUpdated(Instant lastUpdated) {
+        this.lastUpdated = lastUpdated;
+    }
 
     public String getMessageId() {
         return messageId;
