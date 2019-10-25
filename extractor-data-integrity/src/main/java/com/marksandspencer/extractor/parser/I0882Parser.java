@@ -77,7 +77,8 @@ public class I0882Parser {
 			}
 
 			if (!CollectionUtils.isEmpty(mdHeader.getMdInterfaces())) {
-				mdHeader.getMdInterfaces().forEach(mdInterface -> dataIntegrityResults.add(parseInterfaceToDataIntegrityResult(message, mdInterface, startTime, endTime)));
+				mdHeader.getMdInterfaces().stream().map(mdInterface -> parseInterfaceToDataIntegrityResult(message, mdInterface, startTime, endTime))
+						.forEach(dataIntegrityResults::add);
 			} else {
 				throw new Exception(DataIntegrityConstants.MSG_MD_INTERFACE_IS_NULL_OR_EMPTY);
 			}
@@ -92,9 +93,9 @@ public class I0882Parser {
 		String sourceTransactionId = getSourceTransactionId(message, mdInterface);
 		try {
 			if ((INTERFACE_NAME.equals(mdInterface.getInterfaceName())) ) {
-				dataIntegrityResult = purchaseOrderDataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
+				dataIntegrityResult = purchaseOrderDataIntegrityProcessor.getDataIntegrityResult(mdInterface);
 				MDC.put(LOGGING_FIELD_START_TIME, startTime.toString());
-				MDC.put(LOGGING_FIELD_END_TIME, endTime.toString().toString());
+				MDC.put(LOGGING_FIELD_END_TIME, endTime.toString());
 				MDC.put(INTERFACE_TYPE, mdInterface.getInterfaceName());
 				dataIntegrityResult.setSourceTransactionId(sourceTransactionId);
 				dataIntegrityResult.setInterfaceType(mdInterface.getInterfaceName());

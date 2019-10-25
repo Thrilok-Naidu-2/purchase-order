@@ -22,6 +22,10 @@ import java.util.List;
 public class DataIntegrityResult {
 
 	@JsonProperty
+	@Id
+	private String sourceTransactionId;
+
+	@JsonProperty
 	@JsonSerialize(using = CustomInstantIsoSerializer.class)
 	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
 	private Instant startTime;
@@ -31,13 +35,9 @@ public class DataIntegrityResult {
 	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
 	private Instant endTime;
 
-	@JsonProperty
-	@Id
-	private String sourceTransactionId;
 
 	@JsonProperty
 	private String offset;
-
 
 	@JsonProperty
 	private long iDocCountInMongo;
@@ -49,24 +49,24 @@ public class DataIntegrityResult {
 	private String interfaceType;
 
 	@JsonProperty
-	private List<String> missingIdocsInEs;
+	private List<String> missingIdocsInES;
 
 	@JsonProperty
-	private List<String> purchaseOrderListInES;
+	private List<String> missingPOsInES;
 
 	@JsonProperty
 	private List<String> purchaseOrderListInSap;
 
 
 	@JsonProperty
-	@Indexed(name = "lastUpdated_1")
+	@Indexed(name = "lastUpdated_1", background = true)
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	private Instant lastUpdated;
 
 	@JsonProperty
 	@LastModifiedDate
-	@Indexed(name = "lastUpdatedSource_1")
+	@Indexed(name = "lastUpdatedSource_1", background = true)
 	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
 	@JsonSerialize(using = CustomInstantIsoSerializer.class)
 	private Instant lastUpdatedSource;
@@ -75,7 +75,7 @@ public class DataIntegrityResult {
 		return sourceTransactionId;
 	}
 
-	public void setSourceTransactionId(final String sourceTransactionId) {
+	public void setSourceTransactionId(String sourceTransactionId) {
 		this.sourceTransactionId = sourceTransactionId;
 	}
 
@@ -83,7 +83,7 @@ public class DataIntegrityResult {
 		return startTime;
 	}
 
-	public void setStartTime(final Instant startTime) {
+	public void setStartTime(Instant startTime) {
 		this.startTime = startTime;
 	}
 
@@ -91,16 +91,32 @@ public class DataIntegrityResult {
 		return endTime;
 	}
 
-	public void setEndTime(final Instant endTime) {
+	public void setEndTime(Instant endTime) {
 		this.endTime = endTime;
 	}
 
-	public List<String> getMissingIdocsInEs() {
-		return missingIdocsInEs;
+	public String getOffset() {
+		return offset;
 	}
 
-	public void setMissingIdocsInEs(List<String> missingIdocsInEs) {
-		this.missingIdocsInEs = missingIdocsInEs;
+	public void setOffset(String offset) {
+		this.offset = offset;
+	}
+
+	public long getiDocCountInMongo() {
+		return iDocCountInMongo;
+	}
+
+	public void setiDocCountInMongo(long iDocCountInMongo) {
+		this.iDocCountInMongo = iDocCountInMongo;
+	}
+
+	public long getiDocCountInSap() {
+		return iDocCountInSap;
+	}
+
+	public void setiDocCountInSap(long iDocCountInSap) {
+		this.iDocCountInSap = iDocCountInSap;
 	}
 
 	public String getInterfaceType() {
@@ -111,53 +127,20 @@ public class DataIntegrityResult {
 		this.interfaceType = interfaceType;
 	}
 
-
-	public Instant getLastUpdated() {
-		return lastUpdated;
+	public List<String> getMissingIdocsInES() {
+		return missingIdocsInES;
 	}
 
-	public void setLastUpdated(final Instant lastUpdated) {
-		this.lastUpdated = lastUpdated;
+	public void setMissingIdocsInES(List<String> missingIdocsInES) {
+		this.missingIdocsInES = missingIdocsInES;
 	}
 
-	public Instant getLastUpdatedSource() {
-		return lastUpdatedSource;
+	public List<String> getMissingPOsInES() {
+		return missingPOsInES;
 	}
 
-	public void setLastUpdatedSource(final Instant lastUpdatedSource) {
-		this.lastUpdatedSource = lastUpdatedSource;
-	}
-
-	public String getOffset() {
-		return offset;
-	}
-
-	public void setOffset(final String offset) {
-		this.offset = offset;
-	}
-
-	public long getiDocCountInMongo() {
-		return iDocCountInMongo;
-	}
-
-	public void setiDocCountInMongo(final long iDocCountInMongo) {
-		this.iDocCountInMongo = iDocCountInMongo;
-	}
-
-	public long getiDocCountInSap() {
-		return iDocCountInSap;
-	}
-
-	public void setiDocCountInSap(final long iDocCountInSap) {
-		this.iDocCountInSap = iDocCountInSap;
-	}
-
-	public List<String> getPurchaseOrderListInES() {
-		return purchaseOrderListInES;
-	}
-
-	public void setPurchaseOrderListInES(List<String> purchaseOrderListInES) {
-		this.purchaseOrderListInES = purchaseOrderListInES;
+	public void setMissingPOsInES(List<String> missingPOsInES) {
+		this.missingPOsInES = missingPOsInES;
 	}
 
 	public List<String> getPurchaseOrderListInSap() {
@@ -168,7 +151,21 @@ public class DataIntegrityResult {
 		this.purchaseOrderListInSap = purchaseOrderListInSap;
 	}
 
+	public Instant getLastUpdated() {
+		return lastUpdated;
+	}
 
+	public void setLastUpdated(Instant lastUpdated) {
+		this.lastUpdated = lastUpdated;
+	}
+
+	public Instant getLastUpdatedSource() {
+		return lastUpdatedSource;
+	}
+
+	public void setLastUpdatedSource(Instant lastUpdatedSource) {
+		this.lastUpdatedSource = lastUpdatedSource;
+	}
 
 	@Override
 	public String toString() {
@@ -180,8 +177,8 @@ public class DataIntegrityResult {
 				+ ", iDocCountInMongo='" + iDocCountInMongo + '\''
 				+ ", iDocCountInSap='" + iDocCountInSap + '\''
 				+ ", interfaceType='" + interfaceType + '\''
-				+ ", missingIdocsInEs=" + missingIdocsInEs + '\''
-				+ ", purchaseOrderListInES=" + purchaseOrderListInES + '\''
+				+ ", missingIdocsInES=" + missingIdocsInES + '\''
+				+ ", missingPOsInES=" + missingPOsInES + '\''
 				+ ", purchaseOrderListInSap=" + purchaseOrderListInSap + '\''
 				+ ", lastUpdated=" + lastUpdated + '\''
 				+ ", lastUpdatedSource=" + lastUpdatedSource

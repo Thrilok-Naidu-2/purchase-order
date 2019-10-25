@@ -9,7 +9,7 @@ spring:
     mongodb:
       host: localhost:27017
       database: regDB
-      collectionName: PurchaseOrder
+      collectionName: PurchaseOrder_Reconciliation
       dataIntegrityCollectionName: purchase-order-data-integrity-admin
       maxConnectionIdleTimeInMs: 1740000
   artemis:
@@ -73,7 +73,7 @@ spring:
       host: localhost
       port: 27017
       database: regDB
-      collectionName: PurchaseOrder
+      collectionName: PurchaseOrder_Reconciliation
       dataIntegrityCollectionName: purchase-order-data-integrity-admin
   artemis:
     mode: embedded
@@ -91,7 +91,7 @@ spring:
       replicaSet: dev-es-azure-eun-0001-shard-0
       username: botman
       database: dev-es-0001
-      collectionName: PurchaseOrder_v2
+      collectionName: PurchaseOrder_Reconciliation
       dataIntegrityCollectionName: purchase-order-data-integrity-admin
       authentication-database: admin
       port: 27017
@@ -115,7 +115,7 @@ spring:
       replicaSet: dev-es-azure-eun-0002-shard-0
       username: botman
       database: prod-es-0001
-      collectionName: PurchaseOrder_v2
+      collectionName: PurchaseOrder_Reconciliation
       dataIntegrityCollectionName: purchase-order-data-integrity-admin
       authentication-database: admin
       port: 27017
@@ -142,7 +142,7 @@ spring:
       replicaSet: prod-es-azure-eun-0001-shard-0
       username: botman
       database: prod-es-0001
-      collectionName: PurchaseOrder_v2
+      collectionName: PurchaseOrder_Reconciliation
       dataIntegrityCollectionName: purchase-order-data-integrity-admin
       authentication-database: admin
       port: 27017
