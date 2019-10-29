@@ -22,20 +22,24 @@ public class KafkaMessageHandler {
 
 	PurchaseOrderHandler purchaseOrderHandler;
 
+	PurchaseOrderReconHandler purchaseOrderReconHandler;
+
 	PurchaseOrderRepository purchaseOrderRepository;
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	@Autowired
-	public KafkaMessageHandler(final KafkaMessageParser kafkaMessageParser, final PurchaseOrderHandler purchaseOrderHandler, final PurchaseOrderRepository purchaseOrderRepository) {
+	public KafkaMessageHandler(final KafkaMessageParser kafkaMessageParser, final PurchaseOrderHandler purchaseOrderHandler, final PurchaseOrderReconHandler purchaseOrderReconHandler, final PurchaseOrderRepository purchaseOrderRepository) {
 		this.kafkaMessageParser = kafkaMessageParser;
 		this.purchaseOrderHandler = purchaseOrderHandler;
+		this.purchaseOrderReconHandler = purchaseOrderReconHandler;
 		this.purchaseOrderRepository = purchaseOrderRepository;
 	}
 
 	public void process(final ConsumerRecord<?, ?> record) {
 		try {
 			PurchaseOrderMsg purchaseOrderMsg = kafkaMessageParser.unmarshal(record);
+			purchaseOrderReconHandler.process(purchaseOrderMsg);
 			process(purchaseOrderMsg);
 		} catch (Exception e) {
 			logger.error("Processing message failed.", e);

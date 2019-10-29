@@ -52,6 +52,9 @@ public class KafkaMessageHandlerTest {
 	private PurchaseOrderHandler purchaseOrderHandler;
 
 	@Mock
+	private PurchaseOrderReconHandler purchaseOrderReconHandler;
+
+	@Mock
 	private PurchaseOrderRepository purchaseOrderRepository;
 
 	public static ConsumerRecord<String, String> consumerRecord;
@@ -75,6 +78,7 @@ public class KafkaMessageHandlerTest {
 		verify(kafkaMessageParser, times(1)).unmarshal(consumerRecord);
 		verify(purchaseOrderRepository, times(1)).findByOrderNumber(purchaseOrderMsg.getPayload().getOrderNumber());
 		verify(purchaseOrderHandler, times(1)).processMessage(purchaseOrderMsg);
+		verify(purchaseOrderReconHandler, times(1)).process(purchaseOrderMsg);
 
 		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(purchaseOrderMsg);
 
@@ -120,6 +124,7 @@ public class KafkaMessageHandlerTest {
 		verify(kafkaMessageParser, times(1)).unmarshal(consumerRecord);
 		verify(purchaseOrderRepository, times(1)).findByOrderNumber(any(String.class));
 		verify(purchaseOrderHandler, times(0)).processMessage(any(PurchaseOrderMsg.class));
+		verify(purchaseOrderReconHandler, times(1)).process(outOfSequencePurchaseOrderMsg);
 	}
 
 	@Test

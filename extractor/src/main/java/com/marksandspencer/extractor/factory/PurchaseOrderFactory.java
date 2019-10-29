@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.factory;
 
 
 import com.marksandspencer.extractor.domain.persistence.PurchaseOrder;
+import com.marksandspencer.extractor.domain.persistence.PurchaseOrderRecon;
 import com.marksandspencer.extractor.domain.persistence.enums.BusinessUnit;
 import com.marksandspencer.extractor.domain.persistence.enums.ChangeIndicator;
 import com.marksandspencer.extractor.domain.persistence.enums.MsgType;
@@ -11,7 +12,10 @@ import com.marksandspencer.extractor.domain.persistence.enums.SendingLocationTyp
 import com.marksandspencer.extractor.domain.persistence.kafka.LineItem;
 import com.marksandspencer.utils.datetime.InstantUtils;
 
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
@@ -64,6 +68,21 @@ public class PurchaseOrderFactory {
 		lineItem.setTotalQuantity("15");
 		return lineItem;
 	}
+
+    public static PurchaseOrderRecon createPurchaseOrderRecon(String poMessageId, String timestamp) {
+        PurchaseOrderRecon recon = new PurchaseOrderRecon();
+        recon.setMessageId(poMessageId);
+        recon.setCreatedTimestamp(timestampConverter(timestamp));
+        recon.setMsgType(MsgType.CREATE);
+        recon.setOrderNumber("4033565746");
+        recon.setPurchDept("ZGM");
+        return recon;
+    }
+
+    private static Instant timestampConverter(String timestamp) {
+        return DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss")
+                .parse(timestamp, LocalDateTime::from).toInstant(ZoneOffset.UTC);
+    }
 }
 
 

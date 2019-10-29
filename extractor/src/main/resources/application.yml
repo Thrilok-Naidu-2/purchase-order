@@ -73,6 +73,7 @@ spring:
       port: 12345
       database: regDB
       collectionName: PurchaseOrder_v1
+      reconCollectionName: PurchaseOrder_Reconciliation
   artemis:
       mode: embedded
   mongodb:
@@ -90,6 +91,7 @@ spring:
       username: botman
       database: dev-es-0001
       collectionName: PurchaseOrder_v2
+      reconCollectionName: PurchaseOrder_Reconciliation
       authentication-database: admin
       port: 27017
   kafka:
@@ -113,6 +115,7 @@ spring:
       username: botman
       database: prod-es-0001
       collectionName: PurchaseOrder_v2
+      reconCollectionName: PurchaseOrder_Reconciliation
       authentication-database: admin
       port: 27017
   kafka:
@@ -139,6 +142,7 @@ spring:
       username: botman
       database: prod-es-0001
       collectionName: PurchaseOrder_v2
+      reconCollectionName: PurchaseOrder_Reconciliation
       authentication-database: admin
       port: 27017
   kafka:

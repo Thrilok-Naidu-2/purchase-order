@@ -17,6 +17,9 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
 
+	@Value("${spring.data.mongodb.reconCollectionName}")
+	private String reconCollectionName;
+
 	@Override
 	public void addCorsMappings(CorsRegistry registry) {
 		registry
@@ -28,4 +31,9 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	public String getCollectionName() {
 		return collectionName;
 	}
+
+	public String getReconCollectionName() {
+		return reconCollectionName;
+	}
+
 }

@@ -1,16 +1,18 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.PurchaseOrder;
+import com.marksandspencer.extractor.domain.persistence.PurchaseOrderRecon;
 import com.marksandspencer.extractor.domain.persistence.kafka.PurchaseOrderMsg;
 import com.marksandspencer.extractor.factory.PurchaseOrderFactory;
 import com.marksandspencer.extractor.kafka.Listener;
+import com.marksandspencer.extractor.repository.PurchaseOrderReconRepository;
 import com.marksandspencer.extractor.repository.PurchaseOrderRepository;
 import com.marksandspencer.utils.files.FileUtils;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -48,6 +50,9 @@ public class AcceptanceTest {
     private PurchaseOrderRepository purchaseOrderRepository;
 
     @Autowired
+    private PurchaseOrderReconRepository purchaseOrderReconRepository;
+
+    @Autowired
     private EmbeddedKafkaBroker embeddedKafka;
 
     @Value("${kafka.topic}")
@@ -63,6 +68,8 @@ public class AcceptanceTest {
     private static final String PURCHASE_ORDER_ID_2 = "4033565747";
 
     private PurchaseOrder expectedPurchaseOrder;
+
+    private PurchaseOrderRecon expectedPurchaseOrderRecon;
 
     private static final String PO_SAMPLE_JSON = "purchase-order-msg.json";
 
@@ -88,6 +95,10 @@ public class AcceptanceTest {
 
     private static final String TIMESTAMP = "2018-12-17T00:32:07Z";
 
+    private static final String CREATED_TIMESTAMP = "2018-12-17T00:32:07";
+
+    private static final String PO_MESSAGE_ID = "0000002231217780";
+
     private KafkaTemplate<PurchaseOrderMsg, String> buildKafkaTemplate() {
         Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
         ProducerFactory<PurchaseOrderMsg, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
@@ -105,11 +116,13 @@ public class AcceptanceTest {
         this.template = buildKafkaTemplate();
         this.template.setDefaultTopic(topic);
         expectedPurchaseOrder = PurchaseOrderFactory.createPurchaseOrderForIdAndTimestamp(PURCHASE_ORDER_ID, TIMESTAMP);
+        expectedPurchaseOrderRecon = PurchaseOrderFactory.createPurchaseOrderRecon(PO_MESSAGE_ID, CREATED_TIMESTAMP);
     }
 
     @AfterEach
     public void tearDown() {
         purchaseOrderRepository.deleteAll();
+        purchaseOrderReconRepository.deleteAll();
     }
 
     @Test
@@ -217,13 +230,38 @@ public class AcceptanceTest {
                 () -> assertEquals(1, getPurchaseOrderCountFromDB()));
     }
 
+    @Test
+    public void shouldSavePurchaseOrderReconRecord() throws InterruptedException {
+        addMessageToKafkaFromFile(PO_SAMPLE_JSON);
+        PurchaseOrderRecon purchaseOrderReconFromDb = getPurchaseOrderReconFromDb(PO_MESSAGE_ID);
+        assertAll("Testing Purchase Order Recon message to be saved",
+                () -> assertEquals(expectedPurchaseOrderRecon.getMessageId(), purchaseOrderReconFromDb.getMessageId()),
+                () -> assertEquals(expectedPurchaseOrderRecon.getOrderNumber(), purchaseOrderReconFromDb.getOrderNumber()),
+                () -> assertEquals(1L, getPurchaseOrderReconCountFromDB()));
+    }
+
+    @Test
+    public void shouldSavePurchaseOrderReconWhenOutOfSequenceMessage() throws InterruptedException {
+        addMessageToKafkaFromFile(PO_SAMPLE_JSON);
+        addMessageToKafkaFromFile(PO_SAMPLE_JSON_OUT_OF_SEQUENCE);
+        assertAll("Testing Two Purchase Order Recon messages to be saved",
+                () -> assertEquals(2L, getPurchaseOrderReconCountFromDB()));
+    }
 
     private int getPurchaseOrderCountFromDB() {
         return purchaseOrderRepository.findAll().size();
     }
 
+    private long getPurchaseOrderReconCountFromDB() {
+        return purchaseOrderReconRepository.count();
+    }
+
     private PurchaseOrder getPurchaseOrderFromDb(final String purchaseOrderId) {
         return purchaseOrderRepository.findById(purchaseOrderId).orElse(null);
+    }
+
+    private PurchaseOrderRecon getPurchaseOrderReconFromDb(final String messageId) {
+        return purchaseOrderReconRepository.findById(messageId).orElse(null);
     }
 
     private void addMessageToKafkaFromFile(final String fileName) throws InterruptedException {

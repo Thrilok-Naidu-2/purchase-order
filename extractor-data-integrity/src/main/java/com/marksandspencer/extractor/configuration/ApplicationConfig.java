@@ -38,11 +38,16 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Value("${spring.data.mongodb.dataIntegrityCollectionName}")
 	private String dataIntegrityCollectionName;
 
+	private static final String APP_NAME = "purchase-order-service-extractor-data-integrity";
+
+	private static final String TEST_APP_NAME = "purchase-order-service-extractor-data-integrity-test";
+
 
 	@Bean
 	@Profile("!test")
 	public MongoClientURI mongoClientUri(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
-		return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).applicationName("purchase-order-service-extractor-data-integrity").maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+		return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn())
+				.applicationName(APP_NAME).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
 	}
 
 	@Bean
@@ -54,7 +59,8 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Bean
 	@Profile("test")
 	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
-		return MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).applicationName("purchase-order-service-extractor-data-integrity-test").maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
+		return MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).applicationName(TEST_APP_NAME)
+				.maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
 	}
 
 
