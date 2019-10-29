@@ -47,9 +47,7 @@ public class MessageProcessingAcceptanceTest extends AcceptanceTest {
     @AfterEach
     public void tearDown() {
         final Set<String> ids = getUniqueSourceTransactionIdsFromMessages();
-        for (String id : ids) {
-            dataIntegrityRepository.deleteById(id);
-        }
+        dataIntegrityRepository.deleteBySourceTransactionIdIn(new ArrayList<>(ids));
     }
 
     @Test
@@ -57,7 +55,7 @@ public class MessageProcessingAcceptanceTest extends AcceptanceTest {
         addMessageToKafkaFromFile(FILE_NAME_PURCHASE_ORDER_MANIFEST);
         getDataIntegrityResultsList();
         assertNumberOfRepositoryEntries(1);
-        assertPurcahseorderData();
+        assertPurchaseorderData();
     }
 
     @Test
@@ -94,7 +92,7 @@ public class MessageProcessingAcceptanceTest extends AcceptanceTest {
     }
 
 
-    private void assertPurcahseorderData() {
+    private void assertPurchaseorderData() {
         assertEquals(INTERFACE_NAME, dataIntegrityResults.get(0).getInterfaceType());
         assertEquals("ORDERS05_0000001972123330", dataIntegrityResults.get(0).getSourceTransactionId());
         assertEquals(3, dataIntegrityResults.get(0).getMissingIdocsInES().size());

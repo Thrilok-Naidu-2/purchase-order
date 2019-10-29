@@ -36,7 +36,7 @@ public class DataIntegrityAcceptanceTest extends AcceptanceTest {
 
     @Test
     public void testPurchaseOrderDataIntegrityResultShouldShowZeroGap() throws InterruptedException {
-        List<PurchaseOrderRecon> reconList = POReconFactory.getReconList();
+        List<PurchaseOrderRecon> reconList = PurchaseOrderReconReconFactory.getReconList();
         purchaseOrderReconRepository.saveAll(reconList);
 
         addMessageToKafkaFromFile(FILE_NAME_PURCHASE_ORDER_MANIFEST);
@@ -52,7 +52,7 @@ public class DataIntegrityAcceptanceTest extends AcceptanceTest {
 
     @Test
     public void testPurchaseOrderDataIntegrityResultShouldShowOneGap() throws InterruptedException {
-        List<PurchaseOrderRecon> reconList = POReconFactory.getReconList();
+        List<PurchaseOrderRecon> reconList = PurchaseOrderReconReconFactory.getReconList();
         reconList.remove(reconList.size() - 1);
         purchaseOrderReconRepository.saveAll(reconList);
 

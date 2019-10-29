@@ -5,7 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.PurchaseOrderRecon;
 import java.util.ArrayList;
 import java.util.List;
 
-public class POReconFactory {
+public class PurchaseOrderReconReconFactory {
 
     public static List<PurchaseOrderRecon> getReconList() {
         List<PurchaseOrderRecon> reconList = new ArrayList<>(3);
