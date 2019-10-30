@@ -22,25 +22,25 @@ import static org.springframework.kafka.listener.ContainerProperties.AckMode.MAN
 @EnableKafka
 public class KafkaConfig {
 
-    @Value("${spring.kafka.bootstrap-servers}")
+    @Value("${kafka.bootstrap-server}")
     private String bootstrapServers;
 
-    @Value("${spring.kafka.consumer.group-id}")
+    @Value("${kafka.consumer.group-id}")
     private String groupId;
 
-    @Value("${spring.kafka.consumer.auto-offset-reset}")
+    @Value("${kafka.consumer.auto-offset-reset}")
     private String autoOffsetReset;
 
-    @Value("${spring.kafka.consumer.max-poll-records}")
+    @Value("${kafka.consumer.max-poll-records}")
     private String maxPollRecords;
 
-    @Value("${spring.kafka.consumer.heartbeat-interval}")
+    @Value("${kafka.consumer.heartbeat-interval}")
     private String heartBeatInterval;
 
-    @Value("${spring.kafka.listener.concurrency}")
+    @Value("${kafka.listener.concurrency}")
     private int concurrency;
 
-    @Value("${spring.kafka.listener.poll-timeout}")
+    @Value("${kafka.listener.poll-timeout}")
     private long pollTimeout;
 
     @Bean

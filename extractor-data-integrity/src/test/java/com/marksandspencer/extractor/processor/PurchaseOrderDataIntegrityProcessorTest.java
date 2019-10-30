@@ -27,7 +27,7 @@ import static org.mockito.Mockito.when;
 @DirtiesContext
 @EmbeddedKafka(topics = {"sample-topic"})
 @ActiveProfiles("test")
-@TestPropertySource(properties = {"spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}"})
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class PurchaseOrderDataIntegrityProcessorTest {
 
     private final PurchaseOrderReconRepository purchaseOrderReconRepository = mock(PurchaseOrderReconRepository.class);
