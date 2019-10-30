@@ -40,7 +40,7 @@ import static org.junit.jupiter.api.Assertions.assertAll;
 @DirtiesContext
 @EmbeddedKafka(topics = {"sample-topic"})
 @ActiveProfiles("test")
-@TestPropertySource(properties = {"spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}"})
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class AcceptanceTest {
 
     @Autowired
@@ -58,7 +58,7 @@ public class AcceptanceTest {
     @Value("${kafka.topic}")
     private String topic;
 
-    @Value("${spring.kafka.listener.poll-timeout}")
+    @Value("${kafka.listener.poll-timeout}")
     private int kafkaTimeout;
 
     private static KafkaTemplate<PurchaseOrderMsg, String> template;

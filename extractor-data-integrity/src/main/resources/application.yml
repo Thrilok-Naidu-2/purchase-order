@@ -14,16 +14,17 @@ spring:
       maxConnectionIdleTimeInMs: 1740000
   artemis:
     mode: embedded
-  kafka:
-    bootstrap-servers: localhost:9092
-    consumer:
-      group-id: purchase_order_group_1
-      auto-offset-reset: earliest
-      max-poll-records: 10
-      heartbeat-interval: 10000
-    listener:
-      concurrency: 1
-      poll-timeout: 10000
+kafka:
+  bootstrap-server: localhost:9092
+  topic: I0882
+  consumer:
+    group-id: purchase_order_group_1
+    auto-offset-reset: earliest
+    max-poll-records: 10
+    heartbeat-interval: 10000
+  listener:
+    concurrency: 1
+    poll-timeout: 10000
   # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
@@ -41,9 +42,6 @@ logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
 logging.level.purchase-order-service-extractor-aop: OFF
-
-kafka:
-  topic: I0882
 
 management:
   endpoint:
@@ -95,12 +93,10 @@ spring:
       dataIntegrityCollectionName: purchase-order-data-integrity-admin
       authentication-database: admin
       port: 27017
-  kafka:
-    bootstrap-servers: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
-    consumer:
-      group-id: dev_purchase_order_dataintegrity
-
 kafka:
+  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
+  consumer:
+    group-id: dev_purchase_order_dataintegrity
   topic: I0882_dev
 
 security:
@@ -119,12 +115,10 @@ spring:
       dataIntegrityCollectionName: purchase-order-data-integrity-admin
       authentication-database: admin
       port: 27017
-  kafka:
-    bootstrap-servers: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
-    consumer:
-      group-id: stage_purchase_order_dataintegrity
-
 kafka:
+  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
+  consumer:
+    group-id: stage_purchase_order_dataintegrity
   topic: I0882
 
 security:
@@ -146,15 +140,11 @@ spring:
       dataIntegrityCollectionName: purchase-order-data-integrity-admin
       authentication-database: admin
       port: 27017
-  kafka:
-    bootstrap-servers: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
-    consumer:
-      group-id: prod_purchase_order_dataintegrity
-
+kafka:
+  bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
+  consumer:
+    group-id: prod_purchase_order_dataintegrity
+  topic: I0882
 security:
   azureConn: true
-
-kafka:
-  topic: I0882
-
 ---
