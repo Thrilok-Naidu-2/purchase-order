@@ -29,9 +29,13 @@ public class PurchaseOrderReconHandler {
     }
 
     public void process(final PurchaseOrderMsg purchaseOrderMsg) {
-        PurchaseOrderRecon purchaseOrderRecon = createPurchaseOrderRecon(purchaseOrderMsg);
-        savePurchaseOrderRecon(purchaseOrderRecon);
-        logger.info("Reconciliation data saved successfully");
+        try {
+            PurchaseOrderRecon purchaseOrderRecon = createPurchaseOrderRecon(purchaseOrderMsg);
+            savePurchaseOrderRecon(purchaseOrderRecon);
+            logger.info("Reconciliation data saved successfully");
+        } catch (Exception e) {
+            logger.warn("Saving reconciliation data failed, messageId:" + purchaseOrderMsg.getHeader().getMessageId(), e);
+        }
     }
 
     private PurchaseOrderRecon createPurchaseOrderRecon(PurchaseOrderMsg purchaseOrderMsg) {
