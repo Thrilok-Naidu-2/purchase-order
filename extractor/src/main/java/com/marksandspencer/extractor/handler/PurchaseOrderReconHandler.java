@@ -34,7 +34,7 @@ public class PurchaseOrderReconHandler {
             savePurchaseOrderRecon(purchaseOrderRecon);
             logger.info("Reconciliation data saved successfully");
         } catch (Exception e) {
-            logger.warn("Saving reconciliation data failed, messageId:" + purchaseOrderMsg.getHeader().getMessageId(), e);
+            logger.error("Saving reconciliation data failed, messageId:" + purchaseOrderMsg.getHeader().getMessageId(), e);
         }
     }
 
