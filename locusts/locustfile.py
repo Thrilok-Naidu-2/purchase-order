@@ -39,12 +39,12 @@ class WebTests(TaskSet):
     @task(7)
     def purchaseOrder_details_initialOrderRefs(self):
          print(initialOrderRefs.__len__())
-         lib.post_http_request(self.client, url="/api/purchaseorder/v1/details", data=json.dumps({"initialOrderRefs": initialOrderRefs}))
+         lib.post_http_request(self.client, url="/api/purchaseorder/v1/details?size=100", data=json.dumps({"initialOrderRefs": initialOrderRefs}))
 
 
     @task(2)
     def purchaseOrder_details_by_date(self):
-             lib.get_http_request(self.client, url="/api/purchaseorder/v1/listing", params={ "timestamp1": startDate, "timestamp2": endDate}, name="/v1/listing?DeliveryDateFrom={timestamp1}&DeliveryDateTo={timestamp2}")
+             lib.get_http_request(self.client, url="/api/purchaseorder/v1/listing", params={ "timestamp1": startDate, "timestamp2": endDate}, name="/v1/listing?size=100&DeliveryDateFrom={timestamp1}&DeliveryDateTo={timestamp2}")
 
 
 class WebsiteUser(HttpLocust):
