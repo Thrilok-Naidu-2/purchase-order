@@ -3,6 +3,8 @@ uuid:
 security:
   azureConn: false
 spring.profiles.include: 'credentials'
+allowedOrigins: '.*marksandspencer\.com,.*local,.*\.mnscorp\.net'
+allowedMethods: 'GET,POST,OPTIONS'
 
 spring:
   data:
