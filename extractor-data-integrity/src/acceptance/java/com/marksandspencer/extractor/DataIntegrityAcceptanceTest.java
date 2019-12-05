@@ -46,7 +46,9 @@ public class DataIntegrityAcceptanceTest extends AcceptanceTest {
         Assertions.assertEquals(3, dataIntegrityResult.getiDocCountInSap());
         Assertions.assertEquals(3, dataIntegrityResult.getPurchaseOrderListInSap().size());
         Assertions.assertEquals(0, dataIntegrityResult.getMissingIdocsInES().size());
-        Assertions.assertEquals(0, dataIntegrityResult.getMissingPOsInES().size());
+        Assertions.assertEquals(0, dataIntegrityResult.getMissingCnHPOsInES().size());
+        Assertions.assertEquals(0, dataIntegrityResult.getMissingFoodPOsInES().size());
+        Assertions.assertEquals(0, dataIntegrityResult.getMissingOtherPOsInES().size());
 
     }
 
@@ -63,8 +65,10 @@ public class DataIntegrityAcceptanceTest extends AcceptanceTest {
         Assertions.assertEquals(3, dataIntegrityResult.getiDocCountInSap());
         Assertions.assertEquals(3, dataIntegrityResult.getPurchaseOrderListInSap().size());
         Assertions.assertEquals(1, dataIntegrityResult.getMissingIdocsInES().size());
-        Assertions.assertEquals(1, dataIntegrityResult.getMissingPOsInES().size());
-        Assertions.assertTrue(dataIntegrityResult.getPurchaseOrderListInSap().contains(dataIntegrityResult.getMissingPOsInES().get(0)));
+        Assertions.assertEquals(0, dataIntegrityResult.getMissingCnHPOsInES().size());
+        Assertions.assertEquals(0, dataIntegrityResult.getMissingFoodPOsInES().size());
+        Assertions.assertEquals(1, dataIntegrityResult.getMissingOtherPOsInES().size());
+        Assertions.assertTrue(dataIntegrityResult.getPurchaseOrderListInSap().contains(dataIntegrityResult.getMissingOtherPOsInES().get(0)));
 
     }
 

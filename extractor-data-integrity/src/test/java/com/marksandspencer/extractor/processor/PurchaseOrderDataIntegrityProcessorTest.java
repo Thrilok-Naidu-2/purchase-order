@@ -66,7 +66,10 @@ public class PurchaseOrderDataIntegrityProcessorTest {
         assertEquals(3, dataIntegrityResult.getiDocCountInSap());
         assertEquals(3, dataIntegrityResult.getPurchaseOrderListInSap().size());
         assertEquals(0, dataIntegrityResult.getMissingIdocsInES().size());
-        assertEquals(0, dataIntegrityResult.getMissingPOsInES().size());
+        assertEquals(0, dataIntegrityResult.getMissingCnHPOsInES().size());
+        assertEquals(0, dataIntegrityResult.getMissingFoodPOsInES().size());
+        assertEquals(0, dataIntegrityResult.getMissingOtherPOsInES().size());
+
     }
 
     @Test
@@ -81,8 +84,10 @@ public class PurchaseOrderDataIntegrityProcessorTest {
         assertEquals(3, dataIntegrityResult.getiDocCountInSap());
         assertEquals(3, dataIntegrityResult.getPurchaseOrderListInSap().size());
         assertEquals(1, dataIntegrityResult.getMissingIdocsInES().size());
-        assertEquals(1, dataIntegrityResult.getMissingPOsInES().size());
-        assertTrue(dataIntegrityResult.getPurchaseOrderListInSap().contains(dataIntegrityResult.getMissingPOsInES().get(0)));
+        assertEquals(0, dataIntegrityResult.getMissingCnHPOsInES().size());
+        assertEquals(0, dataIntegrityResult.getMissingFoodPOsInES().size());
+        assertEquals(1, dataIntegrityResult.getMissingOtherPOsInES().size());
+        assertTrue(dataIntegrityResult.getPurchaseOrderListInSap().contains(dataIntegrityResult.getMissingOtherPOsInES().get(0)));
     }
 
 }

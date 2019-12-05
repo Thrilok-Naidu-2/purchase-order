@@ -52,7 +52,13 @@ public class DataIntegrityResult {
 	private List<String> missingIdocsInES;
 
 	@JsonProperty
-	private List<String> missingPOsInES;
+	private List<String> missingFoodPOsInES;
+
+	@JsonProperty
+	private List<String> missingCnHPOsInES;
+
+	@JsonProperty
+	private List<String> missingOtherPOsInES;
 
 	@JsonProperty
 	private List<String> purchaseOrderListInSap;
@@ -135,12 +141,28 @@ public class DataIntegrityResult {
 		this.missingIdocsInES = missingIdocsInES;
 	}
 
-	public List<String> getMissingPOsInES() {
-		return missingPOsInES;
+    public List<String> getMissingFoodPOsInES() {
+        return missingFoodPOsInES;
+    }
+
+    public void setMissingFoodPOsInES(List<String> missingFoodPOsInES) {
+        this.missingFoodPOsInES = missingFoodPOsInES;
+    }
+
+    public List<String> getMissingCnHPOsInES() {
+        return missingCnHPOsInES;
+    }
+
+    public void setMissingCnHPOsInES(List<String> missingCnHPOsInES) {
+        this.missingCnHPOsInES = missingCnHPOsInES;
+    }
+
+	public List<String> getMissingOtherPOsInES() {
+		return missingOtherPOsInES;
 	}
 
-	public void setMissingPOsInES(List<String> missingPOsInES) {
-		this.missingPOsInES = missingPOsInES;
+	public void setMissingOtherPOsInES(List<String> missingOtherPOsInES) {
+		this.missingOtherPOsInES = missingOtherPOsInES;
 	}
 
 	public List<String> getPurchaseOrderListInSap() {
@@ -178,7 +200,6 @@ public class DataIntegrityResult {
 				+ ", iDocCountInSap='" + iDocCountInSap + '\''
 				+ ", interfaceType='" + interfaceType + '\''
 				+ ", missingIdocsInES=" + missingIdocsInES + '\''
-				+ ", missingPOsInES=" + missingPOsInES + '\''
 				+ ", purchaseOrderListInSap=" + purchaseOrderListInSap + '\''
 				+ ", lastUpdated=" + lastUpdated + '\''
 				+ ", lastUpdatedSource=" + lastUpdatedSource

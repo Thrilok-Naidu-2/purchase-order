@@ -74,7 +74,7 @@
                             <Z1MD_PO_STO_TYP SEGMENT="1">
                                 <PO_STO_NO>2011351633</PO_STO_NO>
                                 <ORDER_TYP>STO</ORDER_TYP>
-                                <CATEGORY>CH</CATEGORY>
+                                <CATEGORY>FOODS</CATEGORY>
                             </Z1MD_PO_STO_TYP>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
@@ -84,7 +84,7 @@
                             <Z1MD_PO_STO_TYP SEGMENT="1">
                                 <PO_STO_NO>4031707074</PO_STO_NO>
                                 <ORDER_TYP>PO</ORDER_TYP>
-                                <CATEGORY>CH</CATEGORY>
+                                <CATEGORY>XXX</CATEGORY>
                             </Z1MD_PO_STO_TYP>
                         </Z1MD_INTERFACEITEM>
                     </Z1MD_INTERFACE>
