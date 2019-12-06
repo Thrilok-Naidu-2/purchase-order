@@ -96,7 +96,8 @@ public class PurchaseOrderDataIntegrityProcessor implements DataIntegrityProcess
     private Map<String, String> createPOBusinessUnitMap(I0882Message.MdInterface mdInterface) {
         return mdInterface.getMdInterfaceItems().stream()
                 .collect(toMap(o -> o.getMdPoStoTyps().stream().map(I0882Message.MdPoStoTyp::getPoStoNumber).findFirst().get(),
-                        o -> o.getMdPoStoTyps().stream().map(I0882Message.MdPoStoTyp::getCategory).findFirst().get()));
+                        o -> o.getMdPoStoTyps().stream().map(I0882Message.MdPoStoTyp::getCategory).findFirst().get(),
+                        (o1, o2) -> o1 ));
     }
 
     private <E> List<E> toList(Collection<? extends E> c) {

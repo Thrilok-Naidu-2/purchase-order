@@ -4,7 +4,6 @@ import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.PurchaseOrderRecon;
 import com.marksandspencer.extractor.repository.PurchaseOrderReconRepository;
 import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +13,10 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertAll;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
@@ -35,25 +38,27 @@ public class DataIntegrityAcceptanceTest extends AcceptanceTest {
     }
 
     @Test
-    public void testPurchaseOrderDataIntegrityResultShouldShowZeroGap() throws InterruptedException {
+    public void testPurchaseOrderDataIntegrityResultShouldShowOneGap() throws InterruptedException {
         List<PurchaseOrderRecon> reconList = PurchaseOrderReconReconFactory.getReconList();
         purchaseOrderReconRepository.saveAll(reconList);
 
         addMessageToKafkaFromFile(FILE_NAME_PURCHASE_ORDER_MANIFEST);
 
         DataIntegrityResult dataIntegrityResult = dataIntegrityRepository.findBySourceTransactionId(DATA_INTEGRITY_ID);
-        Assertions.assertEquals(3, dataIntegrityResult.getiDocCountInMongo());
-        Assertions.assertEquals(3, dataIntegrityResult.getiDocCountInSap());
-        Assertions.assertEquals(3, dataIntegrityResult.getPurchaseOrderListInSap().size());
-        Assertions.assertEquals(0, dataIntegrityResult.getMissingIdocsInES().size());
-        Assertions.assertEquals(0, dataIntegrityResult.getMissingCnHPOsInES().size());
-        Assertions.assertEquals(0, dataIntegrityResult.getMissingFoodPOsInES().size());
-        Assertions.assertEquals(0, dataIntegrityResult.getMissingOtherPOsInES().size());
+        assertAll("Testing Purchase Order integrity message for one cnh PO",
+                () -> assertEquals(3, dataIntegrityResult.getiDocCountInMongo()),
+                () -> assertEquals(4, dataIntegrityResult.getiDocCountInSap()),
+                () -> assertEquals(4, dataIntegrityResult.getPurchaseOrderListInSap().size()),
+                () -> assertEquals(1, dataIntegrityResult.getMissingIdocsInES().size()),
+                () -> assertEquals(1, dataIntegrityResult.getMissingCnHPOsInES().size()),
+                () -> assertEquals(0, dataIntegrityResult.getMissingFoodPOsInES().size()),
+                () -> assertEquals(0, dataIntegrityResult.getMissingOtherPOsInES().size())
+        );
 
     }
 
     @Test
-    public void testPurchaseOrderDataIntegrityResultShouldShowOneGap() throws InterruptedException {
+    public void testPurchaseOrderDataIntegrityResultShouldShowTwoGap() throws InterruptedException {
         List<PurchaseOrderRecon> reconList = PurchaseOrderReconReconFactory.getReconList();
         reconList.remove(reconList.size() - 1);
         purchaseOrderReconRepository.saveAll(reconList);
@@ -61,14 +66,16 @@ public class DataIntegrityAcceptanceTest extends AcceptanceTest {
         addMessageToKafkaFromFile(FILE_NAME_PURCHASE_ORDER_MANIFEST);
 
         DataIntegrityResult dataIntegrityResult = dataIntegrityRepository.findBySourceTransactionId(DATA_INTEGRITY_ID);
-        Assertions.assertEquals(2, dataIntegrityResult.getiDocCountInMongo());
-        Assertions.assertEquals(3, dataIntegrityResult.getiDocCountInSap());
-        Assertions.assertEquals(3, dataIntegrityResult.getPurchaseOrderListInSap().size());
-        Assertions.assertEquals(1, dataIntegrityResult.getMissingIdocsInES().size());
-        Assertions.assertEquals(0, dataIntegrityResult.getMissingCnHPOsInES().size());
-        Assertions.assertEquals(0, dataIntegrityResult.getMissingFoodPOsInES().size());
-        Assertions.assertEquals(1, dataIntegrityResult.getMissingOtherPOsInES().size());
-        Assertions.assertTrue(dataIntegrityResult.getPurchaseOrderListInSap().contains(dataIntegrityResult.getMissingOtherPOsInES().get(0)));
+        assertAll("Testing Purchase Order integrity message for two cnh PO's ",
+                () -> assertEquals(2, dataIntegrityResult.getiDocCountInMongo()),
+                () -> assertEquals(4, dataIntegrityResult.getiDocCountInSap()),
+                () -> assertEquals(4, dataIntegrityResult.getPurchaseOrderListInSap().size()),
+                () -> assertEquals(2, dataIntegrityResult.getMissingIdocsInES().size()),
+                () -> assertEquals(1, dataIntegrityResult.getMissingCnHPOsInES().size()),
+                () -> assertEquals(0, dataIntegrityResult.getMissingFoodPOsInES().size()),
+                () -> assertEquals(1, dataIntegrityResult.getMissingOtherPOsInES().size()),
+                () -> assertTrue(dataIntegrityResult.getPurchaseOrderListInSap().contains(dataIntegrityResult.getMissingOtherPOsInES().get(0)))
+        );
 
     }
 
