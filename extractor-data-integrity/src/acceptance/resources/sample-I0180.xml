@@ -68,6 +68,16 @@
                             </Z1MD_PO_STO_TYP>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001971898259</IDOC_NO>
+                            <UPDDAT>20190830</UPDDAT>
+                            <UPDTIM>070154</UPDTIM>
+                            <Z1MD_PO_STO_TYP SEGMENT="1">
+                                <PO_STO_NO>4700544891</PO_STO_NO>
+                                <ORDER_TYP>STO</ORDER_TYP>
+                                <CATEGORY>CH</CATEGORY>
+                            </Z1MD_PO_STO_TYP>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001971988850</IDOC_NO>
                             <UPDDAT>20190830</UPDDAT>
                             <UPDTIM>070154</UPDTIM>
