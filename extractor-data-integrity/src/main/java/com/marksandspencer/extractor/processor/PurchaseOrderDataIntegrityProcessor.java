@@ -11,6 +11,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -21,6 +22,9 @@ import static java.util.stream.Collectors.toMap;
 @Qualifier("PurchaseOrderDataIntegrityProcessor")
 public class PurchaseOrderDataIntegrityProcessor implements DataIntegrityProcessor {
 
+    private static final String C_AND_H_CATEGORY = "CH";
+
+    private static final String FOODS_CATEGORY = "FOODS";
 
     @Autowired
     PurchaseOrderReconRepository purchaseOrderReconRepository;
@@ -34,6 +38,7 @@ public class PurchaseOrderDataIntegrityProcessor implements DataIntegrityProcess
 
         final Map<String, String> idocPOMapMeta = createIdocPOMap(mdInterface);
 
+
         final List<String> idocsInES = getReconciliationPOs(toList(idocPOMapMeta.keySet()));
 
         final Map<String, String> idocPOMissingES = getMissingIdocs(idocPOMapMeta, idocsInES);
@@ -42,10 +47,33 @@ public class PurchaseOrderDataIntegrityProcessor implements DataIntegrityProcess
         dataIntegrityResult.setiDocCountInMongo(idocsInES.size());
         dataIntegrityResult.setiDocCountInSap(idocPOMapMeta.size());
         dataIntegrityResult.setMissingIdocsInES(toList(idocPOMissingES.keySet()));
-        dataIntegrityResult.setMissingPOsInES(toList(idocPOMissingES.values()));
         dataIntegrityResult.setPurchaseOrderListInSap(toList(idocPOMapMeta.values()));
 
+        categorizeMissingPOs(mdInterface, idocPOMissingES, dataIntegrityResult);
+
         return dataIntegrityResult;
+    }
+
+    private void categorizeMissingPOs(final I0882Message.MdInterface mdInterface, Map<String, String> idocPOMissingES, DataIntegrityResult dataIntegrityResult) {
+
+        dataIntegrityResult.setMissingCnHPOsInES(Collections.EMPTY_LIST);
+        dataIntegrityResult.setMissingFoodPOsInES(Collections.EMPTY_LIST);
+        dataIntegrityResult.setMissingOtherPOsInES(Collections.EMPTY_LIST);
+
+        final Map<String, String> poBusinessUnitMap = createPOBusinessUnitMap(mdInterface);
+
+        Map<String, List<String>> missingCategorizedPOMap = idocPOMissingES.values().stream()
+                .collect(Collectors.groupingBy(s -> poBusinessUnitMap.get(s), Collectors.toList()));
+
+        missingCategorizedPOMap.entrySet().forEach(entry -> {
+            if (C_AND_H_CATEGORY.equals(entry.getKey())) {
+                dataIntegrityResult.setMissingCnHPOsInES(entry.getValue());
+            } else if (FOODS_CATEGORY.equals(entry.getKey())) {
+                dataIntegrityResult.setMissingFoodPOsInES(entry.getValue());
+            } else {
+                dataIntegrityResult.setMissingOtherPOsInES(entry.getValue());
+            }
+        });
     }
 
     private Map<String, String> getMissingIdocs(final Map<String, String> idocPOMapMeta, final List<String> idocsInES) {
@@ -63,6 +91,12 @@ public class PurchaseOrderDataIntegrityProcessor implements DataIntegrityProcess
         return mdInterface.getMdInterfaceItems().stream()
                 .collect(toMap(I0882Message.MdInterfaceItem::getiDocNum,
                         o -> o.getMdPoStoTyps().stream().map(I0882Message.MdPoStoTyp::getPoStoNumber).findFirst().get()));
+    }
+
+    private Map<String, String> createPOBusinessUnitMap(I0882Message.MdInterface mdInterface) {
+        return mdInterface.getMdInterfaceItems().stream()
+                .collect(toMap(o -> o.getMdPoStoTyps().stream().map(I0882Message.MdPoStoTyp::getPoStoNumber).findFirst().get(),
+                        o -> o.getMdPoStoTyps().stream().map(I0882Message.MdPoStoTyp::getCategory).findFirst().get()));
     }
 
     private <E> List<E> toList(Collection<? extends E> c) {

@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.extractor.domain.persistence.enums.BusinessUnit;
 import com.marksandspencer.extractor.domain.persistence.enums.MsgType;
 import com.marksandspencer.extractor.domain.persistence.enums.OrderType;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
@@ -25,6 +26,7 @@ import java.time.Instant;
         "messageId",
         "orderNumber",
         "orderType",
+        "businessUnit",
         "msgType",
         "createdTimestamp",
         "purchDept"})
@@ -44,6 +46,9 @@ public class PurchaseOrderRecon {
     @JsonProperty("orderType")
     @NotNull
     public OrderType orderType;
+
+    @JsonProperty("businessUnit")
+    public BusinessUnit businessUnit;
 
     @JsonProperty("msgType")
     @NotNull
@@ -132,11 +137,20 @@ public class PurchaseOrderRecon {
         this.offset = offset;
     }
 
+    public BusinessUnit getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(BusinessUnit businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
     @Override
     public int hashCode() {
         return new HashCodeBuilder(7, 17)
                 .append(orderNumber)
                 .append(orderType)
+                .append(businessUnit)
                 .append(msgType)
                 .append(messageId)
                 .append(createdTimestamp)
@@ -156,6 +170,7 @@ public class PurchaseOrderRecon {
         return new EqualsBuilder()
                 .append(orderNumber, that.orderNumber)
                 .append(orderType, that.orderType)
+                .append(businessUnit, that.businessUnit)
                 .append(msgType, that.msgType)
                 .append(messageId, that.messageId)
                 .append(createdTimestamp, that.createdTimestamp)
@@ -169,6 +184,7 @@ public class PurchaseOrderRecon {
         return new ToStringBuilder(this)
                 .append("orderNumber", orderNumber)
                 .append("orderType", orderType)
+                .append("businessUnit", businessUnit)
                 .append("msgType", msgType)
                 .append("messageId", messageId)
                 .append("createdTimestamp", createdTimestamp)
