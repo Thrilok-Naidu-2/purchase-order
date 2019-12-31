@@ -69,6 +69,8 @@ public class AcceptanceTest {
 
     private static List<PurchaseOrder> purchaseOrderList = null;
 
+    private static final String APPLICATION_NAME = "?applicationName=test";
+
     private static final String INITIAL_ORDER_REF = "030";
 
     private static final String INITIAL_ORDER_REF_2 = "043";
@@ -129,7 +131,7 @@ public class AcceptanceTest {
     @DisplayName("Testing GET /initialOrderRef for valid response")
     public void testGetPurchaseOrderAPI() throws InterruptedException {
 
-        final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT + purchaseOrderList.get(0).getInitialOrderRef();
+        final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT + purchaseOrderList.get(0).getInitialOrderRef() + APPLICATION_NAME;
         Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
 
         assertAll(
@@ -143,7 +145,7 @@ public class AcceptanceTest {
     @Test
     @DisplayName("Testing GET /initialOrderRef API for invalid initialOrderRef")
     public void testGetPurchaseOrderWithInvalidInitialOrderRef() {
-        final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT + "invalidInitialOrderRef";
+        final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT + "invalidInitialOrderRef" + APPLICATION_NAME;
         RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path).then().statusCode(HttpStatus.SC_NOT_FOUND);
     }
 

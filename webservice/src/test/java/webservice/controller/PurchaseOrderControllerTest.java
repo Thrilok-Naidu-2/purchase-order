@@ -54,7 +54,7 @@ public class PurchaseOrderControllerTest {
 
     private static final String INITIAL_ORDER_REF_2 = "031";
 
-    private static final String LISTING_BY_DATE_PATH = "/api/purchaseorder/v1/listing";
+    private static final String LISTING_BY_DATE_PATH = "/api/purchaseorder/v1/listing?applicationName=test";
 
 	private static final String CONTRACT_RAML_RESPONSES_PATH = CONTRACT_RAML_PATH + "/responses";
 
@@ -106,7 +106,7 @@ public class PurchaseOrderControllerTest {
 		given()
 				.accept(APPLICATION_JSON_VALUE)
 				.when()
-				.get("/api/purchaseorder/v1/details/{initialOrderRef}", INITIAL_ORDER_REF)
+				.get("/api/purchaseorder/v1/details/{initialOrderRef}?applicationName=test", INITIAL_ORDER_REF)
 				.then()
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_SCHEMA_JSON));
@@ -119,7 +119,7 @@ public class PurchaseOrderControllerTest {
 		given()
 				.accept(APPLICATION_JSON_VALUE)
 				.when()
-				.get("/api/purchaseorder/v1/details/{initialOrderRef}", "000")
+				.get("/api/purchaseorder/v1/details/{initialOrderRef}?applicationName=test", "000")
 				.then()
 				.statusCode(SC_NOT_FOUND);
 	}
@@ -129,7 +129,7 @@ public class PurchaseOrderControllerTest {
 		given()
 				.accept(APPLICATION_JSON_VALUE)
 				.when()
-				.get("/api/purchaseorder/v1/details/{initialOrderRef}", "0")
+				.get("/api/purchaseorder/v1/details/{initialOrderRef}?applicationName=test", "0")
 				.then()
 				.statusCode(SC_BAD_REQUEST);
 	}
@@ -147,7 +147,7 @@ public class PurchaseOrderControllerTest {
 				.queryParam(PARAMETER_PAGE_NO, PAGE_NO)
 				.queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
                 .when()
-                .post("/api/purchaseorder/v1/details")
+                .post("/api/purchaseorder/v1/details?applicationName=test")
                 .then()
                 .statusCode(SC_OK)
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_PAGED_200_SCHEMA_JSON));
@@ -163,7 +163,7 @@ public class PurchaseOrderControllerTest {
                 .accept(APPLICATION_JSON_VALUE)
                 .contentType(ContentType.JSON).body(initialOrderRefs)
                 .when()
-                .post("/api/purchaseorder/v1/details")
+                .post("/api/purchaseorder/v1/details?applicationName=test")
                 .then()
                 .statusCode(SC_NOT_FOUND);
     }
@@ -176,7 +176,7 @@ public class PurchaseOrderControllerTest {
                 .accept(APPLICATION_JSON_VALUE)
                 .contentType(ContentType.JSON).body(initialOrderRefs)
                 .when()
-                .post("/api/purchaseorder/v1/details")
+                .post("/api/purchaseorder/v1/details?applicationName=test")
                 .then()
                 .statusCode(SC_BAD_REQUEST);
     }
@@ -189,7 +189,7 @@ public class PurchaseOrderControllerTest {
                 .accept(APPLICATION_JSON_VALUE)
                 .contentType(ContentType.JSON).body(initialOrderRefs)
                 .when()
-                .post("/api/purchaseorder/v1/details")
+                .post("/api/purchaseorder/v1/details?applicationName=test")
                 .then()
                 .statusCode(SC_BAD_REQUEST);
     }

@@ -55,6 +55,7 @@ public class StackTest {
 
     private static final String PATH_INITIAL_ORDER_REF = "details/";
 
+    private static final String APPLICATION_NAME = "?applicationName=test";
 
     private static final int POLLING_INTERVAL_MS = 1000;
 
@@ -105,7 +106,7 @@ public class StackTest {
         assertExpectedNotInDatabase();
 
         sendToPurchaseOrderMq();
-        pollRequests(PATH_INITIAL_ORDER_REF + expectedInitialOrderRef);
+        pollRequests(PATH_INITIAL_ORDER_REF + expectedInitialOrderRef + APPLICATION_NAME);
 
         assertResponseAsExpected();
     }

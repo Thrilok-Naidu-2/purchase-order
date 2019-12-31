@@ -32,9 +32,16 @@ public class SwaggerConfig {
 	 */
 	@Bean
 	public Docket api() {
+		Parameter parameter = new ParameterBuilder().name("applicationName")
+				.description("Application Name")
+				.modelRef(new ModelRef("string"))
+				.parameterType("query")
+				.required(true)
+				.build();
         ParameterBuilder headerParameterBuilder = new ParameterBuilder();
         headerParameterBuilder.name(appUuidKey).modelRef(new ModelRef("string")).description("Transaction Id").parameterType("header").required(false).build();
         List<Parameter> operationParameters = new ArrayList<>();
+        operationParameters.add(parameter);
         operationParameters.add(headerParameterBuilder.build());
         return new Docket(DocumentationType.SWAGGER_2).globalOperationParameters(operationParameters)
 				.select()
