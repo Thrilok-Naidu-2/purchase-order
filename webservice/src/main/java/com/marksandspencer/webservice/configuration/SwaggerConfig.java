@@ -14,41 +14,41 @@ import springfox.documentation.spi.DocumentationType;
 import springfox.documentation.spring.web.plugins.Docket;
 import springfox.documentation.swagger2.annotations.EnableSwagger2;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Arrays;
 
 @Configuration
 @EnableWebMvc
 @EnableSwagger2
 public class SwaggerConfig {
 
-	@Value("${uuid.key:x-transaction-id}")
-	private String appUuidKey;
+    @Value("${uuid.key:x-transaction-id}")
+    private String appUuidKey;
 
-	/**
-	 * Build an api to use for Swagger documentation.
-	 *
-	 * @return api path built for swagger.
-	 */
-	@Bean
-	public Docket api() {
-		Parameter parameter = new ParameterBuilder().name("applicationName")
-				.description("Application Name")
+    /**
+     * Build an api to use for Swagger documentation.
+     *
+     * @return api path built for swagger.
+     */
+    @Bean
+    public Docket api() {
+        Parameter applicationName = new ParameterBuilder()
+				.name("applicationName")
+                .description("Application Name")
+                .modelRef(new ModelRef("string"))
+                .parameterType("query")
+                .required(true)
+                .build();
+        Parameter appUuidKeyParameter = new ParameterBuilder()
+				.name(appUuidKey)
 				.modelRef(new ModelRef("string"))
-				.parameterType("query")
-				.required(true)
+				.description("Transaction Id")
+				.parameterType("header")
+				.required(false)
 				.build();
-        ParameterBuilder headerParameterBuilder = new ParameterBuilder();
-        headerParameterBuilder.name(appUuidKey).modelRef(new ModelRef("string")).description("Transaction Id").parameterType("header").required(false).build();
-        List<Parameter> operationParameters = new ArrayList<>();
-        operationParameters.add(parameter);
-        operationParameters.add(headerParameterBuilder.build());
-        return new Docket(DocumentationType.SWAGGER_2).globalOperationParameters(operationParameters)
-				.select()
-				.apis(RequestHandlerSelectors.withClassAnnotation(RestController.class))
-				.paths(PathSelectors.any())
-				.build();
-	}
-
-
+        return new Docket(DocumentationType.SWAGGER_2).globalOperationParameters(Arrays.asList(applicationName, appUuidKeyParameter))
+                .select()
+                .apis(RequestHandlerSelectors.withClassAnnotation(RestController.class))
+                .paths(PathSelectors.any())
+                .build();
+    }
 }
