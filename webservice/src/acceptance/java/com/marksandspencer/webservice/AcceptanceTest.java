@@ -69,6 +69,11 @@ public class AcceptanceTest {
 
     private static List<PurchaseOrder> purchaseOrderList = null;
 
+    private static final String APPLICATION_NAME_AS_FIRST_PARAM = "?applicationName=test";
+
+    private static final String APPLICATION_NAME_AS_PARAM = "&applicationName=test";
+
+
     private static final String INITIAL_ORDER_REF = "030";
 
     private static final String INITIAL_ORDER_REF_2 = "043";
@@ -129,7 +134,7 @@ public class AcceptanceTest {
     @DisplayName("Testing GET /initialOrderRef for valid response")
     public void testGetPurchaseOrderAPI() throws InterruptedException {
 
-        final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT + purchaseOrderList.get(0).getInitialOrderRef();
+        final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT + purchaseOrderList.get(0).getInitialOrderRef() + APPLICATION_NAME_AS_FIRST_PARAM;
         Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
 
         assertAll(
@@ -143,7 +148,7 @@ public class AcceptanceTest {
     @Test
     @DisplayName("Testing GET /initialOrderRef API for invalid initialOrderRef")
     public void testGetPurchaseOrderWithInvalidInitialOrderRef() {
-        final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT + "invalidInitialOrderRef";
+        final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT + "invalidInitialOrderRef" + APPLICATION_NAME_AS_FIRST_PARAM;
         RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path).then().statusCode(HttpStatus.SC_NOT_FOUND);
     }
 
@@ -152,7 +157,7 @@ public class AcceptanceTest {
     public void testGetPurchaseOrderAPIByMultipleInitialOrderRef() throws InterruptedException {
         InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
         initialOrderRefs.setInitialOrderRefs(Arrays.asList(INITIAL_ORDER_REF, INITIAL_ORDER_REF_2));
-        final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT;
+        final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT + APPLICATION_NAME_AS_FIRST_PARAM;
         Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(initialOrderRefs).post(path);
 
         assertAll(
@@ -168,7 +173,7 @@ public class AcceptanceTest {
     public void testGetPurchaseOrderAPIByMultipleInitialOrderRefMultiPage() throws InterruptedException {
         InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
         initialOrderRefs.setInitialOrderRefs(Arrays.asList(INITIAL_ORDER_REF, INITIAL_ORDER_REF_2));
-        final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT + "?page=1&size=3";
+        final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT + "?page=1&size=3" + APPLICATION_NAME_AS_PARAM;
         Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(initialOrderRefs).post(path);
 
         assertAll(
@@ -184,7 +189,7 @@ public class AcceptanceTest {
     public void testGetPurchaseOrderWithInvalidMultipleInitialOrderRef() {
         InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
         initialOrderRefs.setInitialOrderRefs(Arrays.asList("invalidInitialOrderRef"));
-        final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT ;
+        final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT + APPLICATION_NAME_AS_FIRST_PARAM;
         RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(initialOrderRefs).post(path).then().statusCode(HttpStatus.SC_NOT_FOUND);
     }
 
@@ -216,7 +221,8 @@ public class AcceptanceTest {
     @DisplayName("Testing GET /listing for valid response")
     public void testGetPurchaseOrderListingByProductId() throws InterruptedException, NoPurchaseOrderFoundException, ValidationException {
 
-        final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + "?ProductId=" + purchaseOrderList.get(0).getLineItems().get(0).getProductId();
+        final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + "?ProductId="
+                + purchaseOrderList.get(0).getLineItems().get(0).getProductId() + APPLICATION_NAME_AS_PARAM;
         Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
 
         assertAll(
@@ -230,7 +236,7 @@ public class AcceptanceTest {
     @Test
     @DisplayName("Testing GET productId API for invalid productId")
     public void testGetPurchaseOrderWithInvalidProductId() throws NoPurchaseOrderFoundException, ValidationException {
-        final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + "?ProductId=000";
+        final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + "?ProductId=000" + APPLICATION_NAME_AS_PARAM;
         RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path).then().statusCode(HttpStatus.SC_NOT_FOUND);
     }
 
@@ -240,7 +246,7 @@ public class AcceptanceTest {
     public void testGetPurchaseOrderListingByProductIdAndDates() throws InterruptedException, NoPurchaseOrderFoundException, ValidationException {
 
         final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + "?ProductId=" + purchaseOrderList.get(0).getLineItems().get(0).getProductId() + "&DeliveryDateFrom=" + purchaseOrderList.get(0).getRequestedDeliveryDate()
-                + "&DeliveryDateTo=" + purchaseOrderList.get(0).getRequestedDeliveryDate();
+                + "&DeliveryDateTo=" + purchaseOrderList.get(0).getRequestedDeliveryDate() + APPLICATION_NAME_AS_PARAM;
 
         Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
 
@@ -257,7 +263,7 @@ public class AcceptanceTest {
     public void testGetPurchaseOrderListingByProductIdAndToDate() throws InterruptedException, NoPurchaseOrderFoundException, ValidationException {
 
         final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + "?ProductId=" + purchaseOrderList.get(0).getLineItems().get(0).getProductId()
-                + "&DeliveryDateTo=" + purchaseOrderList.get(0).getRequestedDeliveryDate();
+                + "&DeliveryDateTo=" + purchaseOrderList.get(0).getRequestedDeliveryDate() + APPLICATION_NAME_AS_PARAM;
         Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
         assertAll(
                 () -> Assert.assertTrue(STATUS_ERROR, response.getStatusCode() == HttpStatus.SC_OK),
@@ -270,7 +276,8 @@ public class AcceptanceTest {
     @DisplayName("Testing GET /listing with todate empty")
     public void testGetPurchaseOrderListingByProductIdAndFromDate() throws InterruptedException, NoPurchaseOrderFoundException, ValidationException {
 
-        final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + "?ProductId=" + purchaseOrderList.get(0).getLineItems().get(0).getProductId() + "&DeliveryDateFrom=" + purchaseOrderList.get(0).getRequestedDeliveryDate();
+        final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + "?ProductId=" + purchaseOrderList.get(0).getLineItems().get(0).getProductId()
+                + "&DeliveryDateFrom=" + purchaseOrderList.get(0).getRequestedDeliveryDate() + APPLICATION_NAME_AS_PARAM;
         Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
 
         assertAll(

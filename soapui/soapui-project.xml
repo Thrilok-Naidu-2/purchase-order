@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<con:soapui-project id="fb81538f-47cd-4740-afea-3e04d166bcea" activeEnvironment="Default" name="purchase-order-service" resourceRoot="${projectDir}" soapui-version="5.5.0" abortOnError="false" runType="SEQUENTIAL" xmlns:con="http://eviware.com/soapui/config"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.actions.iface.tools.soapui.TestRunnerAction@values-local"><![CDATA[<xml-fragment xmlns:con="http://eviware.com/soapui/config">
+<con:soapui-project id="fb81538f-47cd-4740-afea-3e04d166bcea" activeEnvironment="Default" name="purchase-order-service"
+                    resourceRoot="${projectDir}" soapui-version="5.5.0" abortOnError="false" runType="SEQUENTIAL"
+                    xmlns:con="http://eviware.com/soapui/config">
+    <con:settings>
+        <con:setting id="com.eviware.soapui.impl.wsdl.actions.iface.tools.soapui.TestRunnerAction@values-local">
+            <![CDATA[<xml-fragment xmlns:con="http://eviware.com/soapui/config">
   <con:entry key="Report Format(s)" value=""/>
   <con:entry key="Host:Port" value=""/>
   <con:entry key="Export JUnit Results" value="false"/>
@@ -30,12 +35,317 @@
   <con:entry key="Domain" value=""/>
   <con:entry key="Tool Args" value=""/>
   <con:entry key="Save Project" value="false"/>
-</xml-fragment>]]></con:setting></con:settings><con:interface xsi:type="con:RestService" id="64c385a5-7b0e-48a5-963c-0d1688d305cf" wadlVersion="http://wadl.dev.java.net/2009/02" name="purchase-order-servive-http" type="rest" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings/><con:definitionCache/><con:endpoints><con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint></con:endpoints><con:resource name="details" path="/api/purchaseorder/v1/details/{initialOrderRef}" id="1d52418e-1c07-4b01-8a94-712a1befe71a"><con:settings/><con:parameters><con:parameter><con:name>initialOrderRef</con:name><con:value>0508943</con:value><con:style>TEMPLATE</con:style><con:default>0508943</con:default></con:parameter></con:parameters><con:method name="get details of purchase order" id="6112e3fc-3511-4571-a701-4238dfc69fb4" method="GET"><con:settings/><con:parameters/><con:representation type="FAULT"><con:mediaType>application/json;charset=UTF-8</con:mediaType><con:status>404</con:status><con:params/><con:element xmlns:pur="http://purchase-order-service-stage-beta.dev.platform.mnscorp.net/">pur:Fault</con:element></con:representation><con:representation type="RESPONSE"><con:mediaType>application/json;charset=UTF-8</con:mediaType><con:status>200</con:status><con:params/><con:element>Response</con:element></con:representation><con:request name="get-purchase-order-json" id="58ba0ede-091d-4b89-96fa-e8b81dfbeb99" mediaType="application/json"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint><con:request/><con:originalUri>http://purchase-order-service-stage-beta.dev.platform.mnscorp.net/</con:originalUri><con:credentials><con:username>${#Project#ENDPOINT_USERNAME}</con:username><con:password>${#Project#ENDPOINT_PASSWORD}</con:password><con:domain/><con:selectedAuthProfile>Basic</con:selectedAuthProfile><con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes><con:authType>Global HTTP Settings</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters><entry key="initialOrderRef" value="0000000001840251" xmlns="http://eviware.com/soapui/config"/></con:parameters><con:parameterOrder><con:entry>initialOrderRef</con:entry></con:parameterOrder></con:request></con:method></con:resource><con:resource name="listing" path="/api/purchaseorder/v1/listing" id="1d52418e-1c07-4b01-8a94-712a1befe71a"><con:settings/><con:parameters/><con:method name="list purchase orders" id="6112e3fc-3511-4571-a701-4238dfc69fb4" method="GET"><con:settings/><con:parameters/><con:representation type="FAULT"><con:mediaType>application/json;charset=UTF-8</con:mediaType><con:status>404</con:status><con:params/><con:element xmlns:pur="http://purchase-order-service-stage-beta.dev.platform.mnscorp.net/">pur:Fault</con:element></con:representation><con:representation type="RESPONSE"><con:mediaType>application/json;charset=UTF-8</con:mediaType><con:status>200</con:status><con:params/><con:element>Response</con:element></con:representation><con:request name="get-purchase-order-list-json" id="58ba0ede-091d-4b89-96fa-e8b81dfbeb99" mediaType="application/json" postQueryString="false"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint><con:request/><con:originalUri>http://purchase-order-service-stage-beta.dev.platform.mnscorp.net/</con:originalUri><con:credentials><con:username>${#Project#ENDPOINT_USERNAME}</con:username><con:password>${#Project#ENDPOINT_PASSWORD}</con:password><con:domain/><con:selectedAuthProfile>Basic</con:selectedAuthProfile><con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes><con:authType>Global HTTP Settings</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/><con:parameterOrder/></con:request></con:method></con:resource><con:resource name="details post" path="/api/purchaseorder/v1/details" id="1d52418e-1c07-4b01-8a94-712a1befe71a"><con:settings/><con:parameters/><con:method name="get details of purchase order" id="6112e3fc-3511-4571-a701-4238dfc69fb4" method="POST"><con:settings/><con:parameters/><con:representation type="FAULT"><con:mediaType>application/json;charset=UTF-8</con:mediaType><con:status>404</con:status><con:params/><con:element xmlns:pur="http://purchase-order-service-stage-beta.dev.platform.mnscorp.net/">pur:Fault</con:element></con:representation><con:representation type="RESPONSE"><con:mediaType>application/json;charset=UTF-8</con:mediaType><con:status>200</con:status><con:params/><con:element>Response</con:element></con:representation><con:representation type="REQUEST"><con:mediaType>application/json</con:mediaType><con:params/></con:representation><con:request name="get-purchase-order-json" id="58ba0ede-091d-4b89-96fa-e8b81dfbeb99" mediaType="application/json" postQueryString="false"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint><con:request>{
-    "initialOrderRefs": [
-    "0000000001822055", "0000000001843999"
-    ]
-    }</con:request><con:originalUri>http://purchase-order-service-stage-beta.dev.platform.mnscorp.net/</con:originalUri><con:credentials><con:username>${#Project#ENDPOINT_USERNAME}</con:username><con:password>${#Project#ENDPOINT_PASSWORD}</con:password><con:domain/><con:selectedAuthProfile>Basic</con:selectedAuthProfile><con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes><con:authType>Global HTTP Settings</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/><con:parameterOrder/></con:request></con:method></con:resource></con:interface><con:testSuite id="2fcc863d-13dd-417f-bacb-5e173ac57c31" name="Purchase-Order-Service-TestSuite"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="32926a6a-cac8-43d7-b219-5f9474b06593" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Details_Get" searchProperties="true"><con:settings/><con:testStep type="restrequest" name="get details of purchase order - get-purchase-order-json" id="625f9ab9-4d7f-4a3d-be12-bc9be4a74a0f"><con:settings/><con:config service="purchase-order-servive-http" resourcePath="/api/purchaseorder/v1/details/{initialOrderRef}" methodName="get details of purchase order" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:restRequest name="get details of purchase order - get-purchase-order-json" id="58ba0ede-091d-4b89-96fa-e8b81dfbeb99" mediaType="application/json"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint><con:request/><con:originalUri>http://purchase-order-service-stage-beta.dev.platform.mnscorp.net/</con:originalUri><con:credentials><con:username>${#Project#ENDPOINT_USERNAME}</con:username><con:password>${#Project#ENDPOINT_PASSWORD}</con:password><con:domain/><con:selectedAuthProfile>Basic</con:selectedAuthProfile><con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes><con:authType>Global HTTP Settings</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters><entry key="initialOrderRef" value="0000000001840251" xmlns="http://eviware.com/soapui/config"/></con:parameters><con:parameterOrder><con:entry>initialOrderRef</con:entry></con:parameterOrder></con:restRequest></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="eb8c2e4a-00a8-4951-911b-6d41c16b758e" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Listing" searchProperties="true"><con:settings/><con:testStep type="restrequest" name="list purchase orders - get-purchase-order-list-json" id="ee18984a-7dd9-4a37-b20c-0b72cccc7c3b"><con:settings/><con:config service="purchase-order-servive-http" resourcePath="/api/purchaseorder/v1/listing" methodName="list purchase orders" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:restRequest name="list purchase orders - get-purchase-order-list-json" id="58ba0ede-091d-4b89-96fa-e8b81dfbeb99" mediaType="application/json" postQueryString="false"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint><con:request/><con:originalUri>http://purchase-order-service-stage-beta.dev.platform.mnscorp.net/</con:originalUri><con:credentials><con:username>${#Project#ENDPOINT_USERNAME}</con:username><con:password>${#Project#ENDPOINT_PASSWORD}</con:password><con:domain/><con:selectedAuthProfile>Basic</con:selectedAuthProfile><con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes><con:authType>Global HTTP Settings</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/><con:parameterOrder/></con:restRequest></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="8d018c57-c436-4c8d-86a8-cb8172c9fc4e" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Details_Post" searchProperties="true"><con:settings/><con:testStep type="restrequest" name="get details of purchase order - get-purchase-order-json" id="864d56ee-6959-4125-b80d-63b894241efd"><con:settings/><con:config service="purchase-order-servive-http" resourcePath="/api/purchaseorder/v1/details" methodName="get details of purchase order" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:restRequest name="get details of purchase order - get-purchase-order-json" id="58ba0ede-091d-4b89-96fa-e8b81dfbeb99" mediaType="application/json" postQueryString="false"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint><con:request>{
-    "initialOrderRefs": [
-    "0000000001822055", "0000000001843999"
-    ]
-    }</con:request><con:originalUri>http://purchase-order-service-stage-beta.dev.platform.mnscorp.net/</con:originalUri><con:credentials><con:username>${#Project#ENDPOINT_USERNAME}</con:username><con:password>${#Project#ENDPOINT_PASSWORD}</con:password><con:domain/><con:selectedAuthProfile>Basic</con:selectedAuthProfile><con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes><con:authType>Global HTTP Settings</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/><con:parameterOrder/></con:restRequest></con:config></con:testStep><con:properties/></con:testCase><con:properties/></con:testSuite><con:properties><con:property><con:name>ENDPOINT_HOSTNAME</con:name><con:value>purchase-order-service-stage-beta.dev.platform.mnscorp.net</con:value></con:property><con:property><con:name>ENDPOINT_USERNAME</con:name><con:value>mfs</con:value></con:property><con:property><con:name>ENDPOINT_PASSWORD</con:name><con:value>demo</con:value></con:property><con:property><con:name>ENDPOINT_PORT</con:name><con:value>8080</con:value></con:property></con:properties><con:wssContainer/><con:oAuth2ProfileContainer/><con:oAuth1ProfileContainer/><con:sensitiveInformation/></con:soapui-project>
+</xml-fragment>]]></con:setting>
+    </con:settings>
+    <con:interface xsi:type="con:RestService" id="64c385a5-7b0e-48a5-963c-0d1688d305cf"
+                   wadlVersion="http://wadl.dev.java.net/2009/02" name="purchase-order-servive-http" type="rest"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <con:settings/>
+        <con:definitionCache/>
+        <con:endpoints>
+            <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
+        </con:endpoints>
+        <con:resource name="details" path="/api/purchaseorder/v1/details/{initialOrderRef}?applicationName=soapui-test"
+                      id="1d52418e-1c07-4b01-8a94-712a1befe71a">
+            <con:settings/>
+            <con:parameters>
+                <con:parameter>
+                    <con:name>initialOrderRef</con:name>
+                    <con:value>0508943</con:value>
+                    <con:style>TEMPLATE</con:style>
+                    <con:default>0508943</con:default>
+                </con:parameter>
+            </con:parameters>
+            <con:method name="get details of purchase order" id="6112e3fc-3511-4571-a701-4238dfc69fb4" method="GET">
+                <con:settings/>
+                <con:parameters/>
+                <con:representation type="FAULT">
+                    <con:mediaType>application/json;charset=UTF-8</con:mediaType>
+                    <con:status>404</con:status>
+                    <con:params/>
+                    <con:element xmlns:pur="http://purchase-order-service-stage-beta.dev.platform.mnscorp.net/">
+                        pur:Fault
+                    </con:element>
+                </con:representation>
+                <con:representation type="RESPONSE">
+                    <con:mediaType>application/json;charset=UTF-8</con:mediaType>
+                    <con:status>200</con:status>
+                    <con:params/>
+                    <con:element>Response</con:element>
+                </con:representation>
+                <con:request name="get-purchase-order-json" id="58ba0ede-091d-4b89-96fa-e8b81dfbeb99"
+                             mediaType="application/json">
+                    <con:settings>
+                        <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/>
+                        </con:setting>
+                    </con:settings>
+                    <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
+                    <con:request/>
+                    <con:originalUri>http://purchase-order-service-stage-beta.dev.platform.mnscorp.net/
+                    </con:originalUri>
+                    <con:credentials>
+                        <con:username>${#Project#ENDPOINT_USERNAME}</con:username>
+                        <con:password>${#Project#ENDPOINT_PASSWORD}</con:password>
+                        <con:domain/>
+                        <con:selectedAuthProfile>Basic</con:selectedAuthProfile>
+                        <con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes>
+                        <con:authType>Global HTTP Settings</con:authType>
+                    </con:credentials>
+                    <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+                    <con:jmsPropertyConfig/>
+                    <con:parameters>
+                        <entry key="initialOrderRef" value="0000000001840251" xmlns="http://eviware.com/soapui/config"/>
+                    </con:parameters>
+                    <con:parameterOrder>
+                        <con:entry>initialOrderRef</con:entry>
+                    </con:parameterOrder>
+                </con:request>
+            </con:method>
+        </con:resource>
+        <con:resource name="listing" path="/api/purchaseorder/v1/listing?applicationName=soapui-test" id="1d52418e-1c07-4b01-8a94-712a1befe71a">
+            <con:settings/>
+            <con:parameters/>
+            <con:method name="list purchase orders" id="6112e3fc-3511-4571-a701-4238dfc69fb4" method="GET">
+                <con:settings/>
+                <con:parameters/>
+                <con:representation type="FAULT">
+                    <con:mediaType>application/json;charset=UTF-8</con:mediaType>
+                    <con:status>404</con:status>
+                    <con:params/>
+                    <con:element xmlns:pur="http://purchase-order-service-stage-beta.dev.platform.mnscorp.net/">
+                        pur:Fault
+                    </con:element>
+                </con:representation>
+                <con:representation type="RESPONSE">
+                    <con:mediaType>application/json;charset=UTF-8</con:mediaType>
+                    <con:status>200</con:status>
+                    <con:params/>
+                    <con:element>Response</con:element>
+                </con:representation>
+                <con:request name="get-purchase-order-list-json" id="58ba0ede-091d-4b89-96fa-e8b81dfbeb99"
+                             mediaType="application/json" postQueryString="false">
+                    <con:settings>
+                        <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/>
+                        </con:setting>
+                    </con:settings>
+                    <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
+                    <con:request/>
+                    <con:originalUri>http://purchase-order-service-stage-beta.dev.platform.mnscorp.net/
+                    </con:originalUri>
+                    <con:credentials>
+                        <con:username>${#Project#ENDPOINT_USERNAME}</con:username>
+                        <con:password>${#Project#ENDPOINT_PASSWORD}</con:password>
+                        <con:domain/>
+                        <con:selectedAuthProfile>Basic</con:selectedAuthProfile>
+                        <con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes>
+                        <con:authType>Global HTTP Settings</con:authType>
+                    </con:credentials>
+                    <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+                    <con:jmsPropertyConfig/>
+                    <con:parameters/>
+                    <con:parameterOrder/>
+                </con:request>
+            </con:method>
+        </con:resource>
+        <con:resource name="details post" path="/api/purchaseorder/v1/details?applicationName=soapui-test"
+                      id="1d52418e-1c07-4b01-8a94-712a1befe71a">
+            <con:settings/>
+            <con:parameters/>
+            <con:method name="get details of purchase order" id="6112e3fc-3511-4571-a701-4238dfc69fb4" method="POST">
+                <con:settings/>
+                <con:parameters/>
+                <con:representation type="FAULT">
+                    <con:mediaType>application/json;charset=UTF-8</con:mediaType>
+                    <con:status>404</con:status>
+                    <con:params/>
+                    <con:element xmlns:pur="http://purchase-order-service-stage-beta.dev.platform.mnscorp.net/">
+                        pur:Fault
+                    </con:element>
+                </con:representation>
+                <con:representation type="RESPONSE">
+                    <con:mediaType>application/json;charset=UTF-8</con:mediaType>
+                    <con:status>200</con:status>
+                    <con:params/>
+                    <con:element>Response</con:element>
+                </con:representation>
+                <con:representation type="REQUEST">
+                    <con:mediaType>application/json</con:mediaType>
+                    <con:params/>
+                </con:representation>
+                <con:request name="get-purchase-order-json" id="58ba0ede-091d-4b89-96fa-e8b81dfbeb99"
+                             mediaType="application/json" postQueryString="false">
+                    <con:settings>
+                        <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/>
+                        </con:setting>
+                    </con:settings>
+                    <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
+                    <con:request>{
+                        "initialOrderRefs": [
+                        "0000000001822055", "0000000001843999"
+                        ]
+                        }
+                    </con:request>
+                    <con:originalUri>http://purchase-order-service-stage-beta.dev.platform.mnscorp.net/
+                    </con:originalUri>
+                    <con:credentials>
+                        <con:username>${#Project#ENDPOINT_USERNAME}</con:username>
+                        <con:password>${#Project#ENDPOINT_PASSWORD}</con:password>
+                        <con:domain/>
+                        <con:selectedAuthProfile>Basic</con:selectedAuthProfile>
+                        <con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes>
+                        <con:authType>Global HTTP Settings</con:authType>
+                    </con:credentials>
+                    <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+                    <con:jmsPropertyConfig/>
+                    <con:parameters/>
+                    <con:parameterOrder/>
+                </con:request>
+            </con:method>
+        </con:resource>
+    </con:interface>
+    <con:testSuite id="2fcc863d-13dd-417f-bacb-5e173ac57c31" name="Purchase-Order-Service-TestSuite">
+        <con:settings/>
+        <con:runType>SEQUENTIAL</con:runType>
+        <con:testCase id="32926a6a-cac8-43d7-b219-5f9474b06593" failOnError="true" failTestCaseOnErrors="true"
+                      keepSession="false" maxResults="0" name="Details_Get" searchProperties="true">
+            <con:settings/>
+            <con:testStep type="restrequest" name="get details of purchase order - get-purchase-order-json"
+                          id="625f9ab9-4d7f-4a3d-be12-bc9be4a74a0f">
+                <con:settings/>
+                <con:config service="purchase-order-servive-http"
+                            resourcePath="/api/purchaseorder/v1/details/{initialOrderRef}?applicationName=soapui-test"
+                            methodName="get details of purchase order" xsi:type="con:RestRequestStep"
+                            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <con:restRequest name="get details of purchase order - get-purchase-order-json"
+                                     id="58ba0ede-091d-4b89-96fa-e8b81dfbeb99" mediaType="application/json">
+                        <con:settings>
+                            <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+                        </con:settings>
+                        <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
+                        <con:request/>
+                        <con:originalUri>http://purchase-order-service-stage-beta.dev.platform.mnscorp.net/
+                        </con:originalUri>
+                        <con:credentials>
+                            <con:username>${#Project#ENDPOINT_USERNAME}</con:username>
+                            <con:password>${#Project#ENDPOINT_PASSWORD}</con:password>
+                            <con:domain/>
+                            <con:selectedAuthProfile>Basic</con:selectedAuthProfile>
+                            <con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes>
+                            <con:authType>Global HTTP Settings</con:authType>
+                        </con:credentials>
+                        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+                        <con:jmsPropertyConfig/>
+                        <con:parameters>
+                            <entry key="initialOrderRef" value="0000000001840251"
+                                   xmlns="http://eviware.com/soapui/config"/>
+                        </con:parameters>
+                        <con:parameterOrder>
+                            <con:entry>initialOrderRef</con:entry>
+                        </con:parameterOrder>
+                    </con:restRequest>
+                </con:config>
+            </con:testStep>
+            <con:properties/>
+        </con:testCase>
+        <con:testCase id="eb8c2e4a-00a8-4951-911b-6d41c16b758e" failOnError="true" failTestCaseOnErrors="true"
+                      keepSession="false" maxResults="0" name="Listing" searchProperties="true">
+            <con:settings/>
+            <con:testStep type="restrequest" name="list purchase orders - get-purchase-order-list-json"
+                          id="ee18984a-7dd9-4a37-b20c-0b72cccc7c3b">
+                <con:settings/>
+                <con:config service="purchase-order-servive-http" resourcePath="/api/purchaseorder/v1/listing?applicationName=soapui-test"
+                            methodName="list purchase orders" xsi:type="con:RestRequestStep"
+                            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <con:restRequest name="list purchase orders - get-purchase-order-list-json"
+                                     id="58ba0ede-091d-4b89-96fa-e8b81dfbeb99" mediaType="application/json"
+                                     postQueryString="false">
+                        <con:settings>
+                            <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+                        </con:settings>
+                        <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
+                        <con:request/>
+                        <con:originalUri>http://purchase-order-service-stage-beta.dev.platform.mnscorp.net/
+                        </con:originalUri>
+                        <con:credentials>
+                            <con:username>${#Project#ENDPOINT_USERNAME}</con:username>
+                            <con:password>${#Project#ENDPOINT_PASSWORD}</con:password>
+                            <con:domain/>
+                            <con:selectedAuthProfile>Basic</con:selectedAuthProfile>
+                            <con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes>
+                            <con:authType>Global HTTP Settings</con:authType>
+                        </con:credentials>
+                        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+                        <con:jmsPropertyConfig/>
+                        <con:parameters/>
+                        <con:parameterOrder/>
+                    </con:restRequest>
+                </con:config>
+            </con:testStep>
+            <con:properties/>
+        </con:testCase>
+        <con:testCase id="8d018c57-c436-4c8d-86a8-cb8172c9fc4e" failOnError="true" failTestCaseOnErrors="true"
+                      keepSession="false" maxResults="0" name="Details_Post" searchProperties="true">
+            <con:settings/>
+            <con:testStep type="restrequest" name="get details of purchase order - get-purchase-order-json"
+                          id="864d56ee-6959-4125-b80d-63b894241efd">
+                <con:settings/>
+                <con:config service="purchase-order-servive-http" resourcePath="/api/purchaseorder/v1/details?applicationName=soapui-test"
+                            methodName="get details of purchase order" xsi:type="con:RestRequestStep"
+                            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <con:restRequest name="get details of purchase order - get-purchase-order-json"
+                                     id="58ba0ede-091d-4b89-96fa-e8b81dfbeb99" mediaType="application/json"
+                                     postQueryString="false">
+                        <con:settings>
+                            <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+                        </con:settings>
+                        <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
+                        <con:request>{
+                            "initialOrderRefs": [
+                            "0000000001822055", "0000000001843999"
+                            ]
+                            }
+                        </con:request>
+                        <con:originalUri>http://purchase-order-service-stage-beta.dev.platform.mnscorp.net/
+                        </con:originalUri>
+                        <con:credentials>
+                            <con:username>${#Project#ENDPOINT_USERNAME}</con:username>
+                            <con:password>${#Project#ENDPOINT_PASSWORD}</con:password>
+                            <con:domain/>
+                            <con:selectedAuthProfile>Basic</con:selectedAuthProfile>
+                            <con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes>
+                            <con:authType>Global HTTP Settings</con:authType>
+                        </con:credentials>
+                        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+                        <con:jmsPropertyConfig/>
+                        <con:parameters/>
+                        <con:parameterOrder/>
+                    </con:restRequest>
+                </con:config>
+            </con:testStep>
+            <con:properties/>
+        </con:testCase>
+        <con:properties/>
+    </con:testSuite>
+    <con:properties>
+        <con:property>
+            <con:name>ENDPOINT_HOSTNAME</con:name>
+            <con:value>purchase-order-service-stage-beta.dev.platform.mnscorp.net</con:value>
+        </con:property>
+        <con:property>
+            <con:name>ENDPOINT_USERNAME</con:name>
+            <con:value>mfs</con:value>
+        </con:property>
+        <con:property>
+            <con:name>ENDPOINT_PASSWORD</con:name>
+            <con:value>demo</con:value>
+        </con:property>
+        <con:property>
+            <con:name>ENDPOINT_PORT</con:name>
+            <con:value>8080</con:value>
+        </con:property>
+    </con:properties>
+    <con:wssContainer/>
+    <con:oAuth2ProfileContainer/>
+    <con:oAuth1ProfileContainer/>
+    <con:sensitiveInformation/>
+</con:soapui-project>

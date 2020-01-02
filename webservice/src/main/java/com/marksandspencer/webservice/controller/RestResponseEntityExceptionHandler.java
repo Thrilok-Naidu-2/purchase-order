@@ -1,5 +1,6 @@
 package com.marksandspencer.webservice.controller;
 
+import com.marksandspencer.utils.exception.ApplicationNameMissing;
 import com.marksandspencer.webservice.domain.response.MessageResponse;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ServerException;
@@ -61,6 +62,12 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 	public ResponseEntity<MessageResponse> serverExceptionHandler(final ServerException ex) {
 		String errorRef = logError(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), HttpStatus.INTERNAL_SERVER_ERROR);
+	}
+
+	@ExceptionHandler(ApplicationNameMissing.class)
+	public ResponseEntity<MessageResponse> applicationNameMissingException(final ApplicationNameMissing ex) {
+		String errorRef = logError(ex);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + SEMICOLON + errorRef), HttpStatus.BAD_REQUEST);
 	}
 
 	private String logError(Exception ex) {
