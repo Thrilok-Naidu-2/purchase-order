@@ -47,6 +47,8 @@ public class PurchaseOrderController {
 
 	private static final String  initialOrderRefsPostRequestSchema = "/contract/raml/requests/request-initial-order-ref.schema.json";
 
+	private static final String  orderNumberPostRequestSchema = "/contract/raml/requests/request-order-numbers.schema.json";
+
 	@Value("${postOrderNumberRequestLimit}")
 	private int postOrderNumberRequestLimit;
 
@@ -98,7 +100,8 @@ public class PurchaseOrderController {
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
 	public ResponseEntity<PurchaseOrderWrapper> getPurchaseOrderByOrderNumbers(final Pageable pageable, @RequestBody final OrderNumbers orderNumbers) throws NoPurchaseOrderFoundException {
-        if (orderNumbers.getOrderNumbers().size() > getPostOrderNumberRequestLimit()) {
+		validateOrderNumbersRequest(orderNumbers);
+		if (orderNumbers.getOrderNumbers().size() > getPostOrderNumberRequestLimit()) {
 			throw new ValidationException("OrderNumbers passed has exceeded the maximum limit of " + getPostOrderNumberRequestLimit() );
 		}
 		Page<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByOrderNumbers(pageable, orderNumbers);
@@ -142,6 +145,22 @@ public class PurchaseOrderController {
 
 		try {
 			final ProcessingReport report = ValidationJsonUtils.getJsonValidationReport(initialOrderRefs, "resource:" + initialOrderRefsPostRequestSchema);
+			if (!report.isSuccess()) {
+				throw new ValidationException(report.toString());
+			}
+		} catch (IOException | ProcessingException e) {
+			throw new ServerException("Unable to load json schema");
+		}
+	}
+
+
+	private void validateOrderNumbersRequest(final OrderNumbers orderNumbers) {
+		if (orderNumbers.getOrderNumbers() == null || orderNumbers.getOrderNumbers().isEmpty()) {
+			throw new ValidationException("Order Numbers cannot be empty");
+		}
+
+		try {
+			final ProcessingReport report = ValidationJsonUtils.getJsonValidationReport(orderNumbers, "resource:" + orderNumberPostRequestSchema);
 			if (!report.isSuccess()) {
 				throw new ValidationException(report.toString());
 			}

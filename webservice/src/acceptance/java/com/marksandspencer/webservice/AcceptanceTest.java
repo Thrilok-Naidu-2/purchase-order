@@ -339,7 +339,7 @@ public class AcceptanceTest {
         OrderNumbers orderNumbers = new OrderNumbers();
         orderNumbers.setOrderNumbers(Collections.emptyList());
         final String path = baseUrl + port + purchaseOrderServiceUri + ORDER_NUMBERS_END_POINT + APPLICATION_NAME_AS_FIRST_PARAM;
-        RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(orderNumbers).post(path).then().statusCode(HttpStatus.SC_NOT_FOUND);
+        RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(orderNumbers).post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST);
     }
 
 }
