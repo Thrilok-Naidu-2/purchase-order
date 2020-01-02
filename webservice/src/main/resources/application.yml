@@ -3,7 +3,7 @@ uuid:
 security:
   azureConn: false
 spring.profiles.include: 'credentials'
-
+postOrderNumberRequestLimit: 100
 spring:
   data:
     mongodb:
@@ -76,7 +76,7 @@ spring:
       replicaSet: dev-es-azure-eun-0001-shard-0
       username: esuser
       database: dev-es-0001
-      collectionName: PurchaseOrder_v2
+      collectionName: PurchaseOrder_v4
       authentication-database: admin
       port: 27017
 

@@ -3,6 +3,7 @@ package com.marksandspencer.webservice.service.impl;
 import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.domain.request.enums.OrderType;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
+import com.marksandspencer.webservice.domain.wrappers.request.OrderNumbers;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderWrapper;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ValidationException;
@@ -74,6 +75,15 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
     @Override
     public Page<PurchaseOrder> getPurchaseOrderByInitialOrderRefs(final Pageable pageable, InitialOrderRefs initialOrderRefs) {
         final Page<PurchaseOrder> poList = purchaseOrderRepository.findByInitialOrderRefIn(pageable, initialOrderRefs.getInitialOrderRefs());
+        if (poList == null || isEmpty(poList.getContent())) {
+            throw new NoPurchaseOrderFoundException("No purchase orders found");
+        }
+        return poList;
+    }
+
+    @Override
+    public Page<PurchaseOrder> getPurchaseOrderByOrderNumbers(Pageable pageable, OrderNumbers orderNumbers) {
+        final Page<PurchaseOrder> poList = purchaseOrderRepository.findByOrderNumberIn(pageable, orderNumbers.getOrderNumbers());
         if (poList == null || isEmpty(poList.getContent())) {
             throw new NoPurchaseOrderFoundException("No purchase orders found");
         }
