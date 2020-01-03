@@ -47,8 +47,6 @@ public class PurchaseOrderController {
 
 	private static final String  initialOrderRefsPostRequestSchema = "/contract/raml/requests/request-initial-order-ref.schema.json";
 
-	private static final String  orderNumberPostRequestSchema = "/contract/raml/requests/request-order-numbers.schema.json";
-
 	@Value("${postOrderNumberRequestLimit}")
 	private int postOrderNumberRequestLimit;
 
@@ -155,8 +153,7 @@ public class PurchaseOrderController {
 
 		if (orderNumbers.getOrderNumbers() == null || orderNumbers.getOrderNumbers().isEmpty()) {
 			throw new ValidationException("Order Numbers cannot be empty");
-		}
-		if (orderNumbers.getOrderNumbers().size() > getPostOrderNumberRequestLimit()) {
+		} else if (orderNumbers.getOrderNumbers().size() > getPostOrderNumberRequestLimit()) {
 			throw new ValidationException("OrderNumbers passed has exceeded the maximum limit of " + getPostOrderNumberRequestLimit() );
 		}
 
