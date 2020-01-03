@@ -101,9 +101,6 @@ public class PurchaseOrderController {
 							+ "Multiple sort criteria are supported.")})
 	public ResponseEntity<PurchaseOrderWrapper> getPurchaseOrderByOrderNumbers(final Pageable pageable, @RequestBody final OrderNumbers orderNumbers) throws NoPurchaseOrderFoundException {
 		validateOrderNumbersRequest(orderNumbers);
-		if (orderNumbers.getOrderNumbers().size() > getPostOrderNumberRequestLimit()) {
-			throw new ValidationException("OrderNumbers passed has exceeded the maximum limit of " + getPostOrderNumberRequestLimit() );
-		}
 		Page<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByOrderNumbers(pageable, orderNumbers);
 		logger.info("getPurchaseOrderByOrderNumbers service has been called {} ", orderNumbers);
 		return new ResponseEntity(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
@@ -155,18 +152,14 @@ public class PurchaseOrderController {
 
 
 	private void validateOrderNumbersRequest(final OrderNumbers orderNumbers) {
+
 		if (orderNumbers.getOrderNumbers() == null || orderNumbers.getOrderNumbers().isEmpty()) {
 			throw new ValidationException("Order Numbers cannot be empty");
 		}
-
-		try {
-			final ProcessingReport report = ValidationJsonUtils.getJsonValidationReport(orderNumbers, "resource:" + orderNumberPostRequestSchema);
-			if (!report.isSuccess()) {
-				throw new ValidationException(report.toString());
-			}
-		} catch (IOException | ProcessingException e) {
-			throw new ServerException("Unable to load json schema");
+		if (orderNumbers.getOrderNumbers().size() > getPostOrderNumberRequestLimit()) {
+			throw new ValidationException("OrderNumbers passed has exceeded the maximum limit of " + getPostOrderNumberRequestLimit() );
 		}
+
 	}
 
 }
