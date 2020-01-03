@@ -137,3 +137,22 @@ traits: !include common/common-traits.yaml
           application/json:
             type: !include responses/get-purchase-order-listing-by-product-id-paging-200.schema.json
             example: !include responses/get-purchase-order-listing-by-product-id-paging-200.example.json
+/details/ordernumber:
+  description: Returns the Basic PO details using the originating system identifier
+  type: general-types
+  post:
+    displayName: POST_purchase_order_details_initialOrderRefs
+    description: Returns the Basic PO details using the originating system identifier
+    securedBy: basic
+    is: [with-common-error-responses-json, with-paging]
+    body:
+      application/json:
+        type: !include requests/request-order-numbers.schema.json
+        example: !include requests/request-order-numbers.example.json
+    responses:
+      200:
+        body:
+          application/json:
+            type: !include responses/get-purchase-orders-by-order-numbers-paging-200.schema.json
+            example: !include responses/get-purchase-orders-by-order-numbers-single-paging-200.example.json
+

@@ -8,6 +8,7 @@ import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.raml.RamlValidator;
 import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
+import com.marksandspencer.webservice.domain.wrappers.request.OrderNumbers;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ValidationException;
 import com.marksandspencer.webservice.repository.PurchaseOrderRepository;
@@ -55,6 +56,17 @@ public class AcceptanceTest {
 
     private static final String PURCHASE_ORDER_LISTING_PAGED_200_FOR_PRODUCT_ID_WITH_FROMDATE_EXAMPLE_JSON = "purchase-order-list-by-product-id-fromdate.example.json";
 
+    private static final String ORDER_NUMBER_1 = "0000000011600594";
+
+    private static final String ORDER_NUMBER_2 = "0000000011600593";
+
+    private static final String ORDER_NUMBER_3 = "0000000011600595";
+
+    private static final String ORDER_NUMBER_4 = "0000000011600596";
+
+    private static final String ORDER_NUMBER_5 = "0000000011600597";
+
+
     @Value("${test.user.name}")
     private String user;
 
@@ -80,6 +92,8 @@ public class AcceptanceTest {
 
     private static final String INITIAL_ORDER_REF_END_POINT = "details/";
 
+    private static final String ORDER_NUMBERS_END_POINT = "details/ordernumber/";
+
     private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
 
     private static final String CONTRACT_RAML_PATH = "contract/raml";
@@ -96,10 +110,13 @@ public class AcceptanceTest {
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_PAGING_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-initial-order-ref-paging-200.schema.json";
 
+    private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_ORDER_NUMBERS_PAGING_200_SCHEMA_JSON =  CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-order-numbers-paging-200.schema.json";
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_EXAMPLE_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-initial-order-ref-200.example.json";
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_MULTIPLE_200_EXAMPLE_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-initial-order-ref-multiple-200.example.json";
+
+    private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_ORDER_NUMBERS_MULTIPLE_PAGING_200_EXAMPLE_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-order-numbers-single-paging-200.example.json";
 
     private static final String PURCHASE_ORDER_LISTING_PAGED_200_FOR_PRODUCT_ID_EXAMPLE_JSON = "purchase-order-list-by-product-id.example.json";
 
@@ -298,6 +315,31 @@ public class AcceptanceTest {
         final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
         validationResults.forEach(validationResult -> System.out.println(validationResult));
         assertTrue(validationResults.isEmpty());
+    }
+
+    @Test
+    @DisplayName("Testing POST /details/ordernumber for valid response")
+    public void testGetPurchaseOrderAPIByMultipleOrderNumbersMultiPage() throws InterruptedException {
+        OrderNumbers orderNumbers = new OrderNumbers();
+        orderNumbers.setOrderNumbers(Arrays.asList(ORDER_NUMBER_1, ORDER_NUMBER_2, ORDER_NUMBER_3, ORDER_NUMBER_4, ORDER_NUMBER_5 ));
+        final String path = baseUrl + port + purchaseOrderServiceUri + ORDER_NUMBERS_END_POINT + APPLICATION_NAME_AS_FIRST_PARAM;
+        Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(orderNumbers).post(path);
+
+        assertAll(
+                () -> Assert.assertTrue(STATUS_ERROR, response.getStatusCode() == HttpStatus.SC_OK),
+                () -> assertThat(SCHEMA_ERROR, response.body().asString(), matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_ORDER_NUMBERS_PAGING_200_SCHEMA_JSON))
+        );
+        JSONAssert.assertEquals(FileUtils.readFile(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_ORDER_NUMBERS_MULTIPLE_PAGING_200_EXAMPLE_JSON), response.getBody().asString(), JSONCompareMode.LENIENT);
+
+    }
+
+    @Test
+    @DisplayName("Testing POST /details/ordernumber  for Empty OrderNumbers")
+    public void testGetPurchaseOrderWithEmptyOrderNumbers() {
+        OrderNumbers orderNumbers = new OrderNumbers();
+        orderNumbers.setOrderNumbers(Collections.emptyList());
+        final String path = baseUrl + port + purchaseOrderServiceUri + ORDER_NUMBERS_END_POINT + APPLICATION_NAME_AS_FIRST_PARAM;
+        RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(orderNumbers).post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST);
     }
 
 }

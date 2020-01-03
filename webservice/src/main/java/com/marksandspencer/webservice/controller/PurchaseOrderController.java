@@ -7,6 +7,7 @@ import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.domain.request.enums.OrderType;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
+import com.marksandspencer.webservice.domain.wrappers.request.OrderNumbers;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailsListWrapper;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderListingWrapper;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderWrapper;
@@ -19,6 +20,7 @@ import io.swagger.annotations.ApiImplicitParams;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -44,6 +46,14 @@ public class PurchaseOrderController {
 	private Integer maximumPageSizeForPo = 100;
 
 	private static final String  initialOrderRefsPostRequestSchema = "/contract/raml/requests/request-initial-order-ref.schema.json";
+
+	@Value("${postOrderNumberRequestLimit}")
+	private int postOrderNumberRequestLimit;
+
+	public int getPostOrderNumberRequestLimit() {
+		return postOrderNumberRequestLimit;
+	}
+
 
 	@Autowired
 	public PurchaseOrderController(PurchaseOrderService purchaseOrderService) {
@@ -76,6 +86,23 @@ public class PurchaseOrderController {
 		logger.info("Service has been called {} ", initialOrderRefs);
 		return new ResponseEntity(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
     }
+
+	@RequestMapping(value = "/v1/details/ordernumber", method = RequestMethod.POST, consumes = {"application/json"}, produces = "application/json")
+	@ApiImplicitParams( {
+			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
+					value = "Results page you want to retrieve (0..N)"),
+			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
+					value = "Number of records per page (1..100)"),
+			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
+					value = "Sorting criteria in the format: property(,asc|desc). "
+							+ "Default sort order is ascending. "
+							+ "Multiple sort criteria are supported.")})
+	public ResponseEntity<PurchaseOrderWrapper> getPurchaseOrderByOrderNumbers(final Pageable pageable, @RequestBody final OrderNumbers orderNumbers) throws NoPurchaseOrderFoundException {
+		validateOrderNumbersRequest(orderNumbers);
+		Page<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByOrderNumbers(pageable, orderNumbers);
+		logger.info("getPurchaseOrderByOrderNumbers service has been called {} ", orderNumbers);
+		return new ResponseEntity(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
+	}
 
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET, produces = "application/json")
 	@ApiImplicitParams( {
@@ -119,6 +146,17 @@ public class PurchaseOrderController {
 		} catch (IOException | ProcessingException e) {
 			throw new ServerException("Unable to load json schema");
 		}
+	}
+
+
+	private void validateOrderNumbersRequest(final OrderNumbers orderNumbers) {
+
+		if (orderNumbers.getOrderNumbers() == null || orderNumbers.getOrderNumbers().isEmpty()) {
+			throw new ValidationException("Order Numbers cannot be empty");
+		} else if (orderNumbers.getOrderNumbers().size() > getPostOrderNumberRequestLimit()) {
+			throw new ValidationException("OrderNumbers passed has exceeded the maximum limit of " + getPostOrderNumberRequestLimit() );
+		}
+
 	}
 
 }

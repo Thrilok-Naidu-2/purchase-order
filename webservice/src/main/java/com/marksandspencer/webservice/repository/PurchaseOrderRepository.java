@@ -21,4 +21,7 @@ public interface PurchaseOrderRepository extends MongoRepository<PurchaseOrder, 
 
     Page<PurchaseOrder> findByInitialOrderRefIn(final Pageable pageable, final List<String> initialOrderRefs);
 
+    Page<PurchaseOrder> findByOrderNumberIn(final Pageable pageable, final List<String> orderNumbers);
+
+
 }
