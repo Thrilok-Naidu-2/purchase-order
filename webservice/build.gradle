@@ -28,7 +28,7 @@ dependencies {
     compile "com.thoughtworks.xstream:xstream:1.4.9"
     compile "org.javers:javers-core:3.1.0"
     compile "org.apache.httpcomponents:httpclient:4.5.2"
-    compile "com.marksandspencer:common-utils:1.0.81"
+    compile "com.marksandspencer:common-utils:1.0.83"
 
     testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
     acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
