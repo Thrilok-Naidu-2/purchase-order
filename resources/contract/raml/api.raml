@@ -140,15 +140,15 @@ traits: !include common/common-traits.yaml
 /details/ordernumber?applicationName={applicationName}:
   description: Returns the Basic PO details using the originating system identifier
   type: general-types
-    uriParameters:
-      applicationName:
-        displayName: Application Name
-        description: Name of the consumer hitting Enterprise services
-        example: apiconsole
-        required: true
-        default: apiconsole
+  uriParameters:
+    applicationName:
+      displayName: Application Name
+      description: Name of the consumer hitting Enterprise services
+      example: apiconsole
+      required: true
+      default: apiconsole
   post:
-    displayName: POST_purchase_order_details_initialOrderRefs
+    displayName: POST_purchase_order_details_OrderNumbers
     description: Returns the Basic PO details using the originating system identifier
     securedBy: basic
     is: [with-common-error-responses-json, with-paging]
