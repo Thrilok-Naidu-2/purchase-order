@@ -15,6 +15,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 
+
 @Component
 public class PurchaseOrderReconHandler {
 
@@ -55,7 +56,11 @@ public class PurchaseOrderReconHandler {
 
     private void savePurchaseOrderRecon(PurchaseOrderRecon purchaseOrderRecon) {
         try {
-            purchaseOrderReconRepository.save(purchaseOrderRecon);
+            if (! purchaseOrderReconRepository.existsById(purchaseOrderRecon.getMessageId())) {
+                purchaseOrderReconRepository.save(purchaseOrderRecon);
+            } else {
+                logger.warn(" messageId: " + purchaseOrderRecon.getMessageId() + " already exists in PurchaseOrder_Reconciliation ");
+            }
         } catch (Exception e) {
             throw new PurchaseOrderReconHandlerException("Failed to save reconciliation data: ", e);
         }
