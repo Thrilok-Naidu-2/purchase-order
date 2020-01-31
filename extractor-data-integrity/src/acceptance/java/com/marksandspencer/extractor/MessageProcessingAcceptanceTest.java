@@ -94,7 +94,7 @@ public class MessageProcessingAcceptanceTest extends AcceptanceTest {
 
     private void assertPurchaseorderData() {
         assertEquals(INTERFACE_NAME, dataIntegrityResults.get(0).getInterfaceType());
-        assertEquals("ORDERS05_0000001972123330", dataIntegrityResults.get(0).getSourceTransactionId());
+        assertEquals("ORDERS05_ORDERS_0000001972123330", dataIntegrityResults.get(0).getSourceTransactionId());
         assertEquals(4, dataIntegrityResults.get(0).getMissingIdocsInES().size());
     }
 

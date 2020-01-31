@@ -29,7 +29,7 @@ public class DataIntegrityAcceptanceTest extends AcceptanceTest {
 
     private static final String FILE_NAME_PURCHASE_ORDER_MANIFEST = "sample-I0180.xml";
 
-    private static final String DATA_INTEGRITY_ID = "ORDERS05_0000001972123330";
+    private static final String DATA_INTEGRITY_ID = "ORDERS05_ORDERS_0000001972123330";
 
     @AfterEach
     public void tearDown() {
