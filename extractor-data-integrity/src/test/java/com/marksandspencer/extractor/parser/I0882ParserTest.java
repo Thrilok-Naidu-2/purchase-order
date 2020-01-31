@@ -43,6 +43,8 @@ public class I0882ParserTest {
 
 	public static I0882Message messageWithoutFranchise;
 
+	public static I0882Message messageWithMoreThanOneMdInterface;
+
 
 	@BeforeAll
 	public static void getMessage() {
@@ -52,6 +54,7 @@ public class I0882ParserTest {
 		messageWithInvalidDateRange = I0882MessageCreator.createI0882MessageWithInvalidDateRange();
 		messageWithDateRangeExceedsMaximum = I0882MessageCreator.createI0882MessageWithDateRangeExceedsMaximum();
 		messageWithoutFranchise = I0882MessageCreator.createI0882MessageWithoutFranchise();
+		messageWithMoreThanOneMdInterface = I0882MessageCreator.createI0882MessageWithMultipleMdInterface();
 
 	}
 
@@ -61,7 +64,17 @@ public class I0882ParserTest {
 				any(I0882Message.MdInterface.class))).thenReturn(defaultDataIntegrityResultsList.get(0));
 		final List<DataIntegrityResult> actualResults = i0882Parser.parseMessageToDataIntegrityResult(message);
 		assertEquals(1, actualResults.size());
-		assertEquals("ORDERS05_0000001972123330", actualResults.get(0).getSourceTransactionId());
+		assertEquals("ORDERS05_ORDERS_0000001972123330", actualResults.get(0).getSourceTransactionId());
+	}
+
+
+	@Test
+	public void testParseMessageToDataIntegrityResults() throws Exception {
+		when(purchaseOrderDataIntegrityProcessor.getDataIntegrityResult(
+				any(I0882Message.MdInterface.class))).thenReturn(defaultDataIntegrityResultsList.get(1));
+		final List<DataIntegrityResult> actualResults = i0882Parser.parseMessageToDataIntegrityResult(messageWithMoreThanOneMdInterface);
+		assertEquals(2, actualResults.size());
+		assertEquals("ORDERS05_ORDERS_0000002755415143", actualResults.get(0).getSourceTransactionId());
 	}
 
 	@Test

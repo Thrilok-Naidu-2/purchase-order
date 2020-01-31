@@ -22,6 +22,8 @@ public class I0882MessageCreator {
 
 	private static final String FILE_NAME_PURCHASE_ORDER_INVALID_FRANCHISE = "sample-I0180-invalid-franchise.xml";
 
+	private static final String FILE_NAME_PURCHASE_ORDER_MULTIPLE_MDINTERFACE = "sample-I0180-multiple-mdinterface.xml";
+
 	public static XStream xStream = XStreamFactory.buildXStream(I0882Message.class);
 
 	public static I0882Message createBareMinimumI0882MessageForI0180() {
@@ -61,4 +63,9 @@ public class I0882MessageCreator {
 		String xml = FileUtils.readFile(FILE_NAME_PURCHASE_ORDER_INVALID_FRANCHISE);
 		return (I0882Message) xStream.fromXML(xml);
     }
+
+	public static I0882Message createI0882MessageWithMultipleMdInterface() {
+		String xml = FileUtils.readFile(FILE_NAME_PURCHASE_ORDER_MULTIPLE_MDINTERFACE);
+		return (I0882Message) xStream.fromXML(xml);
+	}
 }
