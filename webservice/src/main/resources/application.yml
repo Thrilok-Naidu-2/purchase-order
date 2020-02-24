@@ -4,6 +4,8 @@ security:
   azureConn: false
 spring.profiles.include: 'credentials'
 postOrderNumberRequestLimit: 100
+allowedOrigins: '.*marksandspencer\.com,.*local,.*\.mnscorp\.net'
+allowedMethods: 'GET,POST,OPTIONS'
 spring:
   data:
     mongodb:
