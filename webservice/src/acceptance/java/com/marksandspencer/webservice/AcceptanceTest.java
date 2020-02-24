@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectReader;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.raml.RamlValidator;
+import com.marksandspencer.webservice.configuration.WebSecurityConfig;
 import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
 import com.marksandspencer.webservice.domain.wrappers.request.OrderNumbers;
@@ -30,9 +31,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.mock.web.MockHttpServletRequest;
+import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.web.filter.CorsFilter;
 
+import javax.servlet.FilterChain;
+import javax.servlet.ServletException;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Collections;
@@ -78,6 +84,19 @@ public class AcceptanceTest {
 
     @Autowired
     private PurchaseOrderRepository purchaseOrderRepository;
+
+    private static final String ALLOWED_ORIGIN = "marksandspencer.com";
+
+    private static final String MALICIOUS_ORIGIN = "somesite.com";
+
+    private static final String PURCHASE_ORDER_SERVICE_URI = "/api/purchaseorder/v1/";
+
+    private static final String PURCHASE_ORDER_lISTING_URI_PART = "listing?applicationName=test";
+
+    final String path = PURCHASE_ORDER_SERVICE_URI + PURCHASE_ORDER_lISTING_URI_PART;
+
+    @Autowired
+    WebSecurityConfig webSecurityConfig;
 
     private static List<PurchaseOrder> purchaseOrderList = null;
 
@@ -342,6 +361,45 @@ public class AcceptanceTest {
         RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(orderNumbers).post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST);
     }
 
+    @Test
+    @DisplayName("Test to verify the standard CORS response ")
+    public void testRequestAndStandardCorsResponse() throws ServletException, IOException {
+
+        CorsFilter corsFilter = webSecurityConfig.corsFilter();
+
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", path);
+        request.addHeader("Origin", ALLOWED_ORIGIN);
+
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain filterChain = newMockFilterChain();
+        corsFilter.doFilter(request, response, filterChain);
+
+        Assert.assertEquals(ALLOWED_ORIGIN, response.getHeaderValue("Access-Control-Allow-Origin"));
+        Assert.assertEquals(200, response.getStatus());
+    }
+
+    @Test
+    @DisplayName("Test to verify the CORS response to an unknown site")
+    public void testRequestWithMaliciousOrigin() throws ServletException, IOException {
+
+        CorsFilter corsFilter = webSecurityConfig.corsFilter();
+
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", path);
+        request.addHeader("Origin", MALICIOUS_ORIGIN);
+        request.addHeader("X-Requested-With", "XMLHttpRequest");
+
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        FilterChain filterChain = newMockFilterChain();
+        corsFilter.doFilter(request, response, filterChain);
+
+        Assert.assertEquals(403, response.getStatus());
+    }
+
+    private static FilterChain newMockFilterChain() {
+        return (request, response) -> {
+            //do nothing
+        };
+    }
 }
 
 
