@@ -34,6 +34,7 @@
       "lineItemId": "00010",
       "changeIndicator": "Create",
       "productId": "000000060222338014",
+      "outerPackGtin": "07393714515483",
       "legacyProductId": "03746325",
       "recStorageLocation": "0007",
       "ultimateReceivingLocationId": "0000000000000",
@@ -43,6 +44,7 @@
       "quantityPerOrderUnit": "1",
       "netweight": "999",
       "unitsOfWeight": "KGM",
+      "deliveryTime": "120000",
       "season": "AutumnsWinter",
       "boxHangingInd": "Hanging"
     }]

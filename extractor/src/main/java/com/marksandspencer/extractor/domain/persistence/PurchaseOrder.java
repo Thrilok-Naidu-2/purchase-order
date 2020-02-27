@@ -73,6 +73,9 @@ public class PurchaseOrder {
     @NotNull
     public OrderType orderType;
 
+    @JsonProperty("purchaseOrderType")
+    public String purchaseOrderType;
+
     @JsonProperty("businessUnit")
     public BusinessUnit businessUnit;
 
@@ -200,6 +203,14 @@ public class PurchaseOrder {
 
     public void setOrderType(OrderType orderType) {
         this.orderType = orderType;
+    }
+
+    public String getPurchaseOrderType() {
+        return purchaseOrderType;
+    }
+
+    public void setPurchaseOrderType(String purchaseOrderType) {
+        this.purchaseOrderType = purchaseOrderType;
     }
 
     public MsgType getMsgType() {
@@ -429,6 +440,7 @@ public class PurchaseOrder {
         return new EqualsBuilder()
                 .append(orderNumber, that.orderNumber)
                 .append(orderType, that.orderType)
+                .append(purchaseOrderType, that.purchaseOrderType)
                 .append(businessUnit, that.businessUnit)
                 .append(msgType, that.msgType)
                 .append(messageId, that.messageId)
@@ -464,6 +476,7 @@ public class PurchaseOrder {
         return new HashCodeBuilder(17, 37)
                 .append(orderNumber)
                 .append(orderType)
+                .append(purchaseOrderType)
                 .append(businessUnit)
                 .append(msgType)
                 .append(messageId)
@@ -499,6 +512,7 @@ public class PurchaseOrder {
         return new ToStringBuilder(this)
                 .append("orderNumber", orderNumber)
                 .append("orderType", orderType)
+                .append("purchaseOrderType", purchaseOrderType)
                 .append("businessUnit", businessUnit)
                 .append("msgType", msgType)
                 .append("messageId", messageId)

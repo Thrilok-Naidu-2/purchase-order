@@ -62,6 +62,10 @@ public class LineItem {
 	@JsonPropertyDescription("unique ID of the UPC. Mapped from E1EDP19/IDTNR where QUALF='003' ")
 	private String legacyProductId;
 
+	@JsonProperty("outerPackGtin")
+	@JsonPropertyDescription("unique ID of the Outerpack of the product where Article category is  ZW,ZX,ZY,ZZ. Mapped from E1EDP19/IDTNR where QUALF='901'")
+	private String outerPackGtin;
+
 	@JsonProperty("recStorageLocation")
 	@JsonPropertyDescription("Receiving storage location. Mapped from E1EDP01/LGORT")
 	private String recStorageLocation;
@@ -131,6 +135,12 @@ public class LineItem {
 	@JsonProperty("updateReason")
 	@JsonPropertyDescription("reason for order change, this includes the status. Map  from E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_REASON")
 	private String updateReason;
+
+	@JsonProperty("deliveryTime")
+	@JsonPropertyDescription("Time of Delivery shift cycle  E1EDP01/E1EDP20.EZEIT-Delivery shift cycle")
+	@Size(max = 8)
+	private String deliveryTime;
+
 
 	@JsonProperty("customerOrder")
 	@JsonPropertyDescription("used for any customer order specific information - e.g. text on a birthday cake")
@@ -318,6 +328,7 @@ public class LineItem {
 				.append(changeIndicator, lineItem.changeIndicator)
 				.append(productId, lineItem.productId)
 				.append(legacyProductId, lineItem.legacyProductId)
+				.append(outerPackGtin, lineItem.outerPackGtin)
 				.append(recStorageLocation, lineItem.recStorageLocation)
 				.append(ultimateReceivingLocationId, lineItem.ultimateReceivingLocationId)
 				.append(ultRecSapCode, lineItem.ultRecSapCode)
@@ -345,6 +356,7 @@ public class LineItem {
 				.append(changeIndicator)
 				.append(productId)
 				.append(legacyProductId)
+				.append(outerPackGtin)
 				.append(recStorageLocation)
 				.append(ultimateReceivingLocationId)
 				.append(ultRecSapCode)
@@ -372,6 +384,7 @@ public class LineItem {
 				.append("changeIndicator", changeIndicator)
 				.append("productId", productId)
 				.append("legacyProductId", legacyProductId)
+				.append("outerPackGtin", outerPackGtin)
 				.append("recStorageLocation", recStorageLocation)
 				.append("ultimateReceivingLocationId", ultimateReceivingLocationId)
 				.append("ultRecSapCode", ultRecSapCode)
