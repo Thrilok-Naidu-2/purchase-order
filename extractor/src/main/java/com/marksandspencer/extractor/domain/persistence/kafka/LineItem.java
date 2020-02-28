@@ -345,6 +345,7 @@ public class LineItem {
 				.append(dispatchPriority, lineItem.dispatchPriority)
 				.append(boxHangingInd, lineItem.boxHangingInd)
 				.append(updateReason, lineItem.updateReason)
+				.append(deliveryTime, lineItem.deliveryTime)
 				.append(customerOrder, lineItem.customerOrder)
 				.isEquals();
 	}
@@ -373,6 +374,7 @@ public class LineItem {
 				.append(dispatchPriority)
 				.append(boxHangingInd)
 				.append(updateReason)
+				.append(deliveryTime)
 				.append(customerOrder)
 				.toHashCode();
 	}
@@ -401,6 +403,7 @@ public class LineItem {
 				.append("dispatchPriority", dispatchPriority)
 				.append("boxHangingInd", boxHangingInd)
 				.append("updateReason", updateReason)
+				.append(deliveryTime, deliveryTime)
 				.append("customerOrder", customerOrder)
 				.toString();
 	}
