@@ -63,6 +63,10 @@ public class Payload {
 	@NotNull
 	public OrderType orderType;
 
+	@JsonProperty("purchaseOrderType")
+	@JsonPropertyDescription("Purchase order type field mapped from E1EDK01.BSART")
+	public String purchaseOrderType;
+
 	@JsonProperty("businessUnit")
 	public BusinessUnit  businessUnit;
 
@@ -192,6 +196,14 @@ public class Payload {
 
 	public void setOrderType(final OrderType orderType) {
 		this.orderType = orderType;
+	}
+
+	public String getPurchaseOrderType() {
+		return purchaseOrderType;
+	}
+
+	public void setPurchaseOrderType(String purchaseOrderType) {
+		this.purchaseOrderType = purchaseOrderType;
 	}
 
 	public MsgType getMsgType() {
@@ -377,6 +389,7 @@ public class Payload {
 		return new EqualsBuilder()
 				.append(orderNumber, payload.orderNumber)
 				.append(orderType, payload.orderType)
+				.append(purchaseOrderType, payload.purchaseOrderType)
 				.append(businessUnit, payload.businessUnit)
 				.append(msgType, payload.msgType)
 				.append(sendingLocationType, payload.sendingLocationType)
@@ -407,6 +420,7 @@ public class Payload {
 		return new HashCodeBuilder(17, 37)
 				.append(orderNumber)
 				.append(orderType)
+				.append(purchaseOrderType)
 				.append(businessUnit)
 				.append(msgType)
 				.append(sendingLocationType)
@@ -437,6 +451,7 @@ public class Payload {
 		return new ToStringBuilder(this)
 				.append("orderNumber", orderNumber)
 				.append("orderType", orderType)
+				.append("purchaseOrderType", purchaseOrderType)
 				.append("businessUnit", businessUnit)
 				.append("msgType", msgType)
 				.append("sendingLocationType", sendingLocationType)

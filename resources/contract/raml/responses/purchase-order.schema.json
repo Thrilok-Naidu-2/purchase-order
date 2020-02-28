@@ -17,13 +17,18 @@
         "NotDefined"
       ]
     },
+    "purchaseOrderType": {
+      "description": "Purchase order type field mapped from E1EDK01.BSART ",
+      "type": "string"
+    },
     "msgType": {
-      "description": "This is the type of PO mapped from EDI_DC40/MESTYP ORDERS = create, ORDCHG = change. Delete is setting quantity to zero via a change",
+      "description": "This is the type of PO mapped from EDI_DC40/MESTYP ORDERS = create, ORDCHG = change. Cancelled is setting quantity to zero via a change. If all items are set to zero then SAP PO sets the msgType to Cancelled",
       "type": "string",
       "enum": [
         "NotDefined",
         "Create",
-        "Change"
+        "Change",
+        "Cancelled"
       ]
     },
     "sendingLocationType": {
@@ -53,7 +58,7 @@
       "maxLength": 13
     },
     "purchDept": {
-      "description": "currently POs can only be raised on a per dept basis, and this is used to define the department.Look for a segment where PARVW = 'AG' - mapped from PAGRU",
+      "description": "currently POs can only be raised on a per dept basis, and this is used to define the department.Look for a segment where PARVW = 'AG' - mapped from PAGRU. ",
       "type": "string"
     },
     "timestamp": {
@@ -134,7 +139,7 @@
       ]
     },
     "lineItems": {
-      "description": "The contents of the PO. As this is a mandatroy field, then it must be possible to have a quantity of zero, if looking to delete a line item",
+      "description": "The contents of the PO. As this is a mandatroy field, then it must be possible to have a quantity of zero, as deleted lines could have a quantity of zero or a changeIndicator set to deleted",
       "type": "array",
       "items": {
         "type": "object",
@@ -159,6 +164,10 @@
           },
           "legacyProductId": {
             "description": "unique ID of the UPC. Mapped from E1EDP19/IDTNR where QUALF='003' ",
+            "type": "string"
+          },
+          "outerPackGtin": {
+            "description": "unique ID of the Outerpack of the product where Article category is  ZW,ZX,ZY,ZZ. Mapped from E1EDP19/IDTNR where QUALF='901'",
             "type": "string"
           },
           "recStorageLocation": {
@@ -189,7 +198,7 @@
             "type": "string"
           },
           "quantityPerOrderUnit": {
-            "description": "quantity of the product in the order unit - i.e. number of eaches in a pack. Equivalent to conversation factor - map the value of (UoMToBaseUoMNominator divided by UoMToBaseUoMDenumerator",
+            "description": "quantity of the product in the order unit - i.e. number of eaches in a pack. Equivalent to conversation factor - map the value of ZZ_UMREZ. For the case of outputType = ZDC2, where no quantityPerOrderUnit is present (SAP ECC tech bug) default value to 'NotPresent'. ",
             "type": "string"
           },
           "netweight": {
@@ -201,11 +210,10 @@
             "type": "string"
           },
           "season": {
-            "description": "The selling super-season for the product ordered. SpringSumer or AutumnWinter/AutumnsWinter. Fetch first 2 char E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_SEASON and \r\nIf SP then SpringSummer else if AU then AutumnWinter",
+            "description": "The selling super-season for the product ordered. SpringSumer or AutumnWinter. Fetch first 2 char E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_SEASON and \r\nIf SP then SpringSummer else if AU then AutumnWinter",
             "type": "string",
             "enum": [
               "SpringSummer",
-              "AutumnWinter",
               "AutumnsWinter"
             ]
           },
@@ -240,6 +248,12 @@
           "updateReason": {
             "description": "reason for order change, this includes the status. Map  from E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_REASON",
             "type": "string"
+          },
+          "deliveryTime": {
+            "description": "Time of Delivery shift cycle  E1EDP01/E1EDP20.EZEIT-Delivery shift cycle",
+            "type": "string",
+            "maxLength": 8,
+            "format": "date-time"
           },
           "customerOrder": {
             "description": "used for any customer order specific information - e.g. text on a birthday cake",

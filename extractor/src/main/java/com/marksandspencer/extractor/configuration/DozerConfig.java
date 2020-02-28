@@ -30,6 +30,7 @@ public class DozerConfig {
 					TypeMappingOptions.dateFormat(dateFormat))
 					.fields("payload.orderType", "orderType")
 					.fields("payload.businessUnit", "businessUnit")
+					.fields("payload.purchaseOrderType", "purchaseOrderType")
 					.fields("payload.orderNumber", "orderNumber")
 					.fields("payload.msgType", "msgType")
 					.fields("header.messageId", "messageId")
