@@ -2,6 +2,7 @@
   {
     "orderNumber": "0000000011600593",
     "orderType": "NotDefined",
+    "purchaseOrderType": "ZP1",
     "msgType": "Create",
     "sendingLocationType": "NotDefined",
     "sendingLocationId": "MARBLE ARCHIE",
@@ -27,6 +28,7 @@
         "changeIndicator": "Delete",
         "totalQuantity": "15",
         "productId": "000000021200085001",
+        "outerPackGtin": "07393714515483",
         "lineItemId": "7008848455669",
         "quantityPerOrderUnit": "200",
         "lineItemRefNumber": "18484",
@@ -42,6 +44,7 @@
         "ultRecSapCode": "7585",
         "ultimateReceivingLocationId": "1234567891012",
         "unitsOfWeight": "25.0",
+        "deliveryTime": "120000",
         "updateReason": "Corrected Quantity",
         "year": "2018",
         "customerOrder": {

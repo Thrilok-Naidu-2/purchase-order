@@ -243,6 +243,22 @@ public class LineItem {
 		this.netweight = netweight;
 	}
 
+	public String getOuterPackGtin() {
+		return outerPackGtin;
+	}
+
+	public void setOuterPackGtin(String outerPackGtin) {
+		this.outerPackGtin = outerPackGtin;
+	}
+
+	public String getDeliveryTime() {
+		return deliveryTime;
+	}
+
+	public void setDeliveryTime(String deliveryTime) {
+		this.deliveryTime = deliveryTime;
+	}
+
 	public String getUnitsOfWeight() {
 		return unitsOfWeight;
 	}

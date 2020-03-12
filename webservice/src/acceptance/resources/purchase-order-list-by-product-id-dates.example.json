@@ -5,6 +5,7 @@
         {
           "orderNumber": "0000000011600593",
           "orderType": "NotDefined",
+          "purchaseOrderType": "ZP1",
           "sendingLocationType": "NotDefined",
           "sendingLocationId": "MARBLE ARCHIE",
           "supplierFactoryId": "Sittingbourne",
@@ -24,6 +25,7 @@
         {
           "orderNumber": "0000000011600594",
           "orderType": "NotDefined",
+          "purchaseOrderType": "ZP1",
           "sendingLocationType": "NotDefined",
           "sendingLocationId": "MARBLE ARCHIE",
           "supplierFactoryId": "Sittingbourne",

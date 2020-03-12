@@ -209,11 +209,17 @@
             "description": "net weight of product. E1EDP01/GEWEI",
             "type": "string"
           },
+          "deliveryTime": {
+            "description": "Time of Delivery shift cycle  E1EDP01/E1EDP20.EZEIT-Delivery shift cycle",
+            "type": "string",
+            "maxLength": 8
+          },
           "season": {
             "description": "The selling super-season for the product ordered. SpringSumer or AutumnWinter. Fetch first 2 char E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_SEASON and \r\nIf SP then SpringSummer else if AU then AutumnWinter",
             "type": "string",
             "enum": [
               "SpringSummer",
+              "AutumnWinter",
               "AutumnsWinter"
             ]
           },
@@ -248,12 +254,6 @@
           "updateReason": {
             "description": "reason for order change, this includes the status. Map  from E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_REASON",
             "type": "string"
-          },
-          "deliveryTime": {
-            "description": "Time of Delivery shift cycle  E1EDP01/E1EDP20.EZEIT-Delivery shift cycle",
-            "type": "string",
-            "maxLength": 8,
-            "format": "date-time"
           },
           "customerOrder": {
             "description": "used for any customer order specific information - e.g. text on a birthday cake",

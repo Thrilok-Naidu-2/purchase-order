@@ -17,6 +17,10 @@
 				"NotDefined"
 			]
 		},
+		"purchaseOrderType": {
+			"description": "Purchase order type field mapped from E1EDK01.BSART ",
+			"type": "string"
+		},
 		"msgType": {
 			"description": "This is the type of PO mapped from EDI_DC40/MESTYP ORDERS = create, ORDCHG = change. Delete is setting quantity to zero via a change",
 			"type": "string",
@@ -161,6 +165,10 @@
 						"description": "unique ID of the UPC. Mapped from E1EDP19/IDTNR where QUALF='003' ",
 						"type": "string"
 					},
+					"outerPackGtin": {
+						"description": "unique ID of the Outerpack of the product where Article category is  ZW,ZX,ZY,ZZ. Mapped from E1EDP19/IDTNR where QUALF='901'",
+						"type": "string"
+					},
 					"recStorageLocation": {
 						"description": "Receiving storage location. Mapped from E1EDP01/LGORT",
 						"type": "string"
@@ -199,6 +207,11 @@
 					"unitsOfWeight": {
 						"description": "net weight of product. E1EDP01/GEWEI",
 						"type": "string"
+					},
+					"deliveryTime": {
+						"description": "Time of Delivery shift cycle  E1EDP01/E1EDP20.EZEIT-Delivery shift cycle",
+						"type": "string",
+						"maxLength": 8
 					},
 					"season": {
 						"description": "The selling super-season for the product ordered. SpringSumer or AutumnWinter/AutumnsWinter. Fetch first 2 char E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_SEASON and \r\nIf SP then SpringSummer else if AU then AutumnWinter",

@@ -17,6 +17,10 @@
         "NotDefined"
       ]
     },
+    "purchaseOrderType": {
+      "description": "Purchase order type field mapped from E1EDK01.BSART ",
+      "type": "string"
+    },
     "sendingLocationType": {
       "description": "Determine if the Location refers to a site or supplier. This is because we have not decided if a GLN would be used instead of a supplier. Based on the SAP definition that POs are only sent to suppliers and STO are sent to locations use orderType",
       "type": "string",
