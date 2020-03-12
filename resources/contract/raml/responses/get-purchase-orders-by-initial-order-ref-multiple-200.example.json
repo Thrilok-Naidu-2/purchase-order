@@ -3,6 +3,7 @@
     "orderNumber": "0000000011600593",
     "orderType": "NotDefined",
     "purchaseOrderType": "ZP1",
+    "businessUnit": "NotDefined",
     "msgType": "Create",
     "sendingLocationType": "NotDefined",
     "sendingLocationId": "MARBLE ARCHIE",
@@ -60,6 +61,7 @@
   {
     "orderNumber": "0000000011600594",
     "orderType": "NotDefined",
+    "businessUnit": "NotDefined",
     "msgType": "Create",
     "fobDate": "2018-12-08",
     "sendingLocationType": "NotDefined",
@@ -115,6 +117,7 @@
   {
     "orderNumber": "0000000011600595",
     "orderType": "NotDefined",
+    "businessUnit": "NotDefined",
     "msgType": "Create",
     "fobDate": "2018-12-08",
     "sendingLocationType": "NotDefined",
@@ -170,6 +173,7 @@
   {
     "orderNumber": "0000000011600596",
     "orderType": "NotDefined",
+    "businessUnit": "NotDefined",
     "msgType": "Create",
     "fobDate": "2018-12-08",
     "sendingLocationType": "NotDefined",
@@ -225,6 +229,7 @@
   {
     "orderNumber": "0000000011600597",
     "orderType": "NotDefined",
+    "businessUnit": "NotDefined",
     "msgType": "Create",
     "sendingLocationType": "NotDefined",
     "sendingLocationId": "MARBLE ARCHIE",
