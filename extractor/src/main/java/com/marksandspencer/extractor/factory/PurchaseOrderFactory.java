@@ -34,7 +34,7 @@ public class PurchaseOrderFactory {
 		PurchaseOrder po = new PurchaseOrder();
 
 		po.setOrderNumber(purchaseOrderId);
-		po.setBusinessUnit(BusinessUnit.C_AND_H);
+		po.setBusinessUnit(BusinessUnit.NOT_DEFINED);
 		po.setMsgType(MsgType.CREATE);
 		po.setSendingLocationType(SendingLocationType.NOT_DEFINED);
 		po.setSendingLocationId("0000000000000");

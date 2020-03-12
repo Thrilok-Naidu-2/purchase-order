@@ -35,6 +35,7 @@ import java.util.List;
 @JsonPropertyOrder({
         "orderNumber",
         "orderType",
+        "purchaseOrderType",
         "businessUnit",
         "msgType",
         "messageId",

@@ -61,6 +61,7 @@
   {
     "orderNumber": "0000000011600594",
     "orderType": "NotDefined",
+    "purchaseOrderType": "ZP1",
     "businessUnit": "NotDefined",
     "msgType": "Create",
     "fobDate": "2018-12-08",
@@ -117,6 +118,7 @@
   {
     "orderNumber": "0000000011600595",
     "orderType": "NotDefined",
+    "purchaseOrderType": "ZP1",
     "businessUnit": "NotDefined",
     "msgType": "Create",
     "fobDate": "2018-12-08",
@@ -173,6 +175,7 @@
   {
     "orderNumber": "0000000011600596",
     "orderType": "NotDefined",
+    "purchaseOrderType": "ZP1",
     "businessUnit": "NotDefined",
     "msgType": "Create",
     "fobDate": "2018-12-08",
@@ -229,6 +232,7 @@
   {
     "orderNumber": "0000000011600597",
     "orderType": "NotDefined",
+    "purchaseOrderType": "ZP1",
     "businessUnit": "NotDefined",
     "msgType": "Create",
     "sendingLocationType": "NotDefined",
