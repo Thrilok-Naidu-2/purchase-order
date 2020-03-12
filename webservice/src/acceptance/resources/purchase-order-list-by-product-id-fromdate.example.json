@@ -5,6 +5,7 @@
         {
           "orderNumber": "0000000011600593",
           "orderType": "NotDefined",
+          "purchaseOrderType": "ZP1",
           "sendingLocationType": "NotDefined",
           "sendingLocationId": "MARBLE ARCHIE",
           "supplierFactoryId": "Sittingbourne",
@@ -24,6 +25,7 @@
         {
           "orderNumber": "0000000011600594",
           "orderType": "NotDefined",
+          "purchaseOrderType": "ZP1",
           "sendingLocationType": "NotDefined",
           "sendingLocationId": "MARBLE ARCHIE",
           "supplierFactoryId": "Sittingbourne",
@@ -43,6 +45,7 @@
         {
           "orderNumber": "0000000011600595",
           "orderType": "NotDefined",
+          "purchaseOrderType": "ZP1",
           "sendingLocationType": "NotDefined",
           "sendingLocationId": "MARBLE ARCHIE",
           "supplierFactoryId": "Sittingbourne",
@@ -62,6 +65,7 @@
         {
           "orderNumber": "0000000011600596",
           "orderType": "NotDefined",
+          "purchaseOrderType": "ZP1",
           "sendingLocationType": "NotDefined",
           "sendingLocationId": "MARBLE ARCHIE",
           "supplierFactoryId": "Sittingbourne",
@@ -81,6 +85,7 @@
         {
           "orderNumber": "0000000011600597",
           "orderType": "NotDefined",
+          "purchaseOrderType": "ZP1",
           "sendingLocationType": "NotDefined",
           "sendingLocationId": "MARBLE ARCHIE",
           "supplierFactoryId": "Sittingbourne",

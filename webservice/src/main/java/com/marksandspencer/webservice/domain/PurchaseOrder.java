@@ -1,23 +1,27 @@
 package com.marksandspencer.webservice.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
-import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
-import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
-import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
+import com.marksandspencer.webservice.domain.enums.BusinessUnit;
 import com.marksandspencer.webservice.domain.enums.MsgType;
 import com.marksandspencer.webservice.domain.enums.OrderType;
 import com.marksandspencer.webservice.domain.enums.ReceivingLocationType;
 import com.marksandspencer.webservice.domain.enums.SendingLocationType;
 import com.marksandspencer.webservice.domain.enums.ShippingMethod;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import javax.validation.Valid;
@@ -32,6 +36,9 @@ import java.util.List;
         "orderNumber",
         "orderType",
         "msgType",
+        "messageId",
+        "correlationId",
+        "createdTimestamp",
         "sendingLocationType",
         "sendingLocationId",
         "sendSapCode",
@@ -65,9 +72,28 @@ public class PurchaseOrder {
     @NotNull
     public OrderType orderType;
 
+    @JsonProperty("purchaseOrderType")
+    public String purchaseOrderType;
+
+    @JsonProperty("businessUnit")
+    public BusinessUnit businessUnit;
+
     @JsonProperty("msgType")
     @NotNull
     public MsgType msgType;
+
+    @JsonProperty("messageId")
+    @NotNull
+    private String messageId;
+
+    @JsonProperty("correlationId")
+    private String correlationId;
+
+    @JsonProperty("createdTimestamp")
+    @NotNull
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    private Instant createdTimestamp;
 
     @JsonProperty("sendingLocationType")
     @NotNull
@@ -98,6 +124,7 @@ public class PurchaseOrder {
 
     @JsonProperty("initialOrderRef")
     @NotNull
+    @Indexed(name = "initialOrderRef_1", background = true)
     public String initialOrderRef = "0";
 
     @JsonProperty("initialOrderDate")
@@ -123,6 +150,7 @@ public class PurchaseOrder {
     @NotNull
     @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    @Indexed(name = "requestedDelivery_1", background = true)
     private LocalDate requestedDeliveryDate;
 
     @JsonProperty("fobDate")
@@ -153,6 +181,13 @@ public class PurchaseOrder {
     @NotNull
     public List<LineItem> lineItems = null;
 
+    @JsonProperty("offset")
+    private String offset;
+
+    @JsonIgnore
+    @LastModifiedDate
+    private Instant lastUpdated;
+
     public String getOrderNumber() {
         return orderNumber;
     }
@@ -169,12 +204,44 @@ public class PurchaseOrder {
         this.orderType = orderType;
     }
 
+    public String getPurchaseOrderType() {
+        return purchaseOrderType;
+    }
+
+    public void setPurchaseOrderType(String purchaseOrderType) {
+        this.purchaseOrderType = purchaseOrderType;
+    }
+
     public MsgType getMsgType() {
         return msgType;
     }
 
     public void setMsgType(MsgType msgType) {
         this.msgType = msgType;
+    }
+
+    public String getMessageId() {
+        return messageId;
+    }
+
+    public void setMessageId(String messageId) {
+        this.messageId = messageId;
+    }
+
+    public String getCorrelationId() {
+        return correlationId;
+    }
+
+    public void setCorrelationId(String correlationId) {
+        this.correlationId = correlationId;
+    }
+
+    public Instant getCreatedTimestamp() {
+        return createdTimestamp;
+    }
+
+    public void setCreatedTimestamp(Instant createdTimestamp) {
+        this.createdTimestamp = createdTimestamp;
     }
 
     public SendingLocationType getSendingLocationType() {
@@ -337,6 +404,30 @@ public class PurchaseOrder {
         this.lineItems = lineItems;
     }
 
+    public String getOffset() {
+        return offset;
+    }
+
+    public void setOffset(String offset) {
+        this.offset = offset;
+    }
+
+    public Instant getLastUpdated() {
+        return lastUpdated;
+    }
+
+    public void setLastUpdated(Instant lastUpdated) {
+        this.lastUpdated = lastUpdated;
+    }
+
+    public BusinessUnit getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(BusinessUnit businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -348,7 +439,12 @@ public class PurchaseOrder {
         return new EqualsBuilder()
                 .append(orderNumber, that.orderNumber)
                 .append(orderType, that.orderType)
+                .append(purchaseOrderType, that.purchaseOrderType)
+                .append(businessUnit, that.businessUnit)
                 .append(msgType, that.msgType)
+                .append(messageId, that.messageId)
+                .append(correlationId, that.correlationId)
+                .append(createdTimestamp, that.createdTimestamp)
                 .append(sendingLocationType, that.sendingLocationType)
                 .append(sendingLocationId, that.sendingLocationId)
                 .append(sendSapCode, that.sendSapCode)
@@ -369,6 +465,8 @@ public class PurchaseOrder {
                 .append(reprocessorPartyId, that.reprocessorPartyId)
                 .append(shippingMethod, that.shippingMethod)
                 .append(lineItems, that.lineItems)
+                .append(offset, that.offset)
+                .append(lastUpdated, that.lastUpdated)
                 .isEquals();
     }
 
@@ -377,7 +475,12 @@ public class PurchaseOrder {
         return new HashCodeBuilder(17, 37)
                 .append(orderNumber)
                 .append(orderType)
+                .append(purchaseOrderType)
+                .append(businessUnit)
                 .append(msgType)
+                .append(messageId)
+                .append(correlationId)
+                .append(createdTimestamp)
                 .append(sendingLocationType)
                 .append(sendingLocationId)
                 .append(sendSapCode)
@@ -398,6 +501,8 @@ public class PurchaseOrder {
                 .append(reprocessorPartyId)
                 .append(shippingMethod)
                 .append(lineItems)
+                .append(offset)
+                .append(lastUpdated)
                 .toHashCode();
     }
 
@@ -406,7 +511,12 @@ public class PurchaseOrder {
         return new ToStringBuilder(this)
                 .append("orderNumber", orderNumber)
                 .append("orderType", orderType)
+                .append("purchaseOrderType", purchaseOrderType)
+                .append("businessUnit", businessUnit)
                 .append("msgType", msgType)
+                .append("messageId", messageId)
+                .append("correlationId", correlationId)
+                .append("createdTimestamp", createdTimestamp)
                 .append("sendingLocationType", sendingLocationType)
                 .append("sendingLocationId", sendingLocationId)
                 .append("sendSapCode", sendSapCode)
@@ -427,6 +537,8 @@ public class PurchaseOrder {
                 .append("reprocessorPartyId", reprocessorPartyId)
                 .append("shippingMethod", shippingMethod)
                 .append("lineItems", lineItems)
+                .append("offset", offset)
+                .append("lastUpdated", lastUpdated)
                 .toString();
     }
 }
