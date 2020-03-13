@@ -2,6 +2,7 @@
   "orderType": "NotDefined",
   "orderNumber": "0000000011600593",
   "purchaseOrderType": "ZP1",
+  "businessUnit" : "NotDefined",
   "msgType": "Create",
   "receivingLocationId": "Oxford Street",
   "sendingLocationType": "NotDefined",

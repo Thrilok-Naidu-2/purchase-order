@@ -21,6 +21,15 @@
       "description": "Purchase order type field mapped from E1EDK01.BSART ",
       "type": "string"
     },
+    "businessUnit": {
+      "description": "This defines which business unit the order is for Foods or CnH. The purchasing Department in Look in field PAGRU where E1EDKA1/PARVW = 'AG' indicates if the PO is Foods (Fxx) or C&H (Txx)",
+      "type": "string",
+      "enum": [
+        "Foods",
+        "CnH",
+        "NotDefined"
+      ]
+    },
     "sendingLocationType": {
       "description": "Determine if the Location refers to a site or supplier. This is because we have not decided if a GLN would be used instead of a supplier. Based on the SAP definition that POs are only sent to suppliers and STO are sent to locations use orderType",
       "type": "string",
