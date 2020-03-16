@@ -12,6 +12,7 @@ import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import com.marksandspencer.webservice.domain.LineItem;
+import com.marksandspencer.webservice.domain.enums.BusinessUnit;
 import com.marksandspencer.webservice.domain.enums.OrderType;
 import com.marksandspencer.webservice.domain.enums.ReceivingLocationType;
 import com.marksandspencer.webservice.domain.enums.Season;
@@ -35,6 +36,8 @@ import java.util.List;
 @JsonPropertyOrder( {
 		"orderNumber",
 		"orderType",
+		"purchaseOrderType",
+		"businessUnit",
 		"sendingLocationType",
 		"sendingLocationId",
 		"supplierFactoryId",
@@ -65,6 +68,12 @@ public class PurchaseOrderWrapper {
 	@JsonProperty("orderType")
 	@NotNull
 	public OrderType orderType;
+
+    @JsonProperty("purchaseOrderType")
+    public String purchaseOrderType;
+
+    @JsonProperty("businessUnit")
+    public BusinessUnit businessUnit;
 
 	@JsonProperty("sendingLocationType")
 	@NotNull
@@ -156,7 +165,23 @@ public class PurchaseOrderWrapper {
 		this.orderType = orderType;
 	}
 
-	public SendingLocationType getSendingLocationType() {
+    public String getPurchaseOrderType() {
+        return purchaseOrderType;
+    }
+
+    public void setPurchaseOrderType(String purchaseOrderType) {
+        this.purchaseOrderType = purchaseOrderType;
+    }
+
+    public BusinessUnit getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(BusinessUnit businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public SendingLocationType getSendingLocationType() {
 		return sendingLocationType;
 	}
 
