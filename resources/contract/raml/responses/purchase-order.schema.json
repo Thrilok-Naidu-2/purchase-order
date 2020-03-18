@@ -18,7 +18,7 @@
       ]
     },
     "purchaseOrderType": {
-      "description": "Purchase order type field mapped from E1EDK01.BSART ",
+      "description": "Purchase order document type field mapped from E1EDK01.BSART, for e.g. 'ZP1'",
       "type": "string"
     },
     "businessUnit": {
@@ -148,7 +148,7 @@
       ]
     },
     "lineItems": {
-      "description": "The contents of the PO. As this is a mandatroy field, then it must be possible to have a quantity of zero, as deleted lines could have a quantity of zero or a changeIndicator set to deleted",
+      "description": "The contents of the PO. As this is a mandatory field, then it must be possible to have a quantity of zero, as deleted lines could have a quantity of zero or a changeIndicator set to deleted",
       "type": "array",
       "items": {
         "type": "object",
@@ -219,12 +219,12 @@
             "type": "string"
           },
           "deliveryTime": {
-            "description": "Time of Delivery shift cycle  E1EDP01/E1EDP20.EZEIT-Delivery shift cycle",
+            "description": "Time of Delivery shift cycle E1EDP01/E1EDP20.EZEIT- Delivery shift cycle in 24hrs format HHMMSS",
             "type": "string",
             "maxLength": 8
           },
           "season": {
-            "description": "The selling super-season for the product ordered. SpringSumer or AutumnWinter. Fetch first 2 char E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_SEASON and \r\nIf SP then SpringSummer else if AU then AutumnWinter",
+            "description": "The selling super-season for the product ordered. SpringSummer or AutumnWinter. Fetch first 2 char E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_SEASON and \r\nIf SP then SpringSummer else if AU then AutumnWinter",
             "type": "string",
             "enum": [
               "SpringSummer",
