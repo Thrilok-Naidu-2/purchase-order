@@ -87,17 +87,17 @@ spring:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       replicaSet: dev-es-azure-eun-0001-shard-0
-      username: botman
+      username: esuser
       database: dev-es-0001
       collectionName: PurchaseOrder_Reconciliation
       dataIntegrityCollectionName: purchase-order-data-integrity-admin
       authentication-database: admin
       port: 27017
 kafka:
-  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
+  bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092,10.105.116.59:9092,10.105.116.60:9092
   consumer:
-    group-id: dev_purchase_order_dataintegrity
-  topic: I0882_dev
+    group-id: dev_purchase_order_data_integrity_group_1
+  topic: i0882_V2
 
 security:
   azureConn: true
@@ -109,16 +109,16 @@ spring:
     mongodb:
       host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
       replicaSet: dev-es-azure-eun-0002-shard-0
-      username: botman
+      username: esuser
       database: prod-es-0001
       collectionName: PurchaseOrder_Reconciliation
       dataIntegrityCollectionName: purchase-order-data-integrity-admin
       authentication-database: admin
       port: 27017
 kafka:
-  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
+  bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092,10.105.116.59:9092,10.105.116.60:9092
   consumer:
-    group-id: stage_purchase_order_dataintegrity
+    group-id: stage_purchase_order_group_4
   topic: I0882
 
 security:
@@ -141,9 +141,9 @@ spring:
       authentication-database: admin
       port: 27017
 kafka:
-  bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
+  bootstrap-server: 10.105.132.32:9092,10.105.132.33:9092,10.105.132.34:9092
   consumer:
-    group-id: prod_purchase_order_dataintegrity
+    group-id: prod_purchase_order_data_integrity_group_v2
   topic: I0882
 security:
   azureConn: true
