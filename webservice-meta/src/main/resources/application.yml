@@ -67,9 +67,9 @@ spring:
     mongodb:
       host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
       replicaSet: dev-es-azure-eun-0002-shard-0
-      username: botman
+      username: esuser
       database: prod-es-0001
-      collectionName: PurchaseOrder_v1
+      collectionName: PurchaseOrder_v8
       authentication-database: admin
       port: 27017
 
@@ -83,9 +83,9 @@ spring:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       replicaSet: dev-es-azure-eun-0001-shard-0
-      username: botman
+      username: esuser
       database: dev-es-0001
-      collectionName: PurchaseOrder_v1
+      collectionName: PurchaseOrder_v5
       authentication-database: admin
       port: 27017
 
@@ -101,7 +101,7 @@ spring:
       replicaSet: prod-es-azure-eun-0001-shard-0
       username: botman
       database: prod-es-0001
-      collectionName: PurchaseOrder_v1
+      collectionName: PurchaseOrder_v12
       authentication-database: admin
       port: 27017
 
