@@ -197,7 +197,7 @@ public class PurchaseOrderControllerTest {
 
 	@Test
 	public void shouldGetPurchaseOrderListingForProductIdJson() throws Exception {
-		when(purchaseOrderService.getPurchaseOrderListingsByDate(anyString(), any(Pageable.class), any(), any(), any())).thenReturn(defaultPurchaseOrderDetailsList);
+		when(purchaseOrderService.getPurchaseOrderListingsByDate(anyString(), any(Pageable.class), any(), any(), any(), any())).thenReturn(defaultPurchaseOrderDetailsList);
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
@@ -210,12 +210,12 @@ public class PurchaseOrderControllerTest {
 				.statusCode(SC_OK)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_FOR_PRODUCT_ID_200_SCHEMA_JSON));
 
-		verify(purchaseOrderService, times(1)).getPurchaseOrderListingsByDate(anyString(), any(Pageable.class), any(), any(), any());
+		verify(purchaseOrderService, times(1)).getPurchaseOrderListingsByDate(anyString(), any(Pageable.class), any(), any(), any(), any());
 	}
 
 	@Test
 	public void shouldGetErrorForInvalidProductId() throws NoPurchaseOrderFoundException, ValidationException {
-		when(purchaseOrderService.getPurchaseOrderListingsByDate(anyString(), any(Pageable.class), any(), any(), any())).thenThrow(new NoPurchaseOrderFoundException("No PO found for the given Product Id"));
+		when(purchaseOrderService.getPurchaseOrderListingsByDate(anyString(), any(Pageable.class), any(), any(), any(), any())).thenThrow(new NoPurchaseOrderFoundException("No PO found for the given Product Id"));
 
 		given()
 				.accept(APPLICATION_JSON_VALUE)
@@ -227,7 +227,7 @@ public class PurchaseOrderControllerTest {
 				.then()
 				.statusCode(SC_NOT_FOUND);
 
-		verify(purchaseOrderService, times(1)).getPurchaseOrderListingsByDate(anyString(), any(Pageable.class), any(), any(), any());
+		verify(purchaseOrderService, times(1)).getPurchaseOrderListingsByDate(anyString(), any(Pageable.class), any(), any(), any(), any());
 	}
 
 	@Test

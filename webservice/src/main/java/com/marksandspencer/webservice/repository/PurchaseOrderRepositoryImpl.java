@@ -2,6 +2,7 @@ package com.marksandspencer.webservice.repository;
 
 
 import com.marksandspencer.webservice.domain.PurchaseOrder;
+import com.marksandspencer.webservice.domain.enums.PurchaseOrderType;
 import com.marksandspencer.webservice.domain.request.enums.OrderType;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderWrapper;
 import org.slf4j.Logger;
@@ -16,6 +17,7 @@ import org.springframework.data.mongodb.core.query.Query;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 public class PurchaseOrderRepositoryImpl implements PurchaseOrderRepositorySearch {
 
@@ -30,7 +32,7 @@ public class PurchaseOrderRepositoryImpl implements PurchaseOrderRepositorySearc
 		this.mongoTemplate = mongoTemplate;
 	}
 
-	public Page<PurchaseOrderWrapper> listPurchaseOrdersByProductIdOrderTypeAndDates(String productId, LocalDate deliveryDateFrom, LocalDate deliveryDateTo, OrderType orderType, final Pageable pageable) {
+	public Page<PurchaseOrderWrapper> listPurchaseOrdersByProductIdOrderTypeAndDates(String productId, LocalDate deliveryDateFrom, LocalDate deliveryDateTo, OrderType orderType, Optional<PurchaseOrderType> purchaseOrderType, final Pageable pageable) {
 		Criteria criteria = new Criteria();
 		if (productId != null) {
 			criteria = criteria.where("lineItems.productId").is(productId);
@@ -45,6 +47,10 @@ public class PurchaseOrderRepositoryImpl implements PurchaseOrderRepositorySearc
 
 		if ( null != orderType) {
 			criteria = criteria.and("orderType").is(orderType.getOrderType());
+		}
+
+		if ( purchaseOrderType.isPresent()) {
+			criteria = criteria.and("purchaseOrderType").is(purchaseOrderType.get().name());
 		}
 
 		Query query = new Query().addCriteria(criteria)
