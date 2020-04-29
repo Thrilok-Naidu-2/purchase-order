@@ -29,6 +29,7 @@ dependencies {
     compile "org.javers:javers-core:3.1.0"
     compile "org.apache.httpcomponents:httpclient:4.5.2"
     compile "com.marksandspencer:common-utils:1.0.83"
+    compile "com.internetitem:logback-elasticsearch-appender:1.6"
 
     testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
     acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
