@@ -4,6 +4,7 @@ import com.github.fge.jsonschema.core.exceptions.ProcessingException;
 import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.webservice.domain.PurchaseOrder;
+import com.marksandspencer.webservice.domain.enums.PurchaseOrderType;
 import com.marksandspencer.webservice.domain.request.enums.OrderType;
 import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
@@ -35,6 +36,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.io.IOException;
 import java.util.List;
+
+import static java.util.Optional.ofNullable;
 
 @RestController
 @RequestMapping(value = "/api/purchaseorder", produces = {"application/json"})
@@ -118,13 +121,14 @@ public class PurchaseOrderController {
 																		@RequestParam(value = "ProductId", required = false) final String productId,
 																		@RequestParam(value = "DeliveryDateFrom", required = false) final String deliveryDateFrom,
 																		@RequestParam(value = "DeliveryDateTo", required = false) final String deliveryDateTo,
-																		@RequestParam(value = "OrderType", required = false) final OrderType orderType
+																		@RequestParam(value = "OrderType", required = false) final OrderType orderType,
+																		@RequestParam(value = "purchaseOrderType", required = false) final PurchaseOrderType purchaseOrderType
 
 	) {
 		if (pageable.getPageSize() > maximumPageSizeForPo) {
 			throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForPo);
 		}
-		return new ResponseEntity(new PurchaseOrderDetailsListWrapper((PageImpl<PurchaseOrderWrapper>) purchaseOrderService.getPurchaseOrderListingsByDate(productId, pageable, deliveryDateFrom, deliveryDateTo, orderType)), HttpStatus.OK);
+		return new ResponseEntity(new PurchaseOrderDetailsListWrapper((PageImpl<PurchaseOrderWrapper>) purchaseOrderService.getPurchaseOrderListingsByDate(productId, pageable, deliveryDateFrom, deliveryDateTo, orderType, ofNullable(purchaseOrderType))), HttpStatus.OK);
 	}
 
 	private void validateInitialOrderRef(final String initialOrderRef) {
