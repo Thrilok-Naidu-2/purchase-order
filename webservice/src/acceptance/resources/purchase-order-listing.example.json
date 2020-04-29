@@ -293,5 +293,64 @@
         }
       }
     ]
+  },
+  {
+    "orderNumber": "0000000011600598",
+    "orderType": "NotDefined",
+    "purchaseOrderType": "ZP2",
+    "businessUnit": "NotDefined",
+    "msgType": "Create",
+    "sendingLocationType": "NotDefined",
+    "sendingLocationId": "MARBLE ARCHIE",
+    "purchDept": "department",
+    "timestamp": "2020-10-05T04:22:56.250Z",
+    "initialOrderRef": "044",
+    "fobDate": "2020-12-08",
+    "initialOrderDate": "2020-07-08",
+    "receivingLocationType": "Location",
+    "receivingLocationId": "Oxford Street",
+    "requestedDeliveryDate": "2020-10-15",
+    "orderingPartyId": "ES",
+    "sendSapCode": "0048",
+    "supplierFactoryId": "Sittingbourne",
+    "forwardingAgentId": "PARTN",
+    "invoicingPartyId": "PARTN",
+    "rtmPartyId": "PARTN",
+    "reprocessorPartyId": "Z1",
+    "shippingMethod": "Road",
+    "recSapCode": "2580",
+    "lineItems": [
+      {
+        "changeIndicator": "Delete",
+        "totalQuantity": "15",
+        "productId": "000000021200085002",
+        "outerPackGtin": "07393714515483",
+        "lineItemId": "7008848455669",
+        "quantityPerOrderUnit": "200",
+        "lineItemRefNumber": "18484",
+        "boxHangingInd": "Boxed",
+        "orderUnit": "000000021200085001DIS",
+        "contractID": "E1EDP01",
+        "contractLineItem": "E1EDP02",
+        "dispatchPriority": "High",
+        "legacyProductId": "UPC123",
+        "netweight": "12.00",
+        "recStorageLocation": "Stocker",
+        "season": "AutumnsWinter",
+        "ultRecSapCode": "7585",
+        "ultimateReceivingLocationId": "1234567891012",
+        "unitsOfWeight": "25.0",
+        "deliveryTime": "120000",
+        "updateReason": "Corrected Quantity",
+        "year": "2020",
+        "customerOrder": {
+          "custOrderNumber": "C4578",
+          "collectionDate": "2020-08-28",
+          "celebrationDate": "2019-05-24",
+          "outloadDate": "2019-05-24",
+          "custMessage": "Message"
+        }
+      }
+    ]
   }
 ]
