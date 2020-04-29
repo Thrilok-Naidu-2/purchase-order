@@ -8,6 +8,7 @@ import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.raml.RamlValidator;
 import com.marksandspencer.webservice.configuration.WebSecurityConfig;
 import com.marksandspencer.webservice.domain.PurchaseOrder;
+import com.marksandspencer.webservice.domain.enums.PurchaseOrderType;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
 import com.marksandspencer.webservice.domain.wrappers.request.OrderNumbers;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
@@ -47,9 +48,9 @@ import java.util.List;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.junit.Assert.assertThat;
+import static org.junit.Assert.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
-import static org.junit.Assert.assertTrue;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT, classes = Application.class)
@@ -61,6 +62,8 @@ public class AcceptanceTest {
     private static final String PURCHASE_ORDER_LISTING_PAGED_200_FOR_PRODUCT_ID_WITH_TODATE_EXAMPLE_JSON = "purchase-order-list-by-product-id-todate.example.json";
 
     private static final String PURCHASE_ORDER_LISTING_PAGED_200_FOR_PRODUCT_ID_WITH_FROMDATE_EXAMPLE_JSON = "purchase-order-list-by-product-id-fromdate.example.json";
+
+    private static final String PURCHASE_ORDER_LISTING_PAGED_200_BY_PURCHASE_ORDER_TYPE_EXAMPLE_JSON = "purchase-order-list-by-purchase-order-type.example.json";
 
     private static final String ORDER_NUMBER_1 = "0000000011600594";
 
@@ -129,7 +132,7 @@ public class AcceptanceTest {
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_PAGING_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-initial-order-ref-paging-200.schema.json";
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_ORDER_NUMBERS_PAGING_200_SCHEMA_JSON =  CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-order-numbers-paging-200.schema.json";
+    private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_ORDER_NUMBERS_PAGING_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-order-numbers-paging-200.schema.json";
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_EXAMPLE_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-initial-order-ref-200.example.json";
 
@@ -234,7 +237,7 @@ public class AcceptanceTest {
     public void testGetPurchaseOrderWithEmptyInitialOrderRef() {
         InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
         initialOrderRefs.setInitialOrderRefs(Collections.emptyList());
-        final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT ;
+        final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT;
         RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(initialOrderRefs).post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST);
     }
 
@@ -324,6 +327,31 @@ public class AcceptanceTest {
 
     }
 
+    @Test
+    @DisplayName("Testing GET /listing with purchase order type")
+    public void testGetPurchaseOrderListingByPurchaseOrderType() throws InterruptedException, NoPurchaseOrderFoundException, ValidationException {
+
+        final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + "?purchaseOrderType=" + PurchaseOrderType.ZP2.name() + APPLICATION_NAME_AS_PARAM;
+
+        Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
+
+        assertAll(
+                () -> Assert.assertTrue(STATUS_ERROR, response.getStatusCode() == HttpStatus.SC_OK),
+                () -> assertThat(SCHEMA_ERROR, response.body().asString(), matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_FOR_PRODUCT_ID_200_SCHEMA_JSON))
+        );
+        JSONAssert.assertEquals(response.getBody().asString(), FileUtils.readFile(PURCHASE_ORDER_LISTING_PAGED_200_BY_PURCHASE_ORDER_TYPE_EXAMPLE_JSON), JSONCompareMode.LENIENT);
+
+    }
+
+    @Test
+    @DisplayName("Testing GET /listing with invalid purchase order type")
+    public void testPurchaseOrderListingByInvalidPurchaseOrderType() throws InterruptedException, NoPurchaseOrderFoundException, ValidationException {
+
+        final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + "?purchaseOrderType=xxx" + APPLICATION_NAME_AS_PARAM;
+        RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path).then().statusCode(HttpStatus.SC_BAD_REQUEST);
+
+    }
+
     /**
      * If you have made a change and rerun from this method you won't see the changes reflected.
      * Instead, run the cleanDerefFiles task and the derefSchema task before rerunning this test.
@@ -340,7 +368,7 @@ public class AcceptanceTest {
     @DisplayName("Testing POST /details/ordernumber for valid response")
     public void testGetPurchaseOrderAPIByMultipleOrderNumbersMultiPage() throws InterruptedException {
         OrderNumbers orderNumbers = new OrderNumbers();
-        orderNumbers.setOrderNumbers(Arrays.asList(ORDER_NUMBER_1, ORDER_NUMBER_2, ORDER_NUMBER_3, ORDER_NUMBER_4, ORDER_NUMBER_5 ));
+        orderNumbers.setOrderNumbers(Arrays.asList(ORDER_NUMBER_1, ORDER_NUMBER_2, ORDER_NUMBER_3, ORDER_NUMBER_4, ORDER_NUMBER_5));
         final String path = baseUrl + port + purchaseOrderServiceUri + ORDER_NUMBERS_END_POINT + APPLICATION_NAME_AS_FIRST_PARAM;
         Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(orderNumbers).post(path);
 
