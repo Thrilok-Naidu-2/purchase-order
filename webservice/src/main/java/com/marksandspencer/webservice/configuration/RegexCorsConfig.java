@@ -32,7 +32,7 @@ public class RegexCorsConfig extends CorsConfiguration {
         try {
             allowedOriginsRegex.add(Pattern.compile(origin));
         } catch (PatternSyntaxException e) {
-            LOGGER.info("\"Wrong syntax for the origin {} as a regular expression\", origin");
+            LOGGER.info("Wrong syntax for the origin {} as a regular expression", origin);
         }
     }
 

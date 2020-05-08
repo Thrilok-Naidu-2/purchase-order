@@ -29,7 +29,9 @@ public class PurchaseOrderFactory {
 
 	public static final String DEPARTMENT = "department";
 
-	private static final String timeStamp = "2018-10-05T04:22:56.250Z";
+	public static final String ORDER_NUMBER = "0000000011600593";
+
+	private static final String TIME_STAMP = "2018-10-05T04:22:56.250Z";
 
 	private static final String LOCAL_DATE1 = "2018-07-08";
 
@@ -37,11 +39,11 @@ public class PurchaseOrderFactory {
 
 	private static final String ES = "ES";
 
-	private static final String thirty = "030";
+	private static final String THIRTY = "030";
 
 	private static final String OXFORD_STREET = "Oxford Street";
 
-	public static DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+	public static final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
 	public static PurchaseOrder createPurchaseOrderForIdAndTimestamp(String purchaseOrderId, String timestamp) {
 		PurchaseOrder po = new PurchaseOrder();
@@ -52,7 +54,7 @@ public class PurchaseOrderFactory {
 		po.setSendingLocationId(MARBLE_ARCHIE);
 		po.setPurchDept(DEPARTMENT);
 		po.setTimestamp(InstantUtils.fromIsoDateTime(timestamp));
-		po.setInitialOrderRef(thirty);
+		po.setInitialOrderRef(THIRTY);
 		po.setInitialOrderDate(LocalDate.parse(LOCAL_DATE1, formatter));
 		po.setReceivingLocationType(ReceivingLocationType.LOCATION);
 		po.setReceivingLocationId(OXFORD_STREET);
@@ -71,7 +73,7 @@ public class PurchaseOrderFactory {
 		PurchaseOrderWrapper po = new PurchaseOrderWrapper();
 		LocalDate date1 = LocalDate.parse(LOCAL_DATE1);
 		po.setInitialOrderDate(date1);
-		po.setInitialOrderRef(thirty);
+		po.setInitialOrderRef(THIRTY);
 		List<LineItem> lineItems = new ArrayList<>();
 		lineItems.add(createLineItem());
 		po.setLineItems(lineItems);
@@ -85,7 +87,7 @@ public class PurchaseOrderFactory {
 		po.setRequestedDeliveryDate(date2);
 		po.setSendingLocationId(MARBLE_ARCHIE);
 		po.setSendingLocationType(SendingLocationType.NOT_DEFINED);
-		po.setTimestamp(Instant.parse(timeStamp));
+		po.setTimestamp(Instant.parse(TIME_STAMP));
 		po.setShippingMethod(ShippingMethod.SEA);
 		po.setSeason(Season.AUTUMN_WINTER);
 		po.setYear("2018");
@@ -145,7 +147,7 @@ public class PurchaseOrderFactory {
 		po.setLineItems(lineItems);
 		po.setMsgType(MsgType.CREATE);
 		po.setOrderingPartyId(ES);
-		po.setOrderNumber("0000000011600593");
+		po.setOrderNumber(ORDER_NUMBER);
 		po.setOrderType(OrderType.NOT_DEFINED);
 		po.setPurchDept(DEPARTMENT);
 		po.setReceivingLocationId(OXFORD_STREET);
@@ -154,15 +156,15 @@ public class PurchaseOrderFactory {
 		po.setRequestedDeliveryDate(date2);
 		po.setSendingLocationId(MARBLE_ARCHIE);
 		po.setSendingLocationType(SendingLocationType.NOT_DEFINED);
-		po.setTimestamp(Instant.parse(timeStamp));
+		po.setTimestamp(Instant.parse(TIME_STAMP));
 		return po;
 	}
 
 	public static List<PurchaseOrderList> getPurchaseOrderListing() {
 
 		List<LineItem> lineItemList = createLineItemList();
-		PurchaseOrderList purchaseOrderList = new PurchaseOrderList("0000000011600593", OrderType.NOT_DEFINED, MsgType.CREATE, SendingLocationType.NOT_DEFINED, MARBLE_ARCHIE, DEPARTMENT, Instant.parse(timeStamp),
-				thirty, LocalDate.parse(LOCAL_DATE1), ReceivingLocationType.LOCATION, OXFORD_STREET, LocalDate.parse(LOCAL_DATE2), ES, lineItemList);
+		PurchaseOrderList purchaseOrderList = new PurchaseOrderList(ORDER_NUMBER, OrderType.NOT_DEFINED, MsgType.CREATE, SendingLocationType.NOT_DEFINED, MARBLE_ARCHIE, DEPARTMENT, Instant.parse(TIME_STAMP),
+				THIRTY, LocalDate.parse(LOCAL_DATE1), ReceivingLocationType.LOCATION, OXFORD_STREET, LocalDate.parse(LOCAL_DATE2), ES, lineItemList);
 		List<PurchaseOrderList> purchaseOrderLists = new ArrayList(1);
 		purchaseOrderLists.add(purchaseOrderList);
 		return purchaseOrderLists;
@@ -174,12 +176,12 @@ public class PurchaseOrderFactory {
 		PurchaseOrderWrapper po = new PurchaseOrderWrapper();
 		LocalDate date1 = LocalDate.parse(LOCAL_DATE1);
 		po.setInitialOrderDate(date1);
-		po.setInitialOrderRef(thirty);
+		po.setInitialOrderRef(THIRTY);
 		List<LineItem> lineItems = new ArrayList<>();
 		lineItems.add(createLineItem());
 		po.setLineItems(lineItems);
 		po.setOrderingPartyId(ES);
-		po.setOrderNumber("0000000011600593");
+		po.setOrderNumber(ORDER_NUMBER);
 		po.setOrderType(OrderType.NOT_DEFINED);
 		po.setPurchDept(DEPARTMENT);
 		po.setReceivingLocationId(OXFORD_STREET);
@@ -188,7 +190,7 @@ public class PurchaseOrderFactory {
 		po.setRequestedDeliveryDate(date2);
 		po.setSendingLocationId(MARBLE_ARCHIE);
 		po.setSendingLocationType(SendingLocationType.NOT_DEFINED);
-		po.setTimestamp(Instant.parse(timeStamp));
+		po.setTimestamp(Instant.parse(TIME_STAMP));
 		po.setFobDate(date2);
 		po.setShippingMethod(ShippingMethod.SEA);
 		po.setSeason(Season.AUTUMN_WINTER);
@@ -210,7 +212,7 @@ public class PurchaseOrderFactory {
 		PurchaseOrder po = new PurchaseOrder();
 		LocalDate date1 = LocalDate.parse(LOCAL_DATE1);
 		po.setInitialOrderDate(date1);
-		po.setInitialOrderRef(thirty);
+		po.setInitialOrderRef(THIRTY);
 		List<LineItem> lineItems = new ArrayList<>();
 		lineItems.add(createLineItem());
 		po.setLineItems(lineItems);
@@ -224,7 +226,7 @@ public class PurchaseOrderFactory {
 		po.setRequestedDeliveryDate(date2);
 		po.setSendingLocationId(MARBLE_ARCHIE);
 		po.setSendingLocationType(SendingLocationType.NOT_DEFINED);
-		po.setTimestamp(Instant.parse(timeStamp));
+		po.setTimestamp(Instant.parse(TIME_STAMP));
 		po.setFobDate(date2);
 		po.setShippingMethod(ShippingMethod.SEA);
 		po.setMsgType(MsgType.CREATE);

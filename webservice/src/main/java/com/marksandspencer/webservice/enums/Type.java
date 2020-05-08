@@ -9,7 +9,7 @@ import java.util.Map;
 
 public enum Type {
 
-	eReceipts("eReceipts");
+	E_RECEIPTS("eReceipts");
 
 	private String value;
 

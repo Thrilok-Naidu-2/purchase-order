@@ -31,6 +31,8 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
 
     private final PurchaseOrderRepository purchaseOrderRepository;
 
+    private static final String NO_ORDER_FOUND_MESSAGE = "No purchase orders found";
+
     private final PageRequest defaultPageRequest = PageRequest.of(0, 2);
 
     @Autowired
@@ -69,7 +71,7 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
         pagePurchaseOrder = purchaseOrderRepository.listPurchaseOrdersByProductIdOrderTypeAndDates(productId, deliveryFromDate, deliveryToDate, orderType, purchaseOrderType, pageable);
 
         if (pagePurchaseOrder == null || isEmpty(pagePurchaseOrder.getContent())) {
-            throw new NoPurchaseOrderFoundException("No purchase orders found");
+            throw new NoPurchaseOrderFoundException(NO_ORDER_FOUND_MESSAGE);
         }
         return pagePurchaseOrder;
     }
@@ -78,7 +80,7 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
     public Page<PurchaseOrder> getPurchaseOrderByInitialOrderRefs(final Pageable pageable, InitialOrderRefs initialOrderRefs) {
         final Page<PurchaseOrder> poList = purchaseOrderRepository.findByInitialOrderRefIn(pageable, initialOrderRefs.getInitialOrderRefs());
         if (poList == null || isEmpty(poList.getContent())) {
-            throw new NoPurchaseOrderFoundException("No purchase orders found");
+            throw new NoPurchaseOrderFoundException(NO_ORDER_FOUND_MESSAGE);
         }
         return poList;
     }
@@ -87,7 +89,7 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
     public Page<PurchaseOrder> getPurchaseOrderByOrderNumbers(Pageable pageable, OrderNumbers orderNumbers) {
         final Page<PurchaseOrder> poList = purchaseOrderRepository.findByOrderNumberIn(pageable, orderNumbers.getOrderNumbers());
         if (poList == null || isEmpty(poList.getContent())) {
-            throw new NoPurchaseOrderFoundException("No purchase orders found");
+            throw new NoPurchaseOrderFoundException(NO_ORDER_FOUND_MESSAGE);
         }
         return poList;
     }

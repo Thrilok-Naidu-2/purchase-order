@@ -2,7 +2,7 @@ package com.marksandspencer.webservice.domain.request.enums;
 
 public enum OrderType {
 
-	PurchaseOrder("PURCHASE_ORDER"),
+	PURCHASE_ORDER("PURCHASE_ORDER"),
 	STO("STO");
 
 	private String orderType;

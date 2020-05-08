@@ -48,7 +48,7 @@ public class PurchaseOrderController {
 
 	private Integer maximumPageSizeForPo = 100;
 
-	private static final String  initialOrderRefsPostRequestSchema = "/contract/raml/requests/request-initial-order-ref.schema.json";
+	private static final String INITIAL_ORDER_REFS_POST_REQUEST_SCHEMA = "/contract/raml/requests/request-initial-order-ref.schema.json";
 
 	@Value("${postOrderNumberRequestLimit}")
 	private int postOrderNumberRequestLimit;
@@ -143,7 +143,7 @@ public class PurchaseOrderController {
 		}
 
 		try {
-			final ProcessingReport report = ValidationJsonUtils.getJsonValidationReport(initialOrderRefs, "resource:" + initialOrderRefsPostRequestSchema);
+			final ProcessingReport report = ValidationJsonUtils.getJsonValidationReport(initialOrderRefs, "resource:" + INITIAL_ORDER_REFS_POST_REQUEST_SCHEMA);
 			if (!report.isSuccess()) {
 				throw new ValidationException(report.toString());
 			}
