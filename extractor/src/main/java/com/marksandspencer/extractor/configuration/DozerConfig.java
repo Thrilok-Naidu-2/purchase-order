@@ -17,7 +17,13 @@ import java.util.Map;
 
 @Configuration
 public class DozerConfig {
+
+	public static final String TIMESTAMP_CONVERTER = "timeStampConverter";
+
+	public static final String LOCALDATE_CONVERTER = "localDateConverter";
+
 	//Bean mapping
+
 	BeanMappingBuilder beanMappingBuilder = new BeanMappingBuilder() {
 		@Override
 		protected void configure() {
@@ -35,21 +41,21 @@ public class DozerConfig {
 					.fields("payload.msgType", "msgType")
 					.fields("header.messageId", "messageId")
 					.fields("header.correlationId", "correlationId")
-					.fields("header.createdTimestamp", "createdTimestamp", FieldsMappingOptions.customConverterId("timeStampConverter"))
+					.fields("header.createdTimestamp", "createdTimestamp", FieldsMappingOptions.customConverterId(TIMESTAMP_CONVERTER))
 					.fields("payload.sendingLocationType", "sendingLocationType")
 					.fields("payload.sendingLocationId", "sendingLocationId")
 					.fields("payload.sendSapCode", "sendSapCode")
 					.fields("payload.supplierFactoryId", "supplierFactoryId")
 					.fields("payload.purchDept", "purchDept")
-					.fields("payload.timestamp", "timestamp", FieldsMappingOptions.customConverterId("timeStampConverter"))
+					.fields("payload.timestamp", "timestamp", FieldsMappingOptions.customConverterId(TIMESTAMP_CONVERTER))
 					.fields("payload.initialOrderRef", "initialOrderRef")
-					.fields("payload.initialOrderDate", "initialOrderDate", FieldsMappingOptions.customConverterId("localDateConverter"))
+					.fields("payload.initialOrderDate", "initialOrderDate", FieldsMappingOptions.customConverterId(LOCALDATE_CONVERTER))
 					.fields("payload.receivingLocationType", "receivingLocationType")
 					.fields("payload.receivingLocationId", "receivingLocationId")
 
 					.fields("payload.recSapCode", "recSapCode")
-					.fields("payload.requestedDeliveryDate", "requestedDeliveryDate", FieldsMappingOptions.customConverterId("localDateConverter"))
-					.fields("payload.fobDate", "fobDate", FieldsMappingOptions.customConverterId("localDateConverter"))
+					.fields("payload.requestedDeliveryDate", "requestedDeliveryDate", FieldsMappingOptions.customConverterId(LOCALDATE_CONVERTER))
+					.fields("payload.fobDate", "fobDate", FieldsMappingOptions.customConverterId(LOCALDATE_CONVERTER))
 					.fields("payload.forwardingAgentId", "forwardingAgentId")
 					.fields("payload.invoicingPartyId", "invoicingPartyId")
 					.fields("payload.orderingPartyId", "orderingPartyId")
@@ -65,8 +71,8 @@ public class DozerConfig {
 		DozerBeanMapper mapper = new DozerBeanMapper();
 		mapper.addMapping(beanMappingBuilder);
 		final Map<String, CustomConverter> customConverterMap = Maps.newHashMap();
-		customConverterMap.put("localDateConverter", new DozerLocalDateConverter());
-		customConverterMap.put("timeStampConverter", new DozerTimestampConverter());
+		customConverterMap.put(LOCALDATE_CONVERTER, new DozerLocalDateConverter());
+		customConverterMap.put(TIMESTAMP_CONVERTER, new DozerTimestampConverter());
 		mapper.setCustomConvertersWithId(customConverterMap);
 		return mapper;
 	}
