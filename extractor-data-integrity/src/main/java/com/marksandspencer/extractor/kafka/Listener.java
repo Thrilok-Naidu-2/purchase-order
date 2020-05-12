@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.kafka;
 
 import com.marksandspencer.extractor.handler.KafkaMessageHandler;
 
+import java.time.Duration;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -51,14 +52,14 @@ public class Listener {
             consumer.pause(consumer.assignment());
 
             //Creating new thread to process the message
-            Future future = executor.submit(() -> {
-                kafkaMessageHandler.process(record);
-            });
+            Future future = executor.submit(() ->
+                    kafkaMessageHandler.process(record)
+                );
 
             // until the message is not processed keep the connection alive by calling poll
             while (!future.isDone()) {
                 Thread.sleep(1000);
-                consumer.poll(1000);
+                consumer.poll(Duration.ofMillis(1000));
 
             }
             consumer.resume(consumer.paused()); // resume consumer

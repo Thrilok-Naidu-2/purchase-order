@@ -98,7 +98,7 @@ public class DataReconciliationHelperTest {
 
 	@Test
 	public void testGetInstantForDateTimeIfDateTimeIsCorrectValue() {
-		assertEquals(DataReconciliationHelper.getInstantForDateTime(DATE_TIME_STRING_1, DATETIME_PATTERN).toString(), TIMESTAMP);
+		assertEquals(TIMESTAMP, DataReconciliationHelper.getInstantForDateTime(DATE_TIME_STRING_1, DATETIME_PATTERN).toString());
 	}
 
 	@Test

@@ -14,7 +14,7 @@ public enum OrderType {
 
 	private final String value;
 
-	private static final Map<String, OrderType> CONSTANTS = new HashMap<String, OrderType>();
+	private static final Map<String, OrderType> CONSTANTS = new HashMap<>();
 
 	static {
 		for (OrderType c : values()) {

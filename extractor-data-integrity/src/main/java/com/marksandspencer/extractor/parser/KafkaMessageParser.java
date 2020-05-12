@@ -24,10 +24,7 @@ public class KafkaMessageParser {
     public I0882Message unmarshal(final ConsumerRecord<?, ?> record) {
         try {
             MDC.put("offset", Objects.toString(record.offset()));
-            //logger.info("Reading message from Kafka");
-            I0882Message i0882Message  = unmarshal((String) record.value());
-            //logger.info("Message successfully read from Kafka");
-            return i0882Message;
+            return unmarshal((String) record.value());
         } catch (Exception e) {
             logger.error("Message unsuccessfully read from Kafka due to invalid XML.", e);
             throw e;
