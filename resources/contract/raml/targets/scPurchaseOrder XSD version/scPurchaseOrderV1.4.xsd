@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:vc="http://www.w3.org/2007/XMLSchema-versioning" xmlns:xs="http://www.w3.org/2001/XMLSchema" vc:minVersion="1.1">
+	<xs:annotation>
+		<xs:documentation>"description": "Purchase order meta data within event. Version 1.03 - rebaselined release 23/01/2019. Change to mapping for to default the quantityPerOrderUnit when output Type = ZDC2 (Purchase Order Closure). Version 1.1 new fields added for EAH, businessUnt to enable better routing and added cancelled status to msgType.Version 1.2 new fields added to include PurchaseOrder Type codes and Delivery Shift Cycle. Purchase Order type alone is added and not its description. This is a tech debt . V1.2 - DeliveryShiftCycle field renamed as deliveryTime, and moved to Lineitems segment.V1.3 - OuterPackProductId field is added to include outerpackGTIN values within Linitems Segment V1.31 10/02/2020 - outerPackProductId field renamed as outerPackGtin and description updated with article category ZX,ZY,ZW,ZZ"  V1.4 05/05/2020 UPT Type field added for Multitray,OuterpackGTIN description updated with ZU Article category",
+</xs:documentation>
+	</xs:annotation>
+	<xs:element name="json">
+		<xs:complexType>
+			<xs:all>
+				<xs:element name="header" minOccurs="0">
+					<xs:complexType>
+						<xs:all>
+							<xs:element name="envelopeVersion" type="xs:decimal"/>
+							<xs:element name="messageId" type="xs:string"/>
+							<xs:element name="correlationId" type="xs:string" minOccurs="0"/>
+							<xs:element name="createdTimestamp" type="xs:string"/>
+							<xs:element name="sequenceId" type="xs:string" minOccurs="0"/>
+							<xs:element name="sourceApplicationName" type="xs:string"/>
+							<xs:element name="interfaceId" type="xs:string"/>
+							<xs:element name="interfaceName" type="xs:string"/>
+							<xs:element name="securityClassification" type="xs:string"/>
+							<xs:element name="payloadName" type="xs:string"/>
+							<xs:element name="payloadKey" type="xs:string" minOccurs="0"/>
+							<xs:element name="payloadVersion" type="xs:string"/>
+							<xs:element name="batchRecordCount" type="xs:decimal"/>
+							<xs:element name="filter" minOccurs="0">
+								<xs:complexType>
+									<xs:all>
+										<xs:element name="Level1" type="xs:string"/>
+										<xs:element name="Level2" type="xs:string" minOccurs="0"/>
+										<xs:element name="Level3" type="xs:string" minOccurs="0"/>
+									</xs:all>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="integrationExtension" minOccurs="0">
+								<xs:complexType>
+									<xs:all>
+										<xs:element name="etag" minOccurs="0">
+											<xs:complexType>
+												<xs:all/>
+											</xs:complexType>
+										</xs:element>
+									</xs:all>
+								</xs:complexType>
+							</xs:element>
+						</xs:all>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="payload" minOccurs="0">
+					<xs:complexType>
+						<xs:all>
+							<xs:element name="orderNumber">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="35"/>
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="orderType">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:enumeration value="PurchaseOrder"/>
+										<xs:enumeration value="STO"/>
+										<xs:enumeration value="NotDefined"/>
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="purchaseOrderType" type="xs:string" minOccurs="0"/>
+							<xs:element name="businessUnit">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:enumeration value="Foods"/>
+										<xs:enumeration value="CnH"/>
+										<xs:enumeration value="NotDefined"/>
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="msgType">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:enumeration value="NotDefined"/>
+										<xs:enumeration value="Create"/>
+										<xs:enumeration value="Change"/>
+										<xs:enumeration value="Cancelled"/>
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="sendingLocationType">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:enumeration value="Location"/>
+										<xs:enumeration value="Supplier"/>
+										<xs:enumeration value="NotDefined"/>
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="sendingLocationId">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:minLength value="13"/>
+										<xs:maxLength value="13"/>
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="sendSapCode" minOccurs="0">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="10"/>
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="supplierFactoryId" minOccurs="0">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:minLength value="13"/>
+										<xs:maxLength value="13"/>
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="supplierFactoryDesc" type="xs:string" minOccurs="0"/>
+							<xs:element name="purchDept" type="xs:string"/>
+							<xs:element name="timestamp" type="xs:string"/>
+							<xs:element name="initialOrderRef" type="xs:string"/>
+							<xs:element name="initialOrderDate">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:pattern value="([0-9]{4,4}\-[0-1][0-9]\-[0-3][0-9]).*"/>
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="receivingLocationType">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:enumeration value="Location"/>
+										<xs:enumeration value="Customer"/>
+										<xs:enumeration value="NotDefined"/>
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="receivingLocationId">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:minLength value="13"/>
+										<xs:maxLength value="13"/>
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="recSapCode" minOccurs="0">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="4"/>
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="requestedDeliveryDate">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:pattern value="([0-9]{4,4}\-[0-1][0-9]\-[0-3][0-9]).*"/>
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="fobDate" minOccurs="0">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:pattern value="([0-9]{4,4}\-[0-1][0-9]\-[0-3][0-9]).*"/>
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="forwardingAgentId" type="xs:string" minOccurs="0"/>
+							<xs:element name="forwardingAgentDesc" type="xs:string" minOccurs="0"/>
+							<xs:element name="forwardingAgentDelPt" type="xs:string" minOccurs="0"/>
+							<xs:element name="invoicingPartyId" type="xs:string" minOccurs="0"/>
+							<xs:element name="orderingPartyId" type="xs:string" minOccurs="0"/>
+							<xs:element name="rtmPartyId" type="xs:string" minOccurs="0"/>
+							<xs:element name="reprocessorPartyId" type="xs:string" minOccurs="0"/>
+							<xs:element name="shippingMethod" minOccurs="0">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:enumeration value="Sea"/>
+										<xs:enumeration value="Rail"/>
+										<xs:enumeration value="Road"/>
+										<xs:enumeration value="Air"/>
+										<xs:enumeration value="SeaAir"/>
+										<xs:enumeration value="NotDefined"/>
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="lineItems" minOccurs="0" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="lineItemId" type="xs:string"/>
+										<xs:element name="changeIndicator">
+											<xs:simpleType>
+												<xs:restriction base="xs:string">
+													<xs:enumeration value="Change"/>
+													<xs:enumeration value="Create"/>
+													<xs:enumeration value="NotDefined"/>
+													<xs:enumeration value="Delete"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+										<xs:element name="productId" type="xs:string"/>
+										<xs:element name="outerPackGtin" type="xs:string" minOccurs="0"/>
+										<xs:element name="legacyProductId" type="xs:string" minOccurs="0"/>
+										<xs:element name="recStorageLocation" type="xs:string" minOccurs="0"/>
+										<xs:element name="ultimateReceivingLocationId">
+											<xs:simpleType>
+												<xs:restriction base="xs:string">
+													<xs:minLength value="13"/>
+													<xs:maxLength value="13"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+										<xs:element name="ultRecSapCode" minOccurs="0">
+											<xs:simpleType>
+												<xs:restriction base="xs:string">
+													<xs:maxLength value="4"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+										<xs:element name="lineItemRefNumber" type="xs:string" minOccurs="0"/>
+										<xs:element name="totalQuantity" type="xs:string"/>
+										<xs:element name="orderUnit" type="xs:string"/>
+										<xs:element name="quantityPerOrderUnit" type="xs:string"/>
+										<xs:element name="uptType" minOccurs="0">
+											<xs:simpleType>
+												<xs:restriction base="xs:string">
+													<xs:maxLength value="10"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+										<xs:element name="netweight" type="xs:string" minOccurs="0"/>
+										<xs:element name="unitsOfWeight" type="xs:string" minOccurs="0"/>
+										<xs:element name="season" minOccurs="0">
+											<xs:simpleType>
+												<xs:restriction base="xs:string">
+													<xs:enumeration value="SpringSummer"/>
+													<xs:enumeration value="AutumnsWinter"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+										<xs:element name="year" type="xs:string" minOccurs="0"/>
+										<xs:element name="contractID" type="xs:string" minOccurs="0"/>
+										<xs:element name="contractLineItem" type="xs:string" minOccurs="0"/>
+										<xs:element name="dispatchPriority" type="xs:string" minOccurs="0"/>
+										<xs:element name="boxHangingInd" minOccurs="0">
+											<xs:simpleType>
+												<xs:restriction base="xs:string">
+													<xs:enumeration value="StandardBoxDisplayHanging"/>
+													<xs:enumeration value="FreightBoxStandardHanging"/>
+													<xs:enumeration value="Boxed"/>
+													<xs:enumeration value="Hanging"/>
+													<xs:enumeration value="NotDefined"/>
+													<xs:enumeration value="Foods"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+										<xs:element name="updateReason" type="xs:string" minOccurs="0"/>
+										<xs:element name="deliveryTime" minOccurs="0">
+											<xs:simpleType>
+												<xs:restriction base="xs:string">
+													<xs:maxLength value="8"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+										<xs:element name="customerOrder" minOccurs="0">
+											<xs:complexType>
+												<xs:all>
+													<xs:element name="custOrderNumber" type="xs:string" minOccurs="0"/>
+													<xs:element name="outloadDate" minOccurs="0">
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:pattern value="([0-9]{4,4}\-[0-1][0-9]\-[0-3][0-9]).*"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="collectionDate" minOccurs="0">
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:pattern value="([0-9]{4,4}\-[0-1][0-9]\-[0-3][0-9]).*"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="celebrationDate" minOccurs="0">
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:pattern value="([0-9]{4,4}\-[0-1][0-9]\-[0-3][0-9]).*"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="custMessage" minOccurs="0">
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:maxLength value="132"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+												</xs:all>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="itemValue" minOccurs="0" maxOccurs="unbounded">
+											<xs:complexType>
+												<xs:all>
+													<xs:element name="type">
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:enumeration value="Vendor"/>
+																<xs:enumeration value="Sterling"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="amount">
+														<xs:simpleType>
+															<xs:restriction base="xs:decimal">
+																<xs:minInclusive value="0"/>
+																<xs:maxInclusive value="9999999999999.99"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="currency">
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:maxLength value="3"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+												</xs:all>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="countryOfOrigin" type="xs:string" minOccurs="0"/>
+							<xs:element name="portOfLoading" minOccurs="0">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="6"/>
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="incoTerms1" minOccurs="0">
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:maxLength value="3"/>
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="incoTerms2" type="xs:string" minOccurs="0"/>
+							<xs:element name="totalPOValue" minOccurs="0" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:all>
+										<xs:element name="type">
+											<xs:simpleType>
+												<xs:restriction base="xs:string">
+													<xs:enumeration value="Vendor"/>
+													<xs:enumeration value="Sterling"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+										<xs:element name="amount">
+											<xs:simpleType>
+												<xs:restriction base="xs:decimal">
+													<xs:minInclusive value="0"/>
+													<xs:maxInclusive value="9999999999999.99"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+										<xs:element name="currency">
+											<xs:simpleType>
+												<xs:restriction base="xs:string">
+													<xs:maxLength value="3"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+									</xs:all>
+								</xs:complexType>
+							</xs:element>
+						</xs:all>
+					</xs:complexType>
+				</xs:element>
+			</xs:all>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>
