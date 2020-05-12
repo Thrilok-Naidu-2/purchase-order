@@ -16,7 +16,7 @@ public enum ChangeIndicator {
 
 	private final String value;
 
-	private static final Map<String, ChangeIndicator> CONSTANTS = new HashMap<String, ChangeIndicator>();
+	private static final Map<String, ChangeIndicator> CONSTANTS = new HashMap<>();
 
 	static {
 		for (ChangeIndicator c : values()) {

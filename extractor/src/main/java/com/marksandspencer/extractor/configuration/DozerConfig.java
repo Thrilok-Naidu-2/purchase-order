@@ -67,7 +67,7 @@ public class DozerConfig {
 	};
 
 	@Bean
-	public DozerBeanMapper dozerBeanMapper() throws Exception {
+	public DozerBeanMapper dozerBeanMapper() {
 		DozerBeanMapper mapper = new DozerBeanMapper();
 		mapper.addMapping(beanMappingBuilder);
 		final Map<String, CustomConverter> customConverterMap = Maps.newHashMap();

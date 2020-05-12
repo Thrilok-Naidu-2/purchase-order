@@ -22,6 +22,6 @@ public class DozerLocalDateConverterTest {
 
 		final LocalDate result = (LocalDate) dozerLocalDateConverter.convert(null, "2018-10-31", LocalDate.class, String.class);
 		assertAll("Testing String to be converted to localDate",
-				() -> assertEquals(result.toString(), "2018-10-31"));
+				() -> assertEquals("2018-10-31", result.toString() ));
 	}
 }

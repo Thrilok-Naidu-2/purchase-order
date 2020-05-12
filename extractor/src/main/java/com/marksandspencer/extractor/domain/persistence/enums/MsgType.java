@@ -16,7 +16,7 @@ public enum MsgType {
 
 	private final String value;
 
-	private static final Map<String, MsgType> CONSTANTS = new HashMap<String, MsgType>();
+	private static final Map<String, MsgType> CONSTANTS = new HashMap<>();
 
 	static {
 		for (MsgType c : values()) {

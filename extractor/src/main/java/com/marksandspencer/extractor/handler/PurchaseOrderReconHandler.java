@@ -59,7 +59,7 @@ public class PurchaseOrderReconHandler {
             if (! purchaseOrderReconRepository.existsById(purchaseOrderRecon.getMessageId())) {
                 purchaseOrderReconRepository.save(purchaseOrderRecon);
             } else {
-                logger.warn(" messageId: " + purchaseOrderRecon.getMessageId() + " already exists in PurchaseOrder_Reconciliation ");
+                logger.warn(" messageId: {} already exists in PurchaseOrder_Reconciliation ", purchaseOrderRecon.getMessageId());
             }
         } catch (Exception e) {
             throw new PurchaseOrderReconHandlerException("Failed to save reconciliation data: ", e);

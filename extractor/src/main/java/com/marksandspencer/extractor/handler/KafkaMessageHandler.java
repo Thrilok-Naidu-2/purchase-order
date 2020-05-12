@@ -13,8 +13,6 @@ import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.io.IOException;
-
 @Component
 public class KafkaMessageHandler {
 
@@ -48,7 +46,7 @@ public class KafkaMessageHandler {
 		}
 	}
 
-	private void process(final PurchaseOrderMsg purchaseOrderMsg) throws IOException {
+	private void process(final PurchaseOrderMsg purchaseOrderMsg) {
 		logWithMessageIdAndOrderNumber(purchaseOrderMsg);
 		logger.info("Processing message.");
 
@@ -87,10 +85,7 @@ public class KafkaMessageHandler {
 	private boolean shouldProcessMessage(final PurchaseOrderMsg purchaseOrderMsg) {
 		// Say all po's are in the db. We only process message if db date is older or same as new date.
 		PurchaseOrder purchaseOrder = purchaseOrderRepository.findByOrderNumber(purchaseOrderMsg.getPayload().getOrderNumber());
-		if (null != purchaseOrder && purchaseOrderIsOlderOrSame(purchaseOrder, purchaseOrderMsg)) {
-			return false;
-		}
-		return true;
+		return null == purchaseOrder || !purchaseOrderIsOlderOrSame(purchaseOrder, purchaseOrderMsg);
 	}
 
 	private boolean purchaseOrderIsOlderOrSame(final PurchaseOrder purchaseOrder, final PurchaseOrderMsg message) {

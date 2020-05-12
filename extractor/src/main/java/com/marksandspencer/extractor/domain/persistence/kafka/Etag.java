@@ -31,10 +31,9 @@ public class Etag {
 		if (other == this) {
 			return true;
 		}
-		if ((other instanceof Etag) == false) {
+		if (!(other instanceof Etag)) {
 			return false;
 		}
-		Etag rhs = ((Etag) other);
 		return new EqualsBuilder().isEquals();
 	}
 
