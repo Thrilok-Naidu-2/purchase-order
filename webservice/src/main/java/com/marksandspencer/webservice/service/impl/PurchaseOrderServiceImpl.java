@@ -13,7 +13,6 @@ import com.marksandspencer.webservice.service.PurchaseOrderService;
 import org.apache.commons.collections.CollectionUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
@@ -33,8 +32,6 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
 
     private static final String NO_ORDER_FOUND_MESSAGE = "No purchase orders found";
 
-    private final PageRequest defaultPageRequest = PageRequest.of(0, 2);
-
     @Autowired
     public PurchaseOrderServiceImpl(final PurchaseOrderRepository purchaseOrderRepository) {
         this.purchaseOrderRepository = purchaseOrderRepository;
@@ -52,7 +49,7 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
 
 
     @Override
-    public Page<PurchaseOrderWrapper> getPurchaseOrderListingsByDate(String productId, final Pageable pageable, final String deliveryDateFrom, String deliveryDateTo, OrderType orderType, Optional<PurchaseOrderType> purchaseOrderType) throws ValidationException, NoPurchaseOrderFoundException {
+    public Page<PurchaseOrderWrapper> getPurchaseOrderListingsByDate(String productId, final Pageable pageable, final String deliveryDateFrom, String deliveryDateTo, OrderType orderType, Optional<PurchaseOrderType> purchaseOrderType) {
         Page<PurchaseOrderWrapper> pagePurchaseOrder = null;
 
         LocalDate deliveryFromDate = null;

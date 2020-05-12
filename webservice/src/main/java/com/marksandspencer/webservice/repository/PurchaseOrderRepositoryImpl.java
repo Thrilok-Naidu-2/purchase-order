@@ -5,8 +5,6 @@ import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.domain.enums.PurchaseOrderType;
 import com.marksandspencer.webservice.domain.request.enums.OrderType;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderWrapper;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -23,8 +21,6 @@ public class PurchaseOrderRepositoryImpl implements PurchaseOrderRepositorySearc
 
 	private static final String PURCHASE_ORDER_FIELD_DELIVERY_DATE = "requestedDeliveryDate";
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
-
 	private final MongoTemplate mongoTemplate;
 
 	@Autowired
@@ -35,7 +31,7 @@ public class PurchaseOrderRepositoryImpl implements PurchaseOrderRepositorySearc
 	public Page<PurchaseOrderWrapper> listPurchaseOrdersByProductIdOrderTypeAndDates(String productId, LocalDate deliveryDateFrom, LocalDate deliveryDateTo, OrderType orderType, Optional<PurchaseOrderType> purchaseOrderType, final Pageable pageable) {
 		Criteria criteria = new Criteria();
 		if (productId != null) {
-			criteria = criteria.where("lineItems.productId").is(productId);
+			criteria = Criteria.where("lineItems.productId").is(productId);
 		}
 		if (deliveryDateFrom != null && deliveryDateTo != null) {
 			criteria = criteria.and(PURCHASE_ORDER_FIELD_DELIVERY_DATE).gte(deliveryDateFrom).lte(deliveryDateTo);

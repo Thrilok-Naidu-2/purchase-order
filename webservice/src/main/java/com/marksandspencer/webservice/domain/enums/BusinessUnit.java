@@ -15,7 +15,7 @@ public enum BusinessUnit {
 
 	private final String value;
 
-	private static final Map<String, BusinessUnit> CONSTANTS = new HashMap<String, BusinessUnit>();
+	private static final Map<String, BusinessUnit> CONSTANTS = new HashMap<>();
 
 	static {
 		for (BusinessUnit c : values()) {

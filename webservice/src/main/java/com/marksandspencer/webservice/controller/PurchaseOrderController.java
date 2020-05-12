@@ -12,7 +12,6 @@ import com.marksandspencer.webservice.domain.wrappers.request.OrderNumbers;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailsListWrapper;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderListingWrapper;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderWrapper;
-import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ServerException;
 import com.marksandspencer.webservice.exception.ValidationException;
 import com.marksandspencer.webservice.service.PurchaseOrderService;
@@ -27,10 +26,11 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -42,125 +42,125 @@ import static java.util.Optional.ofNullable;
 @RestController
 @RequestMapping(value = "/api/purchaseorder", produces = {"application/json"})
 public class PurchaseOrderController {
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	private PurchaseOrderService purchaseOrderService;
+    private PurchaseOrderService purchaseOrderService;
 
-	private Integer maximumPageSizeForPo = 100;
+    private Integer maximumPageSizeForPo = 100;
 
-	private static final String INITIAL_ORDER_REFS_POST_REQUEST_SCHEMA = "/contract/raml/requests/request-initial-order-ref.schema.json";
+    private static final String INITIAL_ORDER_REFS_POST_REQUEST_SCHEMA = "/contract/raml/requests/request-initial-order-ref.schema.json";
 
-	@Value("${postOrderNumberRequestLimit}")
-	private int postOrderNumberRequestLimit;
+    @Value("${postOrderNumberRequestLimit}")
+    private int postOrderNumberRequestLimit;
 
-	public int getPostOrderNumberRequestLimit() {
-		return postOrderNumberRequestLimit;
-	}
-
-
-	@Autowired
-	public PurchaseOrderController(PurchaseOrderService purchaseOrderService) {
-		this.purchaseOrderService = purchaseOrderService;
-	}
-
-	@RequestMapping(value = "/v1/details/{initialOrderRef}", method = RequestMethod.GET, produces = "application/json")
-	public ResponseEntity<List<PurchaseOrder>> getPurchaseOrderByInitialOrderRef(@PathVariable final String initialOrderRef) throws NoPurchaseOrderFoundException {
-
-		validateInitialOrderRef(initialOrderRef);
-
-		List<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByInitialOrderRef(initialOrderRef);
-		logger.info("Service has been called {} ", initialOrderRef);
-		return new ResponseEntity<>(poList, HttpStatus.OK);
-	}
-
-    @RequestMapping(value = "/v1/details", method = RequestMethod.POST, consumes = {"application/json"}, produces = "application/json")
-				@ApiImplicitParams( {
-			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
-					value = "Results page you want to retrieve (0..N)"),
-			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
-					value = "Number of records per page (1..100)"),
-			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
-					value = "Sorting criteria in the format: property(,asc|desc). "
-							+ "Default sort order is ascending. "
-							+ "Multiple sort criteria are supported.")})
-    public ResponseEntity<PurchaseOrderWrapper> getPurchaseOrderByInitialOrderRef(final Pageable pageable, @RequestBody final InitialOrderRefs initialOrderRefs) throws NoPurchaseOrderFoundException {
-		validateInitialOrderRef(initialOrderRefs);
-		Page<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByInitialOrderRefs(pageable, initialOrderRefs);
-		logger.info("Service has been called {} ", initialOrderRefs);
-		return new ResponseEntity(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
+    public int getPostOrderNumberRequestLimit() {
+        return postOrderNumberRequestLimit;
     }
 
-	@RequestMapping(value = "/v1/details/ordernumber", method = RequestMethod.POST, consumes = {"application/json"}, produces = "application/json")
-	@ApiImplicitParams( {
-			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
-					value = "Results page you want to retrieve (0..N)"),
-			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
-					value = "Number of records per page (1..100)"),
-			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
-					value = "Sorting criteria in the format: property(,asc|desc). "
-							+ "Default sort order is ascending. "
-							+ "Multiple sort criteria are supported.")})
-	public ResponseEntity<PurchaseOrderWrapper> getPurchaseOrderByOrderNumbers(final Pageable pageable, @RequestBody final OrderNumbers orderNumbers) throws NoPurchaseOrderFoundException {
-		validateOrderNumbersRequest(orderNumbers);
-		Page<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByOrderNumbers(pageable, orderNumbers);
-		logger.info("getPurchaseOrderByOrderNumbers service has been called {} ", orderNumbers);
-		return new ResponseEntity(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
-	}
 
-	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET, produces = "application/json")
-	@ApiImplicitParams( {
-			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
-					value = "Results page you want to retrieve (0..N)"),
-			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
-					value = "Number of records per page (1..100)"),
-			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
-					value = "Sorting criteria in the format: property(,asc|desc). "
-							+ "Default sort order is ascending. "
-							+ "Multiple sort criteria are supported.")})
-	public ResponseEntity<PurchaseOrderList> getAllPurchaseOrdersForPid(final Pageable pageable,
-																		@RequestParam(value = "ProductId", required = false) final String productId,
-																		@RequestParam(value = "DeliveryDateFrom", required = false) final String deliveryDateFrom,
-																		@RequestParam(value = "DeliveryDateTo", required = false) final String deliveryDateTo,
-																		@RequestParam(value = "OrderType", required = false) final OrderType orderType,
-																		@RequestParam(value = "purchaseOrderType", required = false) final PurchaseOrderType purchaseOrderType
+    @Autowired
+    public PurchaseOrderController(PurchaseOrderService purchaseOrderService) {
+        this.purchaseOrderService = purchaseOrderService;
+    }
 
-	) {
-		if (pageable.getPageSize() > maximumPageSizeForPo) {
-			throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForPo);
-		}
-		return new ResponseEntity(new PurchaseOrderDetailsListWrapper((PageImpl<PurchaseOrderWrapper>) purchaseOrderService.getPurchaseOrderListingsByDate(productId, pageable, deliveryDateFrom, deliveryDateTo, orderType, ofNullable(purchaseOrderType))), HttpStatus.OK);
-	}
+    @GetMapping(value = "/v1/details/{initialOrderRef}", produces = "application/json")
+    public ResponseEntity<List<PurchaseOrder>> getPurchaseOrderByInitialOrderRef(@PathVariable final String initialOrderRef) {
 
-	private void validateInitialOrderRef(final String initialOrderRef) {
-		if ("0".equals(initialOrderRef)) {
-			throw new ValidationException("Zero cannot used to get purchase order");
-		}
-	}
+        validateInitialOrderRef(initialOrderRef);
 
-	private void validateInitialOrderRef(final InitialOrderRefs initialOrderRefs) {
-		if (initialOrderRefs.getInitialOrderRefs() != null && initialOrderRefs.getInitialOrderRefs().contains("0")) {
-			throw new ValidationException("Zero cannot used to get purchase order");
-		}
+        List<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByInitialOrderRef(initialOrderRef);
+        logger.info("Service has been called {} ", initialOrderRef);
+        return new ResponseEntity<>(poList, HttpStatus.OK);
+    }
 
-		try {
-			final ProcessingReport report = ValidationJsonUtils.getJsonValidationReport(initialOrderRefs, "resource:" + INITIAL_ORDER_REFS_POST_REQUEST_SCHEMA);
-			if (!report.isSuccess()) {
-				throw new ValidationException(report.toString());
-			}
-		} catch (IOException | ProcessingException e) {
-			throw new ServerException("Unable to load json schema");
-		}
-	}
+    @PostMapping(value = "/v1/details", consumes = {"application/json"}, produces = "application/json")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
+                    value = "Results page you want to retrieve (0..N)"),
+            @ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
+                    value = "Number of records per page (1..100)"),
+            @ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
+                    value = "Sorting criteria in the format: property(,asc|desc). "
+                            + "Default sort order is ascending. "
+                            + "Multiple sort criteria are supported.")})
+    public ResponseEntity<PurchaseOrderWrapper> getPurchaseOrderByInitialOrderRef(final Pageable pageable, @RequestBody final InitialOrderRefs initialOrderRefs) {
+        validateInitialOrderRef(initialOrderRefs);
+        Page<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByInitialOrderRefs(pageable, initialOrderRefs);
+        logger.info("Service has been called {} ", initialOrderRefs);
+        return new ResponseEntity(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
+    }
+
+    @PostMapping(value = "/v1/details/ordernumber", consumes = {"application/json"}, produces = "application/json")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
+                    value = "Results page you want to retrieve (0..N)"),
+            @ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
+                    value = "Number of records per page (1..100)"),
+            @ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
+                    value = "Sorting criteria in the format: property(,asc|desc). "
+                            + "Default sort order is ascending. "
+                            + "Multiple sort criteria are supported.")})
+    public ResponseEntity<PurchaseOrderWrapper> getPurchaseOrderByOrderNumbers(final Pageable pageable, @RequestBody final OrderNumbers orderNumbers) {
+        validateOrderNumbersRequest(orderNumbers);
+        Page<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByOrderNumbers(pageable, orderNumbers);
+        logger.info("getPurchaseOrderByOrderNumbers service has been called {} ", orderNumbers);
+        return new ResponseEntity(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
+    }
+
+    @GetMapping(value = "/v1/listing", produces = "application/json")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
+                    value = "Results page you want to retrieve (0..N)"),
+            @ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
+                    value = "Number of records per page (1..100)"),
+            @ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
+                    value = "Sorting criteria in the format: property(,asc|desc). "
+                            + "Default sort order is ascending. "
+                            + "Multiple sort criteria are supported.")})
+    public ResponseEntity<PurchaseOrderList> getAllPurchaseOrdersForPid(final Pageable pageable,
+                                                                        @RequestParam(value = "ProductId", required = false) final String productId,
+                                                                        @RequestParam(value = "DeliveryDateFrom", required = false) final String deliveryDateFrom,
+                                                                        @RequestParam(value = "DeliveryDateTo", required = false) final String deliveryDateTo,
+                                                                        @RequestParam(value = "OrderType", required = false) final OrderType orderType,
+                                                                        @RequestParam(value = "purchaseOrderType", required = false) final PurchaseOrderType purchaseOrderType
+
+    ) {
+        if (pageable.getPageSize() > maximumPageSizeForPo) {
+            throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForPo);
+        }
+        return new ResponseEntity(new PurchaseOrderDetailsListWrapper((PageImpl<PurchaseOrderWrapper>) purchaseOrderService.getPurchaseOrderListingsByDate(productId, pageable, deliveryDateFrom, deliveryDateTo, orderType, ofNullable(purchaseOrderType))), HttpStatus.OK);
+    }
+
+    private void validateInitialOrderRef(final String initialOrderRef) {
+        if ("0".equals(initialOrderRef)) {
+            throw new ValidationException("Zero cannot used to get purchase order");
+        }
+    }
+
+    private void validateInitialOrderRef(final InitialOrderRefs initialOrderRefs) {
+        if (initialOrderRefs.getInitialOrderRefs() != null && initialOrderRefs.getInitialOrderRefs().contains("0")) {
+            throw new ValidationException("Zero cannot used to get purchase order");
+        }
+
+        try {
+            final ProcessingReport report = ValidationJsonUtils.getJsonValidationReport(initialOrderRefs, "resource:" + INITIAL_ORDER_REFS_POST_REQUEST_SCHEMA);
+            if (!report.isSuccess()) {
+                throw new ValidationException(report.toString());
+            }
+        } catch (IOException | ProcessingException e) {
+            throw new ServerException("Unable to load json schema");
+        }
+    }
 
 
-	private void validateOrderNumbersRequest(final OrderNumbers orderNumbers) {
+    private void validateOrderNumbersRequest(final OrderNumbers orderNumbers) {
 
-		if (orderNumbers.getOrderNumbers() == null || orderNumbers.getOrderNumbers().isEmpty()) {
-			throw new ValidationException("Order Numbers cannot be empty");
-		} else if (orderNumbers.getOrderNumbers().size() > getPostOrderNumberRequestLimit()) {
-			throw new ValidationException("OrderNumbers passed has exceeded the maximum limit of " + getPostOrderNumberRequestLimit() );
-		}
+        if (orderNumbers.getOrderNumbers() == null || orderNumbers.getOrderNumbers().isEmpty()) {
+            throw new ValidationException("Order Numbers cannot be empty");
+        } else if (orderNumbers.getOrderNumbers().size() > getPostOrderNumberRequestLimit()) {
+            throw new ValidationException("OrderNumbers passed has exceeded the maximum limit of " + getPostOrderNumberRequestLimit());
+        }
 
-	}
+    }
 
 }

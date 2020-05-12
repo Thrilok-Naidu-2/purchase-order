@@ -12,7 +12,7 @@ public enum SendingLocationType {
 	SUPPLIER("Supplier"),
 	NOT_DEFINED("NotDefined");
 	private final String value;
-	private static final Map<String, SendingLocationType> CONSTANTS = new HashMap<String, SendingLocationType>();
+	private static final Map<String, SendingLocationType> CONSTANTS = new HashMap<>();
 
 	static {
 		for (SendingLocationType c: values()) {

@@ -25,6 +25,9 @@ import java.util.stream.IntStream;
 
 public class PurchaseOrderFactory {
 
+	private PurchaseOrderFactory() {
+	}
+
 	public static final String MARBLE_ARCHIE = "MARBLE ARCHIE";
 
 	public static final String DEPARTMENT = "department";
@@ -110,7 +113,7 @@ public class PurchaseOrderFactory {
 
 
 	public static List<LineItem> createLineItemList() {
-		List<LineItem> lineItemList = new ArrayList<LineItem>();
+		List<LineItem> lineItemList = new ArrayList<>();
 		LineItem lineItem = new LineItem();
 		lineItem.setLineItemId("7008848455669");
 		lineItem.setChangeIndicator(ChangeIndicator.DELETE);
@@ -126,14 +129,13 @@ public class PurchaseOrderFactory {
 
 
 	public static Page<PurchaseOrder> createPaginatedPurchaseOrderListForInitialOrderRef(String... initialOrderRefs) {
-		Page<PurchaseOrder> purchaseOrderPageImpl = new PageImpl<PurchaseOrder>(createPurchaseOrderListForInitialOrderRef(initialOrderRefs));
-		return purchaseOrderPageImpl;
+		return new PageImpl<>(createPurchaseOrderListForInitialOrderRef(initialOrderRefs));
 	}
 
 
 	public static List<PurchaseOrder> createPurchaseOrderListForInitialOrderRef(String... initialOrderRefs) {
-		List<PurchaseOrder> poList = new ArrayList<PurchaseOrder>(initialOrderRefs.length);
-		IntStream.range(0, initialOrderRefs.length).forEach((i) -> poList.add(createPurchaseOrderForInitialOrderRef(initialOrderRefs[i])));
+		List<PurchaseOrder> poList = new ArrayList<>(initialOrderRefs.length);
+		IntStream.range(0, initialOrderRefs.length).forEach( i -> poList.add(createPurchaseOrderForInitialOrderRef(initialOrderRefs[i])));
 		return poList;
 	}
 
@@ -172,7 +174,7 @@ public class PurchaseOrderFactory {
 
 	public static List<PurchaseOrderWrapper> getPurchaseOrderWrapperList() {
 
-		List<PurchaseOrderWrapper> polist = new ArrayList<PurchaseOrderWrapper>();
+		List<PurchaseOrderWrapper> polist = new ArrayList<>();
 		PurchaseOrderWrapper po = new PurchaseOrderWrapper();
 		LocalDate date1 = LocalDate.parse(LOCAL_DATE1);
 		po.setInitialOrderDate(date1);
@@ -200,7 +202,7 @@ public class PurchaseOrderFactory {
 	}
 
 	public static List<PurchaseOrder> getPurchaseOrderList(List<String> orderIds) {
-		List<PurchaseOrder> polist = new ArrayList<PurchaseOrder>();
+		List<PurchaseOrder> polist = new ArrayList<>();
 		for (String id: orderIds) {
 			polist.add(createPurchaseOrderFromId(id));
 		}
@@ -208,7 +210,6 @@ public class PurchaseOrderFactory {
 	}
 
 	private static PurchaseOrder createPurchaseOrderFromId(String orderId) {
-		List<PurchaseOrder> polist = new ArrayList<PurchaseOrder>();
 		PurchaseOrder po = new PurchaseOrder();
 		LocalDate date1 = LocalDate.parse(LOCAL_DATE1);
 		po.setInitialOrderDate(date1);

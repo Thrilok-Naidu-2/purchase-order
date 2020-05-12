@@ -88,7 +88,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     }
 
     public static class User {
-        private final List<String> credentials = new ArrayList<String>();
+        private final List<String> credentials = new ArrayList<>();
 
         public List<String> getCredentials() {
             return this.credentials;

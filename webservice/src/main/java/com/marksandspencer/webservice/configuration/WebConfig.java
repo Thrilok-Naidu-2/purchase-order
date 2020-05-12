@@ -2,12 +2,12 @@ package com.marksandspencer.webservice.configuration;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration("WebConfig")
-public class WebConfig extends WebMvcConfigurerAdapter {
+public class WebConfig implements WebMvcConfigurer {
 
-    public static final String ALLOWED_ORIGINS = "*"; // @TODO Move this to config file later
+    public static final String ALLOWED_ORIGINS = "*";
 
     @Override
     public void addCorsMappings(final CorsRegistry registry) {
