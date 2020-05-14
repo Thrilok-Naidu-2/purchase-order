@@ -16,6 +16,9 @@ import java.util.Collection;
 
 public class DataReconciliationHelper {
 
+	private DataReconciliationHelper() {
+	}
+
 	public static final long TOTAL_SECONDS_A_DAY = 86400;
 
 	/*
@@ -62,15 +65,13 @@ public class DataReconciliationHelper {
 	public static Instant resetFromDateTimeToPreviousDay(Instant dateFrom) {
 		long secToDeduct =  dateFrom.getEpochSecond() % TOTAL_SECONDS_A_DAY ;
 		long newStartSec = (dateFrom.getEpochSecond() - secToDeduct) - TOTAL_SECONDS_A_DAY;
-		Instant newDateFrom = Instant.ofEpochSecond(newStartSec);
-		return newDateFrom;
+		return Instant.ofEpochSecond(newStartSec);
 	}
 
 	public static Instant resetToDateTimeToMax(Instant dateTo) {
 		long secToDeduct = dateTo.getEpochSecond() % TOTAL_SECONDS_A_DAY ;
 		long newStartSec = dateTo.getEpochSecond() - secToDeduct ;
-		Instant newToDate = Instant.ofEpochSecond(newStartSec + (TOTAL_SECONDS_A_DAY - 1));
-		return newToDate;
+		return Instant.ofEpochSecond(newStartSec + (TOTAL_SECONDS_A_DAY - 1));
 	}
 
 }

@@ -5,8 +5,6 @@ import com.marksandspencer.webservice.domain.response.MessageResponse;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ServerException;
 import com.marksandspencer.webservice.exception.ValidationException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,11 +16,11 @@ import org.springframework.web.util.WebUtils;
 
 import java.util.UUID;
 
+import static org.springframework.web.context.request.RequestAttributes.SCOPE_REQUEST;
+
 
 @ControllerAdvice
 public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionHandler {
-
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	private static final String SEMICOLON = "  ;  ";
 
@@ -39,7 +37,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 	protected ResponseEntity<Object> handleExceptionInternal(Exception ex, Object body,
 															 HttpHeaders headers, HttpStatus status, WebRequest request) {
 		if (HttpStatus.INTERNAL_SERVER_ERROR.equals(status)) {
-			request.setAttribute(WebUtils.ERROR_EXCEPTION_ATTRIBUTE, ex, WebRequest.SCOPE_REQUEST);
+			request.setAttribute(WebUtils.ERROR_EXCEPTION_ATTRIBUTE, ex, SCOPE_REQUEST);
 		}
 		String errorRef = logError(ex);
 		return new ResponseEntity<>(new MessageResponse(status.getReasonPhrase() + SEMICOLON + errorRef), headers, status);

@@ -56,14 +56,14 @@ public class PurchaseOrderDataIntegrityProcessor implements DataIntegrityProcess
 
     private void categorizeMissingPOs(final I0882Message.MdInterface mdInterface, Map<String, String> idocPOMissingES, DataIntegrityResult dataIntegrityResult) {
 
-        dataIntegrityResult.setMissingCnHPOsInES(Collections.EMPTY_LIST);
-        dataIntegrityResult.setMissingFoodPOsInES(Collections.EMPTY_LIST);
-        dataIntegrityResult.setMissingOtherPOsInES(Collections.EMPTY_LIST);
+        dataIntegrityResult.setMissingCnHPOsInES(Collections.emptyList());
+        dataIntegrityResult.setMissingFoodPOsInES(Collections.emptyList());
+        dataIntegrityResult.setMissingOtherPOsInES(Collections.emptyList());
 
         final Map<String, String> poBusinessUnitMap = createPOBusinessUnitMap(mdInterface);
 
         Map<String, List<String>> missingCategorizedPOMap = idocPOMissingES.values().stream()
-                .collect(Collectors.groupingBy(s -> poBusinessUnitMap.get(s), Collectors.toList()));
+                .collect(Collectors.groupingBy(poBusinessUnitMap::get, Collectors.toList()));
 
         missingCategorizedPOMap.entrySet().forEach(entry -> {
             if (C_AND_H_CATEGORY.equals(entry.getKey())) {

@@ -52,8 +52,7 @@ public class I0882Parser {
 
 	private String getSourceTransactionId(final I0882Message i0882Message, final I0882Message.MdInterface mdInterface) {
 		String iDocNum = ParserUtils.getMessageIDocNumber(i0882Message);
-		String sourceTransactionId = mdInterface.getiDocType() + "_" + mdInterface.getMessageType() + "_"  + iDocNum;
-		return sourceTransactionId;
+		return mdInterface.getiDocType() + "_" + mdInterface.getMessageType() + "_"  + iDocNum;
 	}
 
 	/**
@@ -84,6 +83,7 @@ public class I0882Parser {
 			}
 			return dataIntegrityResults;
 		} catch (Exception e) {
+			logger.error("Exception occurred while processing Data Integrity results");
 			throw e;
 		}
 	}
@@ -109,7 +109,7 @@ public class I0882Parser {
 			}
 
 		} catch (Exception e) {
-			logger.error("Exception occured while processing Idoc " + sourceTransactionId + e);
+			logger.error("Exception occured while processing Idoc {} {} " , sourceTransactionId, e);
 			throw e;
 		} finally {
 			MDC.remove(LOGGING_FIELD_START_TIME);

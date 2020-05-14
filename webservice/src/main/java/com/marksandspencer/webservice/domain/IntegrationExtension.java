@@ -44,7 +44,7 @@ public class IntegrationExtension {
 		if (other == this) {
 			return true;
 		}
-		if ((other instanceof IntegrationExtension) == false) {
+		if (!(other instanceof IntegrationExtension)) {
 			return false;
 		}
 		IntegrationExtension rhs = ((IntegrationExtension) other);

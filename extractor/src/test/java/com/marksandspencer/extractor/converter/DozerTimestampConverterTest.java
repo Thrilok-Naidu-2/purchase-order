@@ -22,6 +22,6 @@ public class DozerTimestampConverterTest {
 
 		final Instant result = (Instant) dozerTimestampConverter.convert(null, "2018-10-31T08:50:38", Instant.class, String.class);
 		assertAll("Testing String to be converted to Timestamp",
-				() -> assertEquals(result.toString(), "2018-10-31T08:50:38Z"));
+				() -> assertEquals("2018-10-31T08:50:38Z", result.toString()));
 	}
 }

@@ -26,7 +26,7 @@ public class KafkaMessageParser {
 		this.objectMapper = objectMapper;
 	}
 
-	public PurchaseOrderMsg unmarshal(final ConsumerRecord<?, ?> record) throws PurchaseOrderHandlerException {
+	public PurchaseOrderMsg unmarshal(final ConsumerRecord<?, ?> record) {
 		try {
 			MDC.put("transactionId", UUID.randomUUID().toString());
 			MDC.put("offset", Objects.toString(record.offset()));

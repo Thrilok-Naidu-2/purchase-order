@@ -22,7 +22,10 @@ import java.util.List;
 
 public class PurchaseOrderFactory {
 
-	public static DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+	public static final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+
+	private PurchaseOrderFactory() {
+	}
 
 	public static PurchaseOrder createPurchaseOrderForIdTimestampAndMessageId(String purchaseOrderId, String timestamp, String messageId) {
 		PurchaseOrder po = createPurchaseOrderForIdAndTimestamp(purchaseOrderId, timestamp);

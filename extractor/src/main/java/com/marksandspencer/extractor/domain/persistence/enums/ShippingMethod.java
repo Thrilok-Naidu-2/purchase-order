@@ -15,7 +15,7 @@ public enum ShippingMethod {
 	SEA_AIR("SeaAir"),
 	NOT_DEFINED("NotDefined");
 	private final String value;
-	private static final Map<String, ShippingMethod> CONSTANTS = new HashMap<String, ShippingMethod>();
+	private static final Map<String, ShippingMethod> CONSTANTS = new HashMap<>();
 
 	static {
 		for (ShippingMethod c: values()) {

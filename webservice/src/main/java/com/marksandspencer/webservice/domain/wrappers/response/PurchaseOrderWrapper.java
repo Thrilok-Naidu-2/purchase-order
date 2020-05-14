@@ -298,7 +298,7 @@ public class PurchaseOrderWrapper {
 
 	public Season getSeason() {
 		Season matchedSeason = null;
-		if (lineItems.size() > 0) {
+		if (!lineItems.isEmpty()) {
 			matchedSeason = lineItems.get(0).getSeason();
 		}
 		return matchedSeason;
@@ -311,7 +311,7 @@ public class PurchaseOrderWrapper {
 	public String getYear() {
 
 		String matchedYear = null;
-		if (lineItems.size() > 0) {
+		if (!lineItems.isEmpty()) {
 			matchedYear = lineItems.get(0).getYear();
 		}
 		return matchedYear;

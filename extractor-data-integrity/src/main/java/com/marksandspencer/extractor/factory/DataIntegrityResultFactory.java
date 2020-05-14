@@ -9,18 +9,19 @@ import java.util.List;
 
 public class DataIntegrityResultFactory {
 
-	private static final String INTERFACE_NAME = "I0180";
+	private DataIntegrityResultFactory() {
+	}
 
 	public static List<DataIntegrityResult> createDataIntegrityResultsListForI0180() {
 
-		List<DataIntegrityResult> dataIntegrityResults = new ArrayList<DataIntegrityResult>();
-		dataIntegrityResults.add(createDataIntegrityResultForInterface(INTERFACE_NAME, "WBBDLD05", "0000001261206817"));
-		dataIntegrityResults.add(createDataIntegrityResultForInterface(INTERFACE_NAME, "WBBDLD05", "0000001261206888"));
+		List<DataIntegrityResult> dataIntegrityResults = new ArrayList<>();
+		dataIntegrityResults.add(createDataIntegrityResultForInterface("WBBDLD05", "0000001261206817"));
+		dataIntegrityResults.add(createDataIntegrityResultForInterface("WBBDLD05", "0000001261206888"));
 		return dataIntegrityResults;
 
 	}
 
-	private static DataIntegrityResult createDataIntegrityResultForInterface(String interfaceType, String iDocType, String idocNum) {
+	private static DataIntegrityResult createDataIntegrityResultForInterface(String iDocType, String idocNum) {
 
 		DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
 		dataIntegrityResult.setiDocCountInMongo(1000L);

@@ -13,7 +13,6 @@ import com.marksandspencer.webservice.service.PurchaseOrderService;
 import org.apache.commons.collections.CollectionUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
@@ -31,7 +30,7 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
 
     private final PurchaseOrderRepository purchaseOrderRepository;
 
-    private final PageRequest defaultPageRequest = PageRequest.of(0, 2);
+    private static final String NO_ORDER_FOUND_MESSAGE = "No purchase orders found";
 
     @Autowired
     public PurchaseOrderServiceImpl(final PurchaseOrderRepository purchaseOrderRepository) {
@@ -50,7 +49,7 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
 
 
     @Override
-    public Page<PurchaseOrderWrapper> getPurchaseOrderListingsByDate(String productId, final Pageable pageable, final String deliveryDateFrom, String deliveryDateTo, OrderType orderType, Optional<PurchaseOrderType> purchaseOrderType) throws ValidationException, NoPurchaseOrderFoundException {
+    public Page<PurchaseOrderWrapper> getPurchaseOrderListingsByDate(String productId, final Pageable pageable, final String deliveryDateFrom, String deliveryDateTo, OrderType orderType, Optional<PurchaseOrderType> purchaseOrderType) {
         Page<PurchaseOrderWrapper> pagePurchaseOrder = null;
 
         LocalDate deliveryFromDate = null;
@@ -69,7 +68,7 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
         pagePurchaseOrder = purchaseOrderRepository.listPurchaseOrdersByProductIdOrderTypeAndDates(productId, deliveryFromDate, deliveryToDate, orderType, purchaseOrderType, pageable);
 
         if (pagePurchaseOrder == null || isEmpty(pagePurchaseOrder.getContent())) {
-            throw new NoPurchaseOrderFoundException("No purchase orders found");
+            throw new NoPurchaseOrderFoundException(NO_ORDER_FOUND_MESSAGE);
         }
         return pagePurchaseOrder;
     }
@@ -78,7 +77,7 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
     public Page<PurchaseOrder> getPurchaseOrderByInitialOrderRefs(final Pageable pageable, InitialOrderRefs initialOrderRefs) {
         final Page<PurchaseOrder> poList = purchaseOrderRepository.findByInitialOrderRefIn(pageable, initialOrderRefs.getInitialOrderRefs());
         if (poList == null || isEmpty(poList.getContent())) {
-            throw new NoPurchaseOrderFoundException("No purchase orders found");
+            throw new NoPurchaseOrderFoundException(NO_ORDER_FOUND_MESSAGE);
         }
         return poList;
     }
@@ -87,7 +86,7 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
     public Page<PurchaseOrder> getPurchaseOrderByOrderNumbers(Pageable pageable, OrderNumbers orderNumbers) {
         final Page<PurchaseOrder> poList = purchaseOrderRepository.findByOrderNumberIn(pageable, orderNumbers.getOrderNumbers());
         if (poList == null || isEmpty(poList.getContent())) {
-            throw new NoPurchaseOrderFoundException("No purchase orders found");
+            throw new NoPurchaseOrderFoundException(NO_ORDER_FOUND_MESSAGE);
         }
         return poList;
     }
