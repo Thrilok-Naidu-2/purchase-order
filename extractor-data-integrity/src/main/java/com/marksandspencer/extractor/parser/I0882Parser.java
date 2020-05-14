@@ -109,7 +109,7 @@ public class I0882Parser {
 			}
 
 		} catch (Exception e) {
-			logger.error("Exception occured while processing Idoc {0} {1} " , sourceTransactionId, e);
+			logger.error("Exception occured while processing Idoc {} {} " , sourceTransactionId, e);
 			throw e;
 		} finally {
 			MDC.remove(LOGGING_FIELD_START_TIME);
