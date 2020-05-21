@@ -189,7 +189,7 @@
 						"type": "string"
 					},
 					"outerPackGtin": {
-						"description": "unique ID of the Outerpack of the product where Article category is  ZW,ZX,ZY,ZZ, ZU. Mapped from E1EDP19/IDTNR where QUALF='901'",
+						"description": "unique ID of the Outerpack of the product where Article category is  ZW,ZX,ZY,ZZ,ZU. Mapped from E1EDP19/IDTNR where QUALF='901'",
 						"type": "string"
 					},
 					"recStorageLocation": {
