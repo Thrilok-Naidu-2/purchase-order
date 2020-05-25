@@ -45,7 +45,7 @@ documentation:
 resourceTypes:
   general-types: !include common/header-resourcetypes-trait.yaml
 traits: !include common/common-traits.yaml
-/details/{initialOrderRef}?applicationName={applicationName}:
+/details/{initialOrderRef}:
   description: Returns the Basic PO details using the originating system identifier
   type: general-types
   uriParameters:
@@ -53,16 +53,18 @@ traits: !include common/common-traits.yaml
       displayName: Initial Order Reference
       description: unique non-zero initial order reference number of the purchase order (SAP Initial Order Reference)
       example: "030"
-    applicationName:
+
+  get:
+    displayName: GET_purchase_order_details_initialOrderRef
+    description: Returns the Basic PO details using the originating system identifier
+    securedBy: basic
+    queryParameters:
+     applicationName:
       displayName: Application Name
       description: Name of the consumer hitting Enterprise services
       example: apiconsole
       required: true
       default: apiconsole
-  get:
-    displayName: GET_purchase_order_details_initialOrderRef
-    description: Returns the Basic PO details using the originating system identifier
-    securedBy: basic
     is: [with-common-error-responses-json]
     responses:
       200:
@@ -70,20 +72,20 @@ traits: !include common/common-traits.yaml
           application/json:
             type: !include responses/get-purchase-orders-by-initial-order-ref-200.schema.json
             example: !include responses/get-purchase-orders-by-initial-order-ref-200.example.json
-/details?applicationName={applicationName}:
+/details:
   description: Returns the Basic PO details using the originating system identifier
   type: general-types
-  uriParameters:
-    applicationName:
+  post:
+    displayName: POST_purchase_order_details_initialOrderRefs
+    description: Returns the Basic PO details using the originating system identifier
+    securedBy: basic
+    queryParameters:
+     applicationName:
       displayName: Application Name
       description: Name of the consumer hitting Enterprise services
       example: apiconsole
       required: true
       default: apiconsole
-  post:
-    displayName: POST_purchase_order_details_initialOrderRefs
-    description: Returns the Basic PO details using the originating system identifier
-    securedBy: basic
     is: [with-common-error-responses-json, with-paging]
     body:
       application/json:
@@ -95,22 +97,21 @@ traits: !include common/common-traits.yaml
           application/json:
             type: !include responses/get-purchase-orders-by-initial-order-ref-paging-200.schema.json
             example: !include responses/get-purchase-orders-by-initial-order-ref-multiple-paging-200.example.json
-/listing?applicationName={applicationName}:
+/listing:
   description: Retrieves the list of all purchase orders within an optional requested delivery date range and/or for the given product Id
   type: general-types
-  uriParameters:
-    applicationName:
-      displayName: Application Name
-      description: Name of the consumer hitting Enterprise services
-      example: apiconsole
-      required: true
-      default: apiconsole
   get:
     displayName: GET_purchase_order_List_by_Date_For_ProductId
     description: Retrieves the list of all purchase orders within an optional requested delivery date range and/or for the given product Id
     securedBy: basic
     is: [with-common-error-responses-json, with-paging]
     queryParameters:
+          applicationName:
+            displayName: Application Name
+            description: Name of the consumer hitting Enterprise services
+            example: apiconsole
+            required: true
+            default: apiconsole
           ProductId?:
             displayName: Product ID
             description: Product ID to filter by.
@@ -142,20 +143,20 @@ traits: !include common/common-traits.yaml
           application/json:
             type: !include responses/get-purchase-order-listing-by-product-id-paging-200.schema.json
             example: !include responses/get-purchase-order-listing-by-product-id-paging-200.example.json
-/details/ordernumber?applicationName={applicationName}:
+/details/ordernumber:
   description: Returns the Basic PO details using the originating system identifier
   type: general-types
-  uriParameters:
-    applicationName:
+  post:
+    displayName: POST_purchase_order_details_OrderNumbers
+    description: Returns the Basic PO details using the originating system identifier
+    securedBy: basic
+    queryParameters:
+     applicationName:
       displayName: Application Name
       description: Name of the consumer hitting Enterprise services
       example: apiconsole
       required: true
       default: apiconsole
-  post:
-    displayName: POST_purchase_order_details_OrderNumbers
-    description: Returns the Basic PO details using the originating system identifier
-    securedBy: basic
     is: [with-common-error-responses-json, with-paging]
     body:
       application/json:
