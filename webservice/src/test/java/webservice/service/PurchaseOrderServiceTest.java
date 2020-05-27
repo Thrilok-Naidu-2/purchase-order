@@ -199,10 +199,10 @@ public class PurchaseOrderServiceTest {
                 PRODUCT_ID,
                 null,
                 DELIVERY_TO_ISO_DATE,
-                OrderType.PURCHASE_ORDER,
+                OrderType.PurchaseOrder,
                 purchaseOrderType, defaultPageRequest)).thenReturn(pagepurchaseOrder);
 
-        final Page<PurchaseOrderWrapper> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, null, DELIVERY_TO_ISO_DATE_STRING, OrderType.PURCHASE_ORDER, purchaseOrderType);
+        final Page<PurchaseOrderWrapper> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, null, DELIVERY_TO_ISO_DATE_STRING, OrderType.PurchaseOrder, purchaseOrderType);
 
         assertEquals(1, listing.getContent().size());
         assertEquals(ORDER_NO, listing.getContent().get(0).getOrderNumber());
@@ -214,7 +214,7 @@ public class PurchaseOrderServiceTest {
     @Test
     public void shouldThrowValidationExceptionForGetPurchaseOrderListingInvalidDeliveryFromDate() {
         assertThrows(ValidationException.class,
-                () -> purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, DATE_INVALID_STRING, DELIVERY_TO_ISO_DATE_STRING, OrderType.PURCHASE_ORDER, purchaseOrderType));
+                () -> purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, DATE_INVALID_STRING, DELIVERY_TO_ISO_DATE_STRING, OrderType.PurchaseOrder, purchaseOrderType));
     }
 
 
@@ -227,10 +227,10 @@ public class PurchaseOrderServiceTest {
                 PRODUCT_ID,
                 DELIVERY_FROM_ISO_DATE,
                 null,
-                OrderType.PURCHASE_ORDER,
+                OrderType.PurchaseOrder,
                 purchaseOrderType, defaultPageRequest)).thenReturn(pagepurchaseOrder);
 
-        final Page<PurchaseOrderWrapper> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, DELIVERY_FROM_ISO_DATE_STRING, null, OrderType.PURCHASE_ORDER, purchaseOrderType);
+        final Page<PurchaseOrderWrapper> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, DELIVERY_FROM_ISO_DATE_STRING, null, OrderType.PurchaseOrder, purchaseOrderType);
 
         assertEquals(1, listing.getContent().size());
         assertEquals(ORDER_NO, listing.getContent().get(0).getOrderNumber());
@@ -242,7 +242,7 @@ public class PurchaseOrderServiceTest {
     @Test
     public void shouldThrowValidationExceptionForGetPurchaseOrderListingInvalidDeliveryToDate() {
         assertThrows(ValidationException.class,
-                () -> purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, DELIVERY_FROM_ISO_DATE_STRING, DATE_INVALID_STRING, OrderType.PURCHASE_ORDER, purchaseOrderType));
+                () -> purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, DELIVERY_FROM_ISO_DATE_STRING, DATE_INVALID_STRING, OrderType.PurchaseOrder, purchaseOrderType));
     }
 
 
@@ -269,10 +269,10 @@ public class PurchaseOrderServiceTest {
                 PRODUCT_ID,
                 DELIVERY_FROM_ISO_DATE,
                 DELIVERY_TO_ISO_DATE,
-                OrderType.PURCHASE_ORDER,
+                OrderType.PurchaseOrder,
                 purchaseOrderType, defaultPageRequest)).thenReturn(pagepurchaseOrder);
 
-        final Page<PurchaseOrderWrapper> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, DELIVERY_FROM_ISO_DATE_STRING, DELIVERY_TO_ISO_DATE_STRING, OrderType.PURCHASE_ORDER, purchaseOrderType);
+        final Page<PurchaseOrderWrapper> listing = purchaseOrderService.getPurchaseOrderListingsByDate(PRODUCT_ID, defaultPageRequest, DELIVERY_FROM_ISO_DATE_STRING, DELIVERY_TO_ISO_DATE_STRING, OrderType.PurchaseOrder, purchaseOrderType);
 
         assertEquals(1, listing.getContent().size());
         assertEquals(ORDER_NO, listing.getContent().get(0).getOrderNumber());

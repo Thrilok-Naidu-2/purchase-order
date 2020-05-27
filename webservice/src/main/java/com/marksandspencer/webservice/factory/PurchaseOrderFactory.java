@@ -82,7 +82,7 @@ public class PurchaseOrderFactory {
 		po.setLineItems(lineItems);
 		po.setOrderingPartyId(ES);
 		po.setOrderNumber(purchaseOrderId);
-		po.setOrderType(OrderType.PurchaseOrder);
+		po.setOrderType(OrderType.PURCHASE_ORDER);
 		po.setPurchDept(DEPARTMENT);
 		po.setReceivingLocationId(OXFORD_STREET);
 		po.setReceivingLocationType(ReceivingLocationType.LOCATION);
