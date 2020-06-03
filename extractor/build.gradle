@@ -40,6 +40,8 @@ dependencies {
     // https://mvnrepository.com/artifact/net.sf.dozer/dozer
     compile group: 'net.sf.dozer', name: 'dozer', version: '5.5.1'
     compile "com.internetitem:logback-elasticsearch-appender:1.6"
+    compile "net.logstash.logback:logstash-logback-encoder:6.1"
+    compile "ch.qos.logback:logback-core:1.2.3"
 
     testCompile group: 'org.springframework.kafka', name: 'spring-kafka-test', version: '2.2.0.RELEASE'
     testCompile group: 'log4j', name: 'log4j', version: '1.2.17'
