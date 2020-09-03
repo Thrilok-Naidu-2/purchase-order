@@ -47,6 +47,9 @@ management:
   endpoint:
     prometheus:
       enabled: true
+    health:
+      show-details: always
+      enabled: true
   endpoints:
     enabled-by-default: false
     #Don’t need to explicitly exclude exposure for JMX here as ‘enabled-by-default‘ is set to false. It disables all endpoints entirely from the application context,
@@ -61,7 +64,7 @@ management:
         prometheus: metrics
       #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.
       exposure:
-        include: prometheus
+        include: prometheus, health
 
 ---
 spring:
