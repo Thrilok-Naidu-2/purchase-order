@@ -12,7 +12,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @EnableWebMvc
 @EnableCaching
 @Configuration
-@ComponentScan(basePackages = {"com.marksandspencer.extractor", "com.marksandspencer.kafkaeventhub" }, excludeFilters = @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE, value = com.marksandspencer.kafkaeventhub.service.FailedKafkaEventReprocessorService.class))
+@ComponentScan(basePackages = { "com.marksandspencer.extractor", "com.marksandspencer.kafkaeventhub" }, excludeFilters = @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE, value = com.marksandspencer.kafkaeventhub.service.FailedKafkaEventReprocessorService.class))
 public class ApplicationConfig implements WebMvcConfigurer {
 
 	@Value("${spring.data.mongodb.kafkaEventHistoryCollectionName}")

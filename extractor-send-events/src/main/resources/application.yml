@@ -52,7 +52,6 @@ logging:
 logging.level.com.marksandspencer: INFO
 logging.level.purchase-order-service-extractor-send-events-aop: OFF
 
-
 management:
   endpoint:
     prometheus:
