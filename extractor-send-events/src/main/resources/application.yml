@@ -7,8 +7,12 @@ spring:
     include: credentials
   data:
     mongodb:
+      host: localhost:27017
+      database: regDB
       kafkaEventHistoryCollectionName: PurchaseOrderKafkaEventHistory
-
+      maxConnectionIdleTimeInMs: 1740000
+  artemis:
+    mode: embedded
 kafka:
   bootstrap-server: localhost:9092
   topic: I2726
@@ -31,8 +35,6 @@ kafka:
   jackson:
     serialization:
       write-dates-as-timestamps: false
-
-spring.autoconfigure.exclude: org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration
 
 kafkaeventhub:
   cloudevent:
@@ -78,21 +80,37 @@ management:
 ---
 spring:
   profiles: test
+  data:
+    mongodb:
+      host: localhost
+      port: 12345
+      database: regDB
+      kafkaEventHistoryCollectionName: KafkaEventHistory
+  artemis:
+      mode: embedded
+  mongodb:
+    embedded:
+      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
+      version: 4.0.2
 
 ---
 spring:
   profiles: dev
   data:
     mongodb:
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      replicaSet: dev-es-azure-eun-0001-shard-0
+      username: esuser
+      database: dev-es-0001
       kafkaEventHistoryCollectionName: KafkaEventHistory
+      authentication-database: admin
+      port: 27017
 kafka:
   bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092
   consumer:
     group-id: dev_purchase_order_group_12
   topic: i2726_v2
   concurrency: 2
-
-spring.autoconfigure.exclude: org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration
 
 kafkaeventhub:
   cloudevent:
@@ -110,6 +128,15 @@ security:
 ---
 spring:
   profiles: stage
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
+      replicaSet: dev-es-azure-eun-0002-shard-0
+      username: esuser
+      database: prod-es-0001
+      kafkaEventHistoryCollectionName: KafkaEventHistory
+      authentication-database: admin
+      port: 27017
 kafka:
   bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092
   consumer:
@@ -125,6 +152,15 @@ spring:
     user:
       name: prod
   profiles: prod
+  data:
+    mongodb:
+      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
+      replicaSet: prod-es-azure-eun-0001-shard-0
+      username: botman
+      database: prod-es-0001
+      kafkaEventHistoryCollectionName: KafkaEventHistory
+      authentication-database: admin
+      port: 27017
 kafka:
   bootstrap-server: 10.105.132.32:9092,10.105.132.33:9092,10.105.132.34:9092
   consumer:
