@@ -3,4 +3,5 @@ include 'webservice'
 include 'stackTest'
 include 'webservice-meta'
 include 'extractor-data-integrity'
+include 'extractor-send-events'
 rootProject.name = "purchase-order-service"
