@@ -17,7 +17,7 @@ kafka:
   bootstrap-server: localhost:9092
   topic: I2726
   consumer:
-    group-id: purchase_order_group_1
+    group-id: purchase_order_send_events_group_1
     auto-offset-reset: earliest
     max-poll-records: 10
     heartbeat-interval: 10000
@@ -91,7 +91,7 @@ spring:
   mongodb:
     embedded:
       features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 4.0.2
+      version: 4.0.9
 
 ---
 spring:
@@ -108,7 +108,7 @@ spring:
 kafka:
   bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092
   consumer:
-    group-id: dev_purchase_order_group_12
+    group-id: dev_purchase_order_send_events_group_1
   topic: i2726_v2
   concurrency: 2
 
@@ -140,7 +140,7 @@ spring:
 kafka:
   bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092
   consumer:
-    group-id: stage_purchase_order_group_5
+    group-id: stage_purchase_order_send_events_group_1
   topic: i2726_v2
 
 security:
@@ -164,7 +164,7 @@ spring:
 kafka:
   bootstrap-server: 10.105.132.32:9092,10.105.132.33:9092,10.105.132.34:9092
   consumer:
-    group-id: prod_purchase_order_group_12
+    group-id: prod_purchase_order_send_events_group_1
   topic: I2726
 
 security:
