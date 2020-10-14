@@ -115,9 +115,9 @@ kafka:
 kafkaeventhub:
   cloudevent:
     kafka:
-      topic: es.purchaseorder
+      topic: es.purchaseorder.v1
   kafka:
-    topic: es.purchaseorder
+    topic: es.purchaseorder.v1
   scheduler:
     delay: 60000
   sendPurchaseOrderEvents: true
