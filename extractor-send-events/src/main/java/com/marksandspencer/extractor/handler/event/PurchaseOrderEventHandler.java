@@ -50,7 +50,7 @@ public class PurchaseOrderEventHandler {
 			if (sendPurchaseOrderEvents) {
 				CloudEvent cloudEvent = buildCloudEvent(purchaseOrderMsg, PurchaseOrderCloudEventType.getEventForEventName(I2726_EVENT_NAME));
 				this.kafkaCloudEventService.emitCloudEvent(cloudEvent, false);
-				logger.info("Emitted status change event with id {}", cloudEvent.getCloudEventId());
+				logger.info("Emitted purchase order event with id {}", cloudEvent.getCloudEventId());
 			}
 		} catch (Exception e) {
 			throw new PurchaseOrderEventHandlerException("Purchase Order Event generation unsuccessful.", e);
