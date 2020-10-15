@@ -1,0 +1,173 @@
+spring:
+  security:
+    user:
+      name: mfs
+      roles: USER
+  profiles:
+    include: credentials
+  data:
+    mongodb:
+      host: localhost:27017
+      database: regDB
+      kafkaEventHistoryCollectionName: PurchaseOrderKafkaEventHistory
+      maxConnectionIdleTimeInMs: 1740000
+  artemis:
+    mode: embedded
+kafka:
+  bootstrap-server: localhost:9092
+  topic: I2726
+  consumer:
+    group-id: purchase_order_send_events_group_1
+    auto-offset-reset: latest
+    max-poll-records: 10
+    heartbeat-interval: 10000
+  listener:
+    poll-timeout: 10000
+  concurrency: 2
+  acks: all
+  maxrequest-size: "25000000"
+# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+  autoconfigure:
+    exclude: com.marksandspencer.logging.LoggingAutoConfiguration
+  aop:
+    # We want output names of classes rather than the name of the proxy class
+    proxy-target-class: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+kafkaeventhub:
+  cloudevent:
+    kafka:
+      topic: es_events_purchaseorder_v1x00
+  kafka:
+    topic: es_events_purchaseorder_v1x00
+  scheduler:
+    delay: 60000
+  sendPurchaseOrderEvents: true
+
+security:
+  azureConn: false
+
+logging:
+  level.root: ERROR
+logging.level.com.marksandspencer: INFO
+logging.level.purchase-order-service-extractor-send-events-aop: OFF
+
+management:
+  endpoint:
+    prometheus:
+      enabled: true
+    health:
+      show-details: always
+      enabled: true
+  endpoints:
+    enabled-by-default: false
+    #Don’t need to explicitly exclude exposure for JMX here as ‘enabled-by-default‘ is set to false. It disables all endpoints entirely from the application context,
+    #we have enabled only prometheus which is not applicable for JMX. But kept the configuration to show possible config options.
+    #For more info ref: https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#production-ready-endpoints-enabling-endpoints
+    jmx:
+      exposure:
+        exclude: '*'
+    web:
+      base-path: /
+      path-mapping:
+        prometheus: metrics
+      #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.
+      exposure:
+        include: prometheus, health
+
+---
+spring:
+  profiles: test
+  data:
+    mongodb:
+      host: localhost
+      port: 12345
+      database: regDB
+      kafkaEventHistoryCollectionName: PurchaseOrderKafkaEventHistory
+  artemis:
+      mode: embedded
+  mongodb:
+    embedded:
+      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
+      version: 4.0.9
+
+---
+spring:
+  profiles: dev
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      replicaSet: dev-es-azure-eun-0001-shard-0
+      username: esuser
+      database: dev-es-0001
+      kafkaEventHistoryCollectionName: PurchaseOrderKafkaEventHistory
+      authentication-database: admin
+      port: 27017
+kafka:
+  bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092
+  consumer:
+    group-id: dev_purchase_order_send_events_group_1
+  topic: i2726_v2
+  concurrency: 2
+
+kafkaeventhub:
+  cloudevent:
+    kafka:
+      topic: es_events_purchaseorder_v1x00
+  kafka:
+    topic: es_events_purchaseorder_v1x00
+  scheduler:
+    delay: 60000
+  sendPurchaseOrderEvents: true
+
+security:
+  azureConn: true
+
+---
+spring:
+  profiles: stage
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
+      replicaSet: dev-es-azure-eun-0002-shard-0
+      username: esuser
+      database: prod-es-0001
+      kafkaEventHistoryCollectionName: PurchaseOrderKafkaEventHistory
+      authentication-database: admin
+      port: 27017
+kafka:
+  bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092
+  consumer:
+    group-id: stage_purchase_order_send_events_group_1
+  topic: i2726_v2
+
+security:
+  azureConn: true
+
+---
+spring:
+  security:
+    user:
+      name: prod
+  profiles: prod
+  data:
+    mongodb:
+      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
+      replicaSet: prod-es-azure-eun-0001-shard-0
+      username: botman
+      database: prod-es-0001
+      kafkaEventHistoryCollectionName: PurchaseOrderKafkaEventHistory
+      authentication-database: admin
+      port: 27017
+kafka:
+  bootstrap-server: 10.105.132.32:9092,10.105.132.33:9092,10.105.132.34:9092
+  consumer:
+    group-id: prod_purchase_order_send_events_group_1
+  topic: I2726
+
+security:
+  azureConn: true
+
+---
