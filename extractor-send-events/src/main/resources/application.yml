@@ -39,9 +39,9 @@ kafka:
 kafkaeventhub:
   cloudevent:
     kafka:
-      topic: es.purchaseorder
+      topic: es_events_purchaseorder_v1x00
   kafka:
-    topic: es.purchaseorder
+    topic: es_events_purchaseorder_v1x00
   scheduler:
     delay: 60000
   sendPurchaseOrderEvents: true
@@ -85,13 +85,13 @@ spring:
       host: localhost
       port: 12345
       database: regDB
-      kafkaEventHistoryCollectionName: KafkaEventHistory
+      kafkaEventHistoryCollectionName: PurchaseOrderKafkaEventHistory
   artemis:
       mode: embedded
   mongodb:
     embedded:
       features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 4.0.9
+      version: 4.0.2
 
 ---
 spring:
@@ -102,7 +102,7 @@ spring:
       replicaSet: dev-es-azure-eun-0001-shard-0
       username: esuser
       database: dev-es-0001
-      kafkaEventHistoryCollectionName: KafkaEventHistory
+      kafkaEventHistoryCollectionName: PurchaseOrderKafkaEventHistory
       authentication-database: admin
       port: 27017
 kafka:
@@ -115,9 +115,9 @@ kafka:
 kafkaeventhub:
   cloudevent:
     kafka:
-      topic: es.purchaseorder.v2
+      topic: es_events_purchaseorder_v1x00
   kafka:
-    topic: es.purchaseorder.v2
+    topic: es_events_purchaseorder_v1x00
   scheduler:
     delay: 60000
   sendPurchaseOrderEvents: true
@@ -134,7 +134,7 @@ spring:
       replicaSet: dev-es-azure-eun-0002-shard-0
       username: esuser
       database: prod-es-0001
-      kafkaEventHistoryCollectionName: KafkaEventHistory
+      kafkaEventHistoryCollectionName: PurchaseOrderKafkaEventHistory
       authentication-database: admin
       port: 27017
 kafka:
@@ -158,7 +158,7 @@ spring:
       replicaSet: prod-es-azure-eun-0001-shard-0
       username: botman
       database: prod-es-0001
-      kafkaEventHistoryCollectionName: KafkaEventHistory
+      kafkaEventHistoryCollectionName: PurchaseOrderKafkaEventHistory
       authentication-database: admin
       port: 27017
 kafka:
