@@ -18,7 +18,7 @@ kafka:
   topic: I2726
   consumer:
     group-id: purchase_order_send_events_group_1
-    auto-offset-reset: earliest
+    auto-offset-reset: latest
     max-poll-records: 10
     heartbeat-interval: 10000
   listener:
