@@ -141,7 +141,7 @@ kafka:
   bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092
   consumer:
     group-id: stage_purchase_order_send_events_group_1
-  topic: i2726_v2
+  topic: I2726
 
 security:
   azureConn: true
