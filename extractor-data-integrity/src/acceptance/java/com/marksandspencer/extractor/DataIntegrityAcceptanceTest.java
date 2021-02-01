@@ -1,14 +1,11 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.PurchaseOrderRecon;
 import com.marksandspencer.extractor.repository.PurchaseOrderReconRepository;
 import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
@@ -33,14 +30,6 @@ public class DataIntegrityAcceptanceTest extends AcceptanceTest {
     private static final String FILE_NAME_PURCHASE_ORDER_MANIFEST = "sample-I0180.xml";
 
     private static final String DATA_INTEGRITY_ID = "ORDERS05_ORDERS_0000001972123330";
-
-    @RegisterExtension
-    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
-
-    @BeforeAll
-    public static void setUpEnvVars() throws Exception {
-        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
-    }
 
     @AfterEach
     public void tearDown() {
