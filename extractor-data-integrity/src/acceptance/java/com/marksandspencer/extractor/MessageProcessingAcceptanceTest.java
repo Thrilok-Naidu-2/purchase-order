@@ -1,13 +1,10 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
@@ -46,14 +43,6 @@ public class MessageProcessingAcceptanceTest extends AcceptanceTest {
 
 
     private List<DataIntegrityResult> dataIntegrityResults = new ArrayList<>();
-
-    @RegisterExtension
-    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
-
-    @BeforeAll
-    public static void setUpEnvVars() throws Exception {
-        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
-    }
 
     @AfterEach
     public void tearDown() {
