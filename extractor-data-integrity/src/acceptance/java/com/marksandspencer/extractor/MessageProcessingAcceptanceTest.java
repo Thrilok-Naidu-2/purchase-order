@@ -1,14 +1,17 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.ArrayList;
@@ -23,7 +26,7 @@ import static org.junit.Assert.assertEquals;
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
 @DirtiesContext
-@ActiveProfiles("test")
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class MessageProcessingAcceptanceTest extends AcceptanceTest {
 
     private static final String FILE_NAME_PURCHASE_ORDER_MANIFEST = "sample-I0180.xml";
@@ -43,6 +46,14 @@ public class MessageProcessingAcceptanceTest extends AcceptanceTest {
 
 
     private List<DataIntegrityResult> dataIntegrityResults = new ArrayList<>();
+
+    @RegisterExtension
+    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+
+    @BeforeAll
+    public static void setUpEnvVars() throws Exception {
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+    }
 
     @AfterEach
     public void tearDown() {
