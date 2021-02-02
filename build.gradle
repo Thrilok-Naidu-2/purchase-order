@@ -25,6 +25,7 @@ subprojects {
         mavenCentral()
         flatDir {
             dirs "$rootDir/gradle/dependencies"
+            dirs "$rootDir/gradle/dependencies/mq"
         }
 
         maven {
@@ -139,6 +140,7 @@ configure(subprojects.findAll { it.name in ["extractor", "extractor-data-integri
         testCompile "org.junit.jupiter:junit-jupiter-engine:5.2.0"
         testRuntime("org.junit.platform:junit-platform-launcher:1.2.0")
         testRuntime("org.junit.vintage:junit-vintage-engine:5.2.0")
+        testCompile "com.marksandspencer:junit-container-extension:1.0.5"
     }
 
     group = "services"
