@@ -1,3 +1,6 @@
+purchaseorder:
+  apiKey: DummyKey
+  endpoint: http://localhost
 uuid:
     key: 'x-transaction-id'
 security:
@@ -85,6 +88,23 @@ spring:
       authentication-database: admin
       port: 27017
 
+security:
+  azureConn: true
+
+---
+spring:
+  profiles: backwardcompatibility
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      replicaSet: dev-es-azure-eun-0001-shard-0
+      username: esuser
+      database: dev-es-0001
+      collectionName: PurchaseOrder_v5
+      authentication-database: admin
+      port: 27017
+primary:
+  endpoint: https://purchase-order-service.dev.platform.mnscorp.net
 security:
   azureConn: true
 
