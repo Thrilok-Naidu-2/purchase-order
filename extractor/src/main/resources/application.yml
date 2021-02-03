@@ -10,6 +10,7 @@ spring:
       host: localhost:27017
       database: regDB
       collectionName: PurchaseOrderMsg
+      reconCollectionName: PurchaseOrder_Reconciliation
       maxConnectionIdleTimeInMs: 1740000
   artemis:
     mode: embedded
