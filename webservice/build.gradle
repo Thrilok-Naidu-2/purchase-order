@@ -31,7 +31,6 @@ dependencies {
     compile "com.marksandspencer:common-utils:1.0.83"
     compile "com.internetitem:logback-elasticsearch-appender:1.6"
 
-    testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
     acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
     integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
 }
