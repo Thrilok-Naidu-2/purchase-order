@@ -55,10 +55,6 @@ spring:
     mongodb:
       host: localhost
       port: 27027
-  mongodb:
-    embedded:
-      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 4.0.9
 
 ---
 spring:
