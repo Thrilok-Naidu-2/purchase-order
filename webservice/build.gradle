@@ -32,7 +32,6 @@ dependencies {
     compile "com.internetitem:logback-elasticsearch-appender:1.6"
     compile "com.deepoove:swagger-diff:1.2.1"
 
-    testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
     acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
     integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
 }
