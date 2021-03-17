@@ -1,3 +1,4 @@
 ### File to facilitate manual trigger of extractor-data-integrity deployment
 # ESS-1354  - triggering dev deployment
 *Triggering Build
+* Trigger for ESS-1676
