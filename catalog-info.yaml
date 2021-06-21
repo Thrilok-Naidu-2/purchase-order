@@ -1,0 +1,10 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: purchase-order-service
+  annotations:
+    github.com/project-slug: DigitalInnovation/purchase-order-service
+spec:
+  type: other
+  lifecycle: unknown
+  owner: Data-Services
