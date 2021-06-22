@@ -2,6 +2,6 @@ site_name: 'purchase-order-service'
 site_description: 'Documentation for Purchase Order Service'
 
 plugins:
-- techdocs-core
+ - techdocs-core
 nav:
-- Purchase Order Service Overview: 'index.md'
+ - Purchase Order Service Overview: 'index.md'
