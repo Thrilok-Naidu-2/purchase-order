@@ -2,9 +2,53 @@ apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
   name: purchase-order-service
+  description: |
+    The Purchase Order Service provides real-time APIs, Data Extracts and Events for the orders made to a supplier by a buyer.
   annotations:
+    # backstage.io/techdocs-ref: 'url:https://github.com/DigitalInnovation/purchase-order-service'
     github.com/project-slug: DigitalInnovation/purchase-order-service
+    kafka.apache.org/consumer-groups: "esi-non-prod/stage_purchaseorderextractor_26"
+    # 'backstage.io/kubernetes-id': purchase-order-service
+    pagerduty.com/integration-key: e2c669171e414507c0a3eac7b45d83e3
+    sonarqube.org/project-key: "purchaseorder-service:webservice"
+  tags:
+    - supplier
+    - customer
+  links:
+    - url: "url:https://github.com/DigitalInnovation/purchase-order-service"
+      title: GitHub Repo
+      icon: github
+    - url: "https://confluence.marksandspencer.app/display/EE/Purchase+Order"
+      title: About Purchase Order ES
+      icon: catalog
+    - url: "https://confluence.marksandspencer.app/display/EE/Purchase+Order+Consumers"
+      title: Service Consumers
+      icon: group
+    - url: "https://purchase-order-service-console.dev.platform.mnscorp.net"
+      title: API Console
+      icon: web
+    - url: "https://purchase-order-service.dev.platform.mnscorp.net/swagger-ui.html"
+      title: Swagger UI
+      icon: web
 spec:
-  type: other
-  lifecycle: unknown
+  type: service
+  lifecycle: production
   owner: Data-Services
+  system: Product
+  providesApis:
+    - purchaseorder-webservice
+    # - purchaseorder-dataextract-openapi
+    # - purchaseorder-events-asyncapi
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: purchaseorder-webservice
+  description: The purchaseorder Webservice API
+spec:
+  type: openapi
+  lifecycle: production
+  owner: Data-Services
+  system: Product
+  definition:
+    $text: https://github.com/DigitalInnovation/purchaseorder-service/blob/openapi-docs/stage/webservice-openapi.json
