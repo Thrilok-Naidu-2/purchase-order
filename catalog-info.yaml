@@ -34,7 +34,7 @@ spec:
   type: service
   lifecycle: production
   owner: Data-Services
-  system: Product
+  system: Purchase-Order
   providesApis:
     - purchaseorder-webservice
     # - purchaseorder-dataextract-openapi
@@ -49,6 +49,6 @@ spec:
   type: openapi
   lifecycle: production
   owner: Data-Services
-  system: Product
+  system: Purchase-Order
   definition:
     $text: https://github.com/DigitalInnovation/purchase-order-service/blob/openapi-docs/stage/webservice-openapi.json
