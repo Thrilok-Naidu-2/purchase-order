@@ -1,0 +1,7 @@
+site_name: 'Purchase-Order-Service'
+site_description: 'Documentation for Purchase Order Service'
+
+plugins:
+- techdocs-core
+nav:
+- Purchase Order Service Overview: 'index.md'
