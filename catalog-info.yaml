@@ -5,7 +5,7 @@ metadata:
   description: |
     The Purchase Order Service provides real-time APIs, Data Extracts and Events for the orders made to a supplier by a buyer.
   annotations:
-    backstage.io/techdocs-ref: 'https://github.com/DigitalInnovation/purchase-order-service'
+    backstage.io/techdocs-ref: 'url:https://github.com/DigitalInnovation/purchase-order-service'
     github.com/project-slug: DigitalInnovation/purchase-order-service
     kafka.apache.org/consumer-groups: "esi-non-prod/stage_purchaseorderextractor_26"
     # 'backstage.io/kubernetes-id': purchase-order-service
