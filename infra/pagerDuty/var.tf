@@ -13,3 +13,7 @@ variable "purchase-order-service-jms-service" {
 variable "purchase-order-service-ext-service" {
   type = string
 }
+
+variable "purchase-order-ext-send-events-service" {
+  type = string
+}
