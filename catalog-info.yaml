@@ -38,7 +38,7 @@ spec:
   providesApis:
     - purchaseorder-webservice
     # - purchaseorder-dataextract-openapi
-    # - purchaseorder-events-asyncapi
+    - purchaseorder-events-asyncapi
 ---
 apiVersion: backstage.io/v1alpha1
 kind: API
@@ -52,3 +52,18 @@ spec:
   system: Purchase-Order
   definition:
     $text: https://github.com/DigitalInnovation/purchase-order-service/blob/openapi-docs/stage/webservice-openapi.json
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: purchaseorder-events-asyncapi
+  description: AsnycApi (Events) definitions, schema and onboarding for Purchase Order change events.
+  tags:
+    - events-schema
+spec:
+  type: asyncapi
+  lifecycle: experimental
+  system: Purchase-Order
+  owner: data-services
+  definition:
+    $text: https://github.com/DigitalInnovation/purchase-order-service/blob/openapi-docs/stage/event-async.yaml
