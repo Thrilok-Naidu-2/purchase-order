@@ -38,13 +38,13 @@ spec:
   providesApis:
     - purchaseorder-webservice
     # - purchaseorder-dataextract-openapi
-    - purchaseorder-events-asyncapi
+    - purchaseorder-events
 ---
 apiVersion: backstage.io/v1alpha1
 kind: API
 metadata:
   name: purchaseorder-webservice
-  description: The purchaseorder Webservice API
+  description: Definitions, schema and onboarding for Purchase Order REST APIs
 spec:
   type: openapi
   lifecycle: production
@@ -56,13 +56,13 @@ spec:
 apiVersion: backstage.io/v1alpha1
 kind: API
 metadata:
-  name: purchaseorder-events-asyncapi
-  description: AsnycApi (Events) definitions, schema and onboarding for Purchase Order change events.
+  name: purchaseorder-events
+  description: Definitions, schema and onboarding for Purchase Order change events.
   tags:
     - events-schema
 spec:
   type: asyncapi
-  lifecycle: experimental
+  lifecycle: production
   system: Purchase-Order
   owner: data-services
   definition:
