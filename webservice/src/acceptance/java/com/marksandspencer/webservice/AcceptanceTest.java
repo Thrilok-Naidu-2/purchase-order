@@ -50,6 +50,7 @@ import java.util.Collections;
 import java.util.List;
 
 import static io.restassured.RestAssured.basic;
+import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
@@ -70,6 +71,8 @@ public class AcceptanceTest {
 
     private static final String PURCHASE_ORDER_LISTING_PAGED_200_BY_PURCHASE_ORDER_TYPE_EXAMPLE_JSON = "purchase-order-list-by-purchase-order-type.example.json";
 
+    private static final String CONTRACT_RAML_HEALTH_RESPONSE_JSON = "contract/raml/responses/get-health-response.schema.json";
+
     private static final String ORDER_NUMBER_1 = "0000000011600594";
 
     private static final String ORDER_NUMBER_2 = "0000000011600593";
@@ -79,6 +82,8 @@ public class AcceptanceTest {
     private static final String ORDER_NUMBER_4 = "0000000011600596";
 
     private static final String ORDER_NUMBER_5 = "0000000011600597";
+
+    private String healthAPI = "/actuator/purchaseorder/health/readiness";
 
 
     @Value("${test.user.name}")
@@ -433,6 +438,17 @@ public class AcceptanceTest {
         corsFilter.doFilter(request, response, filterChain);
 
         Assert.assertEquals(403, response.getStatus());
+    }
+
+    @Test
+    @DisplayName("Testing Health API")
+    public void shouldGetHealthEndpoint() {
+
+        final String path = baseUrl + port + healthAPI;
+        given().get(path)
+                .then()
+                .statusCode(HttpStatus.SC_OK)
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_HEALTH_RESPONSE_JSON));
     }
 
     private static FilterChain newMockFilterChain() {
