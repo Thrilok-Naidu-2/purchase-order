@@ -12,6 +12,8 @@ locals {
       title = "ERROR at ${var.service}"
       widget_type = "widget_line"
       query = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND level='ERROR' SINCE 1 day ago TIMESERIES"
+      threshold = 5
+      threshold_duration = 120
     }
 
   }
