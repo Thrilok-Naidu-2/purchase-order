@@ -20,6 +20,7 @@ import org.springframework.data.domain.PageImpl;
 @JsonTypeName("purchaseOrders")
 public class PurchaseOrderDetailsListWrapper {
 
+
 	@JsonProperty("listing")
 	private PageImpl<PurchaseOrderWrapper> listing;
 
