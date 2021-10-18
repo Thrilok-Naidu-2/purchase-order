@@ -18,10 +18,7 @@ import org.springframework.data.domain.PageImpl;
 // the below two lines put a wrapper around the json
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.WRAPPER_OBJECT)
 @JsonTypeName("purchaseOrders")
-
 public class PurchaseOrderDetailsListWrapper {
-
-
 
 	@JsonProperty("listing")
 	private PageImpl<PurchaseOrderWrapper> listing;
