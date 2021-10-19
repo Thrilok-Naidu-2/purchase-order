@@ -10,6 +10,7 @@ import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
 import com.marksandspencer.webservice.domain.wrappers.request.OrderNumbers;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailsListWrapper;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailListingWrapper;
+import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailsListingWrapper;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderListingWrapper;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderWrapper;
 import com.marksandspencer.webservice.exception.ServerException;
@@ -83,7 +84,7 @@ public class PurchaseOrderController {
                     value = "Sorting criteria in the format: property(,asc|desc). "
                             + "Default sort order is ascending. "
                             + "Multiple sort criteria are supported.")})
-    public ResponseEntity<PurchaseOrderDetailListingWrapper> getPurchaseOrderByInitialOrderRef(final Pageable pageable, @RequestBody final InitialOrderRefs initialOrderRefs) {
+    public ResponseEntity<PurchaseOrderDetailsListingWrapper> getPurchaseOrderByInitialOrderRef(final Pageable pageable, @RequestBody final InitialOrderRefs initialOrderRefs) {
         validateInitialOrderRef(initialOrderRefs);
         Page<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByInitialOrderRefs(pageable, initialOrderRefs);
         logger.info("Service has been called {} ", initialOrderRefs);
@@ -100,7 +101,7 @@ public class PurchaseOrderController {
                     value = "Sorting criteria in the format: property(,asc|desc). "
                             + "Default sort order is ascending. "
                             + "Multiple sort criteria are supported.")})
-    public ResponseEntity<PurchaseOrderDetailListingWrapper> getPurchaseOrderByOrderNumbers(final Pageable pageable, @RequestBody final OrderNumbers orderNumbers) {
+    public ResponseEntity<PurchaseOrderDetailsListingWrapper> getPurchaseOrderByOrderNumbers(final Pageable pageable, @RequestBody final OrderNumbers orderNumbers) {
         validateOrderNumbersRequest(orderNumbers);
         Page<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByOrderNumbers(pageable, orderNumbers);
         logger.info("getPurchaseOrderByOrderNumbers service has been called {} ", orderNumbers);
