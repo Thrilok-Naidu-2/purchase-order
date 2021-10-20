@@ -39,8 +39,8 @@ public class PurchaseOrderDetailListingWrapper {
 
 	@Override
 	public String toString() {
-		return "PurchaseOrderDetailListingWrapper{" +
-				"purchaseOrders=" + purchaseOrders +
-				'}';
+		return "PurchaseOrderDetailListingWrapper{"
+				+ "purchaseOrders=" + purchaseOrders
+				+ '}';
 	}
 }
