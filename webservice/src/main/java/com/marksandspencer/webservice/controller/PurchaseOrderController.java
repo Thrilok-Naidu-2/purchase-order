@@ -6,10 +6,11 @@ import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.domain.enums.PurchaseOrderType;
 import com.marksandspencer.webservice.domain.request.enums.OrderType;
-import com.marksandspencer.webservice.domain.response.PurchaseOrderList;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
 import com.marksandspencer.webservice.domain.wrappers.request.OrderNumbers;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailsListWrapper;
+import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailListingWrapper;
+import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailsListingWrapper;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderListingWrapper;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderWrapper;
 import com.marksandspencer.webservice.exception.ServerException;
@@ -83,7 +84,7 @@ public class PurchaseOrderController {
                     value = "Sorting criteria in the format: property(,asc|desc). "
                             + "Default sort order is ascending. "
                             + "Multiple sort criteria are supported.")})
-    public ResponseEntity<PurchaseOrderWrapper> getPurchaseOrderByInitialOrderRef(final Pageable pageable, @RequestBody final InitialOrderRefs initialOrderRefs) {
+    public ResponseEntity<PurchaseOrderDetailsListingWrapper> getPurchaseOrderByInitialOrderRef(final Pageable pageable, @RequestBody final InitialOrderRefs initialOrderRefs) {
         validateInitialOrderRef(initialOrderRefs);
         Page<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByInitialOrderRefs(pageable, initialOrderRefs);
         logger.info("Service has been called {} ", initialOrderRefs);
@@ -100,7 +101,7 @@ public class PurchaseOrderController {
                     value = "Sorting criteria in the format: property(,asc|desc). "
                             + "Default sort order is ascending. "
                             + "Multiple sort criteria are supported.")})
-    public ResponseEntity<PurchaseOrderWrapper> getPurchaseOrderByOrderNumbers(final Pageable pageable, @RequestBody final OrderNumbers orderNumbers) {
+    public ResponseEntity<PurchaseOrderDetailsListingWrapper> getPurchaseOrderByOrderNumbers(final Pageable pageable, @RequestBody final OrderNumbers orderNumbers) {
         validateOrderNumbersRequest(orderNumbers);
         Page<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByOrderNumbers(pageable, orderNumbers);
         logger.info("getPurchaseOrderByOrderNumbers service has been called {} ", orderNumbers);
@@ -117,12 +118,12 @@ public class PurchaseOrderController {
                     value = "Sorting criteria in the format: property(,asc|desc). "
                             + "Default sort order is ascending. "
                             + "Multiple sort criteria are supported.")})
-    public ResponseEntity<PurchaseOrderList> getAllPurchaseOrdersForPid(final Pageable pageable,
-                                                                        @RequestParam(value = "ProductId", required = false) final String productId,
-                                                                        @RequestParam(value = "DeliveryDateFrom", required = false) final String deliveryDateFrom,
-                                                                        @RequestParam(value = "DeliveryDateTo", required = false) final String deliveryDateTo,
-                                                                        @RequestParam(value = "OrderType", required = false) final OrderType orderType,
-                                                                        @RequestParam(value = "purchaseOrderType", required = false) final PurchaseOrderType purchaseOrderType
+    public ResponseEntity<PurchaseOrderDetailListingWrapper> getAllPurchaseOrdersForPid(final Pageable pageable,
+                                                                                        @RequestParam(value = "ProductId", required = false) final String productId,
+                                                                                        @RequestParam(value = "DeliveryDateFrom", required = false) final String deliveryDateFrom,
+                                                                                        @RequestParam(value = "DeliveryDateTo", required = false) final String deliveryDateTo,
+                                                                                        @RequestParam(value = "OrderType", required = false) final OrderType orderType,
+                                                                                        @RequestParam(value = "purchaseOrderType", required = false) final PurchaseOrderType purchaseOrderType
 
     ) {
         if (pageable.getPageSize() > maximumPageSizeForPo) {
