@@ -11,6 +11,7 @@ metadata:
     # 'backstage.io/kubernetes-id': purchase-order-service
     pagerduty.com/integration-key: e2c669171e414507c0a3eac7b45d83e3
     sonarqube.org/project-key: "purchaseorder-service:webservice"
+    onboarding-form-path: 'https://github.com/DigitalInnovation/service-whisks/blob/master/infra/apigee/edge/resources/developerAppCredentials.csv'
   tags:
     - supplier
     - customer
@@ -60,6 +61,8 @@ metadata:
   description: Definitions, schema and onboarding for Purchase Order change events.
   tags:
     - events-schema
+  annotations:
+    mnscorp.net/apigee-mg-onboarding-creds-path: 'https://github.com/DigitalInnovation/service-whisks/blob/master/infra/apigee/edge/resources/developerAppCredentials.csv'
 spec:
   type: asyncapi
   lifecycle: production
