@@ -19,4 +19,3 @@
 * retriggering build
 * ESS-1354 Verifying dev deployment
 * retriggering build
-* retriggering build
