@@ -69,6 +69,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 		String errorRef = logError(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + SEMICOLON + errorRef), HttpStatus.BAD_REQUEST);
 	}
+	
 	@Override
 	protected ResponseEntity<Object> handleHttpMediaTypeNotSupported(HttpMediaTypeNotSupportedException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
 		logInfo(ex);
@@ -86,6 +87,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 		logger.error(errorRef, ex);
 		return errorRef;
 	}
+	
 	@Override
 	protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
 		String infoRef = logInfo(ex);
