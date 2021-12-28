@@ -21,6 +21,7 @@ import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import org.apache.http.HttpStatus;
+import org.hamcrest.core.StringContains;
 import org.junit.Assert;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -84,6 +85,22 @@ public class AcceptanceTest {
     private static final String ORDER_NUMBER_5 = "0000000011600597";
 
     private String healthAPI = "/actuator/purchaseorder/health/readiness";
+
+    private final String message = "message";
+    private String baseUrl = "http://localhost:";
+    private String postpurchaseorderUri = "/api/purchaseorder/v1/";
+    private String postPOPath1= "details/ordernumber?applicationName=purchaseorder";
+    private String postPOPath2= "details?applicationName=purchaseorder";
+    private final String orderNumber = "2110969510";
+    private final String initialOrderRef = "0932080101";
+
+    private final List<String> orderNumbers =  Arrays.asList(orderNumber);
+    private final List<String> initialOrderRefs = Arrays.asList(initialOrderRef);
+    private static final String BODY_POST_MALFORMED_ORDERNUM_JSON = "{\"orderNumbers\": }\"X\"}";
+    private static final String BODY_POST_MALFORMED_INITORDER_JSON = "{\"initialOrderRefs\": }\"X\"}";
+
+    private static final String errorMessageForMalformedJson = "JSON parse error: Unexpected character ('}' (code 125))";
+    private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
 
     @Value("${test.user.name}")
@@ -160,11 +177,11 @@ public class AcceptanceTest {
 
     private static final String SCHEMA_ERROR = "Response is not matching with schema";
 
-    private String baseUrl = "http://localhost:";
+    private String baseUri = "http://localhost:";
 
     private String purchaseOrderServiceUri = "/api/purchaseorder/v1/";
 
-    private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
+    //private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
     @RegisterExtension
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
@@ -456,10 +473,20 @@ public class AcceptanceTest {
             //do nothing
         };
     }
+
+    @Test
+    public void shouldThrowExceptionForMalformedJson() {
+        final String postpath1 = baseUri + port + postpurchaseorderUri + postPOPath1 ;
+        given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+                .body(BODY_POST_MALFORMED_ORDERNUM_JSON)
+                .post(postpath1).then().statusCode(HttpStatus.SC_BAD_REQUEST)
+                .body(message, StringContains.containsString(errorMessageForMalformedJson))
+                .and().body(message, StringContains.containsString("Error Reference:"));
+        final String postpath2 = baseUri + port + postpurchaseorderUri + postPOPath2 ;
+        given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+                .body(BODY_POST_MALFORMED_ORDERNUM_JSON)
+                .post(postpath2).then().statusCode(HttpStatus.SC_BAD_REQUEST)
+                .body(message, StringContains.containsString(errorMessageForMalformedJson))
+                .and().body(message, StringContains.containsString("Error Reference:"));
+    }
 }
-
-
-
-
-
-
