@@ -44,10 +44,10 @@ public class Listener {
         try {
             MDC.put("transactionId", UUID.randomUUID().toString());
             MDC.put("offset", String.valueOf(record.offset()));
-            LOGGER.info("STARTED: Reading message from Kafka for topic: {}", topic);
+            LOGGER.debug("STARTED: Reading message from Kafka for topic: {}", topic);
             kafkaMessageHandler.process(record);
         } catch (final Exception e) {
-            LOGGER.error("Kafka Message could not be processed: ", e);
+            LOGGER.warn("Kafka Message could not be processed: ", e);
         } finally {
             MDC.clear();
             acknowledgment.acknowledge();

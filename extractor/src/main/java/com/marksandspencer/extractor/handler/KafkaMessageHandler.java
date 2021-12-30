@@ -40,7 +40,7 @@ public class KafkaMessageHandler {
 			purchaseOrderReconHandler.process(purchaseOrderMsg);
 			process(purchaseOrderMsg);
 		} catch (Exception e) {
-			logger.error("Processing message failed.", e);
+			logger.warn("Processing message failed.", e);
 		} finally {
 			MDC.clear();
 		}
@@ -48,10 +48,10 @@ public class KafkaMessageHandler {
 
 	private void process(final PurchaseOrderMsg purchaseOrderMsg) {
 		logWithMessageIdAndOrderNumber(purchaseOrderMsg);
-		logger.info("Processing message.");
+		logger.debug("Processing message.");
 
 		if (shouldProcessMessage(purchaseOrderMsg)) {
-			logger.info("Message Processing Started");
+			logger.debug("Message Processing Started");
 			//Logic for processing here
 			purchaseOrderHandler.processMessage(purchaseOrderMsg);
 		} else {

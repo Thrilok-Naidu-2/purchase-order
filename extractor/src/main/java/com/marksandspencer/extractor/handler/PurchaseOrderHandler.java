@@ -35,9 +35,9 @@ public class PurchaseOrderHandler {
 
 	public PurchaseOrder generatePurchaseOrder(final PurchaseOrderMsg purchaseOrderMsg, final PurchaseOrder purchaseOrder) {
 		try {
-			logger.info("Dozer: Parsing POJO to Domain Object");
+			logger.debug("Dozer: Parsing POJO to Domain Object");
 			dozerBeanMapper.map(purchaseOrderMsg, purchaseOrder);
-			logger.info("Dozer: Parsing Successful");
+			logger.debug("Dozer: Parsing Successful");
 			return purchaseOrder;
 		} catch (Exception ex) {
 			throw new PurchaseOrderHandlerException("Exception while Dozer Parsing POJO to Domain Object : ", ex);
@@ -47,7 +47,7 @@ public class PurchaseOrderHandler {
 	private void savePurchaseOrder(final PurchaseOrder purchaseOrder) {
 		try {
 			purchaseOrderRepository.save(purchaseOrder);
-			logger.info("PurchaseOrder saved successfully");
+			logger.debug("PurchaseOrder with orderNumber: {} saved successfully", purchaseOrder.getOrderNumber());
 		} catch (Exception e) {
 			throw new PurchaseOrderHandlerException("Exception while Saving : ", e);
 		}
