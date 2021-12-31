@@ -104,7 +104,7 @@ public class PurchaseOrderController {
     public ResponseEntity<PurchaseOrderDetailsListingWrapper> getPurchaseOrderByOrderNumbers(final Pageable pageable, @RequestBody final OrderNumbers orderNumbers) {
         validateOrderNumbersRequest(orderNumbers);
         Page<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByOrderNumbers(pageable, orderNumbers);
-        logger.warn("getPurchaseOrderByOrderNumbers service has been called {} ", orderNumbers);
+        logger.debug("getPurchaseOrderByOrderNumbers service has been called {} ", orderNumbers);
         return new ResponseEntity(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
     }
 
