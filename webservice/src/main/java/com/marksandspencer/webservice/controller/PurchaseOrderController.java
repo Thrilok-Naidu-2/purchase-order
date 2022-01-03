@@ -70,7 +70,7 @@ public class PurchaseOrderController {
         validateInitialOrderRef(initialOrderRef);
 
         List<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByInitialOrderRef(initialOrderRef);
-        logger.info("Service has been called {} ", initialOrderRef);
+        logger.debug("Service has been called {} ", initialOrderRef);
         return new ResponseEntity<>(poList, HttpStatus.OK);
     }
 
@@ -87,7 +87,7 @@ public class PurchaseOrderController {
     public ResponseEntity<PurchaseOrderDetailsListingWrapper> getPurchaseOrderByInitialOrderRef(final Pageable pageable, @RequestBody final InitialOrderRefs initialOrderRefs) {
         validateInitialOrderRef(initialOrderRefs);
         Page<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByInitialOrderRefs(pageable, initialOrderRefs);
-        logger.info("Service has been called {} ", initialOrderRefs);
+        logger.debug("Service has been called {} ", initialOrderRefs);
         return new ResponseEntity(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
     }
 
@@ -104,7 +104,7 @@ public class PurchaseOrderController {
     public ResponseEntity<PurchaseOrderDetailsListingWrapper> getPurchaseOrderByOrderNumbers(final Pageable pageable, @RequestBody final OrderNumbers orderNumbers) {
         validateOrderNumbersRequest(orderNumbers);
         Page<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByOrderNumbers(pageable, orderNumbers);
-        logger.info("getPurchaseOrderByOrderNumbers service has been called {} ", orderNumbers);
+        logger.debug("getPurchaseOrderByOrderNumbers service has been called {} ", orderNumbers);
         return new ResponseEntity(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
     }
 
