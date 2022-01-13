@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor;
 
-import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extensions.KafkaContainerExtension;
 import com.marksandspencer.extensions.MongoContainerExtension;
@@ -15,10 +14,8 @@ import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.common.TopicPartition;
 import org.dozer.DozerBeanMapper;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
@@ -33,11 +30,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromObject;
-import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.not;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
@@ -53,7 +46,8 @@ import java.util.concurrent.TimeUnit;
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class AcceptanceTest {
 
-    private static final String msgID ="0000001973340375";
+    private static final String msgID = "0000001973340375";
+
     @Autowired
     private Listener listener;
 
@@ -75,13 +69,13 @@ public class AcceptanceTest {
     @RegisterExtension
     public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
 
-    @Value("${kafka.source-event-topic}")
+    @Value("${kafka.topic}")
     private String topic;
 
-    @Value("${kafka.timeout}")
+    @Value("${kafka.listener.poll-timeout}")
     private int kafkaTimeout;
 
-    @Value("${kafka.dest-event-topic}")
+    @Value("${kafkaeventhub.kafka.topic}")
     private String purchaseOrderOutputEventTopic;
 
     private static final String PURCHASE_ORDER_ID = "4033565746";
