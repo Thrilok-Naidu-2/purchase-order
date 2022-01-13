@@ -82,7 +82,7 @@ public class AcceptanceTest {
     private int kafkaTimeout;
 
     @Value("${kafka.dest-event-topic}")
-    private String productOutputEventTopic;
+    private String purchaseOrderOutputEventTopic;
 
     private static final String PURCHASE_ORDER_ID = "4033565746";
 
@@ -114,21 +114,21 @@ public class AcceptanceTest {
     }
 
     @Test
-    public void shouldSendProductEvent() throws Exception {
+    public void shouldSendPOEvent() throws Exception {
 
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
-        consumer.subscribe(Collections.singletonList(productOutputEventTopic));
+        consumer.subscribe(Collections.singletonList(purchaseOrderOutputEventTopic));
 
-        final String productInputEvent = FileUtils.readFile(PO_INPUT_SAMPLE_JSON);
-        putMessageOnKafka(topic, productInputEvent);
+        final String POInputEvent = FileUtils.readFile(PO_INPUT_SAMPLE_JSON);
+        putMessageOnKafka(topic, POInputEvent);
         poListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(1000);
 
         final int giveUp = 1;
         int noRecordsCount = 0;
         while (true) {
-            final ConsumerRecords<String, String> receivedProductEvent = consumer.poll(Duration.ofMillis(1000));
-            if (receivedProductEvent.count() == 0) {
+            final ConsumerRecords<String, String> receivedPOEvent = consumer.poll(Duration.ofMillis(1000));
+            if (receivedPOEvent.count() == 0) {
                 noRecordsCount++;
                 if (noRecordsCount > giveUp) {
                     break;
@@ -136,8 +136,8 @@ public class AcceptanceTest {
                     continue;
                 }
             }
-            assertEquals(receivedProductEvent.isEmpty() , false);
-            pollKafkaTopicAndAssertEventData(receivedProductEvent);
+            assertEquals(receivedPOEvent.isEmpty() , false);
+            pollKafkaTopicAndAssertEventData(receivedPOEvent);
 
             consumer.commitAsync();
 
@@ -152,9 +152,9 @@ public class AcceptanceTest {
         listener.resetLatch();
     }
 
-    private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedProductEvent) throws InterruptedException, IOException {
-        assertNotNull(receivedProductEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0), "Product Event not sent");
-        PurchaseOrderEventData poEventData = new ObjectMapper().readValue(receivedProductEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0).value(), PurchaseOrderEventData.class);
+    private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedPOEvent) throws InterruptedException, IOException {
+        assertNotNull(receivedPOEvent.records(new TopicPartition(purchaseOrderOutputEventTopic, 0)).get(0), "Purchase Order Event not sent");
+        PurchaseOrderEventData poEventData = new ObjectMapper().readValue(receivedPOEvent.records(new TopicPartition(purchaseOrderOutputEventTopic, 0)).get(0).value(), PurchaseOrderEventData.class);
         assertEventData(poEventData);
     }
 
