@@ -46,7 +46,7 @@ import java.util.concurrent.TimeUnit;
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class AcceptanceTest {
 
-    private static final String msgID = "0000001973340375";
+    private static final String msgID = "";
 
     @Autowired
     private Listener listener;
@@ -130,7 +130,7 @@ public class AcceptanceTest {
                     continue;
                 }
             }
-            assertEquals(receivedPOEvent.isEmpty() , true);
+            assertEquals(receivedPOEvent.isEmpty() , false);
             pollKafkaTopicAndAssertEventData(receivedPOEvent);
 
             consumer.commitAsync();
