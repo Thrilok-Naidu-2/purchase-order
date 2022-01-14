@@ -24,8 +24,7 @@
     },
     "time": {
       "description": "Timestamp of when the occurrence happened.",
-      "type": "string",
-      "format": "date-time"
+      "type": "string"
     },
     "datacontenttype": {
       "description": "Content type of the data attribute.",

@@ -6,7 +6,6 @@ import com.marksandspencer.extensions.KafkaContainerExtension;
 import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.event.PurchaseOrderEvent;
 import com.marksandspencer.extractor.domain.event.PurchaseOrderEventData;
-import com.marksandspencer.extractor.factory.PurchaseOrderEventDataFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.utils.files.FileUtils;
@@ -68,7 +67,7 @@ public class AcceptanceTest {
     @Value("${kafkaeventhub.kafka.topic}")
     private String purchaseOrderOutputEventTopic;
 
-    private static final String PURCHASE_ORDER_ID = "4033565746"; 
+    private static final String PURCHASE_ORDER_ID = "4033565746";
 
     private PurchaseOrderEventData expectedPurchaseOrderEventData;
 
@@ -80,7 +79,7 @@ public class AcceptanceTest {
 
     private static final String OUTPUT_EVENT_SCHEMA = "po-event-schema.json";
 
-    private static final String INVALID_OUTPUT_EVENT_SAMPLE = "po-event-invalid-sample.json";
+    private static final String INVALID_OUTPUT_EVENT_SAMPLE = "po-event-invalid-msg.json";
 
     @Autowired
     private Listener poListener;
@@ -98,7 +97,6 @@ public class AcceptanceTest {
     @BeforeEach
     public void setUp() throws Exception {
         KAFKA_CONTAINER_EXTENSION.createProducer();
-        //expectedPurchaseOrderEventData = PurchaseOrderEventDataFactory.createPurchaseOrderForIdAndTimestamp(PURCHASE_ORDER_ID, TIMESTAMP);
     }
 
     @Test
@@ -146,15 +144,15 @@ public class AcceptanceTest {
         assertEventData(poEventData);
     }
 
-    private void assertEventData(PurchaseOrderEvent poEvent) {
-        //testOutputEventSchema(poEventData);
-        assertEquals(msgID, poEvent.getData().getMessageId());
+    private void assertEventData(PurchaseOrderEvent poEventData) {
+        testOutputEventSchema(poEventData);
+        assertEquals(msgID, poEventData.getData().getMessageId());
     }
 
-    private void testOutputEventSchema(PurchaseOrderEventData poEventData) {
+    private void testOutputEventSchema(PurchaseOrderEvent poEventData) {
         final JsonNode eventOutputJson = getJsonNodeFromObject(poEventData);
-        PurchaseOrderEventData expectedProductEvent = PurchaseOrderEventDataFactory.createPurchaseOrderForIdAndTimestamp(PURCHASE_ORDER_ID, TIMESTAMP);
-        final JsonNode expectedEventOutputJson = getJsonNodeFromObject(expectedProductEvent);
+        //PurchaseOrderEventData expectedProductEvent = PurchaseOrderEventDataFactory.createPurchaseOrderForIdAndTimestamp(PURCHASE_ORDER_ID, TIMESTAMP);
+        //final JsonNode expectedEventOutputJson = getJsonNodeFromObject(expectedProductEvent);
         assertThat(SCHEMA_ERROR, eventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA));
 
     }
