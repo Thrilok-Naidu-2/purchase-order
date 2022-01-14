@@ -54,29 +54,29 @@ public class PurchaseOrderEvent {
         return source;
     }
 
-public void setSource(final String source) {
+    public void setSource(final String source) {
         this.source = source;
     }
 
-public String getSpecversion() {
+    public String getSpecversion() {
         return specversion;
     }
 
-public void setSpecversion(final String specversion) {
+    public void setSpecversion(final String specversion) {
         this.specversion = specversion;
     }
 
-public String getSubject() {
+    public String getSubject() {
         return subject;
     }
 
-public void setSubject(final String subject) {
-            this.subject = subject;
-        }
+    public void setSubject(final String subject) {
+        this.subject = subject;
+    }
 
-public PurchaseOrderEventData getData() {
-            return data;
-        }
+    public PurchaseOrderEventData getData() {
+        return data;
+    }
 
     public void setData(final PurchaseOrderEventData data) {
         this.data = data;
@@ -114,7 +114,7 @@ public PurchaseOrderEventData getData() {
         if (o == null || getClass() != o.getClass()) {
             return false;
         }
-    PurchaseOrderEvent that = (PurchaseOrderEvent) o;
+        PurchaseOrderEvent that = (PurchaseOrderEvent) o;
         return new EqualsBuilder()
                 .append(id, that.id)
                 .append(data, that.data)
@@ -141,7 +141,7 @@ public PurchaseOrderEventData getData() {
             .append(type)
             .append(idoc)
             .toHashCode();
-}
+    }
 
     @Override
     public String toString() {
@@ -158,3 +158,4 @@ public PurchaseOrderEventData getData() {
             .toString();
     }
 }
+

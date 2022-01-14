@@ -45,7 +45,7 @@ import java.util.concurrent.TimeUnit;
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class AcceptanceTest {
 
-    private static final String msgID = "";
+    private static final String msgID = "0000002231217780";
 
     @Autowired
     private Listener listener;
@@ -68,7 +68,7 @@ public class AcceptanceTest {
     @Value("${kafkaeventhub.kafka.topic}")
     private String purchaseOrderOutputEventTopic;
 
-    private static final String PURCHASE_ORDER_ID = "4033565746";
+    private static final String PURCHASE_ORDER_ID = "4033565746"; 
 
     private PurchaseOrderEventData expectedPurchaseOrderEventData;
 
