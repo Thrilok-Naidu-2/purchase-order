@@ -75,7 +75,7 @@ public class AcceptanceTest {
 
     private static final String SCHEMA_ERROR = "OutputEvent format mismatch";
 
-    private static final String TIMESTAMP = "2018-12-17T00:32:07Z";
+    private static final String EXPECTED_ORDER_NO="4033565746";
 
     private static final String OUTPUT_EVENT_SCHEMA = "po-event-schema.json";
 
@@ -147,12 +147,12 @@ public class AcceptanceTest {
     private void assertEventData(PurchaseOrderEvent poEventData) {
         testOutputEventSchema(poEventData);
         assertEquals(msgID, poEventData.getData().getMessageId());
+        assertNotNull(poEventData.getData());
+        assertEquals(EXPECTED_ORDER_NO, poEventData.getData().getOrderNumber());
     }
 
     private void testOutputEventSchema(PurchaseOrderEvent poEventData) {
         final JsonNode eventOutputJson = getJsonNodeFromObject(poEventData);
-        //PurchaseOrderEventData expectedProductEvent = PurchaseOrderEventDataFactory.createPurchaseOrderForIdAndTimestamp(PURCHASE_ORDER_ID, TIMESTAMP);
-        //final JsonNode expectedEventOutputJson = getJsonNodeFromObject(expectedProductEvent);
         assertThat(SCHEMA_ERROR, eventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA));
 
     }
