@@ -4,10 +4,10 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extensions.KafkaContainerExtension;
 import com.marksandspencer.extensions.MongoContainerExtension;
-import com.marksandspencer.extractor.domain.event.PurchaseOrderEvent;
 import com.marksandspencer.extractor.domain.event.PurchaseOrderEventData;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
+import com.marksandspencer.kafkaeventhub.domain.event.CloudEvent;
 import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
@@ -140,18 +140,19 @@ public class AcceptanceTest {
 
     private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedPOEvent) throws InterruptedException, IOException {
         assertNotNull(receivedPOEvent.records(new TopicPartition(purchaseOrderOutputEventTopic, 0)).get(0), "Purchase Order Event not sent");
-        PurchaseOrderEvent poEventData = new ObjectMapper().readValue(receivedPOEvent.records(new TopicPartition(purchaseOrderOutputEventTopic, 0)).get(0).value(), PurchaseOrderEvent.class);
-        assertEventData(poEventData);
+        CloudEvent cloudevent = new ObjectMapper().readValue(receivedPOEvent.records(new TopicPartition(purchaseOrderOutputEventTopic, 0)).get(0).value(), CloudEvent.class);
+        assertEventData(cloudevent);
     }
 
-    private void assertEventData(PurchaseOrderEvent poEventData) {
-        testOutputEventSchema(poEventData);
-        assertEquals(msgID, poEventData.getData().getMessageId());
-        assertNotNull(poEventData.getData());
-        assertEquals(EXPECTED_ORDER_NO, poEventData.getData().getOrderNumber());
+    private void assertEventData(CloudEvent cloudevent) {
+        testOutputEventSchema(cloudevent);
+        PurchaseOrderEventData poEventData = (PurchaseOrderEventData) cloudevent.getData();
+        assertEquals(msgID, poEventData.getMessageId());
+        assertNotNull(poEventData);
+        assertEquals(EXPECTED_ORDER_NO, poEventData.getOrderNumber());
     }
 
-    private void testOutputEventSchema(PurchaseOrderEvent poEventData) {
+    private void testOutputEventSchema(CloudEvent poEventData) {
         final JsonNode eventOutputJson = getJsonNodeFromObject(poEventData);
         assertThat(SCHEMA_ERROR, eventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA));
 
