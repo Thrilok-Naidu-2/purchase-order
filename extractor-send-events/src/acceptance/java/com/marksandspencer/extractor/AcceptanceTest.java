@@ -115,7 +115,6 @@ public class AcceptanceTest {
         while (true) {
             final ConsumerRecords<String, String> receivedPOEvent = consumer.poll(Duration.ofMillis(1000));
             if (receivedPOEvent.count() == 0) {
-                System.out.println("no message");
                 noRecordsCount++;
                 if (noRecordsCount > giveUp) {
                     break;
