@@ -75,7 +75,7 @@ public class AcceptanceTest {
 
     private static final String SCHEMA_ERROR = "OutputEvent format mismatch";
 
-    private static final String EXPECTED_ORDER_NO = "4033565746";
+    private static final String EXPECTED_ORDER_NO="4033565746";
 
     private static final String OUTPUT_EVENT_SCHEMA = "po-event-schema.json";
 
