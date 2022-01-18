@@ -1,0 +1,244 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Universally unique id.",
+      "type": "string"
+    },
+    "specversion": {
+      "description": "The version of the CloudEvents specification which the event uses.",
+      "type": "string"
+    },
+    "source": {
+      "description": "Source API and its version",
+      "type": "string"
+    },
+    "type": {
+      "description": "Describes the type of event",
+      "type": "string"
+    },
+    "subject": {
+      "description": "URI to the original data for which the event is generated.",
+      "type": "string"
+    },
+    "time": {
+      "description": "Timestamp of when the occurrence happened.",
+      "type": "string"
+    },
+    "datacontenttype": {
+      "description": "Content type of the data attribute.",
+      "type": "string",
+      "default": "application/json"
+    },
+    "data": {
+      "description": "The event payload.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "description": "This is the PO number mapped from E1EDK01/BELNR",
+          "type": "string",
+          "maxLength": 35
+        },
+        "orderType": {
+          "description": "This is the type of order mapped from E1EDK01/BSART, where if the first 2 chars are 'ZP' then PurchaseOrder and if the first 2 chars are 'ZS' then STO",
+          "type": "string",
+          "enum": [
+            "PurchaseOrder",
+            "STO",
+            "NotDefined"
+          ]
+        },
+        "purchaseOrderType": {
+          "description": "Purchase order document type field mapped from E1EDK01.BSART, for e.g. 'ZP1' ",
+          "type": "string"
+        },
+        "businessUnit": {
+          "description": "This defines which business unit the order is for Foods or CnH. The purchasing Department in Look in field PAGRU where E1EDKA1/PARVW = 'AG' indicates if the PO is Foods (Fxx) or C&H (Txx)",
+          "type": "string",
+          "enum": [
+            "Foods",
+            "CnH",
+            "NotDefined"
+          ]
+        },
+        "msgType": {
+          "description": "This is the type of PO mapped from EDI_DC40/MESTYP ORDERS = create, ORDCHG = change. Delete is setting quantity to zero via a change",
+          "type": "string",
+          "enum": [
+            "NotDefined",
+            "Create",
+            "Change"
+          ]
+        },
+        "messageId": {
+          "description": "Unique message id of the source I2726 message.",
+          "type": "string"
+        },
+        "createdTimestamp": {
+          "description": "Created timestamp of the source I2726 message.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "sendingLocationType": {
+          "description": "Determine if the Location refers to a site or supplier. if the first 2 chars of E1EDK01/BSART are 'ZP' then \r\nSupplier else if the first 2 chars are 'ZS' or 'ZI' then Location else NotDefined",
+          "type": "string",
+          "enum": [
+            "Location",
+            "Supplier",
+            "NotDefined"
+          ]
+        },
+        "sendingLocationId": {
+          "description": "GLN of Sending location (if location) or Supplier. if a Supplier, then look in segment where E1EDKA1/PARVW = 'LF' and map PARTN and convert to GLN (tactically this will be PRTN padded with leading zeros, until GLN is available).\r\nIf a Location then look for a segment where PARVW = 'LW' - mapped from PARTN after converting to GLN (lookup)",
+          "type": "string",
+          "minLength": 13,
+          "maxLength": 13
+        },
+        "purchDept": {
+          "description": "currently POs can only be raised on a per dept basis, and this is used to define the department.Look for a segment where PARVW = 'AG' - mapped from PAGRU",
+          "type": "string"
+        },
+        "timestamp": {
+          "description": "creation timestamp. Map from concatenation of  EDI_DC40/CREDAT and EDI_DC40/CRETIM and add timezone reference. should include timezone",
+          "type": "string"
+        },
+        "initialOrderRef": {
+          "description": "Used to defined the id of the order demand that triggered the PO, or STO. This applies to all PO scenarios (JDA, Quantum, SSI, RP, Spreadsheets etc), including ones raised in SAP. A default of zero is set, if there is no initialOrderRef.If document type = 'ZP8' then map E1EDP01.Z1PR_E1EDP01_001.ZZ_BEDNR, else if document type ='ZP11' then map E1EDK01.BELNR, else if document type ='ZP2' or 'ZS13' or 'ZS16' then map E1EDP01.Z1PR_GM_E1EDP01.ZZ_ALLOC_NUM, else if document type ='ZS19' then map E1EDK02.BELNR where qualifier = '002', else if document type ='ZP1' then map first 16 char of E1EDP01.Z1PR_GM_E1EDP01.ZZ_ALLOC_NUM",
+          "type": "string",
+          "default": "0"
+        },
+        "initialOrderDate": {
+          "description": "Date initial order request was raised - all scenarios. A default of 0001-01-01 is set when no InitialOrder is set",
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]",
+          "default": "0001-01-01"
+        },
+        "receivingLocationType": {
+          "description": "Defines if the receiving party is a location or a customer. In SAP a PO and STO can only go to a location. Sales Orders go to customers, that are currently not on I0180. Look for segment E1EDK01/BSART, \r\nwhere if the first 2 chars are 'ZP' or 'ZS' or 'ZI' then location",
+          "type": "string",
+          "enum": [
+            "Location",
+            "Customer",
+            "NotDefined"
+          ]
+        },
+        "recSapCode": {
+          "description": "legacy site ID from SAP for applications not able to build GLN. look in segment where E1EDKA1/PARVW = 'WE' and map PARTN",
+          "type": "string",
+          "maxLength": 4
+        },
+        "requestedDeliveryDate": {
+          "description": "Date of requested delivery to receiving site. Mapped from  first E1EDP01/E1EDP20/EDATU where E1EDP01/ACTION does not equal 003",
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+        },
+        "fobDate": {
+          "description": "Date of requested FOB date. Map from E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_FOB_DATE",
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+        },
+        "shippingMethod": {
+          "description": "defines how the goods are shipped. Mapped from E1EDK01/Z1PR_GM_E1EDK01/ZZ_GM_SHIPMENT_METHOD where 1=Sea, 2=Rail, 3=Road, 4=Air, Z=SeaAir, else NotDefined",
+          "type": "string",
+          "enum": [
+            "Sea",
+            "Rail",
+            "Road",
+            "Air",
+            "SeaAir",
+            "NotDefined"
+          ]
+        },
+        "lineItems": {
+          "description": "The contents of the PO. As this is a mandatory field, then it must be possible to have a quantity of zero, if looking to delete a line item",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "changeIndicator": {
+                "description": "unique reference of the line item. Mapped from E1EDP01/ACTION. If 001 the map to Create, if 002 map to Change, if 003 map to Delete",
+                "type": "string",
+                "enum": [
+                  "Change",
+                  "Create",
+                  "NotDefined",
+                  "Delete"
+                ]
+              },
+              "productId": {
+                "description": "unique ID of the product. Mapped from E1EDP19/IDTNR where QUALF='001'",
+                "type": "string"
+              },
+              "totalQuantity": {
+                "description": "total quantity of the product ordered. Mapped from E1EDP01/MENGE. if null then set to 0",
+                "type": "string"
+              },
+              "orderUnit": {
+                "description": "packID of the product ordered (or EA for each).  Mapping  E1EDP19/IDTNR where QUALF='001' concatenated with E1EDP01/MENEE (e.g. 000000021200085001DIS) where UOM not equal to KG, EA or POR - else just  map the base UoM ",
+                "type": "string"
+              },
+              "quantityPerOrderUnit": {
+                "description": "quantity of the product in the order unit - i.e. number of eaches in a pack. Equivalent to conversation factor - map the value of (UoMToBaseUoMNominator divided by UoMToBaseUoMDenumerator",
+                "type": "string"
+              },
+              "boxHangingInd": {
+                "description": "for C&H and indicates if product should be dispatched as boxed or hanging. Potentially TECH Debt depending on whether the product is defined by boxed/hanging or this is a type of transport in the PO (currently it is both)  Z001= Boxed, Z002= Hanging, Z003 = FreightBoxStandardHanging, Z004 = StandardBoxDisplayHanging, Z005 = Foods. Mapped from E1EDP01/E1EDP19/Z1PR_GM_E1EDP19/ZZ_GM_BH_IND where E1EDP19/QUALF='001'",
+                "type": "string",
+                "enum": [
+                  "StandardBoxDisplayHanging",
+                  "FreightBoxStandardHanging",
+                  "Boxed",
+                  "Hanging",
+                  "NotDefined",
+                  "Foods"
+                ]
+              },
+              "season": {
+                "description": "The selling super-season for the product ordered. SpringSummer or AutumnWinter/AutumnsWinter. Fetch first 2 char E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_SEASON and \r\nIf SP then SpringSummer else if AU then AutumnWinter",
+                "type": "string",
+                "enum": [
+                  "SpringSummer",
+                  "AutumnWinter",
+                  "AutumnsWinter"
+                ]
+              },
+              "year": {
+                "description": "The selling year for the product ordered. Map from E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_SEASON_YEAR",
+                "type": "string"
+              }
+            },
+            "required": [
+              "changeIndicator",
+              "productId",
+              "totalQuantity",
+              "orderUnit",
+              "quantityPerOrderUnit"
+            ]
+          }
+        }
+      },
+      "required": [
+        "orderNumber",
+        "orderType",
+        "msgType",
+        "sendingLocationType",
+        "sendingLocationId",
+        "purchDept",
+        "timestamp",
+        "initialOrderRef",
+        "initialOrderDate",
+        "receivingLocationType",
+        "requestedDeliveryDate",
+        "lineItems"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "source",
+    "specversion",
+    "type"
+  ]
+}
