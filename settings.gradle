@@ -2,8 +2,7 @@ pluginManagement {
     repositories {
         maven {
             credentials {
-                username nexusUsername
-                password nexusPassword
+                username nexusUsernamepassword nexusPassword
             }
             url "${nexusUrl}/repository/maven-public/"
         }
