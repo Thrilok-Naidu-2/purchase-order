@@ -41,7 +41,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 		if (HttpStatus.INTERNAL_SERVER_ERROR.equals(status)) {
 			request.setAttribute(WebUtils.ERROR_EXCEPTION_ATTRIBUTE, ex, SCOPE_REQUEST);
 		}
-		String errorRef = logError(ex);
+		String errorRef = logInfo(ex);
 		return new ResponseEntity<>(new MessageResponse(status.getReasonPhrase() + SEMICOLON + errorRef), headers, status);
 	}
 
@@ -54,19 +54,19 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	@ExceptionHandler(ValidationException.class)
 	public ResponseEntity<MessageResponse> validationExceptionHandler(final ValidationException ex) {
-		String errorRef = logError(ex);
+		String errorRef = logInfo(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + errorRef ), HttpStatus.BAD_REQUEST);
 	}
 
 	@ExceptionHandler(ServerException.class)
 	public ResponseEntity<MessageResponse> serverExceptionHandler(final ServerException ex) {
-		String errorRef = logError(ex);
+		String errorRef = logInfo(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), HttpStatus.INTERNAL_SERVER_ERROR);
 	}
 
 	@ExceptionHandler(ApplicationNameMissing.class)
 	public ResponseEntity<MessageResponse> applicationNameMissingException(final ApplicationNameMissing ex) {
-		String errorRef = logError(ex);
+		String errorRef = logInfo(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + SEMICOLON + errorRef), HttpStatus.BAD_REQUEST);
 	}
 	
