@@ -41,7 +41,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 		if (HttpStatus.INTERNAL_SERVER_ERROR.equals(status)) {
 			request.setAttribute(WebUtils.ERROR_EXCEPTION_ATTRIBUTE, ex, SCOPE_REQUEST);
 		}
-		String errorRef = logInfo(ex);
+		String errorRef = logError(ex);
 		return new ResponseEntity<>(new MessageResponse(status.getReasonPhrase() + SEMICOLON + errorRef), headers, status);
 	}
 
@@ -60,7 +60,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	@ExceptionHandler(ServerException.class)
 	public ResponseEntity<MessageResponse> serverExceptionHandler(final ServerException ex) {
-		String errorRef = logInfo(ex);
+		String errorRef = logError(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), HttpStatus.INTERNAL_SERVER_ERROR);
 	}
 
