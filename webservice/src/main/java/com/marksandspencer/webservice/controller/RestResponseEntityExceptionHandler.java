@@ -48,13 +48,13 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	@ExceptionHandler(NoPurchaseOrderFoundException.class)
 	public ResponseEntity<MessageResponse> noPurchaseOrderFoundException(final NoPurchaseOrderFoundException ex) {
-		String errorRef = logError(ex);
+		String errorRef = logInfo(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), HttpStatus.NOT_FOUND);
 	}
 
 	@ExceptionHandler(ValidationException.class)
 	public ResponseEntity<MessageResponse> validationExceptionHandler(final ValidationException ex) {
-		String errorRef = logError(ex);
+		String errorRef = logInfo(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + errorRef ), HttpStatus.BAD_REQUEST);
 	}
 
@@ -66,7 +66,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	@ExceptionHandler(ApplicationNameMissing.class)
 	public ResponseEntity<MessageResponse> applicationNameMissingException(final ApplicationNameMissing ex) {
-		String errorRef = logError(ex);
+		String errorRef = logInfo(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + SEMICOLON + errorRef), HttpStatus.BAD_REQUEST);
 	}
 	
