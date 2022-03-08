@@ -97,9 +97,9 @@ spring:
       mode: embedded
 kafka:
   bootstrap-server: localhost:9092
-  topic: I2726
+  topic: gts-es-ds-i2726-pvt
   consumer:
-    group-id: purchase_order_send_events_group_1
+    group-id: gts-es-ds-purchase_order_send_events-consumer
     auto-offset-reset: latest
     max-poll-records: 10
     heartbeat-interval: 10000
@@ -132,8 +132,8 @@ spring:
 kafka:
   bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092
   consumer:
-    group-id: dev_purchase_order_send_events_group_1
-  topic: i2726_v2
+    group-id: gts-es-ds-purchase_order_send_events-consumer
+  topic: gts-es-ds-i2726-pvt
   concurrency: 2
 
 kafkaeventhub:
@@ -164,8 +164,8 @@ spring:
 kafka:
   bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092
   consumer:
-    group-id: stage_purchase_order_send_events_group_1
-  topic: I2726
+    group-id: gts-es-ds-purchase_order_send_events-consumer
+  topic: gts-es-ds-i2726-pvt
 
 security:
   azureConn: true
@@ -188,8 +188,8 @@ spring:
 kafka:
   bootstrap-server: 10.105.132.32:9092,10.105.132.33:9092,10.105.132.34:9092
   consumer:
-    group-id: prod_purchase_order_send_events_group_1
-  topic: I2726
+    group-id: gts-es-ds-purchase_order_send_events-consumer
+  topic: gts-es-ds-i2726-pvt
 
 security:
   azureConn: true
