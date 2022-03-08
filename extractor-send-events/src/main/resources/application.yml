@@ -46,9 +46,9 @@ kafka:
 kafkaeventhub:
   cloudevent:
     kafka:
-      topic: es_events_purchaseorder_v1x00
+      topic: gts-es-ds-purchaseorder-events
   kafka:
-    topic: es_events_purchaseorder_v1x00
+    topic: gts-es-ds-purchaseorder-events
   scheduler:
     delay: 60000
   sendPurchaseOrderEvents: true
@@ -139,9 +139,9 @@ kafka:
 kafkaeventhub:
   cloudevent:
     kafka:
-      topic: es_events_purchaseorder_v1x00
+      topic: gts-es-ds-purchaseorder-events
   kafka:
-    topic: es_events_purchaseorder_v1x00
+    topic: gts-es-ds-purchaseorder-events
   scheduler:
     delay: 60000
   sendPurchaseOrderEvents: true
