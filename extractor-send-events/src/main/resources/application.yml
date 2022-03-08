@@ -13,36 +13,36 @@ spring:
       maxConnectionIdleTimeInMs: 1740000
   artemis:
     mode: embedded
-kafka:
-  bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
-  producer:
-    acks: all
-    buffer-memory: 33554432
-    compression-type: gzip
-    key-serializer: org.apache.kafka.common.serialization.StringSerializer
-    value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
-    max-request-size: 25000000
-    retries: 3
-  consumer:
-    key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-    value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
-    auto-offset-reset: earliest
-    enable-auto-commit: false
-    heartbeat-interval: 10000
-    max-poll-records: 10
+  kafka:
+    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    producer:
+      acks: all
+      buffer-memory: 33554432
+      compression-type: gzip
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      max-request-size: 25000000
+      retries: 3
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      heartbeat-interval: 10000
+      max-poll-records: 10
+      properties:
+        max.poll.interval.ms: 10000
+        session.timeout.ms: 45000
+    listener:
+      idle-event-interval: 5
+      concurrency: 2
     properties:
-      max.poll.interval.ms: 10000
-      session.timeout.ms: 45000
-  listener:
-    idle-event-interval: 5
-    concurrency: 2
-  properties:
-    security:
-      protocol: SASL_SSL
-    sasl:
-      mechanism: PLAIN
-      jaas:
-        config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
+        jaas:
+          config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
 kafkaeventhub:
   cloudevent:
     kafka:
