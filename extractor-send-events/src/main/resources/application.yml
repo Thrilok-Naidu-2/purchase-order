@@ -56,6 +56,29 @@ kafkaeventhub:
 security:
   azureConn: false
 
+kafka:
+  topic: gts-es-ds-i2726-pvt
+  group: gts-es-ds-purchase_order_send_events-consumer
+  bootstrap-server: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+  consumer:
+    auto-offset-reset: latest
+    max-poll-records: 10
+    heartbeat-interval: 10000
+  listener:
+    poll-timeout: 10000
+  concurrency: 2
+  acks: all
+  maxrequest-size: "25000000"
+  # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+  autoconfigure:
+    exclude: com.marksandspencer.logging.LoggingAutoConfiguration
+  aop:
+    # We want output names of classes rather than the name of the proxy class
+    proxy-target-class: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
@@ -97,26 +120,6 @@ spring:
       mode: embedded
 kafka:
   bootstrap-server: localhost:9092
-  topic: gts-es-ds-i2726-pvt
-  consumer:
-    group-id: gts-es-ds-purchase_order_send_events-consumer
-    auto-offset-reset: latest
-    max-poll-records: 10
-    heartbeat-interval: 10000
-  listener:
-    poll-timeout: 10000
-  concurrency: 2
-  acks: all
-  maxrequest-size: "25000000"
-  # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
-  autoconfigure:
-    exclude: com.marksandspencer.logging.LoggingAutoConfiguration
-  aop:
-    # We want output names of classes rather than the name of the proxy class
-    proxy-target-class: true
-  jackson:
-    serialization:
-      write-dates-as-timestamps: false
 ---
 spring:
   profiles: dev
