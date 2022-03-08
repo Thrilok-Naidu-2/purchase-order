@@ -148,7 +148,6 @@ kafkaeventhub:
 
 security:
   azureConn: true
-
 ---
 spring:
   profiles: stage
