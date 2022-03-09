@@ -14,19 +14,14 @@ spring:
   artemis:
     mode: embedded
   kafka:
-    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    bootstrap-servers: localhost:9092
     producer:
       acks: all
-      buffer-memory: 33554432
-      compression-type: gzip
-      key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
       max-request-size: 25000000
-      retries: 3
     consumer:
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
-      auto-offset-reset: earliest
+      value-deserializer: org.springframework.kafka.support.serializer.StringDeserializer
+      auto-offset-reset: latest
       enable-auto-commit: false
       heartbeat-interval: 10000
       max-poll-records: 10
@@ -34,19 +29,10 @@ spring:
         max.poll.interval.ms: 10000
         session.timeout.ms: 45000
     listener:
-      idle-event-interval: 5
       concurrency: 2
-    properties:
-      security:
-        protocol: SASL_SSL
-      sasl:
-        mechanism: PLAIN
-        jaas:
-          config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
+      ack-mode: MANUAL_IMMEDIATE
+      poll-timeout: 10000
 kafkaeventhub:
-  cloudevent:
-    kafka:
-      topic: gts-es-ds-purchaseorder-events
   kafka:
     topic: gts-es-ds-purchaseorder-events
   scheduler:
@@ -59,25 +45,6 @@ security:
 kafka:
   topic: gts-es-ds-i2726-pvt
   group: gts-es-ds-purchase_order_send_events-consumer
-  consumer:
-    group-id: gts-es-ds-purchase_order_send_events-consumer
-    auto-offset-reset: latest
-    max-poll-records: 10
-    heartbeat-interval: 10000
-  listener:
-    poll-timeout: 10000
-  concurrency: 2
-  acks: all
-  maxrequest-size: "25000000"
-  # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
-  autoconfigure:
-    exclude: com.marksandspencer.logging.LoggingAutoConfiguration
-  aop:
-    # We want output names of classes rather than the name of the proxy class
-    proxy-target-class: true
-  jackson:
-    serialization:
-      write-dates-as-timestamps: false
 
 logging:
   level.root: ERROR
@@ -117,7 +84,7 @@ spring:
       database: regDB
       kafkaEventHistoryCollectionName: PurchaseOrderKafkaEventHistory
   artemis:
-      mode: embedded
+    mode: embedded
 kafka:
   bootstrap-server: localhost:9092
 
@@ -134,15 +101,18 @@ spring:
       authentication-database: admin
       port: 27017
 kafka:
+  bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
   consumer:
     group-id: gts-es-ds-purchase_order_send_events-consumer
   topic: gts-es-ds-i2726-pvt
   concurrency: 2
+  properties:
+    security:
+      protocol: SASL_SSL
+    sasl:
+      mechanism: PLAIN
 
 kafkaeventhub:
-  cloudevent:
-    kafka:
-      topic: gts-es-ds-purchaseorder-events
   kafka:
     topic: gts-es-ds-purchaseorder-events
   scheduler:
