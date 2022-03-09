@@ -59,7 +59,6 @@ security:
 kafka:
   topic: gts-es-ds-i2726-pvt
   group: gts-es-ds-purchase_order_send_events-consumer
-  bootstrap-server: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
   consumer:
     group-id: gts-es-ds-purchase_order_send_events-consumer
     auto-offset-reset: latest
