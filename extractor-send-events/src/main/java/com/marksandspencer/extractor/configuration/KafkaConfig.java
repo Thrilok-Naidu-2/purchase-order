@@ -24,6 +24,6 @@ import java.util.Map;
 @EnableKafka
 public class KafkaConfig {
     @Autowired
-    private KafkaProperties kafkaProperties
+    private KafkaProperties kafkaProperties;
 
 }
