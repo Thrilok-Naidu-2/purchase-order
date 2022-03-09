@@ -8,6 +8,7 @@ import org.springframework.data.mongodb.repository.config.EnableMongoRepositorie
 @SpringBootApplication
 @EnableConfigurationProperties
 @EnableMongoRepositories(basePackages = {"com.marksandspencer.kafkaeventhub.*"})
+@EnableAutoConfiguration
 public class ExtractorApplication {
 
     public static void main(final String[] args) {
