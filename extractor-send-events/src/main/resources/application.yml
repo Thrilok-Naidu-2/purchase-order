@@ -134,7 +134,6 @@ spring:
       authentication-database: admin
       port: 27017
 kafka:
-  bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092
   consumer:
     group-id: gts-es-ds-purchase_order_send_events-consumer
   topic: gts-es-ds-i2726-pvt
