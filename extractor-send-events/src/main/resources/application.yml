@@ -29,18 +29,20 @@ spring:
         max.poll.interval.ms: 10000
         session.timeout.ms: 45000
     listener:
+      idle-event-interval: 5
       concurrency: 2
       ack-mode: MANUAL_IMMEDIATE
       poll-timeout: 10000
-  # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
-  autoconfigure:
-    exclude: com.marksandspencer.logging.LoggingAutoConfiguration
-  aop:
-    # We want output names of classes rather than the name of the proxy class
-    proxy-target-class: true
-  jackson:
-    serialization:
-      write-dates-as-timestamps: false
+# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+    autoconfigure:
+      exclude: com.marksandspencer.logging.LoggingAutoConfiguration
+      aop:
+        # We want output names of classes rather than the name of the proxy class
+        proxy-target-class: true
+      jackson:
+        serialization:
+          write-dates-as-timestamps: false
+
 
 kafkaeventhub:
   kafka:
@@ -53,6 +55,7 @@ security:
   azureConn: false
 
 kafka:
+  timeout: 10000
   topic: gts-es-ds-i2726-pvt
   group: gts-es-ds-purchase_order_send_events-consumer
 
@@ -95,8 +98,6 @@ spring:
       kafkaEventHistoryCollectionName: PurchaseOrderKafkaEventHistory
   artemis:
     mode: embedded
-kafka:
-  bootstrap-server: localhost:9092
 
 ---
 spring:
@@ -110,17 +111,18 @@ spring:
       kafkaEventHistoryCollectionName: PurchaseOrderKafkaEventHistory
       authentication-database: admin
       port: 27017
+  kafka:
+    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
 kafka:
-  bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
   consumer:
     group-id: gts-es-ds-purchase_order_send_events-consumer
   topic: gts-es-ds-i2726-pvt
   concurrency: 2
-  properties:
-    security:
-      protocol: SASL_SSL
-    sasl:
-      mechanism: PLAIN
 
 kafkaeventhub:
   kafka:
