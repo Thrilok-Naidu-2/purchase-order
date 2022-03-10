@@ -14,7 +14,7 @@ spring:
   artemis:
     mode: embedded
   kafka:
-    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    bootstrap-servers: localhost:9092
     producer:
       acks: all
       max-request-size: 25000000
@@ -98,8 +98,6 @@ spring:
       kafkaEventHistoryCollectionName: PurchaseOrderKafkaEventHistory
   artemis:
     mode: embedded
-  kafka:
-    bootstrap-servers: localhost:9092
 ---
 spring:
   profiles: dev
