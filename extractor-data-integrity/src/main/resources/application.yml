@@ -14,17 +14,22 @@ spring:
       maxConnectionIdleTimeInMs: 1740000
   artemis:
     mode: embedded
-kafka:
-  bootstrap-server: localhost:9092
-  topic: I0882
-  consumer:
-    group-id: purchase_order_group_1
-    auto-offset-reset: earliest
-    max-poll-records: 10
-    heartbeat-interval: 10000
-  listener:
-    concurrency: 1
-    poll-timeout: 10000
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      group-id: gts-es-ds-purchaseorder_ext_data_int_i0882-consumer
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      max-poll-records: 10
+      heartbeat-interval: 10000
+      properties:
+        session.timeout.ms: 30000
+    listener:
+      concurrency: 1
+      poll-timeout: 10000
+      ack-mode: MANUAL_IMMEDIATE
   # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
@@ -34,6 +39,11 @@ kafka:
   jackson:
     serialization:
       write-dates-as-timestamps: false
+kafka:
+  topic: gts-es-ds-i0882-pvt
+  group: gts-es-ds-purchaseorder_ext_data_int_i0882-consumer
+  listener:
+    poll-timeout: 10000
 
 security:
   azureConn: false
@@ -92,58 +102,15 @@ spring:
       dataIntegrityCollectionName: purchase-order-data-integrity-admin
       authentication-database: admin
       port: 27017
-kafka:
-  bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092,10.105.116.59:9092,10.105.116.60:9092
-  consumer:
-    group-id: dev_purchase_order_data_integrity_group_1
-  topic: i0882_V2
+  kafka:
+    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
 
 security:
   azureConn: true
 
----
-spring:
-  profiles: stage
-  data:
-    mongodb:
-      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
-      replicaSet: dev-es-azure-eun-0002-shard-0
-      username: esuser
-      database: prod-es-0001
-      collectionName: PurchaseOrder_Reconciliation
-      dataIntegrityCollectionName: purchase-order-data-integrity-admin
-      authentication-database: admin
-      port: 27017
-kafka:
-  bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092,10.105.116.59:9092,10.105.116.60:9092
-  consumer:
-    group-id: stage_purchase_order_group_4
-  topic: I0882
 
-security:
-  azureConn: true
-
----
-spring:
-  security:
-    user:
-      name: prod
-  profiles: prod
-  data:
-    mongodb:
-      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
-      replicaSet: prod-es-azure-eun-0001-shard-0
-      username: botman
-      database: prod-es-0001
-      collectionName: PurchaseOrder_Reconciliation
-      dataIntegrityCollectionName: purchase-order-data-integrity-admin
-      authentication-database: admin
-      port: 27017
-kafka:
-  bootstrap-server: 10.105.132.32:9092,10.105.132.33:9092,10.105.132.34:9092
-  consumer:
-    group-id: prod_purchase_order_data_integrity_group_v2
-  topic: I0882
-security:
-  azureConn: true
----
