@@ -16,7 +16,6 @@ spring:
     mode: embedded
   kafka:
     bootstrap-servers: localhost:9092
-    topic: gts-es-ds-i0882-pvt
     consumer:
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
