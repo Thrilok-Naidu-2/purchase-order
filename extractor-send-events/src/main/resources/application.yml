@@ -58,6 +58,11 @@ kafka:
   timeout: 10000
   topic: gts-es-ds-i2726-pvt
   group: gts-es-ds-purchase_order_send_events-consumer
+  properties:
+    security:
+      protocol: SASL_SSL
+    sasl:
+      mechanism: PLAIN
 
 logging:
   level.root: ERROR
