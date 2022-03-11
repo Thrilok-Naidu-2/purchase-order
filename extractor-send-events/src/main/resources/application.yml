@@ -55,6 +55,8 @@ kafka:
   timeout: 10000
   topic: gts-es-ds-i2726-pvt
   group: gts-es-ds-purchase_order_send_events-consumer
+  listener:
+    poll-timeout: 10000
   # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
