@@ -28,7 +28,7 @@ dependencies {
     compile group: 'org.javers', name: 'javers-core', version: '3.11.4'
     compile group: 'com.thoughtworks.xstream', name: 'xstream', version: '1.4.10'
     compile group: 'com.marksandspencer', name: 'common-utils', version: '1.0.68'
-    compile "com.marksandspencer:kafka-eventhub-framework:1.0.21"
+    compile "com.marksandspencer:kafka-eventhub-framework:1.1.12"
 
     compile group: 'org.springframework.kafka', name: 'spring-kafka', version: '2.2.0.RELEASE'
     compile group:'javax.jms', name:'javax.jms-api',version:'2.0.1'

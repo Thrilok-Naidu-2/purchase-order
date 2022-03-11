@@ -35,6 +35,9 @@ public class PurchaseOrderEventHandler {
 	@Value("${kafkaeventhub.sendPurchaseOrderEvents}")
 	private boolean sendPurchaseOrderEvents;
 
+	@Value("${kafkaeventhub.kafka.topic}")
+	private String eventTopic;
+
 	private final KafkaCloudEventService kafkaCloudEventService;
 
 	private final DozerBeanMapper dozerBeanMapper;
@@ -49,7 +52,7 @@ public class PurchaseOrderEventHandler {
 		try {
 			if (sendPurchaseOrderEvents) {
 				CloudEvent cloudEvent = buildCloudEvent(purchaseOrderMsg, PurchaseOrderCloudEventType.getEventForEventName(I2726_EVENT_NAME));
-				this.kafkaCloudEventService.emitCloudEvent(cloudEvent, false);
+				this.kafkaCloudEventService.emitCloudEvent(cloudEvent, eventTopic, false);
 				logger.info("Emitted purchase order event with id {}", cloudEvent.getCloudEventId());
 			}
 		} catch (Exception e) {
