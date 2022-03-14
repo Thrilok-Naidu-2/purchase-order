@@ -14,18 +14,32 @@ spring:
       maxConnectionIdleTimeInMs: 1740000
   artemis:
     mode: embedded
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      heartbeat-interval: 10000
+      max-poll-records: 10
+      properties:
+        max.poll.interval.ms: 10000
+        session.timeout.ms: 45000
+    listener:
+      concurrency: 1
+      ack-mode: MANUAL_IMMEDIATE
+      poll-timeout: 10000
+
 kafka:
-  bootstrap-server: localhost:9092
-  topic: I2726
-  consumer:
-    group-id: purchase_order_group_1
-    auto-offset-reset: earliest
-    max-poll-records: 10
-    heartbeat-interval: 10000
+  timeout: 10000
+  topic: gts-es-ds-i2726-pvt
+  group: gts-es-ds-purchase_order_ext_i2726-consumer
   listener:
     concurrency: 1
+    ack-mode: MANUAL_IMMEDIATE
     poll-timeout: 10000
-# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+  # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
   aop:
@@ -78,7 +92,7 @@ spring:
       collectionName: PurchaseOrder_v1
       reconCollectionName: PurchaseOrder_Reconciliation
   artemis:
-      mode: embedded
+    mode: embedded
 
 ---
 spring:
@@ -93,12 +107,16 @@ spring:
       reconCollectionName: PurchaseOrder_Reconciliation
       authentication-database: admin
       port: 27017
+  kafka:
+    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
 kafka:
-  bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092,10.105.116.59:9092,10.105.116.60:9092
-  consumer:
-    group-id: dev_purchase_order_group_12
-  topic: i2726_v2
-
+  topic: gts-es-ds-i2726-pvt
+  group: gts-es-ds-purchase_order_ext_i2726-consumer
 security:
   azureConn: true
 
@@ -115,11 +133,16 @@ spring:
       reconCollectionName: PurchaseOrder_Reconciliation
       authentication-database: admin
       port: 27017
+  kafka:
+    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
 kafka:
-  bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092,10.105.116.59:9092,10.105.116.60:9092
-  consumer:
-    group-id: stage_purchase_order_group_5
-  topic: i2726_v2
+  topic: gts-es-ds-i2726-pvt
+  group: gts-es-ds-purchase_order_ext_i2726-consumer
 
 security:
   azureConn: true
