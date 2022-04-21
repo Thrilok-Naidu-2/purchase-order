@@ -49,8 +49,8 @@ configure(subprojects.findAll()) {
     apply plugin: "org.springframework.boot"
 
     dependencies {
-        compile "org.springframework.boot:spring-boot-starter"
-        compile "org.springframework.boot:spring-boot-starter-web"
+        implementation "org.springframework.boot:spring-boot-starter"
+        implementation "org.springframework.boot:spring-boot-starter-web"
        // compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}" //b4 SB Upgrade
     }
 
