@@ -19,7 +19,6 @@ import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
-import io.restassured.internal.assertion.Assertion;
 import io.restassured.response.Response;
 import org.apache.http.HttpStatus;
 import org.hamcrest.core.StringContains;
@@ -37,15 +36,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.web.server.LocalServerPort;
-import org.springframework.mock.web.MockHttpServletRequest;
-import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import org.springframework.web.filter.CorsFilter;
 
-import javax.servlet.FilterChain;
-import javax.servlet.ServletException;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Collections;
@@ -88,19 +82,29 @@ public class AcceptanceTest {
     private String healthAPI = "/actuator/purchaseorder/health/readiness";
 
     private final String message = "message";
+
     private String baseUrl = "http://localhost:";
+
     private String postpurchaseorderUri = "/api/purchaseorder/v1/";
-    private String postPOPath1= "details/ordernumber?applicationName=purchaseorder";
-    private String postPOPath2= "details?applicationName=purchaseorder";
+
+    private String postPOPath1 = "details/ordernumber?applicationName=purchaseorder";
+
+    private String postPOPath2 = "details?applicationName=purchaseorder";
+
     private final String orderNumber = "2110969510";
+
     private final String initialOrderRef = "0932080101";
 
     private final List<String> orderNumbers =  Arrays.asList(orderNumber);
+
     private final List<String> initialOrderRefs = Arrays.asList(initialOrderRef);
+
     private static final String BODY_POST_MALFORMED_ORDERNUM_JSON = "{\"orderNumbers\": }\"X\"}";
+
     private static final String BODY_POST_MALFORMED_INITORDER_JSON = "{\"initialOrderRefs\": }\"X\"}";
 
     private static final String errorMessageForMalformedJson = "JSON parse error: Unexpected character ('}' (code 125))";
+
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
 
