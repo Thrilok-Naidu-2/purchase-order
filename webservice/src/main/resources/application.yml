@@ -2,7 +2,7 @@ purchaseorder:
   apiKey: DummyKey
   endpoint: http://localhost
 uuid:
-    key: 'x-transaction-id'
+  key: 'x-transaction-id'
 security:
   azureConn: false
 postOrderNumberRequestLimit: 100
