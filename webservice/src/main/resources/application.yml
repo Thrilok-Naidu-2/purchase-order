@@ -5,11 +5,11 @@ uuid:
     key: 'x-transaction-id'
 security:
   azureConn: false
-spring.profiles.include: 'credentials'
 postOrderNumberRequestLimit: 100
-allowedOrigins: '.*marksandspencer\.com,.*local,.*\.mnscorp\.net'
-allowedMethods: 'GET,POST,OPTIONS'
 spring:
+  main:
+    config:
+      import: optional:classpath:application-credentials.yml
   data:
     mongodb:
       protocol: https
@@ -28,7 +28,14 @@ logging:
   level.ROOT: ERROR
 logging.level.com.marksandspencer: INFO
 logging.level.purchase-order-service-webservice-aop: OFF
-
+springfox:
+  documentation:
+    swaggerUi:
+      enabled: false
+      baseUrl: /api/promotions/v1
+    openApi:
+      v3:
+        path: /api/promotions/v1/api-docs
 management:
   endpoint:
     health:
@@ -42,14 +49,16 @@ management:
       exposure:
         exclude: '*'
     web:
-      base-path: /
+      base-path: /actuator/promotions/
       path-mapping:
         prometheus: metrics
       exposure:
         include: prometheus, health
 ---
 spring:
-  profiles: test
+  config:
+    activate:
+      on-profile: test
   data:
     mongodb:
       host: localhost
@@ -57,7 +66,9 @@ spring:
 
 ---
 spring:
-  profiles: stage
+  config:
+    activate:
+      on-profile: stage
   data:
     mongodb:
       host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
@@ -73,7 +84,9 @@ security:
 
 ---
 spring:
-  profiles: dev
+  config:
+    activate:
+      on-profile: dev
   data:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
@@ -89,7 +102,9 @@ security:
 
 ---
 spring:
-  profiles: backwardcompatibility
+  config:
+    activate:
+      on-profile: backwardcompatibility
   data:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
@@ -106,7 +121,9 @@ security:
 
 ---
 spring:
-  profiles: prod
+  config:
+    activate:
+      on-profile: prod
   data:
     mongodb:
       host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
