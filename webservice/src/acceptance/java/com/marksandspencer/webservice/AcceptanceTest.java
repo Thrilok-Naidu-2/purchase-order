@@ -7,7 +7,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectReader;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.test.utils.raml.RamlValidator;
-import com.marksandspencer.webservice.configuration.WebSecurityConfig;
 import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.domain.enums.PurchaseOrderType;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
@@ -129,9 +128,6 @@ public class AcceptanceTest {
     private static final String PURCHASE_ORDER_lISTING_URI_PART = "listing?applicationName=test";
 
     final String path = PURCHASE_ORDER_SERVICE_URI + PURCHASE_ORDER_lISTING_URI_PART;
-
-    @Autowired
-    WebSecurityConfig webSecurityConfig;
 
     private static List<PurchaseOrder> purchaseOrderList = null;
 
