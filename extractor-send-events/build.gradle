@@ -13,42 +13,42 @@ mainClassName = 'com.marksandspencer.extractor.ExtractorApplication'
 
 jar {
     enabled = true
-    baseName = 'purchase-order-service-extractor-send-events'
-    version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
+    archiveBaseName= 'purchase-order-service-extractor-send-events'
+    archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
         attributes 'Implementation-Title': 'Purchase-Order-Service-Extractor-Send-Events',
-                'Implementation-Version': version
+                'Implementation-Version': archiveVersion
     }
 }
 
 dependencies {
-    compile group: 'org.apache.commons', name: 'commons-lang3', version: '3.8'
-    compile group: 'com.github.fge', name: 'json-schema-validator', version: '2.2.6'
-    compile group: 'org.springframework', name: 'spring-oxm', version: '5.0.9.RELEASE'
-    compile group: 'org.javers', name: 'javers-core', version: '3.11.4'
-    compile group: 'com.thoughtworks.xstream', name: 'xstream', version: '1.4.10'
-    compile group: 'com.marksandspencer', name: 'common-utils', version: '1.0.68'
-    compile "com.marksandspencer:kafka-eventhub-framework:1.1.12"
+    implementation group: 'org.apache.commons', name: 'commons-lang3', version: '3.8'
+    implementation group: 'com.github.fge', name: 'json-schema-validator', version: '2.2.6'
+    implementation group: 'org.springframework', name: 'spring-oxm', version: '5.0.9.RELEASE'
+    implementation group: 'org.javers', name: 'javers-core', version: '3.11.4'
+    implementation group: 'com.thoughtworks.xstream', name: 'xstream', version: '1.4.10'
+    implementation group: 'com.marksandspencer', name: 'common-utils', version: '1.0.68'
+    implementation "com.marksandspencer:kafka-eventhub-framework:1.1.12"
 
-    compile group: 'org.springframework.kafka', name: 'spring-kafka', version: '2.2.0.RELEASE'
-    compile group:'javax.jms', name:'javax.jms-api',version:'2.0.1'
-    compile group:'javax.jms', name:'jms-api',version:'1.1-rev-1'
-    compile group:'com.ibm', name:'com.ibm.mqjms'
-    compile group:'com.ibm', name:'com.ibm.mq'
-    compile group:'com.ibm', name:'com.ibm.mq.jmqi'
-    compile group:'com.ibm', name:'com.ibm.mq.headers'
-    compile group:'com.ibm', name:'dhbcore'
-    // https://mvnrepository.com/artifact/net.sf.dozer/dozer
-    compile group: 'net.sf.dozer', name: 'dozer', version: '5.5.1'
-    compile "com.internetitem:logback-elasticsearch-appender:1.6"
-    compile "net.logstash.logback:logstash-logback-encoder:6.1"
-    compile "ch.qos.logback:logback-core:1.2.3"
+    implementation group: 'org.springframework.kafka', name: 'spring-kafka', version: '2.5.0.RELEASE'
+    implementation group:'javax.jms', name:'javax.jms-api',version:'2.0.1'
+    implementation group:'javax.jms', name:'jms-api',version:'1.1-rev-1'
+//    implementation group:'com.ibm', name:'com.ibm.mqjms'
+//    implementation group:'com.ibm', name:'com.ibm.mq'
+//    implementation group:'com.ibm', name:'com.ibm.mq.jmqi'
+//    implementation group:'com.ibm', name:'com.ibm.mq.headers'
+//    implementation group:'com.ibm', name:'dhbcore'
 
-    testCompile group: 'org.springframework.kafka', name: 'spring-kafka-test', version: '2.2.0.RELEASE'
-    testCompile group: 'log4j', name: 'log4j', version: '1.2.17'
-    testCompile group: 'org.awaitility', name: 'awaitility', version: '3.1.2'
+    implementation group: 'net.sf.dozer', name: 'dozer', version: '5.5.1'
+    implementation "com.internetitem:logback-elasticsearch-appender:1.6"
+    implementation "net.logstash.logback:logstash-logback-encoder:6.1"
+    implementation "ch.qos.logback:logback-core:1.2.3"
 
-    acceptanceTestCompile group: 'io.rest-assured', name: 'rest-assured', version: '3.1.1'
+    testImplementation group: 'org.springframework.kafka', name: 'spring-kafka-test', version: '2.2.0.RELEASE'
+    testImplementation group: 'log4j', name: 'log4j', version: '1.2.17'
+    testImplementation group: 'org.awaitility', name: 'awaitility', version: '3.1.2'
+
+    acceptanceTestImplementation group: 'io.rest-assured', name: 'rest-assured', version: '3.1.1'
 }
 jacoco {
     toolVersion = "0.8.2"
