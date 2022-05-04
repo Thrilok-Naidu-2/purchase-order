@@ -7,7 +7,6 @@ import com.mongodb.client.MongoClients;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
 
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
@@ -19,6 +18,7 @@ public class MongoConfig {
 
     @Value("${security.azureConn:false}")
     private boolean azureConn;
+
     public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
         return MongoClientSettings
                 .builder().applyConnectionString(new ConnectionString(databaseConfig.getUri()))
