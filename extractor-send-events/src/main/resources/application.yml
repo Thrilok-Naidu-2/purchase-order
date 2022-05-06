@@ -71,8 +71,15 @@ logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
 logging.level.purchase-order-service-extractor-send-events-aop: OFF
-allowedOrigins: '.*marksandspencer\.com,.*local,.*\.mnscorp\.net'
-allowedMethods: 'GET,POST,OPTIONS'
+
+springfox:
+  documentation:
+    swaggerUi:
+      enabled: false
+      baseUrl: /api/promotions/v1
+    openApi:
+      v3:
+        path: /api/promotions/v1/api-docs
 
 management:
   endpoint:
@@ -82,15 +89,8 @@ management:
       show-details: always
       enabled: true
   endpoints:
-    enabled-by-default: false
-    #Don’t need to explicitly exclude exposure for JMX here as ‘enabled-by-default‘ is set to false. It disables all endpoints entirely from the application context,
-    #we have enabled only prometheus which is not applicable for JMX. But kept the configuration to show possible config options.
-    #For more info ref: https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#production-ready-endpoints-enabling-endpoints
-    jmx:
-      exposure:
-        exclude: '*'
     web:
-      base-path: /
+      base-path: /actuator/
       path-mapping:
         prometheus: metrics
       #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.
