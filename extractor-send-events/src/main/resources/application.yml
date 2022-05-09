@@ -1,4 +1,6 @@
 spring:
+  main:
+    web-application-type: none
   security:
     user:
       name: mfs
