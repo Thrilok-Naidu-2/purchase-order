@@ -6,7 +6,7 @@ spring:
       name: mfs
       roles: USER
   config:
-    import: optional:classpath:application-credentials.yml
+    import: classpath:application-credentials.yml
   data:
     mongodb:
       host: localhost:27017
