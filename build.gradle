@@ -33,10 +33,6 @@ subprojects {
             url "${nexusUrl}/repository/maven-public/"
         }
     }
-    bootJar {
-        mainClassName = 'dummy.main.class.name'
-    }
-
 }
 
 def newrelicVersion = '7.4.3'
