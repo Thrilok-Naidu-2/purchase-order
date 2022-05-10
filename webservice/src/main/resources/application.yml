@@ -9,7 +9,7 @@ postOrderNumberRequestLimit: 100
 spring:
   main:
     config:
-      import: optional:classpath:application-credentials.yml
+      import: application-credentials.yml
   data:
     mongodb:
       protocol: https
