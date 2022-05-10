@@ -7,9 +7,12 @@ security:
   azureConn: false
 postOrderNumberRequestLimit: 100
 spring:
+  config:
+    import: optional:classpath:application-credentials.yml
   main:
-    config:
-      import: application-credentials.yml
+    allow-bean-definition-overriding: true
+  autoconfigure:
+    exclude: com.marksandspencer.logging.LoggingAutoConfiguration
   data:
     mongodb:
       protocol: https
