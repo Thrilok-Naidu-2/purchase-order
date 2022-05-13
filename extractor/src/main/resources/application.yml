@@ -4,7 +4,7 @@ spring:
       name: mfs
       roles: USER
   config:
-    import: application-credentials.yml
+    import: optional:classpath:application-credentials.yml
   data:
     mongodb:
       host: localhost:27017
@@ -74,7 +74,7 @@ management:
       exposure:
         exclude: '*'
     web:
-      base-path: /
+      base-path: /actuator/purchase-order/
       path-mapping:
         prometheus: metrics
       #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.

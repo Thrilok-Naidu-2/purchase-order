@@ -52,7 +52,7 @@ management:
       exposure:
         exclude: '*'
     web:
-      base-path: /actuator/promotions/
+      base-path: /actuator/purchase-order/
       path-mapping:
         prometheus: metrics
       exposure:
