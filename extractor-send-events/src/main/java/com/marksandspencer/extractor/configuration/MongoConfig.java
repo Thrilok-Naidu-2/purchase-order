@@ -19,6 +19,7 @@ public class MongoConfig {
     @Value("${security.azureConn:false}")
     private boolean azureConn;
 
+    @Bean
     public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
         return MongoClientSettings
                 .builder().applyConnectionString(new ConnectionString(databaseConfig.getUri()))
