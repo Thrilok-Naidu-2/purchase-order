@@ -6,7 +6,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectReader;
 import com.marksandspencer.utils.files.FileUtils;
-import com.marksandspencer.test.utils.raml.RamlValidator;
 import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.domain.enums.PurchaseOrderType;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
@@ -49,7 +48,6 @@ import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertAll;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @ExtendWith(SpringExtension.class)
