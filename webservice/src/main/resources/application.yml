@@ -36,10 +36,10 @@ springfox:
   documentation:
     swaggerUi:
       enabled: false
-      baseUrl: /api/promotions/v1
+      baseUrl: /api/purchaseorder/v1
     openApi:
       v3:
-        path: /api/promotions/v1/api-docs
+        path: /api/purchaseorder/v1/api-docs
 management:
   endpoint:
     health:
@@ -53,7 +53,7 @@ management:
       exposure:
         exclude: '*'
     web:
-      base-path: /actuator/purchase-order/
+      base-path: /actuator/purchaseorder/
       path-mapping:
         prometheus: metrics
       exposure:
