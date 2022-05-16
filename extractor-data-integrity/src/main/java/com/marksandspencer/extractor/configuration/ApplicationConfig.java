@@ -9,7 +9,7 @@ import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.thoughtworks.xstream.XStream;
 import org.springframework.beans.factory.annotation.Value;
-import io.prometheus.client.CollectorRegistry;
+//import io.prometheus.client.CollectorRegistry;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
@@ -64,10 +64,10 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
 	}
 
-	@Bean
-	public CollectorRegistry collectorRegistry() {
-		return CollectorRegistry.defaultRegistry;
-	}
+//	@Bean
+//	public CollectorRegistry collectorRegistry() {
+//		return CollectorRegistry.defaultRegistry;
+//	}
 
 
 

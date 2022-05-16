@@ -86,9 +86,6 @@ public class PurchaseOrderServiceTest {
 
 	private final Optional<PurchaseOrderType> nullPurchaseOrderType = Optional.empty();
 
-//    @Rule
-//    public ExpectedException thrown = ExpectedException.none();
-
     @Mock
     private PurchaseOrderRepository purchaseOrderRepository;
 

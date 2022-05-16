@@ -76,10 +76,10 @@ springfox:
   documentation:
     swaggerUi:
       enabled: false
-      baseUrl: /api/promotions/v1
+      baseUrl: /api/purchase-order/v1
     openApi:
       v3:
-        path: /api/promotions/v1/api-docs
+        path: /api/purchase-order/v1/api-docs
 
 management:
   endpoint:
@@ -90,7 +90,7 @@ management:
       enabled: true
   endpoints:
     web:
-      base-path: /actuator/purchase-order/
+      base-path: /
       path-mapping:
         prometheus: metrics
       #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.

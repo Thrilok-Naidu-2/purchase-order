@@ -455,17 +455,17 @@ public class AcceptanceTest {
 //        Assertions.assertEquals(403, response.getStatus());
 //    }
 //
-//    @Test
-//    @DisplayName("Testing Health API")
-//    public void shouldGetHealthEndpoint() {
-//
-//        final String path = baseUrl + port + healthAPI;
-//        given().get(path)
-//                .then()
-//                .statusCode(HttpStatus.SC_OK)
-//                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_HEALTH_RESPONSE_JSON));
-//    }
-//
+    @Test
+    @DisplayName("Testing Health API")
+    public void shouldGetHealthEndpoint() {
+
+        final String path = baseUrl + port + healthAPI;
+        given().get(path)
+                .then()
+                .statusCode(HttpStatus.SC_OK)
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_HEALTH_RESPONSE_JSON));
+    }
+
 //    private static FilterChain newMockFilterChain() {
 //        return (request, response) -> {
 //            //do nothing

@@ -6,6 +6,7 @@ uuid:
 security:
   azureConn: false
 postOrderNumberRequestLimit: 100
+allowedOrigins: '.*marksandspencer\.com,.*local,.*\.mnscorp\.net'
 spring:
   config:
     import: optional:classpath:application-credentials.yml

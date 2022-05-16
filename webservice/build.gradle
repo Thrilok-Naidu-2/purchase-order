@@ -6,7 +6,6 @@ apply plugin: "jacoco"
 
 jacoco {
     toolVersion = "0.8.2"
-    reportsDir = file("$buildDir/customJacocoReportDir")
 }
 
 jar {
@@ -20,7 +19,6 @@ jar {
 }
 
 dependencies {
-    implementation "ch.qos.logback:logback-access"
     implementation "com.github.java-json-tools:json-schema-validator:2.2.14"
     implementation "com.marksandspencer:common-utils:1.4.2"
     implementation "io.springfox:springfox-boot-starter:3.0.0"
@@ -28,6 +26,7 @@ dependencies {
     implementation "commons-collections:commons-collections:3.2.2"
     runtimeOnly "com.fasterxml.jackson.core:jackson-core"
     runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
+    implementation "ch.qos.logback:logback-access"
 
     testImplementation "io.rest-assured:json-schema-validator"
     testImplementation "io.rest-assured:spring-mock-mvc"

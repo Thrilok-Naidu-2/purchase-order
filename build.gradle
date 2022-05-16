@@ -1,7 +1,7 @@
 import org.apache.tools.ant.DirectoryScanner;
 plugins {
     id "java"
-    id "org.springframework.boot"                           version "2.4.9"
+    id "org.springframework.boot"                           version "2.4.13"
     id "io.spring.dependency-management"                    version "1.0.11.RELEASE"
     id "com.marksandspencer.acceptance-test"                version "2.0.0"
     id "com.marksandspencer.integration-test"               version "2.0.0"
@@ -45,7 +45,7 @@ configure(subprojects.findAll()) {
     apply plugin: "org.springframework.boot"
 
     dependencies {
-        implementation "org.springframework.boot:spring-boot-starter"
+        //implementation "org.springframework.boot:spring-boot-starter"
         implementation "org.springframework.boot:spring-boot-starter-web"
        // compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}" //b4 SB Upgrade
     }
@@ -125,16 +125,16 @@ configure(subprojects.findAll { it.name in ["extractor", "extractor-data-integri
     }
 
     dependencies {
-        implementation "org.springframework.boot:spring-boot-autoconfigure"
-        implementation "org.springframework.boot:spring-boot-starter-actuator"
+        //implementation "org.springframework.boot:spring-boot-autoconfigure"
         implementation "org.springframework.boot:spring-boot-starter-validation"
         testImplementation "org.springframework.boot:spring-boot-starter-test"
-        implementation "io.micrometer:micrometer-registry-prometheus"
 
-        runtimeOnly "ch.qos.logback:logback-access:1.2.3"
+        runtimeOnly "io.micrometer:micrometer-registry-prometheus"
+        runtimeOnly "org.springframework.boot:spring-boot-starter-actuator"
+        runtimeOnly "ch.qos.logback:logback-access"
         runtimeOnly "net.logstash.logback:logstash-logback-encoder:6.1"
         runtimeOnly "com.newrelic.agent.java:newrelic-agent:$newrelicVersion"
-        acceptanceTestImplementation "com.marksandspencer:common-test-utils:1.2.1"
+        acceptanceTestImplementation "com.marksandspencer:common-test-utils:1.2.4"
     }
 
     group = "services"
@@ -188,7 +188,7 @@ configure(subprojects.findAll { it.name in ["webservice", "dataextract"] }) {
     apply plugin: "com.github.node-gradle.node"
 
     dependencies {
-        compile "org.raml:raml-parser-2:1.0.9"
+        testImplementation "org.raml:raml-parser-2:1.0.9"
         implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     }
 
