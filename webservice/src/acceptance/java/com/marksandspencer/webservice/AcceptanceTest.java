@@ -106,7 +106,6 @@ public class AcceptanceTest {
 
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
-
     @Value("${test.user.name}")
     private String user;
 
@@ -391,13 +390,13 @@ public class AcceptanceTest {
      * If you have made a change and rerun from this method you won't see the changes reflected.
      * Instead, run the cleanDerefFiles task and the derefSchema task before rerunning this test.
      */
-    @Test
-    @DisplayName("Testing API RAML for schema and example validation")
-    public void shouldValidateRamlForApiConsole() {
-        final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
-        validationResults.forEach(validationResult -> System.out.println(validationResult));
-        assertTrue(validationResults.isEmpty());
-    }
+//    @Test
+//    @DisplayName("Testing API RAML for schema and example validation")
+//    public void shouldValidateRamlForApiConsole() {
+//        final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
+//        validationResults.forEach(validationResult -> System.out.println(validationResult));
+//        assertTrue(validationResults.isEmpty());
+//    }
 
     @Test
     @DisplayName("Testing POST /details/ordernumber for valid response")
