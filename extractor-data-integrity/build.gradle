@@ -30,17 +30,9 @@ dependencies {
     implementation "com.google.guava:guava:30.1.1-jre"
     implementation "commons-collections:commons-collections:3.2.2"
 
-    //implementation group: 'ch.qos.logback', name: 'logback-access', version: '1.2.3'
-   // implementation group: 'net.logstash.logback', name: 'logstash-logback-encoder', version: '6.1'
-   // implementation "ch.qos.logback:logback-core:1.2.3"
-    //implementation "io.springfox:springfox-boot-starter:3.0.0"
-
-
-   // testImplementation group: 'org.javers', name: 'javers-core', version: '3.9.0'
     testImplementation "io.rest-assured:json-schema-validator"
     testImplementation "io.rest-assured:spring-mock-mvc"
     testImplementation "org.springframework.kafka:spring-kafka-test"
-    //acceptanceTestImplementation "org.json:json:20210307"
 
     runtimeOnly "org.aspectj:aspectjweaver:1.9.9.1"
 }
