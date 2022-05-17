@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.configuration;
 
-import com.google.common.collect.Maps;
 import com.marksandspencer.extractor.converter.DozerLocalDateConverter;
 import com.marksandspencer.extractor.converter.DozerTimestampConverter;
 import com.marksandspencer.extractor.domain.event.LineItemEventData;
@@ -14,6 +13,7 @@ import org.dozer.loader.api.TypeMappingOptions;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.util.HashMap;
 import java.util.Map;
 
 import static org.dozer.loader.api.FieldsMappingOptions.hintB;
@@ -65,7 +65,7 @@ public class DozerConfig {
 	public DozerBeanMapper dozerBeanMapper() {
 		DozerBeanMapper mapper = new DozerBeanMapper();
 		mapper.addMapping(beanMappingBuilder);
-		final Map<String, CustomConverter> customConverterMap = Maps.newHashMap();
+		final Map<String, CustomConverter> customConverterMap = new HashMap<>();
 		customConverterMap.put(LOCALDATE_CONVERTER, new DozerLocalDateConverter());
 		customConverterMap.put(TIMESTAMP_CONVERTER, new DozerTimestampConverter());
 		mapper.setCustomConvertersWithId(customConverterMap);
