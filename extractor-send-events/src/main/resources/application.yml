@@ -72,15 +72,6 @@ logging:
 logging.level.com.marksandspencer: INFO
 logging.level.purchase-order-service-extractor-send-events-aop: OFF
 
-springfox:
-  documentation:
-    swaggerUi:
-      enabled: false
-      baseUrl: /api/purchase-order/v1
-    openApi:
-      v3:
-        path: /api/purchase-order/v1/api-docs
-
 management:
   endpoint:
     prometheus:
