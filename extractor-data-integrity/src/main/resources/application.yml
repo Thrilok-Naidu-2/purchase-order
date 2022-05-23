@@ -53,8 +53,6 @@ logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
 logging.level.purchase-order-service-extractor-aop: OFF
-allowedOrigins: '.*marksandspencer\.com,.*local,.*\.mnscorp\.net'
-allowedMethods: 'GET,POST,OPTIONS'
 
 management:
   endpoint:
