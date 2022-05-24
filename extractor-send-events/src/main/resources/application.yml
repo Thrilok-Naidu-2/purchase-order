@@ -81,7 +81,6 @@ management:
       enabled: true
   endpoints:
     web:
-      base-path: /
       path-mapping:
         prometheus: metrics
       #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.
