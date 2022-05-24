@@ -19,3 +19,4 @@
 * retriggering build
 * ESS-1354 Verifying dev deployment
 * retriggering build
+*Springboot Upgrade test

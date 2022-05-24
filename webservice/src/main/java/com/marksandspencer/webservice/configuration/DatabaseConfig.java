@@ -12,6 +12,12 @@ public class DatabaseConfig {
     @Value("${spring.data.mongodb.host}")
     private String host;
 
+    @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
+    private long maxConnectionIdleTimeInMs;
+
+    @Value("${security.azureConn:false}")
+    boolean azureConn;
+
     @NotNull
     @Value("${spring.data.mongodb.database}")
     private String database;
@@ -97,5 +103,13 @@ public class DatabaseConfig {
 
     public void setUri(String uri) {
         this.uri = uri;
+    }
+
+    public boolean isAzureConn() {
+        return azureConn;
+    }
+
+    public long getMaxConnectionIdleTimeInMs() {
+        return maxConnectionIdleTimeInMs;
     }
 }

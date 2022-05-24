@@ -31,7 +31,7 @@ public class 	PurchaseOrderMsgCreator {
 	}
 
 
-	public static String createPurchaseOrderMsgJsonWithInvalidMsgType() throws IOException {
+	public static String createPurchaseOrderMsgJsonWithInvalidMsgType() {
 		return FileUtils.readFile(PO_INVALID_ENUM_MSG_TYPE);
 	}
 

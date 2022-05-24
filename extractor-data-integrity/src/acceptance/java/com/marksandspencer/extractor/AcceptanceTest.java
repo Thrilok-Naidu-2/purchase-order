@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.extensions.KafkaContainerExtension;
-import com.marksandspencer.extensions.MongoContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import com.marksandspencer.utils.files.FileUtils;
@@ -13,7 +13,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
@@ -23,10 +22,8 @@ import java.util.concurrent.TimeUnit;
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
 @DirtiesContext
-@ActiveProfiles("test")
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class AcceptanceTest {
-
 
     @Value("${kafka.topic}")
     private String topic;

@@ -3,8 +3,9 @@ spring:
     user:
       name: mfs
       roles: USER
-  profiles:
-    include: credentials
+    azureConn: false
+  config:
+    import: optional:classpath:application-credentials.yml
   data:
     mongodb:
       host: localhost:27017
@@ -91,7 +92,9 @@ spring:
 
 ---
 spring:
-  profiles: dev
+  config:
+    activate:
+      on-profile: dev
   data:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
@@ -112,5 +115,4 @@ spring:
 
 security:
   azureConn: true
-
 

@@ -14,7 +14,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.slf4j.MDC;
 
-import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -54,7 +53,7 @@ public class KafkaMessageParserTest {
 	@DisplayName("Test case to verify kafkaMessageParser is correct and mapping is fine")
 	public void testUnmarshallWithInvalidJson() throws Exception {
 		String json = PurchaseOrderMsgCreator.createPurchaseOrderMsgJsonWithInvalidMsgType();
-		when(objectMapper.readValue(json, PurchaseOrderMsg.class)).thenThrow(new IOException("Invalid JSON"));
+		when(objectMapper.readValue(json, PurchaseOrderMsg.class)).thenThrow(new PurchaseOrderHandlerException("Invalid JSON"));
 
 		assertThrows(PurchaseOrderHandlerException.class,
 				() -> kafkaMessageParser.unmarshal(new ConsumerRecord<String, String>("test_topic",

@@ -1,21 +1,17 @@
 import org.apache.tools.ant.DirectoryScanner;
 plugins {
     id "java"
-    id "org.springframework.boot"                           version "2.1.1.RELEASE"
-    id "io.spring.dependency-management"                    version "1.0.6.RELEASE"
-    id "com.marksandspencer.acceptance-test"                version "1.0.2"
-    id "com.marksandspencer.integration-test"               version "1.0.1"
-    id "com.marksandspencer.backward-compatibility-test"    version "1.0.0"
-    id "com.bmuschko.docker-remote-api"                     version "3.6.0"
-    id "com.bmuschko.docker-java-application"               version "3.6.0"
-    id "com.moowork.node"                                   version "1.2.0"
+    id "org.springframework.boot"                           version "2.4.13"
+    id "io.spring.dependency-management"                    version "1.0.11.RELEASE"
+    id "com.marksandspencer.acceptance-test"                version "2.0.0"
+    id "com.marksandspencer.integration-test"               version "2.0.0"
+    id "com.marksandspencer.backward-compatibility-test"    version "2.0.0"
     id "com.github.ManifestClasspath"                       version "0.1.0-RELEASE"
+    id 'com.google.cloud.tools.jib'                         version "2.8.0"
+    id "com.github.node-gradle.node"                        version "2.2.4"
 }
 
-def springBootVersion = '2.1.1.RELEASE'
-def restAssuredVersion = '3.1.1'
-
-apply from: 'gradleHelper/utils.gradle'
+apply from: "gradle/utils.gradle"
 apply plugin: "com.github.ManifestClasspath"
 
 sourceCompatibility = JavaVersion.VERSION_11
@@ -37,12 +33,9 @@ subprojects {
             url "${nexusUrl}/repository/maven-public/"
         }
     }
-    bootJar {
-        mainClassName = 'dummy.main.class.name'
-    }
-
 }
 
+def newrelicVersion = '7.4.3'
 
 configure(subprojects.findAll()) {
     apply plugin: "application"
@@ -52,10 +45,9 @@ configure(subprojects.findAll()) {
     apply plugin: "org.springframework.boot"
 
     dependencies {
-        compile "org.springframework.boot:spring-boot-starter:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-starter-security:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-starter-web:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
+        //implementation "org.springframework.boot:spring-boot-starter"
+        implementation "org.springframework.boot:spring-boot-starter-web"
+       // compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}" //b4 SB Upgrade
     }
 
 
@@ -83,8 +75,8 @@ configure(subprojects.findAll()) {
         }
     }
 
-    springBoot {
-        //mainClass = mainClassName
+    processResources {
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
     }
 
     bootRun {
@@ -109,40 +101,39 @@ configure(subprojects.findAll()) {
         }
     }
 
+    allprojects {
+        afterEvaluate {
+            tasks.matching {it.name != "copyGitHooks"}.all {it.dependsOn "copyGitHooks"}
+        }
+    }
+
 }
 
 configure(subprojects.findAll { it.name in ["extractor", "extractor-data-integrity", "extractor-send-events", "webservice", "dataextract", "webservice-meta", "stackTest"] }) {
-    apply plugin: "com.bmuschko.docker-remote-api"
-    apply plugin: "com.bmuschko.docker-java-application"
     apply plugin: "com.marksandspencer.integration-test"
     apply plugin: "com.marksandspencer.acceptance-test"
     apply plugin: "com.marksandspencer.backward-compatibility-test"
+    apply plugin: "com.google.cloud.tools.jib"
+
+    repositories {
+        maven {
+            url "https://repository-master.mulesoft.org/nexus/content/repositories/releases"
+        }
+        maven {
+            url "https://jitpack.io"
+        }
+    }
 
     dependencies {
-        compile "org.springframework.boot:spring-boot-starter-actuator:2.1.1.RELEASE"
-        compile "io.micrometer:micrometer-registry-prometheus:1.0.6"
-        compile "io.micrometer:micrometer-core:1.0.6"
-        compile "org.aspectj:aspectjweaver:1.9.2"
-        compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
+        implementation "org.springframework.boot:spring-boot-starter-validation"
+        testImplementation "org.springframework.boot:spring-boot-starter-test"
 
-        compile "org.codehaus.janino:janino:3.0.8"
-        compile "commons-lang:commons-lang:2.6"
-        compile "commons-collections:commons-collections:3.2"
-        compile "org.apache.commons:commons-lang3:3.7"
-
-        compile "ch.qos.logback:logback-core:1.2.3"
-        compile "ch.qos.logback:logback-access:1.2.3"
-        compile "net.logstash.logback:logstash-logback-encoder:6.1"
-
-        testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
-        testCompile "io.rest-assured:spring-mock-mvc:${restAssuredVersion}"
-        testCompile "io.rest-assured:json-schema-validator:${restAssuredVersion}"
-        testCompile group: 'org.mockito', name: 'mockito-core', version: '2.22.0'
-        testCompile group: 'org.mockito', name: 'mockito-junit-jupiter', version: '2.22.0'
-        testCompile "org.junit.jupiter:junit-jupiter-engine:5.2.0"
-        testRuntime("org.junit.platform:junit-platform-launcher:1.2.0")
-        testRuntime("org.junit.vintage:junit-vintage-engine:5.2.0")
-        testCompile "com.marksandspencer:junit-container-extension:1.0.5"
+        runtimeOnly "io.micrometer:micrometer-registry-prometheus"
+        runtimeOnly "org.springframework.boot:spring-boot-starter-actuator"
+        runtimeOnly "ch.qos.logback:logback-access"
+        runtimeOnly "net.logstash.logback:logstash-logback-encoder:6.1"
+        runtimeOnly "com.newrelic.agent.java:newrelic-agent:$newrelicVersion"
+        acceptanceTestImplementation "com.marksandspencer:common-test-utils:1.2.4"
     }
 
     group = "services"
@@ -150,20 +141,25 @@ configure(subprojects.findAll { it.name in ["extractor", "extractor-data-integri
     def registry = project.hasProperty("registry") ? project["registry"] : lookupESRegistryHost()
 
     // not stack
-    docker {
-        url = lookupDockerHost()
-        certPath = lookupSslKeysDirectory()
-        registryCredentials {
-            url = registry + "/v2"
-            username = lookupDockerRegistryUser()
-            password = lookupDockerRegistryPassword()
+    jib {
+        from {
+            image = 'gcr.io/distroless/java-debian10:11'
         }
 
-        javaApplication {
-            baseImage = "${registry}/build-infra/newrelic-openjdk-11.0.3:latest"
-            maintainer = "Enterprise Services team 'grp-mainframeservicesteam@mnscorp.onmicrosoft.com'"
-            ports = [8080]
-            tag = "${registry}/${group}/${rootProject.name}-${name}:${project.version}"
+        to {
+            image = "${registry}/${group}/${rootProject.name}-${name}"
+            tags = ["${project.version}"]
+            auth {
+                username = lookupDockerRegistryUser()
+                password = lookupDockerRegistryPassword()
+            }
+        }
+        container {
+            user = '5128'
+            workingDirectory = '/home/mns'
+            jvmFlags = [
+                    '-javaagent:/app/libs/newrelic-agent-' + newrelicVersion + '.jar'
+            ]
         }
     }
 
@@ -188,10 +184,11 @@ configure(subprojects.findAll { it.name in ["extractor", "extractor-data-integri
 }
 
 configure(subprojects.findAll { it.name in ["webservice", "dataextract"] }) {
-    apply plugin: "com.moowork.node"
+    apply plugin: "com.github.node-gradle.node"
 
     dependencies {
-        compile "org.raml:raml-parser-2:1.0.9"
+        testImplementation "org.raml:raml-parser-2:1.0.9"
+        implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     }
 
     npm_install{
@@ -214,8 +211,8 @@ configure(subprojects.findAll { it.name in ["webservice", "dataextract"] }) {
     }
 
     node {
-        version = '8.1.4'
-        npmVersion = '5.0.3'
+        version = '14.16.0'
+        npmVersion = '7.8.0'
         download = true
         // distBaseUrl = Custom artifactory location here for node/npm.
     }
@@ -243,9 +240,4 @@ configure(subprojects.findAll { it.name in ["webservice", "dataextract"] }) {
     derefSchema.dependsOn npmInstall
     acceptanceTest.dependsOn derefSchema
     acceptanceTest.finalizedBy(cleanDerefFiles)
-}
-allprojects {
-    afterEvaluate {
-        tasks.matching {it.name != "copyGitHooks"}.all {it.dependsOn "copyGitHooks"}
-    }
 }

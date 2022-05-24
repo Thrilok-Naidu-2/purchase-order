@@ -76,7 +76,7 @@ public class PurchaseOrderControllerTest {
 
 	private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LISTING_PAGED_200_SCHEMA_JSON = "contract/raml/responses/get-purchase-order-listing-paging-200.schema.json";
 
-	private final PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE);
+	PageRequest pageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE);
 
 	private final PageImpl<PurchaseOrderList> defaultPurchaseOrderList = new PageImpl<PurchaseOrderList>(PurchaseOrderFactory.getPurchaseOrderListing(), pageRequest, PAGE_TOTAL_ELEMENTS);
 

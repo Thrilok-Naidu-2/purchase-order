@@ -17,7 +17,6 @@ import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
-import org.springframework.web.servlet.handler.MappedInterceptor;
 
 import java.util.List;
 
@@ -56,11 +55,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
 		final PageableHandlerMethodArgumentResolver resolver = new PageableHandlerMethodArgumentResolver();
 		resolver.setFallbackPageable(PageRequest.of(0, 7));
 		argumentResolvers.add(resolver);
-	}
-
-	@Bean
-	public MappedInterceptor getMappedInterceptor(AppNameLoggerInterceptor appNameLoggerInterceptor) {
-		return new MappedInterceptor(new String[] { "/api/**/*" }, appNameLoggerInterceptor);
 	}
 
 	@Bean

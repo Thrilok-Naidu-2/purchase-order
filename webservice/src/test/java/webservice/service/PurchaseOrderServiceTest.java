@@ -13,11 +13,9 @@ import com.marksandspencer.webservice.factory.PurchaseOrderFactory;
 import com.marksandspencer.webservice.repository.PurchaseOrderRepository;
 import com.marksandspencer.webservice.service.impl.PurchaseOrderServiceImpl;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
-import org.junit.Rule;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.rules.ExpectedException;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -38,7 +36,7 @@ import java.util.Optional;
 
 import static org.hamcrest.number.OrderingComparison.greaterThanOrEqualTo;
 import static org.hamcrest.number.OrderingComparison.lessThanOrEqualTo;
-import static org.junit.Assert.assertThat;
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -87,9 +85,6 @@ public class PurchaseOrderServiceTest {
 	private final Optional<PurchaseOrderType>  purchaseOrderType = Optional.of(PurchaseOrderType.ZP1);
 
 	private final Optional<PurchaseOrderType> nullPurchaseOrderType = Optional.empty();
-
-    @Rule
-    public ExpectedException thrown = ExpectedException.none();
 
     @Mock
     private PurchaseOrderRepository purchaseOrderRepository;
