@@ -47,7 +47,7 @@ public class PurchaseOrderHandler {
 	private void savePurchaseOrder(final PurchaseOrder purchaseOrder) {
 		try {
 			purchaseOrderRepository.save(purchaseOrder);
-			logger.debug("PurchaseOrder with orderNumber: {} saved successfully", purchaseOrder.getOrderNumber());
+			logger.info("PurchaseOrder with orderNumber: {} saved successfully", purchaseOrder.getOrderNumber());
 		} catch (Exception e) {
 			throw new PurchaseOrderHandlerException("Exception while Saving : ", e);
 		}
