@@ -32,7 +32,7 @@ public class KafkaMessageParser {
 			MDC.put("offset", Objects.toString(record.offset()));
 			logger.debug("Reading message from Kafka");
 			PurchaseOrderMsg purchaseOrderMsg = objectMapper.readValue(record.value().toString(), PurchaseOrderMsg.class);
-			logger.debug("Message successfully read from Kafka");
+			logger.info("Message successfully read from Kafka");
 			return purchaseOrderMsg;
 		} catch (Exception e) {
 			throw new PurchaseOrderHandlerException("Message unsuccessfully read from Kafka due to invalid JSON.", e);
