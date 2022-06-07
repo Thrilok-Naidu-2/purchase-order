@@ -18,6 +18,7 @@ import com.marksandspencer.webservice.exception.ValidationException;
 import com.marksandspencer.webservice.service.PurchaseOrderService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
+import io.swagger.v3.oas.annotations.Operation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -64,6 +65,7 @@ public class PurchaseOrderController {
         this.purchaseOrderService = purchaseOrderService;
     }
 
+    @Operation(description = "This will return  details of purchase with Initial Order Reference")
     @GetMapping(value = "/v1/details/{initialOrderRef}", produces = "application/json")
     public ResponseEntity<List<PurchaseOrder>> getPurchaseOrderByInitialOrderRef(@PathVariable final String initialOrderRef) {
 
@@ -74,6 +76,7 @@ public class PurchaseOrderController {
         return new ResponseEntity<>(poList, HttpStatus.OK);
     }
 
+    @Operation(summary = "This will return a list of all the Purchase Orders with some key attributes and the hypermedia for paging.")
     @PostMapping(value = "/v1/details", consumes = {"application/json"}, produces = "application/json")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
@@ -91,6 +94,7 @@ public class PurchaseOrderController {
         return new ResponseEntity(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
     }
 
+    @Operation(summary = "Returns the list of Purchase Order with the  Order Number")
     @PostMapping(value = "/v1/details/ordernumber", consumes = {"application/json"}, produces = "application/json")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
@@ -108,6 +112,7 @@ public class PurchaseOrderController {
         return new ResponseEntity(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
     }
 
+    @Operation(summary = "This will return a list of all the suppliers with some key attributes and the hypermedia for paging.")
     @GetMapping(value = "/v1/listing", produces = "application/json")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
