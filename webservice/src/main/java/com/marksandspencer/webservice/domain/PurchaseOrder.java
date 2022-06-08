@@ -16,6 +16,7 @@ import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -65,90 +66,110 @@ import java.util.List;
 public class PurchaseOrder {
 
     @JsonProperty("orderNumber")
+    @Schema(description = "This is the PO number mapped from E1EDK01/BELNR")
     @Size(max = 35)
     @NotNull
     @Id
     public String orderNumber;
 
     @JsonProperty("orderType")
+    @Schema(description = "This is the type of order mapped from E1EDK01/BSART, where if the first 2 chars are 'ZP' then PurchaseOrder and if the first 2 chars are 'ZS' then STO")
     @NotNull
     public OrderType orderType;
 
     @JsonProperty("purchaseOrderType")
+    @Schema(description = "Purchase order type field mapped from E1EDK01.BSART")
     public String purchaseOrderType;
 
     @JsonProperty("businessUnit")
+    @Schema(description = "This defines which business unit the order is for Foods or CnH. The purchasing Department in Look in field PAGRU where E1EDKA1/PARVW = 'AG' indicates if the PO is Foods (Fxx) or C&H (Txx)")
     public BusinessUnit businessUnit;
 
     @JsonProperty("msgType")
+    @Schema(description = "This is the type of PO mapped from EDI_DC40/MESTYP ORDERS = create, ORDCHG = change. Cancelled is setting quantity to zero via a change. If all items are set to zero then SAP PO sets the msgType to Cancelled")
     @NotNull
     public MsgType msgType;
 
     @JsonProperty("messageId")
+    @Schema(description = "Unique message id of the source I2726 message.")
     @NotNull
     private String messageId;
 
     @JsonProperty("correlationId")
+    @Schema(description = "Sending application defined and used for correlating bi-directional transactions or related messages (it could be an alternative message ID - e.g. PO request number). The correlation id is unique by source system and is not guaranteed to be unique across multiple systems")
     private String correlationId;
 
     @JsonProperty("createdTimestamp")
+    @Schema(description = "Created timestamp of the source I2726 message.")
     @NotNull
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     private Instant createdTimestamp;
 
     @JsonProperty("sendingLocationType")
+    @Schema(description = "Determine if the Location refers to a site or supplier. This is because we have not decided if a GLN would be used instead of a supplier. Based on the SAP definition that POs are only sent to suppliers and STO are sent to locations use orderType")
     @NotNull
     public SendingLocationType sendingLocationType;
 
     @JsonProperty("sendingLocationId")
+    @Schema(description = "GLN of Sending location (if location) or Supplier.")
     @Size(min = 13, max = 13)
     @NotNull
     public String sendingLocationId;
 
     @JsonProperty("sendSapCode")
+    @Schema(description = "legacy site/supplier ID from SAP for applications not able to build GLN. if sendingLocationType = Location. Look for a segment where PARVW = 'LW' - mapped from PARTN.  if sendingLocationType= Supplier, then look in segment where E1EDKA1/PARVW = 'LF' and map PARTN.")
     @Size(max = 10)
     public String sendSapCode;
 
     @JsonProperty("supplierFactoryId")
+    @Schema(description = "Id of supplying Factory Only if sendingLocationType = Supplier. Look for a segment where PARVW = 'ZF' - mapped from PARTN")
     @Size(min = 13, max = 13)
     public String supplierFactoryId;
 
     @JsonProperty("purchDept")
+    @Schema(description = "currently POs can only be raised on a per dept basis, and this is used to define the department.Look for a segment where PARVW = 'AG' - mapped from PAGRU")
     @NotNull
     public String purchDept;
 
     @JsonProperty("timestamp")
+    @Schema(description = "creation timestamp. Mao from concatenation of  EDI_DC40/CREDAT and EDI_DC40/CRETIM and add timezone reference")
     @NotNull
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     private Instant timestamp;
 
     @JsonProperty("initialOrderRef")
+    @Schema(description = "Used to defined the id of the order demand that triggered the PO. This applies to all PO scenarios, including ones raised in SAP. A default of zero is set, if there is no initialOrderRef.")
     @NotNull
     @Indexed(name = "initialOrderRef_1", background = true)
     public String initialOrderRef = "0";
 
     @JsonProperty("initialOrderDate")
+    @Schema(description = "Date initial order request was raised. A default of 0001-01-01 is set when no InitialOrder is set")
     @NotNull
     @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     private LocalDate initialOrderDate;
 
     @JsonProperty("receivingLocationType")
+    @Schema(description = "Defines if the receiving party is a location or a customer. In SAP a PO and STO can only go to a location. Sales Orders go to customers, that are currently not on I0180")
     @NotNull
     public ReceivingLocationType receivingLocationType;
 
     @JsonProperty("receivingLocationId")
+    @Schema(description = "GLN of receiving Site that is receiving the dispatched stock")
     @Size(min = 13, max = 13)
     @NotNull
     public String receivingLocationId;
 
     @JsonProperty("recSapCode")
+    @Schema(description = "legacy site ID from SAP for applications not able to build GLN. look in segment where E1EDKA1/PARVW = 'WE' and map PARTN")
     @Size(max = 4)
     public String recSapCode;
 
     @JsonProperty("requestedDeliveryDate")
+    @Schema(description = "Date of requested delivery to receiving site. Mapped from  first E1EDP01/E1EDP20/EDATU where E1EDP01/ACTION does not equal 003")
     @NotNull
     @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
@@ -156,29 +177,37 @@ public class PurchaseOrder {
     private LocalDate requestedDeliveryDate;
 
     @JsonProperty("fobDate")
+    @Schema(description = "Date of requested FOB date. Map from E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_FOB_DATE")
     @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     private LocalDate fobDate;
 
     @JsonProperty("forwardingAgentId")
+    @Schema(description = "defines the forwading agent of the vendor. if segment where E1EDKA1/PARVW = 'SP' exists then map PARTN")
     public String forwardingAgentId;
 
     @JsonProperty("invoicingPartyId")
+    @Schema(description = "defines the party the invoice should be raised to of the vendor. if segment where E1EDKA1/PARVW = 'RS' exists then map PARTN ")
     public String invoicingPartyId;
 
     @JsonProperty("orderingPartyId")
+    @Schema(description = "defines the party where the order should be sent to if using this location.   if segment where E1EDKA1/PARVW = 'BA' exists then map PARTN")
     public String orderingPartyId;
 
     @JsonProperty("rtmPartyId")
+    @Schema(description = "defines the party where the order should be sent to if segment where E1EDKA1/PARVW = 'ZR' exists then map PARTN ")
     public String rtmPartyId;
 
     @JsonProperty("reprocessorPartyId")
+    @Schema(description = "defines the party where the order should be sent to if segment where E1EDKA1/PARVW = 'Z1' exists then map PARTN")
     public String reprocessorPartyId;
 
     @JsonProperty("shippingMethod")
+    @Schema(description = "defines how the goods are shipped. Mapped from E1EDK01/Z1PR_GM_E1EDK01/ZZ_GM_SHIPMENT_METHOD where 1=Sea, 2=Rail, 3=Road, 4=Air, Z=SeaAir, else NotDefined")
     public ShippingMethod shippingMethod;
 
     @JsonProperty("lineItems")
+    @Schema(description = "The contents of the PO. As this is a mandatory field, then it must be possible to have a quantity of zero, if looking to delete a line item")
     @Valid
     @NotNull
     public List<LineItem> lineItems = null;

@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -17,6 +18,7 @@ import javax.validation.Valid;
 public class IntegrationExtension {
 
 	@JsonProperty("etag")
+	@Schema(description = "Placeholder for Entity tag of HTTP")
 	@JsonPropertyDescription("Placeholder for Entity tag of HTTP")
 	@Valid
 	private Etag etag;
