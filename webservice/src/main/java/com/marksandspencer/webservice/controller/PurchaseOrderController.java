@@ -65,7 +65,7 @@ public class PurchaseOrderController {
         this.purchaseOrderService = purchaseOrderService;
     }
 
-    @Operation(description = "This will return  details of purchase with Initial Order Reference")
+    @Operation(description = "This will return  details of purchase made with Initial Order Reference")
     @GetMapping(value = "/v1/details/{initialOrderRef}", produces = "application/json")
     public ResponseEntity<List<PurchaseOrder>> getPurchaseOrderByInitialOrderRef(@PathVariable final String initialOrderRef) {
 
@@ -94,7 +94,7 @@ public class PurchaseOrderController {
         return new ResponseEntity(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
     }
 
-    @Operation(summary = "Returns the list of Purchase Order with the  Order Number")
+    @Operation(summary = "Returns the list of Purchase Order list with the  Order Number")
     @PostMapping(value = "/v1/details/ordernumber", consumes = {"application/json"}, produces = "application/json")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
@@ -112,7 +112,7 @@ public class PurchaseOrderController {
         return new ResponseEntity(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
     }
 
-    @Operation(summary = "This will return a list of all the suppliers with some key attributes and the hypermedia for paging.")
+    @Operation(summary = "This will return a list of all the purchase with some key attributes and the hypermedia for paging.")
     @GetMapping(value = "/v1/listing", produces = "application/json")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
