@@ -9,6 +9,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -31,10 +32,12 @@ import java.time.LocalDate;
 public class CustomerOrder {
 
 	@JsonProperty("custOrderNumber")
+	@Schema(description = "mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = F11")
 	@JsonPropertyDescription("mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = F11")
 	private String custOrderNumber;
 
 	@JsonProperty("outloadDate")
+	@Schema(description = "date provided to customer for collection. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = F07")
 	@JsonPropertyDescription("date provided to customer for collection. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = F07 ")
 	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
@@ -42,6 +45,7 @@ public class CustomerOrder {
 	private LocalDate outloadDate;
 
 	@JsonProperty("collectionDate")
+	@Schema(description = "date provided to customer for collection. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = F14")
 	@JsonPropertyDescription("date provided to customer for collection. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = F14")
 	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
@@ -49,6 +53,7 @@ public class CustomerOrder {
 	private LocalDate collectionDate;
 
 	@JsonProperty("celebrationDate")
+	@Schema(description = "date of customer celebration. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = F15")
 	@JsonPropertyDescription("date of customer celebration. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = F15")
 	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
@@ -56,6 +61,7 @@ public class CustomerOrder {
 	private LocalDate celebrationDate;
 
 	@JsonProperty("custMessage")
+	@Schema(description = "free text message from customer. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = F16")
 	@JsonPropertyDescription("free text message from customer. mapped from E1EDP01/E1EDPT1/E1EDPT2/TDLINE where E1EDP01/E1EDPT1/TDID = F16")
 	@Size(max = 132)
 	private String custMessage;
