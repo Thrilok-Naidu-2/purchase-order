@@ -99,6 +99,8 @@ spring:
       kafkaEventHistoryCollectionName: PurchaseOrderKafkaEventHistory
   artemis:
     mode: embedded
+kafka:
+  concurrency: 2
 ---
 spring:
   config:
