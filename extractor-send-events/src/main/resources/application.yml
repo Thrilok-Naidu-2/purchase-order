@@ -67,6 +67,7 @@ kafka:
     serialization:
       write-dates-as-timestamps: false
   concurrency: 2
+  acks: all
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
