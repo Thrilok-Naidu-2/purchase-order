@@ -46,21 +46,11 @@ jobs:
       - name: run Unit and Acceptance Test Prep
         run: |
           echo "Triggering unit and acceptance test for commit https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
-          echo ""
+          echo "======================="
           echo "${{env.APP_CREDENTIALS}}" > /tmp/application-creds.yml
           sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
           cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
-          echo ""
-          echo "$JAVAX_NET_SSL_KEYSTORE" | base64 -d > /tmp/keystore.jks
-          echo "$JAVAX_NET_SSL_TRUSTSTORE" | base64 -d > /tmp/truststore.jks
-        env:
-          APPLICATION_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR}}
-          JAVAX_NET_SSL_KEYSTORE_PATH: /tmp/keystore.jks
-          JAVAX_NET_SSL_KEYSTORE: ${{secrets.DEV_QM_KEYSTORE}}
-          JAVAX_NET_SSL_KEYSTOREPASSWORD: ${{secrets.DEV_QM_KEYSTORE_PASSWORD}}
-          JAVAX_NET_SSL_TRUSTSTORE_PATH: /tmp/truststore.jks
-          JAVAX_NET_SSL_TRUSTSTORE: ${{secrets.DEV_QM_TRUSTSTORE}}
-          JAVAX_NET_SSL_TRUSTSTOREPASSWORD:  ${{secrets.DEV_QM_TRUSTSTORE_PASSWORD}}
+          echo "======================="
 
       - name: ========== Run Unit and Acceptance Test Using Composite workflow ==========
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
@@ -72,7 +62,7 @@ jobs:
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: test acceptanceTest
-          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml -Dcom.ibm.mq.cfg.useIBMCipherMappings=false -Dmq.sSLCipherSuite=TLS_RSA_WITH_AES_256_CBC_SHA256 -Dregistry.password=${{secrets.ACR_PASSWORD}}
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml -Dregistry.password=${{secrets.ACR_PASSWORD}}
         env:
           ALTERNATE_DOCKER_HOST: unix:///var/run/docker.sock
           GRADLE_USER_HOME: ../git-repo/.gradle
@@ -102,10 +92,11 @@ jobs:
       - name: run Integration Test Prep
         run: |
           echo "Triggering integration test for commit https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
-          echo ""
+          echo "======================="
           echo "${{env.APP_CREDENTIALS}}" > /tmp/application-creds.yml
           sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
           cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
+          echo "======================="
 
       - name: ========== Run Integration Test Using Composite workflow ==========
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
@@ -121,6 +112,7 @@ jobs:
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
           REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
+
 
       - name: get test reports if the integration test fails
         if: ${{ failure() }}
@@ -251,7 +243,6 @@ jobs:
           run_sast_scan: false
           sast_release_id: ${{ secrets.FOD_RELEASE_ID }}
           sast_api_key: ${{ secrets.FOD_API_KEY}}
-
           sast_api_secret: ${{ secrets.FOD_API_SECRET}}
           download_sast_scan_result: true
 

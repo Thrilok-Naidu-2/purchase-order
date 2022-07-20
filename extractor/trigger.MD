@@ -6,4 +6,4 @@
 *retriggering build
 *Triggering build
 * Trigger for ESS-1676
-* Trigger for github actions
+* Trigger for github actions workflow
