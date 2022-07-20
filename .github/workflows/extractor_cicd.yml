@@ -2,13 +2,12 @@ name: purchase-order-extractor-cicd
 on:
   push:
     branches:
-      - master
+      - MFS-6379
     paths:
       - 'extractor/**'
       - '!extractor/deployed-versions/**'
       - '!extractor/src/acceptance/**'
       - '!extractor/src/test/**'
-
 
 env:
   APP_NAME: extractor
