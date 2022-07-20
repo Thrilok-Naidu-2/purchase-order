@@ -68,6 +68,7 @@ kafka:
       write-dates-as-timestamps: false
   concurrency: 2
   acks: all
+  maxrequest-size: "25000000"
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
