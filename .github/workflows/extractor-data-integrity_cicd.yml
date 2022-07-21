@@ -2,7 +2,7 @@ name: purchase-order-service-extractor-data-integrity-cicd
 on:
   push:
     branches:
-      - master
+      - MFS-6379
     paths:
       - 'extractor-data-integrity/**'
       - '!extractor-data-integrity/deployed-versions/**'
@@ -272,7 +272,7 @@ jobs:
         with:
           repository: DigitalInnovation/service-whisks
           path: git-whisks-repo
-          ref: refs/heads/master
+          ref: refs/heads/MFS-6774
           token: ${{secrets.PAT_GITHUB}}
       - run: ls -lart
 
