@@ -3,7 +3,7 @@ name: purchase-order-service-extractor-send-events-newrelic-alerts-and-dashboard
 on:
   push:
     branches:
-      - master
+      - MFS-6379
     paths:
       - 'infra/newRelic/extractor-send-events/**'
       - 'infra/newRelic/extractor-send-events/dev_trigger.MD'
