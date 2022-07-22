@@ -6,6 +6,7 @@ on:
       - master
     paths:
       - 'infra/newRelic/extractor-send-events/**'
+      - 'infra/newRelic/extractor-send-events/dev_trigger.MD'
       - '!infra/newRelic/extractor-send-events/stage_trigger.MD'
       - '!infra/newRelic/extractor-send-events/prod_trigger.MD'
 
