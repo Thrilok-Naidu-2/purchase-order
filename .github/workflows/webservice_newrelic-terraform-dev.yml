@@ -3,7 +3,7 @@ name: purchse-order-service-webservice-newrelic-alerts-and-dashboards
 on:
   push:
     branches:
-      - master
+      - MFS-6379
     paths:
       - 'infra/newRelic/webservice/**'
       - '!infra/newRelic/webservice/stage_trigger.MD'

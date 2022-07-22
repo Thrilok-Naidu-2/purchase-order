@@ -2,7 +2,7 @@ name: purchase-order-service-webservice-deploy-stage
 on:
   push:
     branches:
-      - master
+      -  MFS-6379
     paths:
       - 'webservice/deployed-versions/stage.txt'
 

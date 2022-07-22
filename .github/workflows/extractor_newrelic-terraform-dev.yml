@@ -3,7 +3,7 @@ name: purchase-order-service-extractor-newrelic-alerts-and-dashboards
 on:
   push:
     branches:
-      - master
+      - MFS-6379
     paths:
       - 'infra/newRelic/extractor/**'
       - '!infra/newRelic/extractor/stage_trigger.MD'

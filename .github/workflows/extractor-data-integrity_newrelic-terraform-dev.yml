@@ -6,6 +6,7 @@ on:
       - master
     paths:
       - 'infra/newRelic/extractor-data-integrity/**'
+      - 'infra/newRelic/extractor-data-integrity/dev_trigger.MD'
       - '!infra/newRelic/extractor-data-integrity/stage_trigger.MD'
       - '!infra/newRelic/extractor-data-integrity/prod_trigger.MD'
 

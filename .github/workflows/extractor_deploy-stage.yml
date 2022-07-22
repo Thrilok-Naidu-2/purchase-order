@@ -2,7 +2,7 @@ name: purchase-order-service-extractor-deploy-stage
 on:
   push:
     branches:
-      - master
+      -  MFS-6379
     paths:
       - 'extractor/deployed-versions/stage.txt'
 
