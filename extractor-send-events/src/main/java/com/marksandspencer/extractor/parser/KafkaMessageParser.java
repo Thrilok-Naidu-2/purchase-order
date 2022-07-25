@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.parser;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.kafka.PurchaseOrderMsg;
 import com.marksandspencer.extractor.exception.PurchaseOrderEventHandlerException;
+import com.marksandspencer.extractor.exception.KafkaException;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
