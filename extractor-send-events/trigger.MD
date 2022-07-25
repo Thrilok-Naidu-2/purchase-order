@@ -7,4 +7,4 @@
 * Trigger build
 * Trigger - github actions
 * Trigger-github actions dev deployment
-* Trigger-github actions dev deployment
+* Trigger-github actions - kafka eventhub version change
