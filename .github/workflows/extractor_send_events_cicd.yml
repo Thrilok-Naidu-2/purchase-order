@@ -14,7 +14,7 @@ env:
   SERVICE_NAME: purchase-order
   APP_NAME: extractor-send-events
   APP_TYPE: extractor
-  TAG_PREFIX: extractor-send-events
+  TAG_PREFIX: EXTRACTOR-SEND-EVENTS
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR_SEND_EVENTS}}
 
 jobs:
