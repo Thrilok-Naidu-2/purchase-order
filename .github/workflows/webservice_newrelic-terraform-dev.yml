@@ -1,4 +1,4 @@
-name: purchse-order-service-webservice-newrelic-alerts-and-dashboards
+name: purchase-order-service-webservice-newrelic-alerts-and-dashboards
 
 on:
   push:

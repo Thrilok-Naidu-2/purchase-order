@@ -6,12 +6,11 @@ on:
     paths:
       - 'extractor-send-events/deployed-versions/stage.txt'
 
-
 env:
   SERVICE_NAME: purchase-order
   APP_NAME: extractor-send-events
   APP_TYPE: extractor
-  NEWRELIC_APP_NAME: purchase-order-service-extractor-send-events-n-stage
+  NEWRELIC_APP_NAME: purchase-order-service-ext-send-events-n-stage
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR_SEND_EVENTS}}
 
 jobs:
