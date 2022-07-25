@@ -34,6 +34,9 @@ public class KafkaMessageParser {
 			PurchaseOrderMsg purchaseOrderMsg = objectMapper.readValue(record.value().toString(), PurchaseOrderMsg.class);
 			logger.info("Message successfully read from Kafka");
 			return purchaseOrderMsg;
+		} catch (KafkaException e) {
+			logger.error("Kafka Exception Error", e);
+			throw e;
 		} catch (Exception e) {
 			throw new PurchaseOrderHandlerException("Message unsuccessfully read from Kafka due to invalid JSON.", e);
 		}
