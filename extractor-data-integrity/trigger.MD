@@ -6,3 +6,4 @@
 *Triggering Build
 * Trigger for github actions
 * Trigger for github actions-dev deployment
+* Trigger for github actions
