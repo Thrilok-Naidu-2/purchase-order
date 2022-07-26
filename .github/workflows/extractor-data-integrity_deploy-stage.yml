@@ -2,7 +2,7 @@ name: purchase-order-service-extractor-data-integrity-deploy-stage
 on:
   push:
     branches:
-      - MFS-6379
+      - master
     paths:
       - 'extractor-data-integrity/deployed-versions/stage.txt'
 
@@ -41,7 +41,7 @@ jobs:
         with:
           repository: DigitalInnovation/service-whisks
           path: git-whisks-repo
-          ref: refs/heads/MFS-6774
+          ref: refs/heads/master
           token: ${{secrets.PAT_GITHUB}}
 
       - name: Install JAVA 11
