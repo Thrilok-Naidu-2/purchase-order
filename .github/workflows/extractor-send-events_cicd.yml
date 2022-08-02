@@ -2,7 +2,7 @@ name: purchase-order-service-extractor-send-events-cicd
 on:
   push:
     branches:
-      - MFS-6379
+      - master
     paths:
       - 'extractor-send-events/**'
       - '!extractor-send-events/deployed-versions/**'
