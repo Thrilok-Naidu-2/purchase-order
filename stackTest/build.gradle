@@ -28,7 +28,7 @@ dependencies {
     stackTestCompile "com.ibm:com.ibm.mq.jmqi"
     stackTestCompile "com.ibm:com.ibm.mq.headers"
     stackTestCompile "org.skyscreamer:jsonassert:1.5.0"
-    stackTestCompile group: 'com.marksandspencer', name: 'common-utils', version: '1.0.28'
+    stackTestCompile group: 'com.marksandspencer', name: 'common-utils', version: '1.4.2'
     stackTestCompile "org.springframework.boot:spring-boot-starter-test:2.1.1.RELEASE"
 }
 
