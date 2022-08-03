@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.parser;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.persistence.kafka.PurchaseOrderMsg;
 import com.marksandspencer.extractor.exception.PurchaseOrderHandlerException;
+import com.marksandspencer.extractor.exception.KafkaException;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -34,6 +35,9 @@ public class KafkaMessageParser {
 			PurchaseOrderMsg purchaseOrderMsg = objectMapper.readValue(record.value().toString(), PurchaseOrderMsg.class);
 			logger.info("Message successfully read from Kafka");
 			return purchaseOrderMsg;
+		} catch (KafkaException e) {
+			logger.error("Kafka Exception Error", e);
+			throw e;
 		} catch (Exception e) {
 			throw new PurchaseOrderHandlerException("Message unsuccessfully read from Kafka due to invalid JSON.", e);
 		}
