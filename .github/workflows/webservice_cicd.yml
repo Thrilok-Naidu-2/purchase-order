@@ -8,7 +8,6 @@ on:
       - '!webservice/deployed-versions/**'
       - '!webservice/src/acceptance/**'
       - '!webservice/src/backwardCompatibilityTest/**'
-      - '!webservice/src/integration/**'
       - '!webservice/src/test/**'
 
 
