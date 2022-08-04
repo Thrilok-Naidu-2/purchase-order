@@ -10,7 +10,7 @@ env:
   SERVICE_NAME: purchase-order
   APP_NAME: extractor-send-events
   APP_TYPE: extractor
-  NEWRELIC_APP_NAME: purchase-order-service-extractor-send-events-n-prod
+  NEWRELIC_APP_NAME: purchase-order-service-ext-send-events-n-prod
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR_SEND_EVENTS}}
 
 jobs:
