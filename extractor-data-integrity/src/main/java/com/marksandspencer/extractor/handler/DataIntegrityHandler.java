@@ -2,7 +2,6 @@ package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
-import com.marksandspencer.extractor.exception.IDocsMissingException;
 import com.marksandspencer.extractor.parser.I0882Parser;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import org.slf4j.Logger;
@@ -55,7 +54,7 @@ public class DataIntegrityHandler {
 
     private void logErrorIfAnyIdocsMissing(DataIntegrityResult result) {
         if (!CollectionUtils.isEmpty(result.getMissingIdocsInES())) {
-            logger.error("IDocs missing: ", new IDocsMissingException(result.toString()));
+            logger.warn("IDocs missing: {}" , result.getSourceTransactionId());
         }
     }
 
