@@ -154,9 +154,6 @@ public class PurchaseOrderController {
 
     private void validateOrderNumbersRequest(final OrderNumbers orderNumbers) {
 
-        if (orderNumbers.getOrderNumbers() == null || orderNumbers.getOrderNumbers().isEmpty()) {
-            throw new ValidationException("Order Numbers cannot be empty");
-        }
         try {
             final ProcessingReport report = ValidationJsonUtils.getJsonValidationReport(orderNumbers, "resource:" + ORDER_NUMBERS_POST_REQUEST_SCHEMA);
             if (!report.isSuccess()) {
