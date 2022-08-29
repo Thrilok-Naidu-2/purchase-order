@@ -22,7 +22,6 @@ import io.swagger.v3.oas.annotations.Operation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -52,13 +51,7 @@ public class PurchaseOrderController {
 
     private static final String INITIAL_ORDER_REFS_POST_REQUEST_SCHEMA = "/contract/raml/requests/request-initial-order-ref.schema.json";
 
-    @Value("${postOrderNumberRequestLimit}")
-    private int postOrderNumberRequestLimit;
-
-    public int getPostOrderNumberRequestLimit() {
-        return postOrderNumberRequestLimit;
-    }
-
+    private static final String ORDER_NUMBERS_POST_REQUEST_SCHEMA = "/contract/raml/requests/request-order-numbers.schema.json";
 
     @Autowired
     public PurchaseOrderController(PurchaseOrderService purchaseOrderService) {
@@ -161,10 +154,13 @@ public class PurchaseOrderController {
 
     private void validateOrderNumbersRequest(final OrderNumbers orderNumbers) {
 
-        if (orderNumbers.getOrderNumbers() == null || orderNumbers.getOrderNumbers().isEmpty()) {
-            throw new ValidationException("Order Numbers cannot be empty");
-        } else if (orderNumbers.getOrderNumbers().size() > getPostOrderNumberRequestLimit()) {
-            throw new ValidationException("OrderNumbers passed has exceeded the maximum limit of " + getPostOrderNumberRequestLimit());
+        try {
+            final ProcessingReport report = ValidationJsonUtils.getJsonValidationReport(orderNumbers, "resource:" + ORDER_NUMBERS_POST_REQUEST_SCHEMA);
+            if (!report.isSuccess()) {
+                throw new ValidationException(report.toString());
+            }
+        } catch (IOException | ProcessingException e) {
+            throw new ServerException("Unable to load json schema");
         }
 
     }
