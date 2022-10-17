@@ -227,6 +227,7 @@
 							}
 						},
 						"required": [
+							"lineItemId",
 							"changeIndicator",
 							"productId",
 							"totalQuantity",
