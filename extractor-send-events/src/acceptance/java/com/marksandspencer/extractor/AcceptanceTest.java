@@ -140,6 +140,7 @@ public class AcceptanceTest {
     private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedPOEvent) throws InterruptedException, IOException {
         assertNotNull(receivedPOEvent.records(new TopicPartition(purchaseOrderOutputEventTopic, 0)).get(0), "Product Event not sent");
         PurchaseOrderEvent poEventData = new ObjectMapper().readValue(receivedPOEvent.records(new TopicPartition(purchaseOrderOutputEventTopic, 0)).get(0).value(), PurchaseOrderEvent.class);
+        assertEventData(poEventData);
     }
 
     private void assertEventData(PurchaseOrderEvent poEventData) {
@@ -151,6 +152,8 @@ public class AcceptanceTest {
 
     private void testOutputEventSchema(PurchaseOrderEvent poEventData) {
         final JsonNode eventOutputJson = getJsonNodeFromObject(poEventData);
+        logger.info("schema :"
+                + eventOutputJson);
         assertThat(SCHEMA_ERROR, eventOutputJson.toString(), JsonSchemaValidator.matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA)
         );
 
