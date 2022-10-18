@@ -156,6 +156,10 @@
           "items": {
             "type": "object",
             "properties": {
+              "lineItemId": {
+                "description": "unique reference of the line item. Mapped from E1EDP01/POSEX",
+                "type": "string"
+              },
               "changeIndicator": {
                 "description": "unique reference of the line item. Mapped from E1EDP01/ACTION. If 001 the map to Create, if 002 map to Change, if 003 map to Delete",
                 "type": "string",
@@ -170,6 +174,14 @@
                 "description": "unique ID of the product. Mapped from E1EDP19/IDTNR where QUALF='001'",
                 "type": "string"
               },
+              "legacyProductId": {
+                "description": "unique ID of the UPC. Mapped from E1EDP19/IDTNR where QUALF='003' ",
+                "type": "string"
+              },
+              "outerPackGtin": {
+                "description": "unique ID of the Outerpack of the product where Article category is  ZW,ZX,ZY,ZZ,ZU. Mapped from E1EDP19/IDTNR where QUALF='901'",
+                "type": "string"
+              },
               "totalQuantity": {
                 "description": "total quantity of the product ordered. Mapped from E1EDP01/MENGE. if null then set to 0",
                 "type": "string"
@@ -177,6 +189,12 @@
               "orderUnit": {
                 "description": "packID of the product ordered (or EA for each).  Mapping  E1EDP19/IDTNR where QUALF='001' concatenated with E1EDP01/MENEE (e.g. 000000021200085001DIS) where UOM not equal to KG, EA or POR - else just  map the base UoM ",
                 "type": "string"
+              },
+              "deliveryTime": {
+                "description": "Time of Delivery shift cycle E1EDP01/E1EDP20.EZEIT- Delivery shift cycle in 24hrs format HHMMSS",
+                "type": "string",
+                "maxLength": 8,
+                "format": "date-time"
               },
               "quantityPerOrderUnit": {
                 "description": "quantity of the product in the order unit - i.e. number of eaches in a pack. Equivalent to conversation factor - map the value of (UoMToBaseUoMNominator divided by UoMToBaseUoMDenumerator",
