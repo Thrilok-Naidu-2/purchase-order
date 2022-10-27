@@ -279,8 +279,7 @@
 					"deliveryTime": {
 						"description": "Time of Delivery shift cycle  E1EDP01/E1EDP20.EZEIT-Delivery shift cycle",
 						"type": "string",
-						"maxLength": 8,
-						"format": "date-time"
+						"maxLength": 8
 					},
 					"customerOrder": {
 						"description": "used for any customer order specific information - e.g. text on a birthday cake",

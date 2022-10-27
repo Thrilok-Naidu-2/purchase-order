@@ -194,8 +194,7 @@
 							"deliveryTime": {
 								"description": "Time of Delivery shift cycle E1EDP01/E1EDP20.EZEIT- Delivery shift cycle in 24hrs format HHMMSS",
 								"type": "string",
-								"maxLength": 8,
-								"format": "date-time"
+								"maxLength": 8
 							},
 							"quantityPerOrderUnit": {
 								"description": "quantity of the product in the order unit - i.e. number of eaches in a pack. Equivalent to conversation factor - map the value of (UoMToBaseUoMNominator divided by UoMToBaseUoMDenumerator",
