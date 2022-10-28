@@ -14,14 +14,7 @@ spring:
   artemis:
     mode: embedded
   kafka:
-    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
-    properties:
-      security:
-        protocol: SASL_SSL
-      sasl:
-        mechanism: PLAIN
-      jaas:
-        config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
+    bootstrap-servers: localhost:9092
     producer:
       acks: all
       max-request-size: 25000000
@@ -117,6 +110,15 @@ spring:
       kafkaEventHistoryCollectionName: PurchaseOrderKafkaEventHistory
       authentication-database: admin
       port: 27017
+  kafka:
+    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
+      jaas:
+        config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
 kafka:
   topic: gts-es-ds-i2726-pvt
   concurrency: 2
@@ -144,6 +146,15 @@ spring:
       kafkaEventHistoryCollectionName: PurchaseOrderKafkaEventHistory
       authentication-database: admin
       port: 27017
+  kafka:
+    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
+      jaas:
+        config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
 kafka:
   bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092
   consumer:
@@ -170,6 +181,15 @@ spring:
       kafkaEventHistoryCollectionName: PurchaseOrderKafkaEventHistory
       authentication-database: admin
       port: 27017
+  kafka:
+    bootstrap-servers: lkc-xw9vx-4rrdk.northeurope.azure.glb.confluent.cloud:9092
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
+      jaas:
+        config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
 kafka:
   bootstrap-server: 10.105.132.32:9092,10.105.132.33:9092,10.105.132.34:9092
   consumer:

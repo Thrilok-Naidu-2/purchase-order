@@ -47,10 +47,10 @@ public class AcceptanceTest {
     private static final String msgID = "0000002231217780";
 
     @Autowired
-    private Listener listener;
+    private KafkaMessageParser kafkaMessageParser;
 
     @Autowired
-    private KafkaMessageParser kafkaMessageParser;
+    private Listener poListener;
 
     @RegisterExtension
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
@@ -81,9 +81,6 @@ public class AcceptanceTest {
 
     private static final String INVALID_OUTPUT_EVENT_SAMPLE = "po-event-invalid-msg.json";
 
-    @Autowired
-    private Listener poListener;
-
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     @BeforeAll
@@ -98,6 +95,7 @@ public class AcceptanceTest {
     public void setUp() throws Exception {
         KAFKA_CONTAINER_EXTENSION.createProducer();
     }
+
 
     @Test
     public void shouldSendPOEvent() throws Exception {
@@ -132,14 +130,15 @@ public class AcceptanceTest {
         consumer.close();
     }
 
-    private void putMessageOnKafka(String topic, final String message) throws InterruptedException {
-        Thread.sleep(5000);
+    private void putMessageOnKafka(final String topic, final String message) throws InterruptedException {
         KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
+        Thread.sleep(kafkaTimeout);
     }
 
     private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedPOEvent) throws InterruptedException, IOException {
         assertNotNull(receivedPOEvent.records(new TopicPartition(purchaseOrderOutputEventTopic, 0)).get(0), "Product Event not sent");
         PurchaseOrderEvent poEventData = new ObjectMapper().readValue(receivedPOEvent.records(new TopicPartition(purchaseOrderOutputEventTopic, 0)).get(0).value(), PurchaseOrderEvent.class);
+        assertEventData(poEventData);
     }
 
     private void assertEventData(PurchaseOrderEvent poEventData) {
