@@ -2,9 +2,8 @@ package com.marksandspencer.stack.configuration;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
-
 import javax.annotation.PostConstruct;
-import javax.validation.constraints.NotNull;
+
 
 @Configuration("DatabaseConfig")
 public class DatabaseConfig {
@@ -12,12 +11,8 @@ public class DatabaseConfig {
     @Value("${spring.data.mongodb.host}")
     private String host;
 
-    @NotNull
     @Value("${spring.data.mongodb.database}")
     private String database;
-
-    @Value("${spring.data.mongodb.protocol:}")
-    private String protocol;
 
     @Value("${spring.data.mongodb.username:}")
     private String username;
@@ -28,10 +23,24 @@ public class DatabaseConfig {
     @Value("${spring.data.mongodb.replicaSet:}")
     private String replicaSet;
 
+    @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
+    private long maxConnectionIdleTimeInMs;
+
+    @Value("${security.azureConn:false}")
+    private boolean azureConn;
+
+    public String getUri() {
+        return uri;
+    }
+
     private String uri;
 
+    public void setUri(final String uri) {
+        this.uri = uri;
+    }
+
     @PostConstruct
-    public void setMongoUri() {
+    public void generateMongoUri() {
         if (this.host.contains("localhost")) {
             this.uri = "mongodb://" + getHost();
         } else {
@@ -41,14 +50,6 @@ public class DatabaseConfig {
                     + getHost() + "/?replicaSet="
                     + getReplicaSet();
         }
-    }
-
-    public String getProtocol() {
-        return protocol;
-    }
-
-    public void setProtocol(final String protocol) {
-        this.protocol = protocol;
     }
 
     public String getHost() {
@@ -87,15 +88,15 @@ public class DatabaseConfig {
         return replicaSet;
     }
 
-    public void setReplicaSet(String replicaSet) {
+    public void setReplicaSet(final String replicaSet) {
         this.replicaSet = replicaSet;
     }
 
-    public String getUri() {
-        return uri;
+    public long getMaxConnectionIdleTimeInMs() {
+        return maxConnectionIdleTimeInMs;
     }
 
-    public void setUri(String uri) {
-        this.uri = uri;
+    public boolean isAzureConn() {
+        return azureConn;
     }
 }

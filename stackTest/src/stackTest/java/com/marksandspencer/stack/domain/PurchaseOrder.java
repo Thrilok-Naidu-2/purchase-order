@@ -5,22 +5,17 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @Document(collection = "#{@applicationConfig.getCollectionName()}")
 public class PurchaseOrder {
 
     @JsonProperty("orderNumber")
-    @Size(max = 35)
-    @NotNull
     @Id
     public String orderNumber;
 
 
     @JsonProperty("messageId")
-    @NotNull
     private String messageId;
 
     @JsonProperty("correlationId")
@@ -28,7 +23,6 @@ public class PurchaseOrder {
 
 
     @JsonProperty("initialOrderRef")
-    @NotNull
     public String initialOrderRef = "0";
 
     public String getOrderNumber() {
