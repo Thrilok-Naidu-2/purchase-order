@@ -35,7 +35,9 @@ import java.time.temporal.ChronoUnit;
 import java.util.Optional;
 
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
 
 
 /**
@@ -159,6 +161,7 @@ public class StackTest {
         }
 
         optionalPurchaseOrder = purchaseOrderRepository.findById(expectedId);
+        assertThat(optionalPurchaseOrder).isEmpty();
     }
 
 
