@@ -16,6 +16,8 @@ mq:
   port: 9414
 wait:
   time: 15
+security:
+  azureConn: true
 ---
 spring:
   profiles: dev
@@ -40,8 +42,7 @@ mq:
   username: admin
   queue: ES.I2726.PO_I0180V2_FROM_MS.LCQ
   sSLCipherSuite: TLS_RSA_WITH_AES_256_CBC_SHA256
-  security:
-    azureConn: true
+
 ---
 spring:
   profiles: stage
