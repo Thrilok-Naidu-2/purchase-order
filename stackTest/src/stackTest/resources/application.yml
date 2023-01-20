@@ -6,7 +6,7 @@ spring:
     mongodb:
       database: regDB
       collectionName: PurchaseOrder
-      maxConnectionIdleTimeInMs: 1740000
+      maxConnectionIdleTimeInMs: 60000
 purchaseorder:
   apiKey: DummyKey
 mq:
