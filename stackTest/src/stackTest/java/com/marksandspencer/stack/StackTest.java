@@ -83,9 +83,9 @@ public class StackTest {
 
     private String expected;
 
-    private String expectedId = "11111111";
+    private String expectedId = "2117208713";
 
-    private String expectedInitialOrderRef = "F111111TEST";
+    private String expectedInitialOrderRef = "Q117335754";
 
     private String jsonMessage;
 
