@@ -55,7 +55,7 @@ public class StackTest {
 
     private static final String PATH_BASE = "/api/purchaseorder/v1/";
 
-    private static final String PATH_INITIAL_ORDER_REF = "details/";
+    private static final String PATH_INITIAL_ORDER_REF = "listing?";
 
     private static final String APPLICATION_NAME = "?applicationName=test";
 
@@ -85,7 +85,7 @@ public class StackTest {
 
     private String expectedId = "2117208713";
 
-    private String expectedInitialOrderRef = "Q117335754";
+    private String expectedPurchaseOrderType = "ZP8";
 
     private String jsonMessage;
 
@@ -109,7 +109,7 @@ public class StackTest {
         assertExpectedNotInDatabase();
 
         sendToPurchaseOrderMq();
-        pollRequests(PATH_INITIAL_ORDER_REF + expectedInitialOrderRef + APPLICATION_NAME);
+        pollRequests(PATH_INITIAL_ORDER_REF + expectedPurchaseOrderType + APPLICATION_NAME);
 
         assertResponseAsExpected();
     }
