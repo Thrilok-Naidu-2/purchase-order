@@ -1,153 +1,127 @@
-{
-  "purchaseOrders": {
-    "listing": {
-      "content": [
-        {
-          "orderNumber": "2110969510",
-          "orderType": "PurchaseOrder",
-          "purchaseOrderType": "ZP8",
-          "businessUnit": "Foods",
-          "sendingLocationType": "Supplier",
-          "sendingLocationId": "0000000F02933",
-          "supplierFactoryId": "0001000010953",
-          "purchDept": "F08",
-          "timestamp": "2021-02-03T10:00:09Z",
-          "initialOrderRef": "0932080101",
-          "initialOrderDate": "2021-02-03",
-          "receivingLocationType": "Location",
-          "receivingLocationId": "5012068056528",
-          "requestedDeliveryDate": "2021-02-04",
-          "shippingMethod": "Road"
-        },
-        {
-          "orderNumber": "2110969511",
-          "orderType": "PurchaseOrder",
-          "purchaseOrderType": "ZP8",
-          "businessUnit": "Foods",
-          "sendingLocationType": "Supplier",
-          "sendingLocationId": "0000000F02933",
-          "supplierFactoryId": "0001000010953",
-          "purchDept": "F08",
-          "timestamp": "2021-02-03T10:00:10Z",
-          "initialOrderRef": "0936320101",
-          "initialOrderDate": "2021-02-03",
-          "receivingLocationType": "Location",
-          "receivingLocationId": "5012068056528",
-          "requestedDeliveryDate": "2021-02-04",
-          "shippingMethod": "Road"
-        },
-        {
-          "orderNumber": "2110969473",
-          "orderType": "PurchaseOrder",
-          "purchaseOrderType": "ZP8",
-          "businessUnit": "Foods",
-          "sendingLocationType": "Supplier",
-          "sendingLocationId": "0000000F07410",
-          "supplierFactoryId": "0001000006697",
-          "purchDept": "F04",
-          "timestamp": "2021-02-03T11:30:08Z",
-          "initialOrderRef": "0B4ED69901",
-          "initialOrderDate": "2021-02-03",
-          "receivingLocationType": "Location",
-          "receivingLocationId": "5012068056528",
-          "requestedDeliveryDate": "2019-11-15",
-          "shippingMethod": "Road"
-        },
-        {
-          "orderNumber": "2110969512",
-          "orderType": "PurchaseOrder",
-          "purchaseOrderType": "ZP8",
-          "businessUnit": "Foods",
-          "sendingLocationType": "Supplier",
-          "sendingLocationId": "0000000F03779",
-          "supplierFactoryId": "0001000012536",
-          "purchDept": "F06",
-          "timestamp": "2021-02-03T11:54:54Z",
-          "initialOrderRef": "1045280101",
-          "initialOrderDate": "2021-02-03",
-          "receivingLocationType": "Location",
-          "receivingLocationId": "5012068056528",
-          "requestedDeliveryDate": "2021-02-04",
-          "shippingMethod": "Road"
-        },
-        {
-          "orderNumber": "2110969513",
-          "orderType": "PurchaseOrder",
-          "purchaseOrderType": "ZP8",
-          "businessUnit": "Foods",
-          "sendingLocationType": "Supplier",
-          "sendingLocationId": "0000000F03779",
-          "supplierFactoryId": "0001000012536",
-          "purchDept": "F06",
-          "timestamp": "2021-02-03T11:54:54Z",
-          "initialOrderRef": "1050510101",
-          "initialOrderDate": "2021-02-03",
-          "receivingLocationType": "Location",
-          "receivingLocationId": "5012068056528",
-          "requestedDeliveryDate": "2021-02-04",
-          "shippingMethod": "Road"
-        },
-        {
-          "orderNumber": "2110969398",
-          "orderType": "PurchaseOrder",
-          "purchaseOrderType": "ZP8",
-          "businessUnit": "Foods",
-          "sendingLocationType": "Supplier",
-          "sendingLocationId": "0000000F03971",
-          "supplierFactoryId": "0001000012964",
-          "purchDept": "F06",
-          "timestamp": "2021-02-03T12:15:09Z",
-          "initialOrderRef": "0",
-          "initialOrderDate": "2021-02-03",
-          "receivingLocationType": "Location",
-          "receivingLocationId": "5012068056528",
-          "requestedDeliveryDate": "2021-02-03",
-          "orderingPartyId": "F03971",
-          "shippingMethod": "Road"
-        },
-        {
-          "orderNumber": "2110969406",
-          "orderType": "PurchaseOrder",
-          "purchaseOrderType": "ZP8",
-          "businessUnit": "Foods",
-          "sendingLocationType": "Supplier",
-          "sendingLocationId": "0000000F03971",
-          "supplierFactoryId": "0001000012964",
-          "purchDept": "F06",
-          "timestamp": "2021-02-03T12:19:04Z",
-          "initialOrderRef": "1213270101",
-          "initialOrderDate": "2021-02-03",
-          "receivingLocationType": "Location",
-          "receivingLocationId": "5012068056528",
-          "requestedDeliveryDate": "2021-02-04",
-          "shippingMethod": "Road"
+[
+  {
+    "orderNumber": "2117208713",
+    "orderType": "PurchaseOrder",
+    "purchaseOrderType": "ZP8",
+    "businessUnit": "Foods",
+    "msgType": "Change",
+    "messageId": "0000004564028361",
+    "createdTimestamp": "2023-01-23T08:01:20Z",
+    "sendingLocationType": "Supplier",
+    "sendingLocationId": "0000000F01514",
+    "supplierFactoryId": "0001000014119",
+    "purchDept": "F04",
+    "timestamp": "2023-01-23T08:01:20Z",
+    "initialOrderRef": "Q117335754",
+    "initialOrderDate": "2023-01-22",
+    "receivingLocationType": "Location",
+    "receivingLocationId": "5012068058980",
+    "recSapCode": "5898",
+    "requestedDeliveryDate": "2023-01-24",
+    "invoicingPartyId": "F01514",
+    "shippingMethod": "Road",
+    "lineItems": [
+      {
+        "lineItemId": "00010",
+        "changeIndicator": "Change",
+        "productId": "000000000060067302",
+        "legacyProductId": "00026970",
+        "outerPackGtin": "15045600026977",
+        "recStorageLocation": "0001",
+        "ultimateReceivingLocationId": "5012068058980",
+        "ultRecSapCode": "5898",
+        "lineItemRefNumber": "Q117335754",
+        "totalQuantity": "10.000",
+        "orderUnit": "000000000060067302O02",
+        "quantityPerOrderUnit": "5",
+        "netweight": "8.5",
+        "unitsOfWeight": "KGM",
+        "deliveryTime": "120000",
+        "customerOrder": {
+          "outloadDate": "2023-01-23"
         }
-      ],
-      "pageable": {
-        "sort": {
-          "sorted": false,
-          "unsorted": true,
-          "empty": true
-        },
-        "pageNumber": 0,
-        "pageSize": 7,
-        "offset": 0,
-        "paged": true,
-        "unpaged": false
       },
-      "last": true,
-      "totalPages": 1,
-      "totalElements": 7,
-      "sort": {
-        "sorted": false,
-        "unsorted": true,
-        "empty": true
+      {
+        "lineItemId": "00020",
+        "changeIndicator": "Change",
+        "productId": "000000000021055664",
+        "legacyProductId": "00434515",
+        "outerPackGtin": "15059572357922",
+        "recStorageLocation": "0001",
+        "ultimateReceivingLocationId": "5012068058980",
+        "ultRecSapCode": "5898",
+        "lineItemRefNumber": "Q117345763",
+        "totalQuantity": "12.000",
+        "orderUnit": "000000000021055664O07",
+        "quantityPerOrderUnit": "13",
+        "netweight": "31.2",
+        "unitsOfWeight": "KGM",
+        "deliveryTime": "120000",
+        "customerOrder": {
+          "outloadDate": "2023-01-23"
+        }
       },
-      "first": true,
-      "number": 0,
-      "numberOfElements": 7,
-      "size": 7,
-      "empty": false
-    }
+      {
+        "lineItemId": "00030",
+        "changeIndicator": "Change",
+        "productId": "000000000020133187",
+        "legacyProductId": "00546713",
+        "outerPackGtin": "15059572425270",
+        "recStorageLocation": "0001",
+        "ultimateReceivingLocationId": "5012068058980",
+        "ultRecSapCode": "5898",
+        "lineItemRefNumber": "Q117344792",
+        "totalQuantity": "2.000",
+        "orderUnit": "000000000020133187O07",
+        "quantityPerOrderUnit": "18",
+        "netweight": "6480",
+        "unitsOfWeight": "KGM",
+        "deliveryTime": "120000",
+        "customerOrder": {
+          "outloadDate": "2023-01-23"
+        }
+      },
+      {
+        "lineItemId": "00040",
+        "changeIndicator": "Change",
+        "productId": "000000000060461735",
+        "legacyProductId": "00897334",
+        "outerPackGtin": "15059572426901",
+        "recStorageLocation": "0001",
+        "ultimateReceivingLocationId": "5012068058980",
+        "ultRecSapCode": "5898",
+        "lineItemRefNumber": "Q117320957",
+        "totalQuantity": "2.000",
+        "orderUnit": "000000000060461735O05",
+        "quantityPerOrderUnit": "18",
+        "netweight": "6480",
+        "unitsOfWeight": "GRM",
+        "deliveryTime": "120000",
+        "customerOrder": {
+          "outloadDate": "2023-01-23"
+        }
+      },
+      {
+        "lineItemId": "00050",
+        "changeIndicator": "Change",
+        "productId": "000000000060505234",
+        "legacyProductId": "29155309",
+        "outerPackGtin": "15059572344984",
+        "recStorageLocation": "0001",
+        "ultimateReceivingLocationId": "5012068058980",
+        "ultRecSapCode": "5898",
+        "lineItemRefNumber": "Q117322180",
+        "totalQuantity": "10.000",
+        "orderUnit": "000000000060505234O01",
+        "quantityPerOrderUnit": "12",
+        "netweight": "20.4",
+        "unitsOfWeight": "KGM",
+        "deliveryTime": "120000",
+        "customerOrder": {
+          "outloadDate": "2023-01-23"
+        }
+      }
+    ],
+    "offset": "47"
   }
-}
+]
