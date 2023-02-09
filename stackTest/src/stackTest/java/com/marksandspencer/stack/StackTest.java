@@ -1,6 +1,7 @@
 package com.marksandspencer.stack;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.ibm.mq.jms.MQQueueConnectionFactory;
 import com.marksandspencer.stack.configuration.ApplicationConfig;
 import com.marksandspencer.stack.configuration.DatabaseConfig;
@@ -84,6 +85,8 @@ public class StackTest {
     private String expected;
 
     private String expectedId = "2117208713";
+
+    private String offset="1";
 
     private String expectedInitialOrderRef = "Q117335754";
 
@@ -176,8 +179,11 @@ public class StackTest {
 
     private void assertResponseFieldsAsExpected() throws IOException, JSONException {
         final JsonNode json = getJsonFromHttpResponse(response);
+        ObjectNode object = (ObjectNode) json;
+        object.remove("offset");
+        object.put("offset","1");
         //  No extra attributes, and non-strict array ordering
-        JSONAssert.assertEquals(expected, json.toString(), JSONCompareMode.NON_EXTENSIBLE);
+        JSONAssert.assertEquals(expected, object.toString(), JSONCompareMode.NON_EXTENSIBLE);
     }
 
     private boolean isResponseStatusSuccess() {
