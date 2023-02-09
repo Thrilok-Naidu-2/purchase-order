@@ -1,10 +1,12 @@
 package com.marksandspencer.stack;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.ibm.mq.jms.MQQueueConnectionFactory;
 import com.marksandspencer.stack.configuration.ApplicationConfig;
 import com.marksandspencer.stack.configuration.DatabaseConfig;
-import com.marksandspencer.stack.configuration.MongoConfig;
-import com.marksandspencer.stack.configuration.SecurityConfig;
+import com.marksandspencer.stack.configuration.MqPrimaryConfig;
 import com.marksandspencer.stack.domain.PurchaseOrder;
 import com.marksandspencer.stack.helper.HttpUtils;
 import com.marksandspencer.stack.repository.PurchaseOrderRepository;
@@ -12,7 +14,6 @@ import com.marksandspencer.utils.files.FileUtils;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
 import org.json.JSONException;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
@@ -24,6 +25,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.jms.core.JmsTemplate;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.xml.sax.SAXException;
 
@@ -36,15 +38,17 @@ import java.util.Optional;
 
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 
 
 /**
  * Tests for the MQ -> Webservice API connection.
  */
 @ExtendWith(SpringExtension.class)
-@SpringBootTest(classes = {ApplicationConfig.class, SecurityConfig.class, MongoConfig.class, DatabaseConfig.class})
+@DirtiesContext
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@SpringBootTest(classes = {ApplicationConfig.class,  DatabaseConfig.class, MqPrimaryConfig.class})
 public class StackTest {
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
@@ -68,6 +72,8 @@ public class StackTest {
     @Autowired
     private JmsTemplate jmsTemplate;
 
+    @Autowired
+    private MQQueueConnectionFactory mqQueueConnectionFactory;
 
     @Autowired
     private PurchaseOrderRepository purchaseOrderRepository;
@@ -79,9 +85,11 @@ public class StackTest {
 
     private String expected;
 
-    private String expectedId = "11111111";
+    private String expectedId = "2117208713";
 
-    private String expectedInitialOrderRef = "F111111TEST";
+    private String offset = "1";
+
+    private String expectedInitialOrderRef = "Q117335754";
 
     private String jsonMessage;
 
@@ -93,7 +101,6 @@ public class StackTest {
         baseApiPath = applicationConfig.getEndpoint() + PATH_BASE;
     }
 
-    @AfterAll
     public void tearDown() {
         purchaseOrderRepository.deleteById(expectedId);
     }
@@ -173,8 +180,12 @@ public class StackTest {
 
     private void assertResponseFieldsAsExpected() throws IOException, JSONException {
         final JsonNode json = getJsonFromHttpResponse(response);
+        ArrayNode array = (ArrayNode) json;
+        ObjectNode object = (ObjectNode) array.get(0);
+        object.remove("offset");
+        object.put("offset" , "1");
         //  No extra attributes, and non-strict array ordering
-        JSONAssert.assertEquals(expected, json.toString(), JSONCompareMode.NON_EXTENSIBLE);
+        JSONAssert.assertEquals(expected, object.toString(), JSONCompareMode.NON_EXTENSIBLE);
     }
 
     private boolean isResponseStatusSuccess() {

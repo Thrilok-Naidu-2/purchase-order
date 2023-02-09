@@ -6,7 +6,7 @@ spring:
     mongodb:
       database: regDB
       collectionName: PurchaseOrder
-      maxConnectionIdleTimeInMs: 1740000
+      maxConnectionIdleTimeInMs: 60000
 purchaseorder:
   apiKey: DummyKey
 mq:
@@ -16,6 +16,8 @@ mq:
   port: 9414
 wait:
   time: 15
+security:
+  azureConn: true
 ---
 spring:
   profiles: dev
@@ -30,9 +32,17 @@ spring:
       port: 27017
 
 purchaseorder:
-  endpoint: https://purchase-order-service.dev.platform.mnscorp.net
+  endpoint: https://purchase-order-service-eun.ies.apps.mnscorpdev.net
 mq:
+  host: a2esa101-dev.ets.apps.mnscorpdev.net
+  queue-manager: A2ESA101
+  channel: ETS.APP.SVRCONN
+  receive-timeout: 10000
+  port: 9414
+  username: admin
   queue: ES.I2726.PO_I0180V2_FROM_MS.LCQ
+  sSLCipherSuite: TLS_RSA_WITH_AES_256_CBC_SHA256
+
 ---
 spring:
   profiles: stage
@@ -46,6 +56,6 @@ spring:
       authentication-database: admin
       port: 27017
 purchaseorder:
-  endpoint: https://purchase-order-service-stage.dev.platform.mnscorp.net
+  endpoint: https://purchase-order-service-eun.ies.apps.mnscorpdev.net
 mq:
   queue: ES.I2726.PO_I0180V2_FROM_MS.LCQ
