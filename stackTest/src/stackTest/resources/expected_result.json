@@ -1,5 +1,4 @@
-[
-  {
+ {
     "orderNumber": "2117208713",
     "orderType": "PurchaseOrder",
     "purchaseOrderType": "ZP8",
@@ -124,4 +123,3 @@
     ],
     "offset": "1"
   }
-]
