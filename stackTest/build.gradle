@@ -35,6 +35,7 @@ dependencies {
     stackTestImplementation "io.rest-assured:json-schema-validator"
     stackTestImplementation "org.springframework.boot:spring-boot-starter-test"
     stackTestImplementation "org.springframework.boot:spring-boot-starter-web"
+    stackTestImplementation 'javax.validation:validation-api:2.0.0.Final'
 
 }
 
