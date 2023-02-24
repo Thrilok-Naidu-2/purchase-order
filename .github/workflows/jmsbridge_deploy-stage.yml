@@ -13,18 +13,33 @@ env:
   APP_NAME: jmsbridge
   APP_TYPE: jmsbridge
   NEWRELIC_APP_NAME: purchase-order-service-jmsbridge-n-stage
-  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_JMSBRIDGE}}
+
 
 jobs:
   deploy-to-kube-stage:
-    runs-on: ubuntu-latest
+    runs-on: es-selfhosted
     environment: stage
     outputs:
       VERSION_TO_DEPLOY: ${{steps.get-deploy-version.outputs.current_version}}
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
-
+      - name: Azure CLI Login
+        uses: azure/login@v1
+        with:
+          creds: '{"clientId":"${{ secrets.AZ_CLIENT_ID_NPSP }}","clientSecret":"${{ secrets.AZ_CLIENT_SECRET_NPSP }}","subscriptionId":"${{ secrets.AZ_SUBID_NPSP }}","tenantId":"${{ secrets.AZ_TENANT_ID_NPSP }}"}'
+      - name: Azure Key Vault Secrets For Purchase-order Service
+        id: azurekeyvault-secrets-for-purchase-order
+        uses: Azure/get-keyvault-secrets@v1
+        with:
+          keyvault: "ets-eun-nprod-keyv-0011"
+          secrets: 'jmsbridge-credentials'
+      - name: Azure Key Vault Common Secrets
+        id: azurekeyvault-common-secrets
+        uses: Azure/get-keyvault-secrets@v1
+        with:
+          keyvault: "ets-eun-nprod-keyv-0008"
+          secrets: 'aks-kubeconfig-dev0001-esi-stage,pat-github'
       - name: get deploy version
         id: get-deploy-version
         run: |
@@ -43,7 +58,7 @@ jobs:
           repository: DigitalInnovation/service-whisks
           path: git-whisks-repo
           ref: refs/heads/master
-          token: ${{secrets.PAT_GITHUB}}
+          token: ${{steps.azurekeyvault-common-secrets.outputs.pat-github}}
 
       - name: Install JAVA 11
         uses: actions/setup-java@v2
@@ -69,7 +84,7 @@ jobs:
           location: /tmp/helm
       - run: |
           tar -zxvf /tmp/helm/helm-v3.2.0-linux-amd64.tar.gz --directory /tmp/helm \
-          && mv /tmp/helm/linux-amd64/helm /usr/local/bin/helm3 \
+          && sudo mv /tmp/helm/linux-amd64/helm /usr/local/bin/helm3 \
           && rm -rf /tmp/helm/
       - name: Deployment of eun1 to STAGE environment
         run: |
@@ -78,11 +93,11 @@ jobs:
           cat /tmp/release
           git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}-stage-eun1 -c common-helm \
                         -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v stage -e staging \
-                        -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.APP_CREDENTIALS}}" \
+                        -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{steps.azurekeyvault-secrets-for-purchase-order.outputs.jmsbridge-credentials}}" \
                         -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -g eun1 -p stage-eun1 -n esi-stage
         env:
-          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
-          KUBECONFIG_SECRET: ${{secrets.KUBE_CONFIG_V2}}
+          REPO_MANAGER_SECRET: ${{steps.azurekeyvault-common-secrets.outputs.pat-github}}
+          KUBECONFIG_SECRET: ${{steps.azurekeyvault-common-secrets.outputs.aks-kubeconfig-dev0001-esi-stage}}
           APP_VERSION: ${{steps.get-deploy-version.outputs.current_version}}
       - name: Deployment of eun2 to STAGE environment
         run: |
@@ -91,11 +106,11 @@ jobs:
           cat /tmp/release
           git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}-stage-eun2 -c common-helm \
                         -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v stage -e staging \
-                        -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.APP_CREDENTIALS}}" \
+                        -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{steps.azurekeyvault-secrets-for-purchase-order.outputs.jmsbridge-credentials}}" \
                         -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -g eun2 -p stage-eun2 -n esi-stage
         env:
-          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
-          KUBECONFIG_SECRET: ${{secrets.KUBE_CONFIG_V2}}
+          REPO_MANAGER_SECRET: ${{steps.azurekeyvault-common-secrets.outputs.pat-github}}
+          KUBECONFIG_SECRET: ${{steps.azurekeyvault-common-secrets.outputs.aks-kubeconfig-dev0001-esi-stage}}
           APP_VERSION: ${{steps.get-deploy-version.outputs.current_version}}
 
 
