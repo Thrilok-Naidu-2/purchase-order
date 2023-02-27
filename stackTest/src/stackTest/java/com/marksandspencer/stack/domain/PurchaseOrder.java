@@ -26,7 +26,6 @@ public class PurchaseOrder {
     @JsonProperty("correlationId")
     private String correlationId;
 
-
     @JsonProperty("initialOrderRef")
     @NotNull
     public String initialOrderRef = "0";
