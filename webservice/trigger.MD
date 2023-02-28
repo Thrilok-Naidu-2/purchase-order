@@ -25,4 +25,3 @@
 * Trigger for dev deployment 
 * Trigger for dev 
 * Trigger for testing vault migration change
-* Trigger for testing vault migration change
