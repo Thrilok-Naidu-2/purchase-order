@@ -8,3 +8,4 @@
 * Trigger for github actions-dev deployment
 * Trigger for github actions
 * Trigger for testing vault migration change
+* Trigger for new build

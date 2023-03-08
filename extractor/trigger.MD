@@ -10,3 +10,4 @@
 * Trigger for dev deployment
 * Trigger for dev deployment
 * Trigger for testing vault migration change
+* Trigger for new build
