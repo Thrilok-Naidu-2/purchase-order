@@ -10,3 +10,4 @@
 * Trigger-github actions - kafka eventhub version change
 * Trigger - enable liveness
 * Trigger for testing vault migration change
+* Trigger for new build
