@@ -27,4 +27,3 @@
 * Trigger for testing vault migration change
 * Trigger for testing vault migration change
 * Trigger for new build
-* Trigger for new build
