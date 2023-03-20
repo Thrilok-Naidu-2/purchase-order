@@ -3,8 +3,8 @@ on:
   push:
     branches:
       - MFS-7621
-    paths:
-      - 'extractor-data-integrity/**'
+#    paths:
+#      - 'extractor-data-integrity/**'
 #      - '!extractor-data-integrity/deployed-versions/**'
 #      - '!extractor-data-integrity/src/acceptance/**'
 #      - '!extractor-data-integrity/src/test/**'
