@@ -304,13 +304,15 @@ jobs:
         with:
           keyvault: "ets-eun-nprod-keyv-0008"
           secrets: 'fod-api-secret,fod-api-key,fod-release-id,snyk-token,prisma-password,prisma-user'
-      - name: Azure Key Vault Secrets For Purchase-order Service
-        id: azurekeyvault-secrets-for-purchase-order
-        uses: Azure/get-keyvault-secrets@v1
+      - name: Echo Values
         run: |
           echo prisma-user ${{ steps.azurekeyvault-common-secrets.outputs.prisma-user }}
           echo prisma-user ${{ steps.azurekeyvault-common-secrets.outputs.prisma-password }}
 
+
+      - name: Azure Key Vault Secrets For Purchase-order Service
+        id: azurekeyvault-secrets-for-purchase-order
+        uses: Azure/get-keyvault-secrets@v1
         with:
           keyvault: "ets-eun-nprod-keyv-0011"
           secrets: 'gh-registry-url'
