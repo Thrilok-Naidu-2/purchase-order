@@ -328,6 +328,9 @@ jobs:
           container_scan_password: hIhjVxzfn/8oP6w4iLnb86qif/k= #${{ steps.azurekeyvault-common-secrets.outputs.prisma-password }}
           image_name: ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
           image_tag: 1.0.68
+          echo "======================="
+          echo "prisma-user is $(steps.azurekeyvault-common-secrets.outputs.prisma-user)"
+          echo "prisma-pwd is $(steps.azurekeyvault-common-secrets.outputs.prisma-password)"
           registry_server: ${{steps.azurekeyvault-secrets-for-purchase-order.outputs.gh-registry-url}}
           registry_username: Y3344667 #${{steps.azurekeyvault-common-secrets.outputs.gh-registry-user}}
           registry_password: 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 #${{steps.azurekeyvault-common-secrets.outputs.gh-registry-pass}}
