@@ -11,3 +11,4 @@
 * Trigger - enable liveness
 * Trigger for testing vault migration change
 * Trigger for new build
+* Trigger to build jib version update
