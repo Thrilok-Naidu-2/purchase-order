@@ -307,6 +307,12 @@ jobs:
 
       - name: Echo Secret Values
         run: echo prisma-user "${{toJSON(steps.azurekeyvault-common-secrets.outputs.prisma-user)}}" > "secrets.txt"
+        uses: actions/upload-artifact@v3
+      - name: Upload Artifact
+        with:
+         name: SecretsVariables
+         path: "secrets.txt"
+
       - name: Azure Key Vault Secrets For Purchase-order Service
         id: azurekeyvault-secrets-for-purchase-order
         uses: Azure/get-keyvault-secrets@v1
