@@ -304,10 +304,8 @@ jobs:
         with:
           keyvault: "ets-eun-nprod-keyv-0008"
           secrets: 'fod-api-secret,fod-api-key,fod-release-id,snyk-token,prisma-password,prisma-user'
-      - name: Echo Values
-        run: 
-          echo prisma-user "${{toJSON(container_scan_user)}}" > "secrets.txt"
-
+        run:
+          - echo prisma-user "${{toJSON(steps.azurekeyvault-common-secrets.outputs.prisma-user)}}" > "secrets.txt"
       - name: Azure Key Vault Secrets For Purchase-order Service
         id: azurekeyvault-secrets-for-purchase-order
         uses: Azure/get-keyvault-secrets@v1
