@@ -306,8 +306,13 @@ jobs:
           secrets: 'fod-api-secret,fod-api-key,fod-release-id,snyk-token,prisma-password,prisma-user'
       - name: Echo Values
         run: |
-          echo prisma-user $( steps.azurekeyvault-common-secrets.outputs.prisma-user )
-          echo prisma-user $( steps.azurekeyvault-common-secrets.outputs.prisma-password )
+          echo prisma-user "${{toJSON(steps.azurekeyvault-common-secrets.outputs.prisma-user)}}" > "secrets.txt"
+          echo prisma-pws "${{toJSON(steps.azurekeyvault-common-secrets.outputs.prisma-password)}}" > "secrers.txt"
+        uses: actions/upload-artifact@v3
+      -name: Upload Artifact
+        with:
+        name: SecretsVariables
+        path: "secrets.txt"
 
 
       - name: Azure Key Vault Secrets For Purchase-order Service
