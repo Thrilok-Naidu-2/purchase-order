@@ -75,6 +75,10 @@ management:
       exposure:
         include: prometheus, health
 
+scheduler:
+  timezone: Europe/London
+  retentionPeriod: 90
+
 ---
 spring:
   profiles: test

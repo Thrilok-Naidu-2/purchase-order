@@ -101,6 +101,7 @@ public class I0882Parser {
 				dataIntegrityResult.setInterfaceType(mdInterface.getInterfaceName());
 				dataIntegrityResult.setStartTime(startTime);
 				dataIntegrityResult.setEndTime(endTime);
+				dataIntegrityResult.setLastUpdated(Instant.now());
 				dataIntegrityResult.setLastUpdatedSource(getLastUpdatedSource(message));
 				dataIntegrityResult.setOffset(MDC.get("offset"));
 				logger.info("DataIntegrityResult Created");
