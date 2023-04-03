@@ -9,7 +9,6 @@ import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.springframework.data.annotation.Id;
-import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -71,7 +70,6 @@ public class DataIntegrityResult {
 	private Instant lastUpdated;
 
 	@JsonProperty
-	@LastModifiedDate
 	@Indexed(name = "lastUpdatedSource_1", background = true)
 	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
 	@JsonSerialize(using = CustomInstantIsoSerializer.class)
