@@ -77,8 +77,7 @@ management:
 
 scheduler:
   timezone: Europe/London
-  retentionPeriod: 90
-
+  retentionPeriod: 1095
 ---
 spring:
   profiles: test
