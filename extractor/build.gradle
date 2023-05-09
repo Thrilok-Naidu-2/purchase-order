@@ -1,13 +1,6 @@
 plugins{
     id "com.marksandspencer.acceptance-test"
 }
-//repositories {
-//    mavenCentral()
-//    flatDir {
-//        dirs "$rootDir/gradle/dependencies/mq"
-//    }
-//}
-//apply plugin: "jacoco"
 
 application {
     mainClass = "com.marksandspencer.extractor.ExtractorApplication"
@@ -27,19 +20,12 @@ dependencies {
     implementation "org.apache.commons:commons-lang3"
     implementation "com.marksandspencer:common-utils:2.7.9"
     implementation "org.springframework.kafka:spring-kafka"
-    //implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     implementation "com.github.java-json-tools:json-schema-validator:2.2.14"
-    //implementation "com.thoughtworks.xstream:xstream:1.4.17"
     implementation "net.sf.dozer:dozer:5.5.1"
-    //runtimeOnly "net.logstash.logback:logstash-logback-encoder:6.1"
 
-   // testImplementation "org.springframework.kafka:spring-kafka-test"
     acceptanceTestRuntimeOnly "io.rest-assured:rest-assured"
     acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.9"
 }
-//jacoco {
-//    toolVersion = "0.8.2"
-//}
 
 bootRun {
     // This line loads all command line arguments into gradle
@@ -53,30 +39,9 @@ bootJar {
 test {
     useJUnitPlatform()
     systemProperties = System.properties
-    //systemProperties['user.dir'] = workingDir
 }
 
 acceptanceTest {
     useJUnitPlatform()
     systemProperties = System.properties
-    //systemProperties['user.dir'] = workingDir
 }
-
-
-
-//jacocoTestReport {
-//    reports {
-//        xml.enabled false
-//        csv.enabled false
-//        html.destination file("${buildDir}/jacocoHtml")
-//    }
-//}
-
-//sonarqube {
-//    properties {
-//        property 'sonar.coverage.exclusions',
-//                "**/com/marksandspencer/extractor/configuration/*," +
-//                        "**/com/marksandspencer/extractor/domain/**/*," +
-//                        "**/com/marksandspencer/extractor/logging/*"
-//    }
-//}

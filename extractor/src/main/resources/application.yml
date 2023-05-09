@@ -1,8 +1,4 @@
 spring:
-  security:
-    user:
-      name: mfs
-      roles: USER
   config:
     import: optional:classpath:application-credentials.yml
   data:
@@ -45,9 +41,6 @@ kafka:
   jackson:
     serialization:
       write-dates-as-timestamps: false
-
-security:
-  azureConn: false
 
 logging:
   level:
@@ -108,8 +101,7 @@ spring:
 kafka:
   topic: gts-es-ds-i2726-pvt
   group: gts-es-ds-purchase_order_ext_i2726-consumer
-security:
-  azureConn: true
+
 
 ---
 spring:
@@ -131,8 +123,6 @@ kafka:
   topic: gts-es-ds-i2726-pvt
   group: gts-es-ds-purchase_order_ext_i2726-consumer
 
-security:
-  azureConn: true
 
 ---
 spring:
@@ -151,8 +141,5 @@ kafka:
   consumer:
     group-id: prod_purchase_order_group_12
   topic: I2726
-
-security:
-  azureConn: true
 
 ---
