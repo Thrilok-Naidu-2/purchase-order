@@ -12,11 +12,6 @@ public class JacksonConfig {
 
 	@Bean
 	public ObjectMapper objectMapper() {
-//		ObjectMapper mapper = new ObjectMapper();
-//		mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
-//		mapper.configure(MapperFeature.DEFAULT_VIEW_INCLUSION, true);
-//		return mapper;
-
 		return JsonMapper.builder()
 				.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
 				.configure(MapperFeature.DEFAULT_VIEW_INCLUSION, true)
