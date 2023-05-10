@@ -1,11 +1,15 @@
 package com.marksandspencer.extractor.util;
 
+
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 
 import com.marksandspencer.helper.ParserUtils;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.xstream.XStreamFactory;
 import com.thoughtworks.xstream.XStream;
+import com.thoughtworks.xstream.security.NoTypePermission;
+
+
 
 public class I0882MessageCreator {
 
@@ -26,12 +30,16 @@ public class I0882MessageCreator {
 
 	public static XStream xStream = XStreamFactory.buildXStream(I0882Message.class);
 
+	static {
+		//Setting the permission type for xstream security library
+		xStream.addPermission(NoTypePermission.NONE); //forbid everything
+		xStream.allowTypes(new Class[] {I0882Message.class});
+	}
+
 	public static I0882Message createBareMinimumI0882MessageForI0180() {
 		String xml = FileUtils.readFile(FILE_NAME_PURCHASE_ORDER);
 		return (I0882Message) xStream.fromXML(xml);
 	}
-
-
 
 	public static I0882Message createI0882MessageWithoutMdInterface() {
 		String xml = FileUtils.readFile(FILE_NAME_PURCHASE_ORDER_MD_INTERFACE_MISSING);

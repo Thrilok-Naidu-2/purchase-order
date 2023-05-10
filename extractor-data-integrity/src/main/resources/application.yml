@@ -1,18 +1,15 @@
 spring:
-  security:
-    user:
-      name: mfs
-      roles: USER
-    azureConn: false
+  #  security:
+  #    user:
+  #      name: mfs
+  #      roles: USER
+  #    azureConn: false
   config:
     import: optional:classpath:application-credentials.yml
   data:
     mongodb:
-      host: localhost:27017
-      database: regDB
       collectionName: PurchaseOrder_Reconciliation
       dataIntegrityCollectionName: purchase-order-data-integrity-admin
-      maxConnectionIdleTimeInMs: 1740000
   artemis:
     mode: embedded
   kafka:
@@ -50,9 +47,10 @@ security:
   azureConn: false
 
 logging:
-  level.root: ERROR
-logging.level.com.marksandspencer: INFO
-logging.level.purchase-order-service-extractor-aop: OFF
+  level:
+    root: ERROR
+    com.marksandspencer: INFO
+    purchase-order-service-extractor-aop: OFF
 
 management:
   endpoint:
@@ -83,9 +81,6 @@ spring:
   profiles: test
   data:
     mongodb:
-      host: localhost
-      port: 27017
-      database: regDB
       collectionName: PurchaseOrder_Reconciliation
       dataIntegrityCollectionName: purchase-order-data-integrity-admin
   artemis:
@@ -98,14 +93,8 @@ spring:
       on-profile: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      replicaSet: dev-es-azure-eun-0001-shard-0
-      username: esdevuser
-      database: dev-es-0001
       collectionName: PurchaseOrder_Reconciliation
       dataIntegrityCollectionName: purchase-order-data-integrity-admin
-      authentication-database: admin
-      port: 27017
   kafka:
     bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
     properties:
@@ -114,6 +103,6 @@ spring:
       sasl:
         mechanism: PLAIN
 
-security:
-  azureConn: true
+#security:
+#  azureConn: true
 

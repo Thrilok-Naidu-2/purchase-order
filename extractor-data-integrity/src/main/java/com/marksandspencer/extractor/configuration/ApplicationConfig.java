@@ -3,13 +3,13 @@ package com.marksandspencer.extractor.configuration;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.xstream.XStreamFactory;
-import com.mongodb.ConnectionString;
-import com.mongodb.MongoClientSettings;
-import com.mongodb.client.MongoClient;
-import com.mongodb.client.MongoClients;
+//import com.mongodb.ConnectionString;
+//import com.mongodb.MongoClientSettings;
+//import com.mongodb.client.MongoClient;
+//import com.mongodb.client.MongoClients;
 import com.thoughtworks.xstream.XStream;
+import com.thoughtworks.xstream.security.NoTypePermission;
 import org.springframework.beans.factory.annotation.Value;
-//import io.prometheus.client.CollectorRegistry;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
@@ -17,7 +17,9 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-import static java.util.concurrent.TimeUnit.MILLISECONDS;
+
+
+//import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 @EnableWebMvc
 @EnableCaching
@@ -27,8 +29,8 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
 public class ApplicationConfig implements WebMvcConfigurer {
 
 
-	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
-	private int maxConnectionIdleTimeInMs;
+//	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
+//	private int maxConnectionIdleTimeInMs;
 
 
 	@Value("${spring.data.mongodb.collectionName}")
@@ -43,32 +45,29 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	private static final String TEST_APP_NAME = "purchase-order-service-extractor-data-integrity-test";
 
 
-	public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
-		return MongoClientSettings
-				.builder().applyConnectionString(new ConnectionString(databaseConfig.getUri()))
-				.applyToSslSettings(builder -> builder.enabled(databaseConfig.isAzureConn()))
-				.applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
-						databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))
-				.build();
-	}
-
-	@Bean
-	public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
-		return MongoClients.create(mongoClientSettings(databaseConfig));
-	}
+//	public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
+//		return MongoClientSettings
+//				.builder().applyConnectionString(new ConnectionString(databaseConfig.getUri()))
+//				.applyToSslSettings(builder -> builder.enabled(databaseConfig.isAzureConn()))
+//				.applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
+//						databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))
+//				.build();
+//	}
+//
+//	@Bean
+//	public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
+//		return MongoClients.create(mongoClientSettings(databaseConfig));
+//	}
 
 
 	@Bean
 	public XStream i0882XStream() {
-		return XStreamFactory.buildXStream(I0882Message.class);
+		XStream xStream = XStreamFactory.buildXStream(I0882Message.class);
+		xStream.addPermission(NoTypePermission.NONE); //forbid everything
+		xStream.allowTypes(new Class[] {I0882Message.class});
+		return xStream;
 
 	}
-
-//	@Bean
-//	public CollectorRegistry collectorRegistry() {
-//		return CollectorRegistry.defaultRegistry;
-//	}
-
 
 
 	@Bean
