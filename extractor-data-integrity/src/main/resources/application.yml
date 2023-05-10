@@ -1,9 +1,4 @@
 spring:
-  #  security:
-  #    user:
-  #      name: mfs
-  #      roles: USER
-  #    azureConn: false
   config:
     import: optional:classpath:application-credentials.yml
   data:
@@ -103,6 +98,4 @@ spring:
       sasl:
         mechanism: PLAIN
 
-#security:
-#  azureConn: true
 
