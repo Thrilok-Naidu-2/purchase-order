@@ -16,9 +16,10 @@ import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderWrap
 import com.marksandspencer.webservice.exception.ServerException;
 import com.marksandspencer.webservice.exception.ValidationException;
 import com.marksandspencer.webservice.service.PurchaseOrderService;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,6 +39,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.io.IOException;
 import java.util.List;
 
+import static io.swagger.v3.oas.annotations.enums.ParameterIn.QUERY;
 import static java.util.Optional.ofNullable;
 
 @RestController
@@ -71,13 +73,13 @@ public class PurchaseOrderController {
 
     @Operation(summary = "This will return a list of all the Purchase Orders with some key attributes and the hypermedia for paging.")
     @PostMapping(value = "/v1/details", consumes = {"application/json"}, produces = "application/json")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
-                    value = "Results page you want to retrieve (0..N)"),
-            @ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
-                    value = "Number of records per page (1..100)"),
-            @ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
-                    value = "Sorting criteria in the format: property(,asc|desc). "
+    @Parameters({
+            @Parameter(name = "page", schema = @Schema(implementation = Integer.class), in = QUERY,
+                    description = "Results page you want to retrieve (0..N)"),
+            @Parameter(name = "size", schema = @Schema(implementation = Integer.class), in = QUERY,
+                    description = "Number of records per page (1..100)"),
+            @Parameter(name = "sort", schema = @Schema(implementation = String.class), in = QUERY,
+                    description = "Sorting criteria in the format: property(,asc|desc). "
                             + "Default sort order is ascending. "
                             + "Multiple sort criteria are supported.")})
     public ResponseEntity<PurchaseOrderDetailsListingWrapper> getPurchaseOrderByInitialOrderRef(final Pageable pageable, @RequestBody final InitialOrderRefs initialOrderRefs) {
@@ -89,13 +91,13 @@ public class PurchaseOrderController {
 
     @Operation(summary = "Returns the list of Purchase Order list with the  Order Number")
     @PostMapping(value = "/v1/details/ordernumber", consumes = {"application/json"}, produces = "application/json")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
-                    value = "Results page you want to retrieve (0..N)"),
-            @ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
-                    value = "Number of records per page (1..100)"),
-            @ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
-                    value = "Sorting criteria in the format: property(,asc|desc). "
+    @Parameters({
+            @Parameter(name = "page", schema = @Schema(implementation = Integer.class), in = QUERY,
+                    description = "Results page you want to retrieve (0..N)"),
+            @Parameter(name = "size", schema = @Schema(implementation = Integer.class), in = QUERY,
+                    description = "Number of records per page (1..100)"),
+            @Parameter(name = "sort", schema = @Schema(implementation = String.class), in = QUERY,
+                    description = "Sorting criteria in the format: property(,asc|desc). "
                             + "Default sort order is ascending. "
                             + "Multiple sort criteria are supported.")})
     public ResponseEntity<PurchaseOrderDetailsListingWrapper> getPurchaseOrderByOrderNumbers(final Pageable pageable, @RequestBody final OrderNumbers orderNumbers) {
@@ -107,13 +109,13 @@ public class PurchaseOrderController {
 
     @Operation(summary = "This will return a list of all the purchase with some key attributes and the hypermedia for paging.")
     @GetMapping(value = "/v1/listing", produces = "application/json")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
-                    value = "Results page you want to retrieve (0..N)"),
-            @ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
-                    value = "Number of records per page (1..100)"),
-            @ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
-                    value = "Sorting criteria in the format: property(,asc|desc). "
+    @Parameters({
+            @Parameter(name = "page", schema = @Schema(implementation = Integer.class), in = QUERY,
+                    description = "Results page you want to retrieve (0..N)"),
+            @Parameter(name = "size", schema = @Schema(implementation = Integer.class), in = QUERY,
+                    description = "Number of records per page (1..100)"),
+            @Parameter(name = "sort", schema = @Schema(implementation = String.class), in = QUERY,
+                    description = "Sorting criteria in the format: property(,asc|desc). "
                             + "Default sort order is ascending. "
                             + "Multiple sort criteria are supported.")})
     public ResponseEntity<PurchaseOrderDetailListingWrapper> getAllPurchaseOrdersForPid(final Pageable pageable,
