@@ -1,16 +1,9 @@
 spring:
-  security:
-    user:
-      name: mfs
-      roles: USER
   config:
     import: optional:classpath:application-credentials.yml
   data:
     mongodb:
-      host: localhost:27017
-      database: regDB
       kafkaEventHistoryCollectionName: PurchaseOrderKafkaEventHistory
-      maxConnectionIdleTimeInMs: 1740000
   artemis:
     mode: embedded
   kafka:
@@ -41,8 +34,6 @@ kafkaeventhub:
     delay: 60000
   sendPurchaseOrderEvents: true
 
-security:
-  azureConn: false
 
 kafka:
   timeout: 10000
@@ -63,9 +54,10 @@ kafka:
   acks: all
   maxrequest-size: "25000000"
 logging:
-  level.root: ERROR
-logging.level.com.marksandspencer: INFO
-logging.level.purchase-order-service-extractor-send-events-aop: OFF
+  level:
+    root: ERROR
+    com.marksandspencer: INFO
+    purchase-order-service-extractor-send-events-aop: OFF
 
 management:
   endpoint:
@@ -80,6 +72,8 @@ management:
       #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.
       exposure:
         include: prometheus, health
+server:
+  port: 8081
 
 ---
 spring:
@@ -88,9 +82,6 @@ spring:
       on-profile: test
   data:
     mongodb:
-      host: localhost
-      port: 12345
-      database: regDB
       kafkaEventHistoryCollectionName: PurchaseOrderKafkaEventHistory
   artemis:
     mode: embedded
@@ -103,13 +94,7 @@ spring:
       on-profile: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      replicaSet: dev-es-azure-eun-0001-shard-0
-      username: esdevuser
-      database: dev-es-0001
       kafkaEventHistoryCollectionName: PurchaseOrderKafkaEventHistory
-      authentication-database: admin
-      port: 27017
   kafka:
     bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
     properties:
@@ -130,8 +115,7 @@ kafkaeventhub:
     delay: 60000
   sendPurchaseOrderEvents: true
 
-security:
-  azureConn: true
+
 ---
 spring:
   config:
@@ -139,13 +123,7 @@ spring:
       on-profile: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
-      replicaSet: dev-es-azure-eun-0002-shard-0
-      username: esdevstage
-      database: prod-es-0001
       kafkaEventHistoryCollectionName: PurchaseOrderKafkaEventHistory
-      authentication-database: admin
-      port: 27017
   kafka:
     bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
     properties:
@@ -161,9 +139,6 @@ kafka:
     group-id: gts-es-ds-purchase_order_send_events-consumer
   topic: gts-es-ds-i2726-pvt
 
-security:
-  azureConn: true
-
 ---
 spring:
   security:
@@ -174,13 +149,8 @@ spring:
       on-profile: prod
   data:
     mongodb:
-      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
-      replicaSet: prod-es-azure-eun-0001-shard-0
-      username: botman
-      database: prod-es-0001
       kafkaEventHistoryCollectionName: PurchaseOrderKafkaEventHistory
-      authentication-database: admin
-      port: 27017
+
   kafka:
     bootstrap-servers: lkc-xw9vx-4rrdk.northeurope.azure.glb.confluent.cloud:9092
     properties:
@@ -195,8 +165,5 @@ kafka:
   consumer:
     group-id: gts-es-ds-purchase_order_send_events-consumer
   topic: gts-es-ds-i2726-pvt
-
-security:
-  azureConn: true
 
 ---
