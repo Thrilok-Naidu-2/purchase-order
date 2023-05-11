@@ -7,6 +7,7 @@ import com.marksandspencer.webservice.exception.ServerException;
 import com.marksandspencer.webservice.exception.ValidationException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
@@ -91,7 +92,8 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 	@Override
 	protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
 		String infoRef = logInfo(ex);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + infoRef), HttpStatus.BAD_REQUEST);
+		headers.setContentType(MediaType.APPLICATION_JSON);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + infoRef), headers, HttpStatus.BAD_REQUEST);
 	}
 //TODO: Remove handleHttpMediaTypeNotSupported function during Springboot upgrade
 }
