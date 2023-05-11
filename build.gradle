@@ -8,7 +8,6 @@ plugins {
     id "de.undercouch.download"                             version "5.3.1"           apply false
     id "com.google.cloud.tools.jib"                         version "3.3.1"           apply false
     id "org.sonarqube"                                      version "4.0.0.2929"
-    //id "com.github.node-gradle.node"                        version "2.2.4"
 }
 
 apply from: "gradle/utils.gradle"
@@ -155,62 +154,3 @@ configure(subprojects.findAll {it.name !in ["stackTest"] }) {
 
 
 }
-
-//configure(subprojects.findAll { it.name in ["webservice", "dataextract"] }) {
-//    apply plugin: "com.github.node-gradle.node"
-//
-//    dependencies {
-//        testImplementation "org.raml:raml-parser-2:1.0.9"
-//        implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
-//    }
-//
-//    npm_install{
-//        copy {
-//            from "${project.projectDir}/../api-console/deref.js"
-//            into "${project.projectDir}"
-//        }
-//        copy {
-//            from "${project.projectDir}/../api-console/package.json"
-//            into "${project.projectDir}"
-//        }
-//        copy {
-//            from "${project.projectDir}/../resources/contract/raml/"
-//            into "${project.projectDir}/../resources/contract/raml-deref/"
-//        }
-//
-//        doLast {
-//            println("npm install complete")
-//        }
-//    }
-//
-//    node {
-//        version = '14.16.0'
-//        npmVersion = '7.8.0'
-//        download = true
-//        // distBaseUrl = Custom artifactory location here for node/npm.
-//    }
-//
-//    task derefSchema(type: NodeTask) {
-//        script = file('deref.js')
-//        args = [ "../resources/contract/raml-deref/"]
-//        doLast {
-//            copy {
-//                println "Copy raml files for ${project.projectDir}"
-//                from "${project.projectDir}/../resources/contract/raml-deref/"
-//                into "${project.buildDir}/resources/main/contract/raml-deref/"
-//            }
-//
-//            println("derefSchema complete")
-//        }
-//    }
-//
-//    task cleanDerefFiles(type: Delete){
-//        delete  "${project.projectDir}/../resources/contract/raml-deref/"
-//        delete  "${project.projectDir}/package.json"
-//        delete  "${project.projectDir}/deref.js"
-//    }
-//
-//    derefSchema.dependsOn npmInstall
-//    acceptanceTest.dependsOn derefSchema
-//    acceptanceTest.finalizedBy(cleanDerefFiles)
-//}

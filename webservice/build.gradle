@@ -32,11 +32,6 @@ dependencies {
     acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.9"
 }
 
-bootRun {
-    // This line loads all command line arguments into gradle
-    systemProperties = System.properties
-}
-
 
 acceptanceTest {
     useJUnitPlatform()
