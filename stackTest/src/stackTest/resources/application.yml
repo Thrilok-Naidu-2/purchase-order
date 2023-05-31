@@ -7,7 +7,6 @@ spring:
 
 purchaseorder:
   endpoint: https://purchase-order-service-eun.ies.apps.mnscorpdev.net
-  x-apiKey: 4CJgXsNVv0FMZ5fYMwJxScEcz65BVuTr
 
 mq:
   broker: 10.105.116.26
