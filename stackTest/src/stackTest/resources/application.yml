@@ -1,6 +1,4 @@
 spring:
-  config:
-    import: optional:classpath:application-credentials.yml
   data:
     mongodb:
       collectionName: PurchaseOrder_v2
