@@ -14,6 +14,7 @@ import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
 import org.json.JSONException;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -94,6 +95,11 @@ public class StackTest {
 
 
     private HttpResponse response;
+
+    @BeforeAll
+    public static void setUpEnvVars() {
+        System.setProperty("com.ibm.mq.cfg.useIBMCipherMappings", "false");
+    }
 
     @BeforeEach
     public void setup() {
