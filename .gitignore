@@ -28,7 +28,6 @@ npm-debug.log
 /extractor/gradle.properties
 /dataextract/gradle.properties
 /webservice/gradle.properties
-/webservice-meta/gradle.properties
 
 /webservice/node_modules
 /webservice/deref.js
