@@ -88,17 +88,7 @@ public class AcceptanceTest {
 
     private String postPOPath2 = "details?applicationName=purchaseorder";
 
-    //private final String orderNumber = "2110969510";
-
-    //private final String initialOrderRef = "0932080101";
-
-    //private final List<String> orderNumbers =  Arrays.asList(orderNumber);
-
-    //private final List<String> initialOrderRefs = Arrays.asList(initialOrderRef);
-
     private static final String BODY_POST_MALFORMED_ORDERNUM_JSON = "{\"orderNumbers\": }\"X\"}";
-
-    //private static final String BODY_POST_MALFORMED_INITORDER_JSON = "{\"initialOrderRefs\": }\"X\"}";
 
     private static final String errorMessageForMalformedJson = "JSON parse error: Unexpected character ('}' (code 125))";
 
@@ -116,22 +106,11 @@ public class AcceptanceTest {
     @Autowired
     private PurchaseOrderRepository purchaseOrderRepository;
 
-   // private static final String ALLOWED_ORIGIN = "marksandspencer.com";
-
-    //private static final String MALICIOUS_ORIGIN = "somesite.com";
-
-    //private static final String PURCHASE_ORDER_SERVICE_URI = "/api/purchaseorder/v1/";
-
-    //private static final String PURCHASE_ORDER_lISTING_URI_PART = "listing?applicationName=test";
-
-    //final String path = PURCHASE_ORDER_SERVICE_URI + PURCHASE_ORDER_lISTING_URI_PART;
-
     private static List<PurchaseOrder> purchaseOrderList = null;
 
     private static final String APPLICATION_NAME_AS_FIRST_PARAM = "?applicationName=test";
 
     private static final String APPLICATION_NAME_AS_PARAM = "&applicationName=test";
-
 
     private static final String INITIAL_ORDER_REF = "030";
 
@@ -140,8 +119,6 @@ public class AcceptanceTest {
     private static final String INITIAL_ORDER_REF_END_POINT = "details/";
 
     private static final String ORDER_NUMBERS_END_POINT = "details/ordernumber/";
-
-    //private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
 
     private static final String CONTRACT_RAML_PATH = "contract/raml";
 
@@ -161,25 +138,17 @@ public class AcceptanceTest {
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_EXAMPLE_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-initial-order-ref-200.example.json";
 
-    //private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_MULTIPLE_200_EXAMPLE_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-initial-order-ref-multiple-200.example.json";
-
     private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_ORDER_NUMBERS_MULTIPLE_PAGING_200_EXAMPLE_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-order-numbers-single-paging-200.example.json";
 
     private static final String PURCHASE_ORDER_LISTING_PAGED_200_FOR_PRODUCT_ID_EXAMPLE_JSON = "purchase-order-list-by-product-id.example.json";
 
     public static final String LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT = "listing";
 
-    //private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
-
-    //private static final String STATUS_ERROR = "Status is not 200 OK";
-
     private static final String SCHEMA_ERROR = "Response is not matching with schema";
 
     private String baseUri = "http://localhost:";
 
     private String purchaseOrderServiceUri = "/api/purchaseorder/v1/";
-
-    //private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
     @RegisterExtension
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
