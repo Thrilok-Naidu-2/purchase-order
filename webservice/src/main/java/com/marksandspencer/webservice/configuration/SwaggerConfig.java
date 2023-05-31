@@ -22,28 +22,7 @@ public class SwaggerConfig {
      *
      * @return api path built for swagger.
      */
-//    @Bean
-//    public Docket api() {
-//        Parameter applicationName = new ParameterBuilder()
-//				.name("applicationName")
-//                .description("Application Name")
-//                .modelRef(new ModelRef("string"))
-//                .parameterType("query")
-//                .required(true)
-//                .build();
-//        Parameter appUuidKeyParameter = new ParameterBuilder()
-//				.name(appUuidKey)
-//				.modelRef(new ModelRef("string"))
-//				.description("Transaction Id")
-//				.parameterType("header")
-//				.required(false)
-//				.build();
-//        return new Docket(DocumentationType.SWAGGER_2).globalOperationParameters(Arrays.asList(applicationName, appUuidKeyParameter))
-//                .select()
-//                .apis(RequestHandlerSelectors.withClassAnnotation(RestController.class))
-//                .paths(PathSelectors.any())
-//                .build();
-//    }
+
     @Bean
     public GlobalOpenApiCustomizer consumerTypeHeaderOpenAPICustomiser() {
         return openApi -> openApi.getPaths().values().stream().flatMap(pathItem -> pathItem.readOperations().stream())

@@ -33,7 +33,7 @@ import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
@@ -88,17 +88,17 @@ public class AcceptanceTest {
 
     private String postPOPath2 = "details?applicationName=purchaseorder";
 
-    private final String orderNumber = "2110969510";
+    //private final String orderNumber = "2110969510";
 
-    private final String initialOrderRef = "0932080101";
+    //private final String initialOrderRef = "0932080101";
 
-    private final List<String> orderNumbers =  Arrays.asList(orderNumber);
+    //private final List<String> orderNumbers =  Arrays.asList(orderNumber);
 
-    private final List<String> initialOrderRefs = Arrays.asList(initialOrderRef);
+    //private final List<String> initialOrderRefs = Arrays.asList(initialOrderRef);
 
     private static final String BODY_POST_MALFORMED_ORDERNUM_JSON = "{\"orderNumbers\": }\"X\"}";
 
-    private static final String BODY_POST_MALFORMED_INITORDER_JSON = "{\"initialOrderRefs\": }\"X\"}";
+    //private static final String BODY_POST_MALFORMED_INITORDER_JSON = "{\"initialOrderRefs\": }\"X\"}";
 
     private static final String errorMessageForMalformedJson = "JSON parse error: Unexpected character ('}' (code 125))";
 
@@ -116,15 +116,15 @@ public class AcceptanceTest {
     @Autowired
     private PurchaseOrderRepository purchaseOrderRepository;
 
-    private static final String ALLOWED_ORIGIN = "marksandspencer.com";
+   // private static final String ALLOWED_ORIGIN = "marksandspencer.com";
 
-    private static final String MALICIOUS_ORIGIN = "somesite.com";
+    //private static final String MALICIOUS_ORIGIN = "somesite.com";
 
-    private static final String PURCHASE_ORDER_SERVICE_URI = "/api/purchaseorder/v1/";
+    //private static final String PURCHASE_ORDER_SERVICE_URI = "/api/purchaseorder/v1/";
 
-    private static final String PURCHASE_ORDER_lISTING_URI_PART = "listing?applicationName=test";
+    //private static final String PURCHASE_ORDER_lISTING_URI_PART = "listing?applicationName=test";
 
-    final String path = PURCHASE_ORDER_SERVICE_URI + PURCHASE_ORDER_lISTING_URI_PART;
+    //final String path = PURCHASE_ORDER_SERVICE_URI + PURCHASE_ORDER_lISTING_URI_PART;
 
     private static List<PurchaseOrder> purchaseOrderList = null;
 
@@ -141,7 +141,7 @@ public class AcceptanceTest {
 
     private static final String ORDER_NUMBERS_END_POINT = "details/ordernumber/";
 
-    private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
+    //private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
 
     private static final String CONTRACT_RAML_PATH = "contract/raml";
 
@@ -161,7 +161,7 @@ public class AcceptanceTest {
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_EXAMPLE_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-initial-order-ref-200.example.json";
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_MULTIPLE_200_EXAMPLE_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-initial-order-ref-multiple-200.example.json";
+    //private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_MULTIPLE_200_EXAMPLE_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-initial-order-ref-multiple-200.example.json";
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_ORDER_NUMBERS_MULTIPLE_PAGING_200_EXAMPLE_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-purchase-orders-by-order-numbers-single-paging-200.example.json";
 
@@ -169,9 +169,9 @@ public class AcceptanceTest {
 
     public static final String LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT = "listing";
 
-    private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
+    //private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
-    private static final String STATUS_ERROR = "Status is not 200 OK";
+    //private static final String STATUS_ERROR = "Status is not 200 OK";
 
     private static final String SCHEMA_ERROR = "Response is not matching with schema";
 
@@ -185,7 +185,7 @@ public class AcceptanceTest {
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
     @BeforeAll
-    public static void setUpEnvVars() throws Exception {
+    public static void setUpEnvVars() {
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
     }
 
@@ -203,7 +203,7 @@ public class AcceptanceTest {
 
     @Test
     @DisplayName("Testing GET /initialOrderRef for valid response")
-    public void testGetPurchaseOrderAPI() throws InterruptedException {
+    public void testGetPurchaseOrderAPI() {
 
         final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT + purchaseOrderList.get(0).getInitialOrderRef() + APPLICATION_NAME_AS_FIRST_PARAM;
         Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
@@ -225,7 +225,7 @@ public class AcceptanceTest {
 
     @Test
     @DisplayName("Testing POST /initialOrderRef for valid response")
-    public void testGetPurchaseOrderAPIByMultipleInitialOrderRef() throws InterruptedException {
+    public void testGetPurchaseOrderAPIByMultipleInitialOrderRef() {
         InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
         initialOrderRefs.setInitialOrderRefs(Arrays.asList(INITIAL_ORDER_REF, INITIAL_ORDER_REF_2));
         final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT + APPLICATION_NAME_AS_FIRST_PARAM;
@@ -241,7 +241,7 @@ public class AcceptanceTest {
 
     @Test
     @DisplayName("Testing POST /initialOrderRef for valid response")
-    public void testGetPurchaseOrderAPIByMultipleInitialOrderRefMultiPage() throws InterruptedException {
+    public void testGetPurchaseOrderAPIByMultipleInitialOrderRefMultiPage() {
         InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
         initialOrderRefs.setInitialOrderRefs(Arrays.asList(INITIAL_ORDER_REF, INITIAL_ORDER_REF_2));
         final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT + "?page=1&size=3" + APPLICATION_NAME_AS_PARAM;
@@ -290,7 +290,7 @@ public class AcceptanceTest {
 
     @Test
     @DisplayName("Testing GET /listing for valid response")
-    public void testGetPurchaseOrderListingByProductId() throws InterruptedException, NoPurchaseOrderFoundException, ValidationException {
+    public void testGetPurchaseOrderListingByProductId() throws NoPurchaseOrderFoundException, ValidationException {
 
         final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + "?ProductId="
                 + purchaseOrderList.get(0).getLineItems().get(0).getProductId() + APPLICATION_NAME_AS_PARAM;
@@ -314,7 +314,7 @@ public class AcceptanceTest {
 
     @Test
     @DisplayName("Testing GET /listing with date range")
-    public void testGetPurchaseOrderListingByProductIdAndDates() throws InterruptedException, NoPurchaseOrderFoundException, ValidationException {
+    public void testGetPurchaseOrderListingByProductIdAndDates() throws NoPurchaseOrderFoundException, ValidationException {
 
         final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + "?ProductId=" + purchaseOrderList.get(0).getLineItems().get(0).getProductId() + "&DeliveryDateFrom=" + purchaseOrderList.get(0).getRequestedDeliveryDate()
                 + "&DeliveryDateTo=" + purchaseOrderList.get(0).getRequestedDeliveryDate() + APPLICATION_NAME_AS_PARAM;
@@ -331,7 +331,7 @@ public class AcceptanceTest {
 
     @Test
     @DisplayName("Testing GET /listing with fromdate empty")
-    public void testGetPurchaseOrderListingByProductIdAndToDate() throws InterruptedException, NoPurchaseOrderFoundException, ValidationException {
+    public void testGetPurchaseOrderListingByProductIdAndToDate() throws NoPurchaseOrderFoundException, ValidationException {
 
         final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + "?ProductId=" + purchaseOrderList.get(0).getLineItems().get(0).getProductId()
                 + "&DeliveryDateTo=" + purchaseOrderList.get(0).getRequestedDeliveryDate() + APPLICATION_NAME_AS_PARAM;
@@ -345,7 +345,7 @@ public class AcceptanceTest {
 
     @Test
     @DisplayName("Testing GET /listing with todate empty")
-    public void testGetPurchaseOrderListingByProductIdAndFromDate() throws InterruptedException, NoPurchaseOrderFoundException, ValidationException {
+    public void testGetPurchaseOrderListingByProductIdAndFromDate() throws  NoPurchaseOrderFoundException, ValidationException {
 
         final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + "?ProductId=" + purchaseOrderList.get(0).getLineItems().get(0).getProductId()
                 + "&DeliveryDateFrom=" + purchaseOrderList.get(0).getRequestedDeliveryDate() + APPLICATION_NAME_AS_PARAM;
@@ -361,7 +361,7 @@ public class AcceptanceTest {
 
     @Test
     @DisplayName("Testing GET /listing with purchase order type")
-    public void testGetPurchaseOrderListingByPurchaseOrderType() throws InterruptedException, NoPurchaseOrderFoundException, ValidationException {
+    public void testGetPurchaseOrderListingByPurchaseOrderType() throws NoPurchaseOrderFoundException, ValidationException {
 
         final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + "?purchaseOrderType=" + PurchaseOrderType.ZP2.name() + APPLICATION_NAME_AS_PARAM;
 
@@ -377,7 +377,7 @@ public class AcceptanceTest {
 
     @Test
     @DisplayName("Testing GET /listing with invalid purchase order type")
-    public void testPurchaseOrderListingByInvalidPurchaseOrderType() throws InterruptedException, NoPurchaseOrderFoundException, ValidationException {
+    public void testPurchaseOrderListingByInvalidPurchaseOrderType() throws  NoPurchaseOrderFoundException, ValidationException {
 
         final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + "?purchaseOrderType=xxx" + APPLICATION_NAME_AS_PARAM;
         RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path).then().statusCode(HttpStatus.SC_BAD_REQUEST);
@@ -398,7 +398,7 @@ public class AcceptanceTest {
 
     @Test
     @DisplayName("Testing POST /details/ordernumber for valid response")
-    public void testGetPurchaseOrderAPIByMultipleOrderNumbersMultiPage() throws InterruptedException {
+    public void testGetPurchaseOrderAPIByMultipleOrderNumbersMultiPage() {
         OrderNumbers orderNumbers = new OrderNumbers();
         orderNumbers.setOrderNumbers(Arrays.asList(ORDER_NUMBER_1, ORDER_NUMBER_2, ORDER_NUMBER_3, ORDER_NUMBER_4, ORDER_NUMBER_5));
         final String path = baseUrl + port + purchaseOrderServiceUri + ORDER_NUMBERS_END_POINT + APPLICATION_NAME_AS_FIRST_PARAM;

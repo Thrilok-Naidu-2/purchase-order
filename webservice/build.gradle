@@ -8,11 +8,11 @@ application {
 
 jar {
     enabled = true
-    archiveBaseName = 'purchase-order-webservice'
+    archiveBaseName = "purchase-order-webservice"
     archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'Purchase-Order-Webservice',
-                'Implementation-Version': archiveVersion
+        attributes "Implementation-Title": "Purchase-Order-Webservice",
+                "Implementation-Version": archiveVersion
     }
 }
 
@@ -34,6 +34,9 @@ dependencies {
 
 
 acceptanceTest {
-    useJUnitPlatform()
     systemProperties = System.properties
+    useJUnitPlatform()
+    checkstyleAcceptanceTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
 }
