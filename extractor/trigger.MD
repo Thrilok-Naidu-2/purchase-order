@@ -13,3 +13,4 @@
 * Trigger for new build
 * Jib-Plugin
 * Trigger-dev deployment
+* Trigger for MFS-8004
