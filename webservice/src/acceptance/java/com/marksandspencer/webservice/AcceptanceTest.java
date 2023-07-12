@@ -13,6 +13,7 @@ import com.marksandspencer.webservice.domain.wrappers.request.OrderNumbers;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ValidationException;
 import com.marksandspencer.webservice.repository.PurchaseOrderRepository;
+import com.marksandspencer.webservice.service.PurchaseOrderService;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -179,6 +180,7 @@ public class AcceptanceTest {
 
         assertAll(
                 () -> Assertions.assertTrue(response.getStatusCode() == HttpStatus.SC_OK),
+                () -> Assertions.assertTrue(response.getContentType() ==  ContentType.JSON.toString()),
                 () -> assertThat(SCHEMA_ERROR, response.body().asString(), matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_SCHEMA_JSON))
         );
         JSONAssert.assertEquals(FileUtils.readFile(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_EXAMPLE_JSON), response.getBody().asString(), JSONCompareMode.LENIENT);
@@ -349,8 +351,20 @@ public class AcceptanceTest {
     public void testPurchaseOrderListingByInvalidPurchaseOrderType() throws  NoPurchaseOrderFoundException, ValidationException {
 
         final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + "?purchaseOrderType=xxx" + APPLICATION_NAME_AS_PARAM;
-        RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path).then().statusCode(HttpStatus.SC_BAD_REQUEST);
+        RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_BAD_REQUEST);
 
+    }
+
+    @Test
+    @DisplayName("Testing GET/will return  NoPurchaseOrderFoundException for empty Initial Order Reference")
+    public void testPurchaseOrderListingByEmptyInitialsOrderRef() {
+        final String path = baseUrl + port + purchaseOrderServiceUri + "/v1/details/" + "?initialOrderRef=xxx" + APPLICATION_NAME_AS_PARAM;
+        RestAssured.given()
+                .config(relaxedValidationConfig)
+                .contentType(ContentType.JSON)
+                .get(path)
+                .then()
+                .statusCode(HttpStatus.SC_NOT_FOUND);
     }
 
     /**
@@ -375,6 +389,7 @@ public class AcceptanceTest {
 
         assertAll(
                 () -> Assertions.assertTrue(response.getStatusCode() == HttpStatus.SC_OK),
+                () -> Assertions.assertTrue(response.getContentType().equals(ContentType.JSON)),
                 () -> assertThat(SCHEMA_ERROR, response.body().asString(), matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_ORDER_NUMBERS_PAGING_200_SCHEMA_JSON))
         );
         JSONAssert.assertEquals(FileUtils.readFile(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_ORDER_NUMBERS_MULTIPLE_PAGING_200_EXAMPLE_JSON), response.getBody().asString(), JSONCompareMode.LENIENT);
@@ -387,7 +402,7 @@ public class AcceptanceTest {
         OrderNumbers orderNumbers = new OrderNumbers();
         orderNumbers.setOrderNumbers(Collections.emptyList());
         final String path = baseUrl + port + purchaseOrderServiceUri + ORDER_NUMBERS_END_POINT + APPLICATION_NAME_AS_FIRST_PARAM;
-        RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(orderNumbers).post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST);
+        RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(orderNumbers).post(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_BAD_REQUEST);
     }
 
 //    @Test
@@ -431,6 +446,7 @@ public class AcceptanceTest {
         final String path = baseUrl + port + healthAPI;
         given().get(path)
                 .then()
+                .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_OK)
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_HEALTH_RESPONSE_JSON));
     }
@@ -446,13 +462,13 @@ public class AcceptanceTest {
         final String postpath1 = baseUri + port + postpurchaseorderUri + postPOPath1 ;
         given().config(relaxedValidationConfig).contentType(ContentType.JSON)
                 .body(BODY_POST_MALFORMED_ORDERNUM_JSON)
-                .post(postpath1).then().statusCode(HttpStatus.SC_BAD_REQUEST)
+                .post(postpath1).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_BAD_REQUEST)
                 .body(message, StringContains.containsString(errorMessageForMalformedJson))
                 .and().body(message, StringContains.containsString("Error Reference:"));
         final String postpath2 = baseUri + port + postpurchaseorderUri + postPOPath2 ;
         given().config(relaxedValidationConfig).contentType(ContentType.JSON)
                 .body(BODY_POST_MALFORMED_ORDERNUM_JSON)
-                .post(postpath2).then().statusCode(HttpStatus.SC_BAD_REQUEST)
+                .post(postpath2).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_BAD_REQUEST)
                 .body(message, StringContains.containsString(errorMessageForMalformedJson))
                 .and().body(message, StringContains.containsString("Error Reference:"));
     }
