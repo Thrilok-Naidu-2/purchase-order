@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectReader;
 import com.marksandspencer.utils.files.FileUtils;
+import com.marksandspencer.webservice.controller.PurchaseOrderController;
 import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.domain.enums.PurchaseOrderType;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
@@ -33,6 +34,11 @@ import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+
+import static org.hamcrest.Matchers.containsString;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.when;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
@@ -118,6 +124,8 @@ public class AcceptanceTest {
 
     private static final String INITIAL_ORDER_REF_END_POINT = "details/";
 
+    private static final String errorMessage = "test error message that should be output in response body";
+
     private static final String ORDER_NUMBERS_END_POINT = "details/ordernumber/";
 
     private static final String CONTRACT_RAML_PATH = "contract/raml";
@@ -150,6 +158,9 @@ public class AcceptanceTest {
 
     private String purchaseOrderServiceUri = "/api/purchaseorder/v1/";
 
+    @MockBean(name = "PurchaseOrderController")
+    private PurchaseOrderController purchaseOrderController;
+
     @RegisterExtension
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
@@ -173,8 +184,8 @@ public class AcceptanceTest {
     @Test
     @DisplayName("Testing GET /initialOrderRef for valid response")
     public void testGetPurchaseOrderAPI() {
-
         final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT + purchaseOrderList.get(0).getInitialOrderRef() + APPLICATION_NAME_AS_FIRST_PARAM;
+        //http://localhost:8080/api/purchaseorder/v1/details/0936320101
         Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
         response.then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK);
 
@@ -356,9 +367,8 @@ public class AcceptanceTest {
 
     @Test
     @DisplayName("Testing GET/will return  NoPurchaseOrderFoundException for empty Initial Order Reference")
-    public void testPurchaseOrderListingByEmptyInitialsOrderRef() {
+    public void testForNoPurchaseOrderFoundExceptionForInvalidInitialsOrderRef() {
         final String path = baseUrl + port + purchaseOrderServiceUri + "details/" + "123456" + APPLICATION_NAME_AS_FIRST_PARAM;;
-        //http://localhost:8080/api/purchaseorder/v1/details/123456?applicationName=test
         RestAssured.given()
                 .config(relaxedValidationConfig)
                 .contentType(ContentType.JSON)
@@ -366,6 +376,21 @@ public class AcceptanceTest {
                 .then()
                 .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_NOT_FOUND);
+    }
+
+    @Test
+    @DisplayName("Testing GET/will return  ValidationException for Initial Order Reference as zero")
+    public void testForValidationExceptionForInitialsOrderRefAsZero() {
+        final String path = baseUrl + port + purchaseOrderServiceUri + "details/" + "123456" + APPLICATION_NAME_AS_FIRST_PARAM;;
+        when(purchaseOrderController.getPurchaseOrderByInitialOrderRef(anyString())).thenThrow(new ValidationException(errorMessage));
+        RestAssured.given()
+                .config(relaxedValidationConfig)
+                .contentType(ContentType.JSON)
+                .get(path)
+                .then()
+                .contentType(ContentType.JSON)
+                .statusCode(HttpStatus.SC_BAD_REQUEST)
+            .body("message", containsString(errorMessage));
     }
 
     /**
