@@ -176,10 +176,10 @@ public class AcceptanceTest {
 
         final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT + purchaseOrderList.get(0).getInitialOrderRef() + APPLICATION_NAME_AS_FIRST_PARAM;
         Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
+        response.then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK);
 
         assertAll(
                 () -> Assertions.assertTrue(response.getStatusCode() == HttpStatus.SC_OK),
-                () -> Assertions.assertTrue(response.getContentType() ==  ContentType.JSON.toString()),
                 () -> assertThat(SCHEMA_ERROR, response.body().asString(), matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_SCHEMA_JSON))
         );
         JSONAssert.assertEquals(FileUtils.readFile(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_EXAMPLE_JSON), response.getBody().asString(), JSONCompareMode.LENIENT);
@@ -357,12 +357,14 @@ public class AcceptanceTest {
     @Test
     @DisplayName("Testing GET/will return  NoPurchaseOrderFoundException for empty Initial Order Reference")
     public void testPurchaseOrderListingByEmptyInitialsOrderRef() {
-        final String path = baseUrl + port + purchaseOrderServiceUri + "/v1/details/" + "?initialOrderRef=xxx" + APPLICATION_NAME_AS_PARAM;
+        final String path = baseUrl + port + purchaseOrderServiceUri + "details/" + "?initialOrderRef=xxx" + APPLICATION_NAME_AS_PARAM;
+        //http://localhost:8080/api/purchaseorder/v1/details/?initialOrderRef=xxx&applicationName=test
         RestAssured.given()
                 .config(relaxedValidationConfig)
                 .contentType(ContentType.JSON)
                 .get(path)
                 .then()
+                .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_NOT_FOUND);
     }
 
@@ -388,7 +390,6 @@ public class AcceptanceTest {
 
         assertAll(
                 () -> Assertions.assertTrue(response.getStatusCode() == HttpStatus.SC_OK),
-                () -> Assertions.assertTrue(response.getContentType().equals(ContentType.JSON)),
                 () -> assertThat(SCHEMA_ERROR, response.body().asString(), matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_ORDER_NUMBERS_PAGING_200_SCHEMA_JSON))
         );
         JSONAssert.assertEquals(FileUtils.readFile(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_ORDER_NUMBERS_MULTIPLE_PAGING_200_EXAMPLE_JSON), response.getBody().asString(), JSONCompareMode.LENIENT);

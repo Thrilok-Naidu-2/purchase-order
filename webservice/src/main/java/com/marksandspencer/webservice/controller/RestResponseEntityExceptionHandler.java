@@ -52,7 +52,9 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 	@ExceptionHandler(NoPurchaseOrderFoundException.class)
 	public ResponseEntity<MessageResponse> noPurchaseOrderFoundException(final NoPurchaseOrderFoundException ex) {
 		String errorRef = logInfo(ex);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), HttpStatus.NOT_FOUND);
+		HttpHeaders headers = new HttpHeaders();
+		headers.setContentType(MediaType.APPLICATION_JSON);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), headers, HttpStatus.NOT_FOUND);
 	}
 
 	@ExceptionHandler(ValidationException.class)
