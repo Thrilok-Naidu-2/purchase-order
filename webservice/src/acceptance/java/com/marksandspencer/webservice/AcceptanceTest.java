@@ -179,7 +179,7 @@ public class AcceptanceTest {
         response.then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK);
 
         assertAll(
-                () -> Assertions.assertTrue(response.getStatusCode() == HttpStatus.SC_OK),
+                //() -> Assertions.assertTrue(response.getStatusCode() == HttpStatus.SC_OK),
                 () -> assertThat(SCHEMA_ERROR, response.body().asString(), matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_SCHEMA_JSON))
         );
         JSONAssert.assertEquals(FileUtils.readFile(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_EXAMPLE_JSON), response.getBody().asString(), JSONCompareMode.LENIENT);
@@ -357,8 +357,8 @@ public class AcceptanceTest {
     @Test
     @DisplayName("Testing GET/will return  NoPurchaseOrderFoundException for empty Initial Order Reference")
     public void testPurchaseOrderListingByEmptyInitialsOrderRef() {
-        final String path = baseUrl + port + purchaseOrderServiceUri + "details/" + "?initialOrderRef=xxx" + APPLICATION_NAME_AS_PARAM;
-        //http://localhost:8080/api/purchaseorder/v1/details/?initialOrderRef=xxx&applicationName=test
+        final String path = baseUrl + port + purchaseOrderServiceUri + "details/" + "123456" + APPLICATION_NAME_AS_FIRST_PARAM;;
+        //http://localhost:8080/api/purchaseorder/v1/details/123456?applicationName=test
         RestAssured.given()
                 .config(relaxedValidationConfig)
                 .contentType(ContentType.JSON)
