@@ -21,7 +21,7 @@ pluginManagement {
     }
 }
 
-//include 'extractor'
+include 'extractor'
 include 'webservice'
 //include 'stackTest'
 //include 'extractor-data-integrity'

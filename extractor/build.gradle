@@ -8,23 +8,23 @@ application {
 
 jar {
     enabled = true
-    archiveBaseName = 'purchase-order-service-extractor'
+    archiveBaseName = "purchase-order-service-extractor"
     archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'Purchase-Order-Service-Extractor',
-                'Implementation-Version': archiveVersion
+        attributes "Implementation-Title": "Purchase-Order-Service-Extractor",
+                "Implementation-Version": archiveVersion
     }
 }
 
 dependencies {
     implementation "org.apache.commons:commons-lang3"
-    implementation "com.marksandspencer:common-utils:2.7.9"
+    implementation "com.marksandspencer:common-utils:2.7.13"
     implementation "org.springframework.kafka:spring-kafka"
     implementation "com.github.java-json-tools:json-schema-validator:2.2.14"
     implementation "net.sf.dozer:dozer:5.5.1"
 
     acceptanceTestRuntimeOnly "io.rest-assured:rest-assured"
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.9"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.13"
 }
 
 
@@ -33,6 +33,9 @@ bootJar {
 }
 
 acceptanceTest {
-    useJUnitPlatform()
     systemProperties = System.properties
+    useJUnitPlatform()
+    checkstyleAcceptanceTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
 }
