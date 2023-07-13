@@ -10,24 +10,24 @@ application {
 
 jar {
     enabled = true
-    archiveBaseName= 'purchase-order-service-extractor-send-events'
+    archiveBaseName= "purchase-order-service-extractor-send-events"
     archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'Purchase-Order-Service-Extractor-Send-Events',
-                'Implementation-Version': archiveVersion
+        attributes "Implementation-Title": "Purchase-Order-Service-Extractor-Send-Events",
+                "Implementation-Version": archiveVersion
     }
 }
 
 dependencies {
 
-    implementation "com.marksandspencer:kafka-eventhub-framework:1.1.21"
-    implementation "com.marksandspencer:common-utils:2.7.9"
+    implementation "com.marksandspencer:kafka-eventhub-framework:2.7.13"
+    implementation "com.marksandspencer:common-utils:2.7.13"
     implementation "org.apache.commons:commons-lang3"
     implementation "net.sf.dozer:dozer:5.5.1"
     implementation "org.springframework.kafka:spring-kafka"
 
     testImplementation "io.rest-assured:json-schema-validator"
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.9"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.13"
 }
 
 
@@ -36,7 +36,10 @@ bootJar {
 }
 
 acceptanceTest {
-    useJUnitPlatform()
     systemProperties = System.properties
+    useJUnitPlatform()
+    checkstyleAcceptanceTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
 }
 
