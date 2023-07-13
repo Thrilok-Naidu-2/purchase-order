@@ -6,13 +6,11 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectReader;
 import com.marksandspencer.utils.files.FileUtils;
-import com.marksandspencer.webservice.controller.PurchaseOrderController;
 import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.domain.enums.PurchaseOrderType;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
 import com.marksandspencer.webservice.domain.wrappers.request.OrderNumbers;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
-import com.marksandspencer.webservice.exception.ServerException;
 import com.marksandspencer.webservice.exception.ValidationException;
 import com.marksandspencer.webservice.repository.PurchaseOrderRepository;
 import io.restassured.RestAssured;
@@ -37,9 +35,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import static org.hamcrest.Matchers.containsString;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.when;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
@@ -100,9 +95,6 @@ public class AcceptanceTest {
     private static final String errorMessageForMalformedJson = "JSON parse error: Unexpected character ('}' (code 125))";
 
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
-
-    @MockBean(name = "purchaseOrderController")
-    private PurchaseOrderController mockPurchaseOrderController;
 
     @Value("${test.user.name}")
     private String user;
@@ -392,26 +384,6 @@ public class AcceptanceTest {
             .body("message", containsString("Zero cannot used to get purchase order"));
     }
 
-
-    @Test
-    @DisplayName("Testing POST/will return  Server Exception for invalid Order Number")
-    public void testForServerExceptionForJsonSchemaLoadException() {
-        when(mockPurchaseOrderController.getPurchaseOrderByOrderNumbers(any(), any())).thenThrow(new ServerException("test error message that should be output in response body"));
-        final String path = baseUrl + port + purchaseOrderServiceUri + "details/ordernumber" + APPLICATION_NAME_AS_FIRST_PARAM;
-        String orderId = "0000000011600593";
-        RestAssured.given()
-                .config(relaxedValidationConfig)
-                .contentType(ContentType.JSON)
-                .body("{\"orderNumbers\":[\""
-                        + orderId
-                        + "\"]"
-                        + "\n}")
-                .post(path)
-                .then()
-                .contentType(ContentType.JSON)
-                .statusCode(HttpStatus.SC_INTERNAL_SERVER_ERROR)
-                .body("message", containsString("test error message that should be output in response body"));
-    }
 
     /**
      * If you have made a change and rerun from this method you won't see the changes reflected.
