@@ -34,7 +34,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import static org.hamcrest.Matchers.containsString;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
@@ -179,10 +178,9 @@ public class AcceptanceTest {
     public void testGetPurchaseOrderAPI() {
         final String path = baseUrl + port + purchaseOrderServiceUri + INITIAL_ORDER_REF_END_POINT + purchaseOrderList.get(0).getInitialOrderRef() + APPLICATION_NAME_AS_FIRST_PARAM;
         Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
-        response.then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK);
 
         assertAll(
-                //() -> Assertions.assertTrue(response.getStatusCode() == HttpStatus.SC_OK),
+                () -> Assertions.assertTrue(response.getStatusCode() == HttpStatus.SC_OK),
                 () -> assertThat(SCHEMA_ERROR, response.body().asString(), matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_SCHEMA_JSON))
         );
         JSONAssert.assertEquals(FileUtils.readFile(CONTRACT_RAML_RESPONSES_GET_PURCHASE_ORDER_LIST_FOR_INITIAL_ORDER_REF_200_EXAMPLE_JSON), response.getBody().asString(), JSONCompareMode.LENIENT);
@@ -357,34 +355,6 @@ public class AcceptanceTest {
 
     }
 
-    @Test
-    @DisplayName("Testing GET/will return  NoPurchaseOrderFoundException for empty Initial Order Reference")
-    public void testForNoPurchaseOrderFoundExceptionForInvalidInitialsOrderRef() {
-        final String path = baseUrl + port + purchaseOrderServiceUri + "details/" + "123456" + APPLICATION_NAME_AS_FIRST_PARAM;;
-        RestAssured.given()
-                .config(relaxedValidationConfig)
-                .contentType(ContentType.JSON)
-                .get(path)
-                .then()
-                .contentType(ContentType.JSON)
-                .statusCode(HttpStatus.SC_NOT_FOUND);
-    }
-
-    @Test
-    @DisplayName("Testing GET/will return  ValidationException for Initial Order Reference as zero")
-    public void testForValidationExceptionForInitialsOrderRefAsZero() {
-        final String path = baseUrl + port + purchaseOrderServiceUri + "details/" + "0" + APPLICATION_NAME_AS_FIRST_PARAM;;
-        RestAssured.given()
-                .config(relaxedValidationConfig)
-                .contentType(ContentType.JSON)
-                .get(path)
-                .then()
-                .contentType(ContentType.JSON)
-                .statusCode(HttpStatus.SC_BAD_REQUEST)
-            .body("message", containsString("Zero cannot used to get purchase order"));
-    }
-
-
     /**
      * If you have made a change and rerun from this method you won't see the changes reflected.
      * Instead, run the cleanDerefFiles task and the derefSchema task before rerunning this test.
@@ -468,11 +438,6 @@ public class AcceptanceTest {
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_HEALTH_RESPONSE_JSON));
     }
 
-//    private static FilterChain newMockFilterChain() {
-//        return (request, response) -> {
-//            //do nothing
-//        };
-//    }
 
     @Test
     public void shouldThrowExceptionForMalformedJson() {

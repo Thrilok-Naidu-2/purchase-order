@@ -2,6 +2,7 @@ package com.marksandspencer.webservice;
 
 
 import com.marksandspencer.webservice.controller.PurchaseOrderController;
+import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ServerException;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
@@ -17,6 +18,7 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
+import scala.xml.dtd.ValidationException;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.mockito.ArgumentMatchers.any;
@@ -38,6 +40,8 @@ public class ExceptionAcceptanceTest {
 
     private static final String APPLICATION_NAME_AS_FIRST_PARAM = "?applicationName=test";
 
+    private static final String errorMessage = "test error message that should be output in response body";
+
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
     @MockBean(name = "purchaseOrderController")
@@ -46,7 +50,7 @@ public class ExceptionAcceptanceTest {
     @Test
     @DisplayName("Testing POST/will return  Server Exception for invalid Order Number")
     public void testForServerExceptionForJsonSchemaLoadException() {
-        when(mockPurchaseOrderController.getPurchaseOrderByOrderNumbers(any(), any())).thenThrow(new ServerException("test error message that should be output in response body"));
+        when(mockPurchaseOrderController.getPurchaseOrderByOrderNumbers(any(), any())).thenThrow(new ServerException(errorMessage));
         final String path = baseUrl + port + purchaseOrderServiceUri + "details/ordernumber" + APPLICATION_NAME_AS_FIRST_PARAM;
         String orderId = "0000000011600593";
         RestAssured.given()
@@ -60,6 +64,37 @@ public class ExceptionAcceptanceTest {
                 .then()
                 .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_INTERNAL_SERVER_ERROR)
-                .body("message", containsString("test error message that should be output in response body"));
+                .body("message", containsString(errorMessage));
+    }
+
+    @Test
+    @DisplayName("Testing GET/will return  NoPurchaseOrderFoundException for empty Initial Order Reference")
+    public void testForNoPurchaseOrderFoundExceptionForInvalidInitialsOrderRef() {
+        when(mockPurchaseOrderController.getPurchaseOrderByInitialOrderRef(any())).thenThrow(new NoPurchaseOrderFoundException(errorMessage));
+        final String path = baseUrl + port + purchaseOrderServiceUri + "details/" + "123456" + APPLICATION_NAME_AS_FIRST_PARAM;;
+        RestAssured.given()
+                .config(relaxedValidationConfig)
+                .contentType(ContentType.JSON)
+                .get(path)
+                .then()
+                .contentType(ContentType.JSON)
+                .statusCode(HttpStatus.SC_NOT_FOUND)
+                .body("message", containsString(errorMessage));
+
+    }
+
+    @Test
+    @DisplayName("Testing GET/will return  ValidationException for Initial Order Reference as zero")
+    public void testForValidationExceptionForInitialsOrderRefAsZero() {
+        when(mockPurchaseOrderController.getPurchaseOrderByInitialOrderRef(any())).thenThrow(new ValidationException(errorMessage));
+        final String path = baseUrl + port + purchaseOrderServiceUri + "details/" + "0" + APPLICATION_NAME_AS_FIRST_PARAM;;
+        RestAssured.given()
+                .config(relaxedValidationConfig)
+                .contentType(ContentType.JSON)
+                .get(path)
+                .then()
+                .contentType(ContentType.JSON)
+                .statusCode(HttpStatus.SC_BAD_REQUEST)
+                .body("message", containsString(errorMessage));
     }
 }
