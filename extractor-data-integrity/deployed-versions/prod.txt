@@ -1,4 +1,4 @@
-# *** WARNING ***
+# *** WARNING ****
 # Modifying this file will trigger a redeployment of the app in production. Proceed with caution.
 #
 # Previous tag:
