@@ -24,6 +24,6 @@ pluginManagement {
 include 'extractor'
 include 'webservice'
 //include 'stackTest'
-//include 'extractor-data-integrity'
+include 'extractor-data-integrity'
 include 'extractor-send-events'
 rootProject.name = "purchase-order-service"
