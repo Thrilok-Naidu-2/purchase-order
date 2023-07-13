@@ -1,7 +1,6 @@
-//import org.apache.tools.ant.DirectoryScanner;
 plugins {
     id "com.github.ManifestClasspath"                       version "0.1.0-RELEASE"
-    id "org.springframework.boot"                           version "2.7.9"
+    id "org.springframework.boot"                           version "2.7.13"
     id "io.spring.dependency-management"                    version "1.1.0"
     id "com.marksandspencer.acceptance-test"                version "7.3.3"           apply false
     id "com.marksandspencer.integration-test"               version "7.3.3"           apply false
@@ -117,7 +116,7 @@ configure(subprojects.findAll {it.name !in ["stackTest"] }) {
 
         runtimeOnly "com.newrelic.agent.java:newrelic-agent:$newrelicVersion"
         runtimeOnly "net.logstash.logback:logstash-logback-encoder:7.3"
-        runtimeOnly "org.aspectj:aspectjweaver:1.9.19"
+        runtimeOnly "org.aspectj:aspectjweaver"
     }
 
 

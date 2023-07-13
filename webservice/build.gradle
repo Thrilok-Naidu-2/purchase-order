@@ -20,16 +20,16 @@ dependencies {
     implementation "org.apache.commons:commons-lang3"
     implementation "ch.qos.logback:logback-access"
     implementation "com.github.java-json-tools:json-schema-validator:2.2.14"
-    implementation "com.marksandspencer:common-utils:2.7.9"
+    implementation "com.marksandspencer:common-utils:2.7.13"
     implementation 'org.springdoc:springdoc-openapi-webmvc-core:1.7.0'
     implementation "commons-collections:commons-collections:3.2.2"
     runtimeOnly "com.fasterxml.jackson.core:jackson-core"
-    runtimeOnly 'org.aspectj:aspectjweaver:1.9.19'
+    runtimeOnly 'org.aspectj:aspectjweaver'
 
     testImplementation "io.rest-assured:json-schema-validator"
     testImplementation "io.rest-assured:spring-mock-mvc"
     acceptanceTestImplementation "org.json:json:20230227"
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.9"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.13"
 }
 
 
