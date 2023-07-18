@@ -38,9 +38,6 @@ kafka:
   listener:
     poll-timeout: 10000
 
-security:
-  azureConn: false
-
 logging:
   level:
     root: ERROR
