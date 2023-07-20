@@ -7,7 +7,6 @@ pluginManagement {
             }
             url "${repoManagerUrl}/DigitalInnovation/mands-gradle-integration-test"
         }
-
         maven {
             credentials {
                 username repoManagerUsername
