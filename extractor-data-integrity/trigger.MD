@@ -9,3 +9,4 @@
 * Trigger for github actions
 * Trigger for testing vault migration change
 * Trigger for new build
+* Trigger for MFS-8004
