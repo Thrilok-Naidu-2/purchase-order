@@ -45,6 +45,7 @@ configure(subprojects.findAll({!it.name.isEmpty()})) {
         implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
         testImplementation "org.springframework.boot:spring-boot-starter-test"
 
+        runtimeOnly "io.micrometer:micrometer-registry-prometheus"
         runtimeOnly "org.springframework.boot:spring-boot-starter-actuator"
         runtimeOnly "ch.qos.logback:logback-access"
         runtimeOnly "net.logstash.logback:logstash-logback-encoder:7.3"
@@ -110,6 +111,7 @@ configure(subprojects.findAll {it.name !in ["stackTest"] }) {
     }
 
     dependencies {
+        runtimeOnly "io.micrometer:micrometer-registry-prometheus"
         runtimeOnly "com.newrelic.agent.java:newrelic-agent:$newrelicVersion"
         runtimeOnly "net.logstash.logback:logstash-logback-encoder:7.3"
         runtimeOnly "org.aspectj:aspectjweaver"
