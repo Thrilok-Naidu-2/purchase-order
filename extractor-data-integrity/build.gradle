@@ -20,6 +20,9 @@ jar {
 
 dependencies {
 
+    implementation "com.fasterxml.jackson.core:jackson-annotations"
+    implementation "com.fasterxml.jackson.core:jackson-databind"
+
     implementation "org.apache.commons:commons-lang3"
     implementation "com.marksandspencer:common-utils:2.7.13"
     implementation "com.thoughtworks.xstream:xstream:1.4.20"

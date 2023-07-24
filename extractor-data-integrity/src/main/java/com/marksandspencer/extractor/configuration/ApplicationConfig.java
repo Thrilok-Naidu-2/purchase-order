@@ -10,17 +10,14 @@ import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.web.servlet.config.annotation.EnableWebMvc;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 
 
-@EnableWebMvc
 @EnableCaching
 @Configuration
 @ComponentScan(value = {"com.marksandspencer.utils.middleware", "com.marksandspencer.extractor",
 		"com.marksandspencer.utils.xstream"})
-public class ApplicationConfig implements WebMvcConfigurer {
+public class ApplicationConfig {
 
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
@@ -42,7 +39,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
 		return xStream;
 
 	}
-
 
 	@Bean
 	ValidationJsonUtils validationJsonUtils() {
