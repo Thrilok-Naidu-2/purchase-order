@@ -17,6 +17,7 @@ jar {
 }
 
 dependencies {
+    implementation "org.springframework.boot:spring-boot-starter-web"
     implementation "org.apache.commons:commons-lang3"
     implementation "ch.qos.logback:logback-access"
     implementation "com.github.java-json-tools:json-schema-validator:2.2.14"
