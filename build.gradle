@@ -119,7 +119,7 @@ configure(subprojects.findAll {it.name !in ["stackTest"] }) {
 
 
     project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
-    def registry = project.hasProperty("registry") ? project["registry"] : lookupESRegistryHost()
+    def registry = lookupESRegistryHost();
 
 
     jib {
