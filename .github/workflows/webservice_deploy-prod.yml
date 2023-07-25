@@ -21,22 +21,24 @@ jobs:
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
-      - name: Azure CLI Login
-        uses: azure/login@v1
-        with:
-          creds: '{"clientId":"${{ secrets.AZ_CLIENT_ID_PSP }}","clientSecret":"${{ secrets.AZ_CLIENT_SECRET_PSP }}","subscriptionId":"${{ secrets.AZ_SUBID_PSP }}","tenantId":"${{ secrets.AZ_TENANT_ID_PSP }}"}'
       - name: Azure Key Vault Secrets For Purchase-order Service
-        id: azurekeyvault-secrets-for-purchase-order
-        uses: Azure/get-keyvault-secrets@v1
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
-          keyvault: "ets-po-service-1"
-          secrets: 'webservice-credentials'
-      - name: Azure Key Vault Common Secrets
-        id: azurekeyvault-common-secrets
-        uses: Azure/get-keyvault-secrets@v1
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_PSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_PSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_PSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_PSP }}
+          keyvault: ets-po-service-1
+          secret_keys: webservice-credentials
+      - name: Azure Common Key vault secrets
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
-          keyvault: "ets-p-common-secrets-1"
-          secrets: 'aks-kubeconfig-prod0001-esi-prod,aks-kubeconfig-prod0001-esi-dr,pat-github'
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_PSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_PSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_PSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_PSP }}
+          keyvault: ets-p-common-secrets-1
+          secret_keys: aks-kubeconfig-prod0001-esi-prod,aks-kubeconfig-prod0001-esi-dr,pat-github
       - name: get current version
         id: get-current-version
         run: |
@@ -55,7 +57,7 @@ jobs:
           repository: DigitalInnovation/service-whisks
           path: git-whisks-repo
           ref: refs/heads/master
-          token: ${{steps.azurekeyvault-common-secrets.outputs.pat-github}}
+          token: ${{env.pat-github}}
 
       - name: Install JAVA 11
         uses: actions/setup-java@v2
@@ -90,11 +92,11 @@ jobs:
           cat /tmp/release
           git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release  -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}-blue -c common-helm \
                         -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v prod -e prod \
-                        -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{steps.azurekeyvault-secrets-for-purchase-order.outputs.webservice-credentials}}" \
+                        -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.webservice-credentials}}" \
                         -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -n esi-prod
         env:
-          REPO_MANAGER_SECRET: ${{steps.azurekeyvault-common-secrets.outputs.pat-github}}
-          KUBECONFIG_SECRET: ${{steps.azurekeyvault-common-secrets.outputs.aks-kubeconfig-prod0001-esi-prod}}
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
+          KUBECONFIG_SECRET: ${{env.aks-kubeconfig-prod0001-esi-prod}}
           APP_VERSION: ${{steps.get-current-version.outputs.current_version}}
 
       - name: Deployment to Secondary/DR region of PRODUCTION environment
@@ -102,11 +104,11 @@ jobs:
           echo deploying verion $APP_VERSION of ${{env.APP_NAME}} to DR region
           git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release  -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}-blue -c common-helm \
                         -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v prod -e prod \
-                        -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{steps.azurekeyvault-secrets-for-purchase-order.outputs.webservice-credentials}}" \
+                        -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.webservice-credentials}}" \
                         -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l dr -n esi-prod
         env:
-          REPO_MANAGER_SECRET: ${{steps.azurekeyvault-common-secrets.outputs.pat-github}}
-          KUBECONFIG_SECRET: ${{steps.azurekeyvault-common-secrets.outputs.aks-kubeconfig-prod0001-esi-dr}}
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
+          KUBECONFIG_SECRET: ${{env.aks-kubeconfig-prod0001-esi-dr}}
           APP_VERSION: ${{steps.get-current-version.outputs.current_version}}
 
   set-nr-deployment-marker:
@@ -115,28 +117,27 @@ jobs:
     continue-on-error: true
     environment: prod
     steps:
-      - name: Azure CLI Login
-        uses: azure/login@v1
+      - name: Azure Common Key vault secrets
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
-          creds: '{"clientId":"${{ secrets.AZ_CLIENT_ID_PSP }}","clientSecret":"${{ secrets.AZ_CLIENT_SECRET_PSP }}","subscriptionId":"${{ secrets.AZ_SUBID_PSP }}","tenantId":"${{ secrets.AZ_TENANT_ID_PSP }}"}'
-      - name: Azure Key Vault Common Secrets
-        id: azurekeyvault-common-secrets
-        uses: Azure/get-keyvault-secrets@v1
-        with:
-          keyvault: "ets-p-common-secrets-1"
-          secrets: 'prod-newrelic-api-key,prod-newrelic-account-id'
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_PSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_PSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_PSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_PSP }}
+          keyvault: ets-p-common-secrets-1
+          secret_keys: prod-newrelic-api-key,prod-newrelic-account-id
       - name: Get Application ID
         id: get_nr_app_id
         run: |
-          appId=$(curl -s -X GET 'https://api.newrelic.com/v2/applications.json' -H "Api-Key:${{steps.azurekeyvault-common-secrets.outputs.prod-newrelic-api-key}}" -d "filter[name]=${{env.NEWRELIC_APP_NAME}}" | jq '.applications[0].id')
+          appId=$(curl -s -X GET 'https://api.newrelic.com/v2/applications.json' -H "Api-Key:${{env.prod-newrelic-api-key}}" -d "filter[name]=${{env.NEWRELIC_APP_NAME}}" | jq '.applications[0].id')
           echo  "App Id:"$appId
           echo "::set-output name=nr_app_id::$appId"
       - name: New Relic deployment marker
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/observability@latest
         with:
           set_newRelic_Deployment_marker: true
-          newRelic_key: ${{steps.azurekeyvault-common-secrets.outputs.prod-newrelic-api-key}}
-          newRelic_accountId: ${{steps.azurekeyvault-common-secrets.outputs.prod-newrelic-account-id}}
+          newRelic_key: ${{env.prod-newrelic-api-key}}
+          newRelic_accountId: ${{env.prod-newrelic-account-id}}
           newRelic_applicationId: ${{steps.get_nr_app_id.outputs.nr_app_id}}
           newRelic_user: ${{ github.actor }}
           git_commit_id: ${{ github.sha }}

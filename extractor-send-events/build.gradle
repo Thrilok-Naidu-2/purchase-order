@@ -1,80 +1,47 @@
 plugins{
-    id "org.sonarqube" version "3.0"
+    id "com.marksandspencer.acceptance-test"
 }
-repositories {
-    mavenCentral()
-    flatDir {
-        dirs "$rootDir/gradle/dependencies/mq"
-    }
-}
-apply plugin: "jacoco"
 
-mainClassName = 'com.marksandspencer.extractor.ExtractorApplication'
+
+application {
+    mainClass = "com.marksandspencer.extractor.ExtractorApplication"
+}
+
 
 jar {
     enabled = true
-    archiveBaseName= 'purchase-order-service-extractor-send-events'
+    archiveBaseName= "purchase-order-service-extractor-send-events"
     archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'Purchase-Order-Service-Extractor-Send-Events',
-                'Implementation-Version': archiveVersion
+        attributes "Implementation-Title": "Purchase-Order-Service-Extractor-Send-Events",
+                "Implementation-Version": archiveVersion
     }
 }
 
 dependencies {
+    implementation "com.fasterxml.jackson.core:jackson-annotations"
+    implementation "com.fasterxml.jackson.core:jackson-databind"
 
-    implementation "com.marksandspencer:kafka-eventhub-framework:1.1.21"
-    implementation "com.marksandspencer:common-utils:1.4.2"
+    implementation "com.marksandspencer:kafka-eventhub-framework:2.7.13"
+    implementation "com.marksandspencer:common-utils:2.7.13"
     implementation "org.apache.commons:commons-lang3"
-    implementation "com.thoughtworks.xstream:xstream:1.4.17"
     implementation "net.sf.dozer:dozer:5.5.1"
-    implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     implementation "org.springframework.kafka:spring-kafka"
 
-    testImplementation "org.springframework.kafka:spring-kafka-test"
     testImplementation "io.rest-assured:json-schema-validator"
-}
-jacoco {
-    toolVersion = "0.8.2"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.13"
 }
 
-bootRun {
-    // This line loads all command line arguments into gradle
-    systemProperties = System.properties
-}
 
 bootJar {
     enabled = false
 }
 
-test {
-    useJUnitPlatform()
-    systemProperties['user.dir'] = workingDir
-}
-
 acceptanceTest {
+    systemProperties = System.properties
     useJUnitPlatform()
-    systemProperties['user.dir'] = workingDir
+    checkstyleAcceptanceTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
 }
 
-integrationTest {
-    useJUnitPlatform()
-    systemProperties['user.dir'] = workingDir
-}
-
-jacocoTestReport {
-    reports {
-        xml.enabled false
-        csv.enabled false
-        html.destination file("${buildDir}/jacocoHtml")
-    }
-}
-
-sonarqube {
-    properties {
-        property 'sonar.coverage.exclusions',
-                "**/com/marksandspencer/extractor/configuration/*," +
-                        "**/com/marksandspencer/extractor/domain/**/*," +
-                        "**/com/marksandspencer/extractor/logging/*"
-    }
-}

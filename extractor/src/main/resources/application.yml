@@ -1,17 +1,10 @@
 spring:
-  security:
-    user:
-      name: mfs
-      roles: USER
   config:
     import: optional:classpath:application-credentials.yml
   data:
     mongodb:
-      host: localhost:27017
-      database: regDB
       collectionName: PurchaseOrderMsg
       reconCollectionName: PurchaseOrder_Reconciliation
-      maxConnectionIdleTimeInMs: 1740000
   artemis:
     mode: embedded
   kafka:
@@ -49,13 +42,11 @@ kafka:
     serialization:
       write-dates-as-timestamps: false
 
-security:
-  azureConn: false
-
 logging:
-  level.root: ERROR
-logging.level.com.marksandspencer: INFO
-logging.level.purchase-order-service-extractor-aop: OFF
+  level:
+    root: ERROR
+    com.marksandspencer: INFO
+    purchase-order-service-extractor-aop: OFF
 
 
 management:
@@ -86,9 +77,6 @@ spring:
       on-profile: test
   data:
     mongodb:
-      host: localhost
-      port: 12345
-      database: regDB
       collectionName: PurchaseOrder_v1
       reconCollectionName: PurchaseOrder_Reconciliation
   artemis:
@@ -101,14 +89,8 @@ spring:
       on-profile: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      replicaSet: dev-es-azure-eun-0001-shard-0
-      username: esdevuser
-      database: dev-es-0001
       collectionName: PurchaseOrder_v5
       reconCollectionName: PurchaseOrder_Reconciliation
-      authentication-database: admin
-      port: 27017
   kafka:
     bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
     properties:
@@ -119,8 +101,7 @@ spring:
 kafka:
   topic: gts-es-ds-i2726-pvt
   group: gts-es-ds-purchase_order_ext_i2726-consumer
-security:
-  azureConn: true
+
 
 ---
 spring:
@@ -129,14 +110,8 @@ spring:
       on-profile: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
-      replicaSet: dev-es-azure-eun-0002-shard-0
-      username: esdevstage
-      database: prod-es-0001
       collectionName: PurchaseOrder_v8
       reconCollectionName: PurchaseOrder_Reconciliation
-      authentication-database: admin
-      port: 27017
   kafka:
     bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
     properties:
@@ -148,8 +123,6 @@ kafka:
   topic: gts-es-ds-i2726-pvt
   group: gts-es-ds-purchase_order_ext_i2726-consumer
 
-security:
-  azureConn: true
 
 ---
 spring:
@@ -161,21 +134,12 @@ spring:
       on-profile: prod
   data:
     mongodb:
-      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
-      replicaSet: prod-es-azure-eun-0001-shard-0
-      username: botman
-      database: prod-es-0001
       collectionName: PurchaseOrder_v12
       reconCollectionName: PurchaseOrder_Reconciliation
-      authentication-database: admin
-      port: 27017
 kafka:
   bootstrap-server: 10.105.132.32:9092,10.105.132.33:9092,10.105.132.34:9092
   consumer:
     group-id: prod_purchase_order_group_12
   topic: I2726
-
-security:
-  azureConn: true
 
 ---

@@ -1,62 +1,56 @@
-////purchase-order-Service-extractor-data-integrity-gradle
-
-plugins {
-    id "org.sonarqube"  version "3.0"
+plugins{
+    id "com.marksandspencer.acceptance-test"
 }
 
-
-
-mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
+application {
+    mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
+}
 
 
 jar {
     enabled = true
-    archiveBaseName = 'purchase-order-service-extractor-data-integrity'
+    archiveBaseName = "purchase-order-service-extractor-data-integrity"
     archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'Extractor-data-integrity',
-                'Implementation-Version': archiveVersion
+        attributes "Implementation-Title": "Extractor-data-integrity",
+                "Implementation-Version": archiveVersion
     }
 }
 
 
 dependencies {
 
+    implementation "com.fasterxml.jackson.core:jackson-annotations"
+    implementation "com.fasterxml.jackson.core:jackson-databind"
+
     implementation "org.apache.commons:commons-lang3"
-    implementation "com.marksandspencer:common-utils:1.4.2"
-    implementation "com.thoughtworks.xstream:xstream:1.4.17"
+    implementation "com.marksandspencer:common-utils:2.7.13"
+    implementation "com.thoughtworks.xstream:xstream:1.4.20"
     implementation "org.springframework.kafka:spring-kafka"
-    implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
-    implementation "com.google.guava:guava:30.1.1-jre"
+    implementation "com.google.guava:guava:31.1-jre"
     implementation "commons-collections:commons-collections:3.2.2"
 
     testImplementation "io.rest-assured:json-schema-validator"
     testImplementation "io.rest-assured:spring-mock-mvc"
     testImplementation "org.springframework.kafka:spring-kafka-test"
 
-    runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
-}
+    runtimeOnly "org.aspectj:aspectjweaver"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.13"
 
-bootRun {
-    // This line loads all command line arguments into gradle
-    systemProperties = System.properties
 }
 
 bootJar {
     enabled = false
 }
 
-test {
-    useJUnitPlatform()
-}
-
 acceptanceTest {
+    systemProperties = System.properties
     useJUnitPlatform()
+    checkstyleAcceptanceTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
 }
 
-integrationTest {
-    useJUnitPlatform()
-}
 
 
 

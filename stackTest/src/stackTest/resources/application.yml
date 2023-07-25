@@ -1,61 +1,28 @@
 spring:
-  profiles:
-    include: credentials
-    active: dev
+  config:
+    import: optional:classpath:application-credentials.yml
   data:
     mongodb:
-      database: regDB
-      collectionName: PurchaseOrder
-      maxConnectionIdleTimeInMs: 60000
-purchaseorder:
-  apiKey: DummyKey
-mq:
-  broker: 10.105.116.26
-  queueManager: AZMQES02
-  channel: CONNECT.SVRCONN
-  port: 9414
-wait:
-  time: 15
-security:
-  azureConn: true
----
-spring:
-  profiles: dev
-  data:
-    mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      replicaSet: dev-es-azure-eun-0001-shard-0
-      username: esdevuser
-      database: dev-es-0001
       collectionName: PurchaseOrder_v2
-      authentication-database: admin
-      port: 27017
 
 purchaseorder:
   endpoint: https://purchase-order-service-eun.ies.apps.mnscorpdev.net
+
 mq:
-  host: a2esa101-dev.ets.apps.mnscorpdev.net
-  queue-manager: A2ESA101
+  broker: 10.105.116.26
+  queueManager: A2ESA101
   channel: ETS.APP.SVRCONN
-  receive-timeout: 10000
   port: 9414
+  host: a2esa101-dev.ets.apps.mnscorpdev.net
+  receive-timeout: 10000
   username: admin
   queue: ES.I2726.PO_I0180V2_FROM_MS.LCQ
   sSLCipherSuite: TLS_RSA_WITH_AES_256_CBC_SHA256
 
----
-spring:
-  profiles: stage
-  data:
-    mongodb:
-      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
-      replicaSet: dev-es-azure-eun-0002-shard-0
-      username: esuser
-      database: prod-es-0001
-      collectionName: PurchaseOrder_v2
-      authentication-database: admin
-      port: 27017
-purchaseorder:
-  endpoint: https://purchase-order-service-eun.ies.apps.mnscorpdev.net
-mq:
-  queue: ES.I2726.PO_I0180V2_FROM_MS.LCQ
+wait:
+  time: 15
+
+
+
+
+

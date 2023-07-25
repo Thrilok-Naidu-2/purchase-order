@@ -1,29 +1,20 @@
-import org.apache.tools.ant.DirectoryScanner;
 plugins {
-    id "java"
-    id "org.springframework.boot"                           version "2.4.13"
-    id "io.spring.dependency-management"                    version "1.0.11.RELEASE"
-    id "com.marksandspencer.acceptance-test"                version "2.0.0"
-    id "com.marksandspencer.integration-test"               version "2.0.0"
-    id "com.marksandspencer.backward-compatibility-test"    version "2.0.0"
     id "com.github.ManifestClasspath"                       version "0.1.0-RELEASE"
-    id 'com.google.cloud.tools.jib'                         version "3.3.1"
-    id "com.github.node-gradle.node"                        version "2.2.4"
+    id "org.springframework.boot"                           version "2.7.13"
+    id "io.spring.dependency-management"                    version "1.1.0"
+    id "com.marksandspencer.acceptance-test"                version "7.3.3"           apply false
+    id "com.marksandspencer.integration-test"               version "7.3.3"           apply false
+    id "de.undercouch.download"                             version "5.3.1"           apply false
+    id "com.google.cloud.tools.jib"                         version "3.3.1"           apply false
+    id "org.sonarqube"                                      version "4.0.0.2929"
 }
 
 apply from: "gradle/utils.gradle"
-apply plugin: "com.github.ManifestClasspath"
 
-sourceCompatibility = JavaVersion.VERSION_11
 
 subprojects {
     repositories {
-        jcenter()
         mavenCentral()
-        flatDir {
-            dirs "$rootDir/gradle/dependencies"
-            dirs "$rootDir/gradle/dependencies/mq"
-        }
 
         maven {
             credentials {
@@ -35,24 +26,36 @@ subprojects {
     }
 }
 
-def newrelicVersion = '7.7.0'
+def newrelicVersion = "8.0.0"
+def nrAgentFileName = "newrelic-agent-" + newrelicVersion + ".jar"
+def newRelicAgentContainerLocation = "/home/mns/agent"
+def nRAgentTempLocation = buildDir.name + "/agent/"
 
-configure(subprojects.findAll()) {
+configure(subprojects.findAll({!it.name.isEmpty()})) {
     apply plugin: "application"
-    apply plugin: "java"
     apply plugin: 'checkstyle'
     apply plugin: "io.spring.dependency-management"
     apply plugin: "org.springframework.boot"
+    apply plugin: "com.google.cloud.tools.jib"
+
+    sourceCompatibility = JavaVersion.VERSION_11
 
     dependencies {
-        //implementation "org.springframework.boot:spring-boot-starter"
-        implementation "org.springframework.boot:spring-boot-starter-web"
-       // compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}" //b4 SB Upgrade
+        implementation "org.springframework.boot:spring-boot-starter-validation"
+        implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
+        testImplementation "org.springframework.boot:spring-boot-starter-test"
+
+        runtimeOnly "io.micrometer:micrometer-registry-prometheus"
+        runtimeOnly "org.springframework.boot:spring-boot-starter-actuator"
+        runtimeOnly "ch.qos.logback:logback-access"
+        runtimeOnly "net.logstash.logback:logstash-logback-encoder:7.3"
+        runtimeOnly "com.newrelic.agent.java:newrelic-agent:$newrelicVersion"
     }
 
 
+
     checkstyle {
-        configFile = rootProject.file('config/checkstyle/checkstyle.xml')
+        configFile = rootProject.file("config/checkstyle/checkstyle.xml")
         // Change this boolean to see or not see violations in the console
         showViolations true
         // Change this to true to ignore warnings and continue the build, default:false
@@ -84,36 +87,19 @@ configure(subprojects.findAll()) {
         systemProperties = System.properties
     }
 
-    task copyGitHooks() {
-        doFirst {
-            DirectoryScanner.defaultExcludes.each { DirectoryScanner.removeDefaultExclude it }
-            DirectoryScanner.addDefaultExclude '/.gitignore'
-            println("git hook copy started")
-        }
-        copy {
-            from "$rootDir/git/hooks"
-            into "$rootDir/.git/hooks"
-        }
-
-        doLast {
-            DirectoryScanner.resetDefaultExcludes()
-            println("git hook copy complete")
-        }
-    }
-
-    allprojects {
-        afterEvaluate {
-            tasks.matching {it.name != "copyGitHooks"}.all {it.dependsOn "copyGitHooks"}
-        }
-    }
 
 }
 
-configure(subprojects.findAll { it.name in ["extractor", "extractor-data-integrity", "extractor-send-events", "webservice", "dataextract", "webservice-meta", "stackTest"] }) {
-    apply plugin: "com.marksandspencer.integration-test"
-    apply plugin: "com.marksandspencer.acceptance-test"
-    apply plugin: "com.marksandspencer.backward-compatibility-test"
+configure(subprojects.findAll {it.name !in ["stackTest"] }) {
+    apply plugin: "application"
+    apply plugin: "de.undercouch.download"
     apply plugin: "com.google.cloud.tools.jib"
+
+    task downloadNrAgent(type: Download) {
+        src "https://repo1.maven.org/maven2/com/newrelic/agent/java/newrelic-agent/" + newrelicVersion + "/" + nrAgentFileName
+        dest nRAgentTempLocation + nrAgentFileName
+    }
+
 
     repositories {
         maven {
@@ -125,25 +111,20 @@ configure(subprojects.findAll { it.name in ["extractor", "extractor-data-integri
     }
 
     dependencies {
-        implementation "org.springframework.boot:spring-boot-starter-validation"
-        testImplementation "org.springframework.boot:spring-boot-starter-test"
-
         runtimeOnly "io.micrometer:micrometer-registry-prometheus"
-        runtimeOnly "org.springframework.boot:spring-boot-starter-actuator"
-        runtimeOnly "ch.qos.logback:logback-access"
-        runtimeOnly "net.logstash.logback:logstash-logback-encoder:6.1"
         runtimeOnly "com.newrelic.agent.java:newrelic-agent:$newrelicVersion"
-        acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.4.2"
+        runtimeOnly "net.logstash.logback:logstash-logback-encoder:7.3"
+        runtimeOnly "org.aspectj:aspectjweaver"
     }
 
-    group = "services"
+
     project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     def registry = project.hasProperty("registry") ? project["registry"] : lookupESRegistryHost()
 
-    // not stack
+
     jib {
         from {
-            image = 'gcr.io/distroless/java11-debian11:latest'
+            image = "gcr.io/distroless/java11-debian11:latest"
         }
 
         to {
@@ -154,90 +135,27 @@ configure(subprojects.findAll { it.name in ["extractor", "extractor-data-integri
                 password = lookupDockerRegistryPassword()
             }
         }
+        extraDirectories {
+            paths {
+                path {
+                    from = file(nRAgentTempLocation)
+                    into = newRelicAgentContainerLocation
+                }
+            }
+        }
         container {
-            user = '5128'
-            workingDirectory = '/home/mns'
+            user = "5128"
+            workingDirectory = "/home/mns"
             jvmFlags = [
-                    '-javaagent:/app/libs/newrelic-agent-' + newrelicVersion + '.jar'
+                    "-javaagent:" + newRelicAgentContainerLocation + "/" + nrAgentFileName
             ]
         }
     }
 
     test {
         systemProperties = System.properties
+        useJUnitPlatform()
     }
 
-    // not all java apps
-    acceptanceTest {
-        systemProperties = System.properties
-    }
 
-    // not all java apps
-    integrationTest {
-        systemProperties = System.properties
-    }
-
-    backwardCompatibilityTest {
-        systemProperties = System.properties
-        systemProperties['user.dir'] = workingDir
-    }
-}
-
-configure(subprojects.findAll { it.name in ["webservice", "dataextract"] }) {
-    apply plugin: "com.github.node-gradle.node"
-
-    dependencies {
-        testImplementation "org.raml:raml-parser-2:1.0.9"
-        implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
-    }
-
-    npm_install{
-        copy {
-            from "${project.projectDir}/../api-console/deref.js"
-            into "${project.projectDir}"
-        }
-        copy {
-            from "${project.projectDir}/../api-console/package.json"
-            into "${project.projectDir}"
-        }
-        copy {
-            from "${project.projectDir}/../resources/contract/raml/"
-            into "${project.projectDir}/../resources/contract/raml-deref/"
-        }
-
-        doLast {
-            println("npm install complete")
-        }
-    }
-
-    node {
-        version = '14.16.0'
-        npmVersion = '7.8.0'
-        download = true
-        // distBaseUrl = Custom artifactory location here for node/npm.
-    }
-
-    task derefSchema(type: NodeTask) {
-        script = file('deref.js')
-        args = [ "../resources/contract/raml-deref/"]
-        doLast {
-            copy {
-                println "Copy raml files for ${project.projectDir}"
-                from "${project.projectDir}/../resources/contract/raml-deref/"
-                into "${project.buildDir}/resources/main/contract/raml-deref/"
-            }
-
-            println("derefSchema complete")
-        }
-    }
-
-    task cleanDerefFiles(type: Delete){
-        delete  "${project.projectDir}/../resources/contract/raml-deref/"
-        delete  "${project.projectDir}/package.json"
-        delete  "${project.projectDir}/deref.js"
-    }
-
-    derefSchema.dependsOn npmInstall
-    acceptanceTest.dependsOn derefSchema
-    acceptanceTest.finalizedBy(cleanDerefFiles)
 }

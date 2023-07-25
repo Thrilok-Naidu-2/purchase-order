@@ -1,10 +1,5 @@
-purchaseorder:
-  apiKey: DummyKey
-  endpoint: http://localhost
 uuid:
   key: 'x-transaction-id'
-security:
-  azureConn: false
 allowedOrigins: '.*marksandspencer\.com,.*local,.*\.mnscorp\.net'
 spring:
   config:
@@ -15,12 +10,9 @@ spring:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
   data:
     mongodb:
-      protocol: https
-      host: localhost:27017
-      database: regDB
       documentDb: false
       collectionName: PurchaseOrder
-      maxConnectionIdleTimeInMs: 1740000
+
   aop:
     # We want output names of classes rather than the name of the proxy class
     proxy-target-class: true
@@ -28,17 +20,10 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 logging:
-  level.ROOT: ERROR
-logging.level.com.marksandspencer: INFO
-logging.level.purchase-order-service-webservice-aop: OFF
-springfox:
-  documentation:
-    swaggerUi:
-      enabled: false
-      baseUrl: /api/purchaseorder/v1
-    openApi:
-      v3:
-        path: /api/purchaseorder/v1/api-docs
+  level:
+    root: ERROR
+    com.marksandspencer: INFO
+    purchase-order-service-webservice-aop: OFF
 management:
   endpoint:
     health:
@@ -56,15 +41,6 @@ management:
         prometheus: metrics
       exposure:
         include: prometheus, health
----
-spring:
-  config:
-    activate:
-      on-profile: test
-  data:
-    mongodb:
-      host: localhost
-      port: 27027
 
 ---
 spring:
@@ -73,16 +49,7 @@ spring:
       on-profile: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
-      replicaSet: dev-es-azure-eun-0002-shard-0
-      username: esdevstage
-      database: prod-es-0001
       collectionName: PurchaseOrder_v8
-      authentication-database: admin
-      port: 27017
-
-security:
-  azureConn: true
 
 ---
 spring:
@@ -91,35 +58,8 @@ spring:
       on-profile: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      replicaSet: dev-es-azure-eun-0001-shard-0
-      username: esdevuser
-      database: dev-es-0001
       collectionName: PurchaseOrder_v5
-      authentication-database: admin
-      port: 27017
 
-security:
-  azureConn: true
-
----
-spring:
-  config:
-    activate:
-      on-profile: backwardcompatibility
-  data:
-    mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      replicaSet: dev-es-azure-eun-0001-shard-0
-      username: esdevuser
-      database: dev-es-0001
-      collectionName: PurchaseOrder_v5
-      authentication-database: admin
-      port: 27017
-primary:
-  endpoint: https://purchase-order-service.dev.platform.mnscorp.net
-security:
-  azureConn: true
 
 ---
 spring:
@@ -128,15 +68,6 @@ spring:
       on-profile: prod
   data:
     mongodb:
-      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
-      replicaSet: prod-es-azure-eun-0001-shard-0
-      username: botman
-      database: prod-es-0001
       collectionName: PurchaseOrder_v12
-      authentication-database: admin
-      port: 27017
-
-security:
-  azureConn: true
 
 ---
