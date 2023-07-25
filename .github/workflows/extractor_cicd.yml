@@ -2,7 +2,7 @@ name: purchase-order-extractor-cicd
 on:
   push:
     branches:
-      - MFS-7805
+      - master
     paths:
       - 'extractor/**'
       - '!extractor/deployed-versions/**'
