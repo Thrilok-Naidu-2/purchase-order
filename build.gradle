@@ -107,13 +107,13 @@ configure(subprojects.findAll {it.name !in ["stackTest"] }) {
         runtimeOnly "org.aspectj:aspectjweaver"
     }
 
-    def newrelicVersion = "8.0.0"
-    def nrAgentFileName = "newrelic-agent-" + newrelicVersion + ".jar"
+    def nrAgentVersion  = "8.0.0"
+    def nrAgentFileName = "newrelic-agent-" + nrAgentVersion  + ".jar"
     def newRelicAgentContainerLocation = "/home/mns/agent"
     def nRAgentTempLocation = buildDir.name + "/agent/"
 
     task downloadNrAgent(type: Download) {
-        src "https://repo1.maven.org/maven2/com/newrelic/agent/java/newrelic-agent/" + newrelicVersion + "/" + nrAgentFileName
+        src "https://repo1.maven.org/maven2/com/newrelic/agent/java/newrelic-agent/" + nrAgentVersion  + "/" + nrAgentFileName
         dest nRAgentTempLocation + nrAgentFileName
     }
 
@@ -151,6 +151,8 @@ configure(subprojects.findAll {it.name !in ["stackTest"] }) {
             ]
         }
     }
+
+    tasks.jib.dependsOn tasks.downloadNrAgent
 
     test {
         systemProperties = System.properties
