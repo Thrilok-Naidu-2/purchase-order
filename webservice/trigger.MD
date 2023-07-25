@@ -29,3 +29,4 @@
 * Trigger for new build
 * Jib-Plugin version
 * Trigger dev deployment
+* Trigger for MFS-7805

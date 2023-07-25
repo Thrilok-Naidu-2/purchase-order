@@ -13,3 +13,4 @@
 * Trigger for new build
 * Trigger to build jib version update
 * Trigger for MFS-8004
+* Trigger for MFS-7805
