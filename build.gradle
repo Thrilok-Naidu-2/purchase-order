@@ -26,11 +26,6 @@ subprojects {
     }
 }
 
-def newrelicVersion = "8.0.0"
-def nrAgentFileName = "newrelic-agent-" + newrelicVersion + ".jar"
-def newRelicAgentContainerLocation = "/home/mns/agent"
-def nRAgentTempLocation = buildDir.name + "/agent/"
-
 configure(subprojects.findAll({!it.name.isEmpty()})) {
     apply plugin: "application"
     apply plugin: 'checkstyle'
@@ -42,14 +37,14 @@ configure(subprojects.findAll({!it.name.isEmpty()})) {
 
     dependencies {
         implementation "org.springframework.boot:spring-boot-starter-validation"
+        implementation "org.springframework.boot:spring-boot-starter-actuator"
+        implementation "org.springframework.boot:spring-boot-starter"
         implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
         testImplementation "org.springframework.boot:spring-boot-starter-test"
 
         runtimeOnly "io.micrometer:micrometer-registry-prometheus"
-        runtimeOnly "org.springframework.boot:spring-boot-starter-actuator"
         runtimeOnly "ch.qos.logback:logback-access"
         runtimeOnly "net.logstash.logback:logstash-logback-encoder:7.3"
-        runtimeOnly "com.newrelic.agent.java:newrelic-agent:$newrelicVersion"
     }
 
 
@@ -95,12 +90,6 @@ configure(subprojects.findAll {it.name !in ["stackTest"] }) {
     apply plugin: "de.undercouch.download"
     apply plugin: "com.google.cloud.tools.jib"
 
-    task downloadNrAgent(type: Download) {
-        src "https://repo1.maven.org/maven2/com/newrelic/agent/java/newrelic-agent/" + newrelicVersion + "/" + nrAgentFileName
-        dest nRAgentTempLocation + nrAgentFileName
-    }
-
-
     repositories {
         maven {
             url "https://repository-master.mulesoft.org/nexus/content/repositories/releases"
@@ -112,14 +101,24 @@ configure(subprojects.findAll {it.name !in ["stackTest"] }) {
 
     dependencies {
         runtimeOnly "io.micrometer:micrometer-registry-prometheus"
-        runtimeOnly "com.newrelic.agent.java:newrelic-agent:$newrelicVersion"
+        runtimeOnly "ch.qos.logback:logback-access"
         runtimeOnly "net.logstash.logback:logstash-logback-encoder:7.3"
         runtimeOnly "org.aspectj:aspectjweaver"
     }
 
+    def nrAgentVersion  = "8.0.0"
+    def nrAgentFileName = "newrelic-agent-" + nrAgentVersion  + ".jar"
+    def newRelicAgentContainerLocation = "/home/mns/agent"
+    def nRAgentTempLocation = buildDir.name + "/agent/"
+
+    task downloadNrAgent(type: Download) {
+        src "https://repo1.maven.org/maven2/com/newrelic/agent/java/newrelic-agent/" + nrAgentVersion  + "/" + nrAgentFileName
+        dest nRAgentTempLocation + nrAgentFileName
+    }
+
 
     project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
-    def registry = project.hasProperty("registry") ? project["registry"] : lookupESRegistryHost()
+    def registry = lookupESRegistryHost();
 
 
     jib {
@@ -151,6 +150,8 @@ configure(subprojects.findAll {it.name !in ["stackTest"] }) {
             ]
         }
     }
+
+    tasks.jib.dependsOn tasks.downloadNrAgent
 
     test {
         systemProperties = System.properties

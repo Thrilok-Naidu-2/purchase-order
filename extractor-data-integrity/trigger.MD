@@ -10,3 +10,4 @@
 * Trigger for testing vault migration change
 * Trigger for new build
 * Trigger for MFS-8004
+* Trigger for MFS-7805

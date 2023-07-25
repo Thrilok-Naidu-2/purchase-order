@@ -14,3 +14,4 @@
 * Jib-Plugin
 * Trigger-dev deployment
 * Trigger for MFS-8004
+* Trigger for MFS-7805
