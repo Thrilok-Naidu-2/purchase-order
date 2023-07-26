@@ -1,5 +1,6 @@
 plugins{
     id "com.marksandspencer.acceptance-test"
+    id "org.sonarqube"
 }
 
 application {
@@ -35,6 +36,7 @@ dependencies {
     testImplementation "org.springframework.kafka:spring-kafka-test"
 
     runtimeOnly "org.aspectj:aspectjweaver"
+    runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
     acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.13"
 
 }

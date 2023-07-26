@@ -244,7 +244,7 @@ jobs:
           subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0008
-          secret_keys: fod-api-secret,fod-api-key,fod-release-id,snyk-token,prisma-password,prisma-user
+          secret_keys: fod-api-secret,fod-api-key,fod-release-id,snyk-token,prisma-password,prisma-user,gh-registry-pass,gh-registry-user
       - name: Azure Key Vault Secrets For Purchase-order Service
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
