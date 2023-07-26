@@ -2,7 +2,7 @@ name: purchase-order-service-webservice-cicd
 on:
   push:
     branches:
-      - MFS-7805
+      - master
     paths:
       - 'webservice/**'
       - '!webservice/deployed-versions/**'
