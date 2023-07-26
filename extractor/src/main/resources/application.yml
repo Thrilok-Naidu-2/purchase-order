@@ -100,7 +100,7 @@ spring:
         mechanism: PLAIN
 kafka:
   topic: gts-es-ds-i2726-pvt
-  group: gts-es-ds-purchase_order_ext_i2726-consumer-dev
+  group: gts-es-ds-purchase_order_ext_i2726-consumer
 
 
 ---
