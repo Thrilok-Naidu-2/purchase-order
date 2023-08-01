@@ -111,7 +111,7 @@ spring:
       authentication-database: admin
       port: 27017
   kafka:
-    bootstrap-servers: lkc-38p82m-g3m1vp.northeurope.azure.glb.confluent.cloud:9092
+    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
     properties:
       security:
         protocol: SASL_SSL
@@ -147,7 +147,7 @@ spring:
       authentication-database: admin
       port: 27017
   kafka:
-    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    bootstrap-servers: lkc-38p82m-g3m1vp.northeurope.azure.glb.confluent.cloud:9092
     properties:
       security:
         protocol: SASL_SSL
