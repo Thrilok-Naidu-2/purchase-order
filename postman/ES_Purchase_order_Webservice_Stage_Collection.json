@@ -1,0 +1,174 @@
+{
+	"info": {
+		"_postman_id": "90100b05-9a35-47d8-9f87-98977eba2291",
+		"name": "ES_Purchase_order_Webservice_Stage",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28649600"
+	},
+	"item": [
+		{
+			"name": "GET_getAllPurchaseOrdersForPid",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "***************************",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://purchase-order-service-stage-eun.ies.apps.mnscorpdev.net/api/purchaseorder/v1/details/0000487545",
+					"protocol": "https",
+					"host": [
+						"purchase-order-service-stage-eun",
+						"ies",
+						"apps",
+						"mnscorpdev",
+						"net"
+					],
+					"path": [
+						"api",
+						"purchaseorder",
+						"v1",
+						"details",
+						"0000487545"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET_getPurchaseOrderByInitialOrderRef",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "********************************",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://purchase-order-service-stage-eun.ies.apps.mnscorpdev.net/api/purchaseorder/v1/details/0000487545",
+					"protocol": "https",
+					"host": [
+						"purchase-order-service-stage-eun",
+						"ies",
+						"apps",
+						"mnscorpdev",
+						"net"
+					],
+					"path": [
+						"api",
+						"purchaseorder",
+						"v1",
+						"details",
+						"0000487545"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST_getPurchaseOrderByInitialOrderRef",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "*******************************",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"initialOrderRefs\": [\"0000487545\"]\r\n  \r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://purchase-order-service-stage-eun.ies.apps.mnscorpdev.net/api/purchaseorder/v1/details",
+					"protocol": "https",
+					"host": [
+						"purchase-order-service-stage-eun",
+						"ies",
+						"apps",
+						"mnscorpdev",
+						"net"
+					],
+					"path": [
+						"api",
+						"purchaseorder",
+						"v1",
+						"details"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST_getPurchaseOrderByOrderNumbers",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "****************************************",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"orderNumbers\" :  [\"0000487791\" ,\"0000487545\" ]\r\n    \r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://purchase-order-service-stage-eun.ies.apps.mnscorpdev.net/api/purchaseorder/v1/details/ordernumber",
+					"protocol": "https",
+					"host": [
+						"purchase-order-service-stage-eun",
+						"ies",
+						"apps",
+						"mnscorpdev",
+						"net"
+					],
+					"path": [
+						"api",
+						"purchaseorder",
+						"v1",
+						"details",
+						"ordernumber"
+					],
+					"query": [
+						{
+							"key": "ordernumber",
+							"value": "0000487545",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
