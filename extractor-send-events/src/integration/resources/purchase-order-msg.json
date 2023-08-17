@@ -1,0 +1,54 @@
+{
+  "header": {
+    "envelopeVersion": 2.0,
+    "messageId": "0000002231217780",
+    "correlationId": "0000000011600593",
+    "createdTimestamp": "2018-12-17T00:32:07",
+    "sourceApplicationName": "cSAP",
+    "interfaceId": "I0180",
+    "interfaceName": "OutboundPOandSTO",
+    "securityClassification": "Internal",
+    "payloadName": "SCSTOCreate",
+    "payloadKey": "4033565746",
+    "payloadVersion": "2.0",
+    "batchRecordCount": 1,
+    "filter": {"Level1": ""}
+  },
+  "payload": {
+
+    "orderNumber": "4033565746",
+    "orderType": "STO",
+    "purchaseOrderType": "ZP1",
+    "businessUnit": "CnH",
+    "msgType": "Create",
+    "sendingLocationType": "Location",
+    "sendingLocationId": "0000000000000",
+    "sendSapCode": "0000004624",
+    "purchDept": "ZGM",
+    "timestamp": "2018-12-17T00:32:07",
+    "initialOrderRef": "F181217AUTO",
+    "initialOrderDate": "2018-12-17",
+    "receivingLocationType": "Location",
+    "receivingLocationId": "5012068059536",
+    "requestedDeliveryDate": "2018-12-18",
+    "fobDate": "2018-12-18",
+    "lineItems": [{
+      "lineItemId": "00010",
+      "changeIndicator": "Create",
+      "productId": "000000060222338014",
+      "outerPackGtin": "07393714515483",
+      "legacyProductId": "03746325",
+      "recStorageLocation": "0007",
+      "ultimateReceivingLocationId": "0000000000000",
+      "ultRecSapCode": "3641",
+      "totalQuantity": "1.000",
+      "orderUnit": "EA",
+      "quantityPerOrderUnit": "1",
+      "netweight": "999",
+      "unitsOfWeight": "KGM",
+      "deliveryTime": "120000",
+      "season": "AutumnWinter",
+      "boxHangingInd": "Hanging"
+    }]
+  }
+}

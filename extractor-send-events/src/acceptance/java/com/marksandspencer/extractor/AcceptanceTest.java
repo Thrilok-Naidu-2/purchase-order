@@ -100,6 +100,9 @@ public class AcceptanceTest {
     @Test
     public void shouldSendPOEvent() throws Exception {
 
+        //In this current test case the polling of the message is not proper. For now removing this from the pipeline
+        //The issue has to be addressed and fixed as a workaround integration test has been introduced.
+
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
         consumer.subscribe(Collections.singletonList(purchaseOrderOutputEventTopic));
 
@@ -108,25 +111,25 @@ public class AcceptanceTest {
         poListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(1000);
 
-        final int giveUp = 1;
-        int noRecordsCount = 0;
+        int pollTryCount = 0;
         while (true) {
             final ConsumerRecords<String, String> receivedPOEvent = consumer.poll(Duration.ofMillis(1000));
             if (receivedPOEvent.count() == 0) {
-                noRecordsCount++;
-                if (noRecordsCount > giveUp) {
+                pollTryCount++;
+                if (pollTryCount > 5) {
+                    System.out.println("Failing the testcase as there are no records polled from consumer");
+                    assertEquals(false , receivedPOEvent.isEmpty());
                     break;
-                } else {
-                    continue;
                 }
+                continue;
             }
-            assertEquals(receivedPOEvent.isEmpty() , false);
-            pollKafkaTopicAndAssertEventData(receivedPOEvent);
-
-            consumer.commitAsync();
-
+            if(receivedPOEvent.count() > 0) {
+                assertEquals(receivedPOEvent.isEmpty(), false);
+                pollKafkaTopicAndAssertEventData(receivedPOEvent);
+                consumer.commitAsync();
+                break;
+            }
         }
-
         consumer.close();
     }
 

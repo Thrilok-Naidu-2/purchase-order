@@ -62,9 +62,9 @@ jobs:
           GRADLE_OPTS: -Dorg.gradle.native=false
 
       #==========================================================================================
-      - name: ========== Run Acceptance Test Using Composite workflow ==========
+      - name: ========== Run Integration Test Using Composite workflow ==========
         if: ${{ always() }}
-        id: acceptanceTest
+        id: integrationTest
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
         with:
           build_file_path: ./git-repo/${{env.APP_NAME}}
@@ -73,7 +73,7 @@ jobs:
           jdk_version: 11
           settings_file_path: .
           settings_file_name: settings.gradle
-          build_phases: acceptanceTest
+          build_phases: integrationTest
           build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml -Dregistry.password=${{env.acr-password}}
         env:
           ALTERNATE_DOCKER_HOST: unix:///var/run/docker.sock
