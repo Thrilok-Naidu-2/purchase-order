@@ -1,0 +1,589 @@
+{
+  "specversion": "1.0",
+  "source": "/api/purchaseorder/v1",
+  "type": "es.purchaseorder",
+  "subject": "/api/purchaseorder/v1/details/ordernumber",
+  "time": "2020-10-15T15:26:43.583889Z",
+  "datacontenttype": "application/json",
+  "data": {
+    "orderNumber": "4080005623",
+    "orderType": "STO",
+    "purchaseOrderType": "ZS13",
+    "businessUnit": "CnH",
+    "msgType": "Create",
+    "messageId": "0000001973340375",
+    "createdTimestamp": "2020-10-15T16:16:33Z",
+    "sendingLocationType": "Location",
+    "sendingLocationId": "0000000007401",
+    "purchDept": "ZGM",
+    "timestamp": "2020-10-15T16:16:33Z",
+    "initialOrderRef": "F200928AUTO",
+    "initialOrderDate": "2020-09-28",
+    "receivingLocationType": "Location",
+    "recSapCode": "7278",
+    "requestedDeliveryDate": "2020-09-30",
+    "fobDate": "2020-09-30",
+    "lineItems": [
+      {
+        "changeIndicator": "Create",
+        "productId": "000000022381719011",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Hanging",
+        "season": "SpringSummer",
+        "year": "2017"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000022400814011",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Hanging",
+        "season": "AutumnWinter",
+        "year": "2016"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000022430023002",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Hanging",
+        "season": "SpringSummer",
+        "year": "2017"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000022430023008",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Hanging",
+        "season": "SpringSummer",
+        "year": "2017"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000022430023011",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Hanging",
+        "season": "SpringSummer",
+        "year": "2017"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000022444984012",
+        "totalQuantity": "2.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "AutumnWinter",
+        "year": "2017"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000022444984013",
+        "totalQuantity": "2.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "AutumnWinter",
+        "year": "2017"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000022462347003",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000022469361001",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000022469361004",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000022489312004",
+        "totalQuantity": "3.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Hanging",
+        "season": "AutumnWinter",
+        "year": "2017"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000022489312006",
+        "totalQuantity": "2.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Hanging",
+        "season": "AutumnWinter",
+        "year": "2017"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000022489312007",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Hanging",
+        "season": "AutumnWinter",
+        "year": "2017"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000022489312009",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Hanging",
+        "season": "AutumnWinter",
+        "year": "2017"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000022489313002",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Hanging",
+        "season": "AutumnWinter",
+        "year": "2017"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060114891015",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060114891019",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060127333005",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "StandardBoxDisplayHanging",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060127345003",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "StandardBoxDisplayHanging",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060127345005",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "StandardBoxDisplayHanging",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060127345007",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "StandardBoxDisplayHanging",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060127345009",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "StandardBoxDisplayHanging",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060127353004",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060127353005",
+        "totalQuantity": "2.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060127353006",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060127353008",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060127353010",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060134779003",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "StandardBoxDisplayHanging",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060134779004",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "StandardBoxDisplayHanging",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060134779005",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "StandardBoxDisplayHanging",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060134779006",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "StandardBoxDisplayHanging",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060137986006",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060139877007",
+        "totalQuantity": "2.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "StandardBoxDisplayHanging",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060139877009",
+        "totalQuantity": "4.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "StandardBoxDisplayHanging",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060140505004",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "AutumnWinter",
+        "year": "2017"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060143842001",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Hanging",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060143842002",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Hanging",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060143842003",
+        "totalQuantity": "2.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Hanging",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060143842004",
+        "totalQuantity": "4.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Hanging",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060143842005",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Hanging",
+        "season": "SpringSummer",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060144040002",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "AutumnWinter",
+        "year": "2017"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060172050001",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "SpringSummer",
+        "year": "2019"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060172050002",
+        "totalQuantity": "2.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "SpringSummer",
+        "year": "2019"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060172050003",
+        "totalQuantity": "3.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "SpringSummer",
+        "year": "2019"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060172050004",
+        "totalQuantity": "2.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "SpringSummer",
+        "year": "2019"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060172050005",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "SpringSummer",
+        "year": "2019"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060172050006",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "SpringSummer",
+        "year": "2019"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060172050007",
+        "totalQuantity": "2.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "SpringSummer",
+        "year": "2019"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060172050008",
+        "totalQuantity": "4.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "SpringSummer",
+        "year": "2019"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060172050009",
+        "totalQuantity": "2.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "SpringSummer",
+        "year": "2019"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060172050010",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Boxed",
+        "season": "SpringSummer",
+        "year": "2019"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060174504005",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "StandardBoxDisplayHanging",
+        "season": "AutumnWinter",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060182376001",
+        "totalQuantity": "2.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Hanging",
+        "season": "AutumnWinter",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060182376003",
+        "totalQuantity": "3.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Hanging",
+        "season": "AutumnWinter",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060182376004",
+        "totalQuantity": "2.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Hanging",
+        "season": "AutumnWinter",
+        "year": "2018"
+      },
+      {
+        "changeIndicator": "Create",
+        "productId": "000000060182376005",
+        "totalQuantity": "1.000",
+        "orderUnit": "EA",
+        "quantityPerOrderUnit": "1",
+        "boxHangingInd": "Hanging",
+        "season": "AutumnWinter",
+        "year": "2018"
+      }
+    ]
+  }
+}

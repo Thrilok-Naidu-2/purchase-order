@@ -8,6 +8,7 @@ on:
       - '!extractor-send-events/deployed-versions/**'
       - '!extractor-send-events/src/acceptance/**'
       - '!extractor-send-events/src/test/**'
+      - '!extractor-send-events/src/integration/**'
 
 
 env:
