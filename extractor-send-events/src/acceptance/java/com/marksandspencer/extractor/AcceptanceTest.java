@@ -123,7 +123,7 @@ public class AcceptanceTest {
                 }
                 continue;
             }
-            if(receivedPOEvent.count() > 0) {
+            if (receivedPOEvent.count() > 0) {
                 assertEquals(receivedPOEvent.isEmpty(), false);
                 pollKafkaTopicAndAssertEventData(receivedPOEvent);
                 consumer.commitAsync();
