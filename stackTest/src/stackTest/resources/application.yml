@@ -29,9 +29,6 @@ purchaseorder:
 stackTest:
   deploymentNames: purchase-order-service-extractor-n,purchase-order-service-webservice-n
 
-wait:
-  time: 15
-
 
 
 

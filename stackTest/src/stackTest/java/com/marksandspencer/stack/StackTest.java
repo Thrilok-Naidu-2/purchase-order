@@ -3,9 +3,7 @@ package com.marksandspencer.stack;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.ibm.mq.jms.MQQueueConnectionFactory;
 import com.marksandspencer.stack.configuration.ApplicationConfig;
-import com.marksandspencer.stack.configuration.MqPrimaryConfig;
 import com.marksandspencer.stack.domain.PurchaseOrder;
 import com.marksandspencer.stack.helper.HttpUtils;
 import com.marksandspencer.stack.repository.PurchaseOrderRepository;
@@ -34,7 +32,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
-import org.springframework.jms.core.JmsTemplate;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.SendResult;
 import org.springframework.test.annotation.DirtiesContext;
@@ -56,12 +53,12 @@ import static org.assertj.core.api.Assertions.fail;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Tests for the MQ -> Webservice API connection.
+ * Tests for the Kafka -> Webservice API connection.
  */
 @ExtendWith(SpringExtension.class)
 @DirtiesContext
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
-@SpringBootTest(classes = {ApplicationConfig.class,  MqPrimaryConfig.class})
+@SpringBootTest(classes = {ApplicationConfig.class})
 public class StackTest {
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
@@ -87,12 +84,6 @@ public class StackTest {
 
     @Autowired
     private ApplicationConfig applicationConfig;
-
-//    @Autowired
-//    private JmsTemplate jmsTemplate;
-//
-//    @Autowired
-//    private MQQueueConnectionFactory mqQueueConnectionFactory;
 
     @Autowired
     private PurchaseOrderRepository purchaseOrderRepository;
