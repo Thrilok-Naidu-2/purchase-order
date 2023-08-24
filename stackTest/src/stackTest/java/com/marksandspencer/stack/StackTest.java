@@ -88,11 +88,11 @@ public class StackTest {
     @Autowired
     private ApplicationConfig applicationConfig;
 
-    @Autowired
-    private JmsTemplate jmsTemplate;
-
-    @Autowired
-    private MQQueueConnectionFactory mqQueueConnectionFactory;
+//    @Autowired
+//    private JmsTemplate jmsTemplate;
+//
+//    @Autowired
+//    private MQQueueConnectionFactory mqQueueConnectionFactory;
 
     @Autowired
     private PurchaseOrderRepository purchaseOrderRepository;
