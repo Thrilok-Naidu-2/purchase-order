@@ -24,8 +24,8 @@ public class ApplicationConfig {
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
 
-	@Value("${mq.receive-timeout}")
-	private long receiveTimeout;
+//	@Value("${mq.receive-timeout}")
+//	private long receiveTimeout;
 
 	@Value("${purchaseorder.x-api-key}")
 	private String apiKey;
@@ -33,11 +33,11 @@ public class ApplicationConfig {
 	@Value("${purchaseorder.endpoint}")
 	private String endpoint;
 
-	@Value("${purchaseorder.ssl.keystorePassword}")
-	private String keystorePassword;
-
-	@Value("${purchaseorder.ssl.truststorePassword}")
-	private String truststorePassword;
+//	@Value("${purchaseorder.ssl.keystorePassword}")
+//	private String keystorePassword;
+//
+//	@Value("${purchaseorder.ssl.truststorePassword}")
+//	private String truststorePassword;
 
 	public void setApiKey(final String key) {
 		this.apiKey = key;

@@ -39,7 +39,7 @@ dependencies {
     stackTestImplementation "org.springframework.boot:spring-boot-starter-web"
     stackTestImplementation 'javax.validation:validation-api:2.0.0.Final'
     stackTestImplementation "org.springframework.kafka:spring-kafka"
-    stackTestImplementation 'io.kubernetes:client-java:13.0.0'
+    stackTestImplementation 'io.kubernetes:client-java:18.0.1'
 
 }
 
