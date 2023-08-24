@@ -26,16 +26,8 @@ spring:
 purchaseorder:
   endpoint: https://purchase-order-service-eun.ies.apps.mnscorpdev.net
 
-mq:
-  broker: 10.105.116.26
-  queueManager: A2ESA101
-  channel: ETS.APP.SVRCONN
-  port: 9414
-  host: a2esa101-dev.ets.apps.mnscorpdev.net
-  receive-timeout: 10000
-  username: admin
-  queue: ES.I2726.PO_I0180V2_FROM_MS.LCQ
-  sSLCipherSuite: TLS_RSA_WITH_AES_256_CBC_SHA256
+stackTest:
+  deploymentNames: purchase-order-service-extractor-n,purchase-order-service-webservice-n
 
 wait:
   time: 15

@@ -19,12 +19,8 @@ import io.kubernetes.client.openapi.models.V1DeploymentSpec;
 import io.kubernetes.client.util.ClientBuilder;
 import io.kubernetes.client.util.KubeConfig;
 import org.apache.http.HttpResponse;
-import org.apache.http.ProtocolVersion;
-import org.apache.http.StatusLine;
 import org.apache.http.auth.AuthenticationException;
-import org.apache.http.message.BasicHttpResponse;
 import org.apache.kafka.clients.producer.ProducerRecord;
-import org.apache.kafka.clients.producer.RecordMetadata;
 import org.json.JSONException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -52,15 +48,13 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.Future;
-import java.util.logging.ErrorManager;
 
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.fail;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -90,6 +84,9 @@ public class StackTest {
     @Value("${spring.kafka.topic}")
     private String topic;
 
+    @Value("#{'${stackTest.deploymentNames}'.split(',')}")
+    private List<String> deploymentNames;
+
     @Autowired
     private ApplicationConfig applicationConfig;
 
@@ -115,10 +112,11 @@ public class StackTest {
 
     private String expectedInitialOrderRef = "Q117335754";
 
+    private String namespace = "esi-dev";
+
     private String jsonMessage;
 
     private HttpResponse response;
-
 
     private final KafkaTemplate<String, String> kafkaTemplate;
 
@@ -127,11 +125,6 @@ public class StackTest {
     @Autowired
     public StackTest(KafkaTemplate<String, String> kafkaTemplate) {
         this.kafkaTemplate = kafkaTemplate;
-    }
-
-    @BeforeAll
-    public static void setUpEnvVars() {
-        System.setProperty("com.ibm.mq.cfg.useIBMCipherMappings", "false");
     }
 
     @BeforeEach
@@ -145,14 +138,12 @@ public class StackTest {
 
     @Test
     public void shouldGetLocationWhenMessageIsPushedToMq() throws Exception {
+        podStatusCheck();
         useJsonFromFile(PO_JSON_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
-        podStatusCheck();
         assertExpectedNotInDatabase();
         putMessageToKafka();
-        //sendToPurchaseOrderMq();
         pollRequests(PATH_INITIAL_ORDER_REF + expectedInitialOrderRef + APPLICATION_NAME);
-
         assertResponseAsExpected();
     }
 
@@ -161,8 +152,6 @@ public class StackTest {
             ApiClient client = ClientBuilder.kubeconfig((kubeConfig)).build();
             Configuration.setDefaultApiClient(client);
             AppsV1Api appsApi = new AppsV1Api();
-            List<String> deploymentNames = Arrays.asList("purchase-order-service-extractor-n","purchase-order-service-webservice-n");
-            String namespace = "esi-dev";
             deploymentNames.stream().forEach(deploymentName ->{
                 try {
                     V1Deployment deployment = appsApi.readNamespacedDeployment(deploymentName, namespace, null);
@@ -175,6 +164,7 @@ public class StackTest {
                         Thread.sleep(15000);
                     }
                 } catch (ApiException | InterruptedException e) {
+                    fail("The  given Deployment: "+deploymentName+" not found in the cluster");
                     e.printStackTrace();
                 }
             });
@@ -197,10 +187,6 @@ public class StackTest {
 
     private void useJsonFromFile(final String fileName) throws ParserConfigurationException, SAXException, IOException {
         jsonMessage = FileUtils.readFile(fileName);
-    }
-
-    private void sendToPurchaseOrderMq() throws TransformerException {
-        jmsTemplate.send(session -> session.createTextMessage(jsonMessage));
     }
 
     private void pollRequests(final String path) throws InterruptedException, AuthenticationException, IOException {
