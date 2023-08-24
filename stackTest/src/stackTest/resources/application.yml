@@ -22,6 +22,8 @@ spring:
           mechanism: PLAIN
           jaas:
             config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
+wait:
+  time: 15
 
 purchaseorder:
   endpoint: https://purchase-order-service-eun.ies.apps.mnscorpdev.net
