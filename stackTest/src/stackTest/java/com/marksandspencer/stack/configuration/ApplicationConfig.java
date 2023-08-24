@@ -35,6 +35,10 @@ public class ApplicationConfig {
 		return endpoint;
 	}
 
+	public String getCollectionName() {
+		return collectionName;
+	}
+
 	@Bean
 	public HttpUtils httpUtils() {
 		return new HttpUtils();
