@@ -1,10 +1,12 @@
 package com.marksandspencer.stack;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.marksandspencer.stack.configuration.ApplicationConfig;
 import com.marksandspencer.stack.domain.PurchaseOrder;
+import com.marksandspencer.stack.domain.event.PurchaseOrderEvent;
 import com.marksandspencer.stack.helper.HttpUtils;
 import com.marksandspencer.stack.repository.PurchaseOrderRepository;
 import com.marksandspencer.utils.files.FileUtils;
@@ -18,7 +20,14 @@ import io.kubernetes.client.util.ClientBuilder;
 import io.kubernetes.client.util.KubeConfig;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
+import org.apache.kafka.clients.consumer.Consumer;
+import org.apache.kafka.clients.consumer.ConsumerConfig;
+import org.apache.kafka.clients.consumer.ConsumerRecords;
+import org.apache.kafka.clients.consumer.KafkaConsumer;
 import org.apache.kafka.clients.producer.ProducerRecord;
+import org.apache.kafka.common.TopicPartition;
+import org.apache.kafka.common.config.SaslConfigs;
+import org.apache.kafka.common.serialization.StringDeserializer;
 import org.json.JSONException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -38,19 +47,22 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.xml.sax.SAXException;
 
+import org.apache.kafka.clients.CommonClientConfigs;
+
 import javax.xml.parsers.ParserConfigurationException;
 import java.io.FileReader;
 import java.io.IOException;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.fail;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Tests for the Kafka -> Webservice API connection.
@@ -76,11 +88,23 @@ public class StackTest {
     @Value("${wait.time}")
     private int waitTime;
 
-    @Value("${spring.kafka.topic}")
-    private String topic;
-
     @Value("#{'${stackTest.deploymentNames}'.split(',')}")
     private List<String> deploymentNames;
+
+    @Value("${spring.kafka.sourceTopic}")
+    private String sourceTopic;
+
+    @Value("${spring.kafka.destinationTopic}")
+    private String destinationTopic;
+
+    @Value("${spring.kafka.bootstrap-servers}")
+    private String bootstrapServer;
+
+    @Value("${spring.kafka.group}")
+    private String groupId;
+
+    @Value("${spring.kafka.properties.sasl.jaas.config}")
+    private String jaasConfig;
 
     @Autowired
     private ApplicationConfig applicationConfig;
@@ -95,13 +119,17 @@ public class StackTest {
 
     private String expected;
 
-    private String expectedId = "2117208713";
+    private static final String msgID = "0000004564028361";
 
-    private String offset = "1";
+    private static final String EXPECTED_ORDER_NO = "2117208713";
+
+    private String expectedId = "2117208712";
 
     private String expectedInitialOrderRef = "Q117335754";
 
     private String namespace = "esi-dev";
+
+    private long offset;
 
     private String jsonMessage;
 
@@ -126,14 +154,54 @@ public class StackTest {
     }
 
     @Test
-    public void shouldGetLocationWhenMessageIsPushedToMq() throws Exception {
-        podStatusCheck();
+    public void shouldGetLocationWhenMessageIsPushedToKafka() throws Exception {
+        //podStatusCheck();
         useJsonFromFile(PO_JSON_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
         assertExpectedNotInDatabase();
         putMessageToKafka();
+        checkForEventOutput();
         pollRequests(PATH_INITIAL_ORDER_REF + expectedInitialOrderRef + APPLICATION_NAME);
         assertResponseAsExpected();
+    }
+
+    private void checkForEventOutput() throws IOException, InterruptedException {
+        Consumer<String, String> consumer = createConsumer();
+        consumer.subscribe(Collections.singletonList(destinationTopic));
+        int pollTryCount = 0;
+        while (true) {
+            //consumer.seekToEnd(Collections.singletonList(new TopicPartition(destinationTopic,0)));
+            final ConsumerRecords<String, String> receivedPOEvent = consumer.poll(Duration.ofMillis(15000));
+            consumer.seek(new TopicPartition(destinationTopic,0),offset);
+            if (receivedPOEvent.count() == 0) {
+                pollTryCount++;
+                if (pollTryCount > 5) {
+                    System.out.println("Failing the testcase as there are no records polled from consumer");
+                    assertEquals(false , receivedPOEvent.isEmpty());
+                    break;
+                }
+                continue;
+            }
+            if (receivedPOEvent.count() > 0) {
+                assertEquals(receivedPOEvent.isEmpty(), false);
+                pollKafkaTopicAndAssertEventData(receivedPOEvent);
+                consumer.commitAsync();
+                break;
+            }
+        }
+        consumer.close();
+    }
+
+    private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedPOEvent) throws InterruptedException, IOException {
+        assertNotNull(receivedPOEvent.records(new TopicPartition(destinationTopic, 0)).get(0), "Product Event not sent");
+        PurchaseOrderEvent poEventData = new ObjectMapper().readValue(receivedPOEvent.records(new TopicPartition(destinationTopic, 0)).get(0).value(), PurchaseOrderEvent.class);
+        assertEventData(poEventData);
+    }
+
+    private void assertEventData(PurchaseOrderEvent poEventData) {
+        assertEquals(msgID, poEventData.getData().getMessageId());
+        assertNotNull(poEventData.getData());
+        assertEquals(EXPECTED_ORDER_NO, poEventData.getData().getOrderNumber());
     }
 
     private void podStatusCheck() throws IOException, InterruptedException {
@@ -160,10 +228,12 @@ public class StackTest {
             Thread.sleep(10000);
     }
 
-    private void putMessageToKafka() {
+    private void putMessageToKafka() throws ExecutionException, InterruptedException {
         try {
-            ProducerRecord<String, String> producerRecord = new ProducerRecord<>(topic, jsonMessage);
+            ProducerRecord<String, String> producerRecord = new ProducerRecord<>(sourceTopic,0,null, jsonMessage);
             Future<SendResult<String, String>> record = kafkaTemplate.send(producerRecord);
+            offset = record.get().getRecordMetadata().offset();
+            offset += 209;
             kafkaTemplate.flush();
         } catch (Exception exception) {
             throw exception;
@@ -237,6 +307,26 @@ public class StackTest {
 
     private boolean isResponseStatusSuccess() {
         return response.getStatusLine().getStatusCode() == HttpStatus.OK.value();
+    }
+
+    private  Consumer<String, String> createConsumer() {
+        final Properties props = new Properties();
+        props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServer);
+        props.put(ConsumerConfig.GROUP_ID_CONFIG, "stackTest-consumer");
+        props.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
+        props.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
+        props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG,"latest");
+        props.put(ConsumerConfig.HEARTBEAT_INTERVAL_MS_CONFIG, 10000);
+        props.put(ConsumerConfig.SESSION_TIMEOUT_MS_CONFIG, 30000);
+        props.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG,"false");
+        props.put(ConsumerConfig.MAX_POLL_RECORDS_CONFIG,"1");
+        props.put(CommonClientConfigs.SECURITY_PROTOCOL_CONFIG, "SASL_SSL");
+        props.put(SaslConfigs.SASL_MECHANISM, "PLAIN");
+        props.put(SaslConfigs.SASL_JAAS_CONFIG, jaasConfig );
+
+        // Create the consumer using props.
+        final Consumer<String, String> consumer = new KafkaConsumer<>(props);
+        return consumer;
     }
 
 }

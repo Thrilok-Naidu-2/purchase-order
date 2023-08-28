@@ -52,6 +52,4 @@ public class ApplicationConfig {
 		return sslFactorBuilder.build().getSslContext();
 	}
 
-
-
 }

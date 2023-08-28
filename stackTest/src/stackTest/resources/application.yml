@@ -6,7 +6,9 @@ spring:
       collectionName: PurchaseOrder_v2
   kafka:
     bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
-    topic: gts-es-ds-i2726-pvt
+    sourceTopic: gts-es-ds-i2726-pvt
+    destinationTopic: gts-es-ds-purchaseorder-events
+    group: gts-es-ds-purchase_order_send_events-consumer
     concurrency: 2
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
@@ -16,12 +18,13 @@ spring:
       buffer-memory: 33554432
       properties:
         max.request.size: 25000000
-        security:
-          protocol: SASL_SSL
-        sasl:
-          mechanism: PLAIN
-          jaas:
-            config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
+        jaas:
+          config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
 wait:
   time: 15
 
