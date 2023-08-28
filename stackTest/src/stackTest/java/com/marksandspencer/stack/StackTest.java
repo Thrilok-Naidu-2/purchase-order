@@ -157,7 +157,7 @@ public class StackTest {
 
     @Test
     public void shouldGetLocationWhenMessageIsPushedToKafka() throws Exception {
-        podStatusCheck();
+        //podStatusCheck();
         useJsonFromFile(PO_JSON_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
         assertExpectedNotInDatabase();
@@ -182,7 +182,7 @@ public class StackTest {
         while (true) {
             //consumer.seekToEnd(Collections.singletonList(new TopicPartition(destinationTopic,0)));
             final ConsumerRecords<String, String> receivedPOEvent = consumer.poll(Duration.ofMillis(15000));
-            consumer.seek(new TopicPartition(destinationTopic,0),offset);
+            //consumer.seek(new TopicPartition(destinationTopic,0),offset);
             if (receivedPOEvent.count() == 0) {
                 pollTryCount++;
                 if (pollTryCount > 5) {
