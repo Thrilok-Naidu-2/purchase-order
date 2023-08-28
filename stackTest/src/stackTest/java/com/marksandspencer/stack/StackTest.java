@@ -129,6 +129,8 @@ public class StackTest {
 
     private String namespace = "esi-dev";
 
+    public static final int OFFSET_DIFFERENCE_BETWEEN_SOURCE_AND_DESTINATION_TOPICS = 209;
+
     private long offset;
 
     private String jsonMessage;
@@ -155,7 +157,7 @@ public class StackTest {
 
     @Test
     public void shouldGetLocationWhenMessageIsPushedToKafka() throws Exception {
-        //podStatusCheck();
+        podStatusCheck();
         useJsonFromFile(PO_JSON_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
         assertExpectedNotInDatabase();
@@ -169,6 +171,14 @@ public class StackTest {
         Consumer<String, String> consumer = createConsumer();
         consumer.subscribe(Collections.singletonList(destinationTopic));
         int pollTryCount = 0;
+        /*
+        * Here we are trying to fetch the message using the offset for that consumer.seekToEnd() is not consistent in returning the last offset
+        * So here we are using the offset difference between source and destination topic and adding this difference
+        * with last offset of source topic will give the latest offset of destination topic
+        * By this way we can get the latest offset of destination topic to poll the correct message using consumer.seek()
+        * Without the consumer.seek() method the message returned from polling will be random and hard to predict and assert
+        */
+        offset += OFFSET_DIFFERENCE_BETWEEN_SOURCE_AND_DESTINATION_TOPICS;
         while (true) {
             //consumer.seekToEnd(Collections.singletonList(new TopicPartition(destinationTopic,0)));
             final ConsumerRecords<String, String> receivedPOEvent = consumer.poll(Duration.ofMillis(15000));
@@ -233,7 +243,6 @@ public class StackTest {
             ProducerRecord<String, String> producerRecord = new ProducerRecord<>(sourceTopic,0,null, jsonMessage);
             Future<SendResult<String, String>> record = kafkaTemplate.send(producerRecord);
             offset = record.get().getRecordMetadata().offset();
-            offset += 209;
             kafkaTemplate.flush();
         } catch (Exception exception) {
             throw exception;

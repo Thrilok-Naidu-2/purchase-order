@@ -32,7 +32,7 @@ purchaseorder:
   endpoint: https://purchase-order-service-eun.ies.apps.mnscorpdev.net
 
 stackTest:
-  deploymentNames: purchase-order-service-extractor-n,purchase-order-service-webservice-n
+  deploymentNames: purchase-order-service-extractor-n,purchase-order-service-ext-send-events-n,purchase-order-service-webservice-n
 
 
 
