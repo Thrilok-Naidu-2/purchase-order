@@ -65,7 +65,7 @@ import static org.assertj.core.api.Assertions.fail;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Tests for the Kafka -> Webservice API connection.
+ * Tests for the Kafka -> Webservice API connection & Extractor-Send-Events
  */
 @ExtendWith(SpringExtension.class)
 @DirtiesContext
@@ -97,15 +97,6 @@ public class StackTest {
     @Value("${spring.kafka.destinationTopic}")
     private String destinationTopic;
 
-    @Value("${spring.kafka.bootstrap-servers}")
-    private String bootstrapServer;
-
-    @Value("${spring.kafka.group}")
-    private String groupId;
-
-    @Value("${spring.kafka.properties.sasl.jaas.config}")
-    private String jaasConfig;
-
     @Autowired
     private ApplicationConfig applicationConfig;
 
@@ -114,6 +105,9 @@ public class StackTest {
 
     @Autowired
     private HttpUtils httpUtils;
+
+    @Autowired
+    private Consumer<String,String> consumer;
 
     private String baseApiPath;
 
@@ -128,10 +122,6 @@ public class StackTest {
     private String expectedInitialOrderRef = "Q117335754";
 
     private String namespace = "esi-dev";
-
-    public static final int OFFSET_DIFFERENCE_BETWEEN_SOURCE_AND_DESTINATION_TOPICS = 209;
-
-    private long offset;
 
     private String jsonMessage;
 
@@ -157,6 +147,7 @@ public class StackTest {
 
     @Test
     public void shouldGetLocationWhenMessageIsPushedToKafka() throws Exception {
+        //If you have java version lower than 11.0.8 comment the podStatusCheck() function to avoid SSL error at runtime in local
         //podStatusCheck();
         useJsonFromFile(PO_JSON_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
@@ -168,21 +159,10 @@ public class StackTest {
     }
 
     private void checkForEventOutput() throws IOException, InterruptedException {
-        Consumer<String, String> consumer = createConsumer();
         consumer.subscribe(Collections.singletonList(destinationTopic));
         int pollTryCount = 0;
-        /*
-        * Here we are trying to fetch the message using the offset for that consumer.seekToEnd() is not consistent in returning the last offset
-        * So here we are using the offset difference between source and destination topic and adding this difference
-        * with last offset of source topic will give the latest offset of destination topic
-        * By this way we can get the latest offset of destination topic to poll the correct message using consumer.seek()
-        * Without the consumer.seek() method the message returned from polling will be random and hard to predict and assert
-        */
-        offset += OFFSET_DIFFERENCE_BETWEEN_SOURCE_AND_DESTINATION_TOPICS;
         while (true) {
-            //consumer.seekToEnd(Collections.singletonList(new TopicPartition(destinationTopic,0)));
             final ConsumerRecords<String, String> receivedPOEvent = consumer.poll(Duration.ofMillis(15000));
-            //consumer.seek(new TopicPartition(destinationTopic,0),offset);
             if (receivedPOEvent.count() == 0) {
                 pollTryCount++;
                 if (pollTryCount > 5) {
@@ -242,7 +222,6 @@ public class StackTest {
         try {
             ProducerRecord<String, String> producerRecord = new ProducerRecord<>(sourceTopic,0,null, jsonMessage);
             Future<SendResult<String, String>> record = kafkaTemplate.send(producerRecord);
-            offset = record.get().getRecordMetadata().offset();
             kafkaTemplate.flush();
         } catch (Exception exception) {
             throw exception;
@@ -316,26 +295,6 @@ public class StackTest {
 
     private boolean isResponseStatusSuccess() {
         return response.getStatusLine().getStatusCode() == HttpStatus.OK.value();
-    }
-
-    private  Consumer<String, String> createConsumer() {
-        final Properties props = new Properties();
-        props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServer);
-        props.put(ConsumerConfig.GROUP_ID_CONFIG, "stackTest-consumer");
-        props.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
-        props.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
-        props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG,"latest");
-        props.put(ConsumerConfig.HEARTBEAT_INTERVAL_MS_CONFIG, 10000);
-        props.put(ConsumerConfig.SESSION_TIMEOUT_MS_CONFIG, 30000);
-        props.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG,"false");
-        props.put(ConsumerConfig.MAX_POLL_RECORDS_CONFIG,"1");
-        props.put(CommonClientConfigs.SECURITY_PROTOCOL_CONFIG, "SASL_SSL");
-        props.put(SaslConfigs.SASL_MECHANISM, "PLAIN");
-        props.put(SaslConfigs.SASL_JAAS_CONFIG, jaasConfig );
-
-        // Create the consumer using props.
-        final Consumer<String, String> consumer = new KafkaConsumer<>(props);
-        return consumer;
     }
 
 }

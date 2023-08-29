@@ -8,7 +8,7 @@ spring:
     bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
     sourceTopic: gts-es-ds-i2726-pvt
     destinationTopic: gts-es-ds-purchaseorder-events
-    group: gts-es-ds-purchase_order_send_events-consumer
+    group: stackTest-consumer
     concurrency: 2
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
