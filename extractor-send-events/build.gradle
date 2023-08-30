@@ -34,7 +34,7 @@ dependencies {
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
 
     testImplementation "io.rest-assured:json-schema-validator"
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.1301"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.14"
     integrationTestImplementation "org.springframework.kafka:spring-kafka-test"
 
 }
