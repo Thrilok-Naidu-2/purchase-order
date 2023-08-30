@@ -130,7 +130,7 @@ public class POIntegrationTest {
         consumerProps.put("value.deserializer", StringDeserializer.class);
         consumerProps.put("group.id", "Group-" + UUID.randomUUID());
         consumerProps.put("auto.offset.reset", "earliest");
-        consumerProps.put("enable.auto.commit", "false");
+        consumerProps.put("enable.auto.commit", "true");
         consumerProps.put("serializer.encoding", "UTF8");
         consumerProps.put("max.poll.records", "1000");
         consumerProps.put("key.serializer", StringSerializer.class);

@@ -85,8 +85,6 @@ public class AcceptanceTest {
 
     @BeforeAll
     public static void beforeAll() {
-        System.setProperty("appender", "logstashConsoleAppender");
-        System.setProperty("elasticSearchUrl", "");
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
         System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
     }
@@ -99,9 +97,6 @@ public class AcceptanceTest {
 
     @Test
     public void shouldSendPOEvent() throws Exception {
-
-        //In this current test case the polling of the message is not proper. For now removing this from the pipeline
-        //The issue has to be addressed and fixed as a workaround integration test has been introduced.
 
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
         consumer.subscribe(Collections.singletonList(purchaseOrderOutputEventTopic));
