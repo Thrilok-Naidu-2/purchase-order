@@ -104,8 +104,8 @@ public class AcceptanceTest {
     @Test
     public void shouldSendPOEvent() throws Exception {
 
-        Consumer<String, String> consumer = configureConsumer();
-        //Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
+        //Consumer<String, String> consumer = configureConsumer();
+        Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
         consumer.subscribe(Collections.singletonList(purchaseOrderOutputEventTopic));
 
         final String POInputEvent = FileUtils.readFile(PO_INPUT_SAMPLE_JSON);
