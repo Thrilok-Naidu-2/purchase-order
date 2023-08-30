@@ -11,7 +11,10 @@ import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
+import org.apache.kafka.clients.consumer.KafkaConsumer;
 import org.apache.kafka.common.TopicPartition;
+import org.apache.kafka.common.serialization.StringDeserializer;
+import org.apache.kafka.common.serialization.StringSerializer;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -36,6 +39,9 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 @ExtendWith(SpringExtension.class)
@@ -98,7 +104,8 @@ public class AcceptanceTest {
     @Test
     public void shouldSendPOEvent() throws Exception {
 
-        Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
+        Consumer<String, String> consumer = configureConsumer();
+        //Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
         consumer.subscribe(Collections.singletonList(purchaseOrderOutputEventTopic));
 
         final String POInputEvent = FileUtils.readFile(PO_INPUT_SAMPLE_JSON);
@@ -129,8 +136,23 @@ public class AcceptanceTest {
     }
 
     private void putMessageOnKafka(final String topic, final String message) throws InterruptedException {
-        KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
         Thread.sleep(kafkaTimeout);
+        KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
+    }
+
+    private KafkaConsumer<String, String> configureConsumer() {
+        Map<String, Object> consumerProps = new HashMap<>();
+        consumerProps.put("bootstrap.servers", KAFKA_CONTAINER_EXTENSION.getBootstrapServer() );
+        consumerProps.put("key.deserializer", StringDeserializer.class);
+        consumerProps.put("value.deserializer", StringDeserializer.class);
+        consumerProps.put("group.id", "Group-" + UUID.randomUUID());
+        consumerProps.put("auto.offset.reset", "earliest");
+        consumerProps.put("enable.auto.commit", "true");
+        consumerProps.put("serializer.encoding", "UTF8");
+        consumerProps.put("max.poll.records", "1000");
+        consumerProps.put("key.serializer", StringSerializer.class);
+        consumerProps.put("value.serializer", StringSerializer.class);
+        return new KafkaConsumer<>(consumerProps);
     }
 
     private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedPOEvent) throws InterruptedException, IOException {
