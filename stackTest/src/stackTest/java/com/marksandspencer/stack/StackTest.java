@@ -148,7 +148,7 @@ public class StackTest {
     @Test
     public void shouldGetLocationWhenMessageIsPushedToKafka() throws Exception {
         //If you have java version lower than 11.0.8 comment the podStatusCheck() function to avoid SSL error at runtime in local
-        //podStatusCheck();
+        podStatusCheck();
         useJsonFromFile(PO_JSON_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
         assertExpectedNotInDatabase();
