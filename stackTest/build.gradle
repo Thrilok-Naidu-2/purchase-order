@@ -2,7 +2,31 @@ repositories {
     mavenCentral()
 }
 
-sourceSets {
+subprojects {
+    repositories {
+        mavenCentral()
+
+        maven {
+            credentials {
+                username repoManagerUsername
+                password repoManagerPassword
+            }
+            url "${repoManagerUrl}/DigitalInnovation/service-whisks/"
+        }
+    }
+}
+
+repositories {
+    maven {
+        url "https://repository-master.mulesoft.org/nexus/content/repositories/releases"
+    }
+    maven {
+        url "https://jitpack.io"
+    }
+}
+
+
+    sourceSets {
     stackTest {
         compileClasspath += main.output + test.output
         runtimeClasspath += main.output + test.output
