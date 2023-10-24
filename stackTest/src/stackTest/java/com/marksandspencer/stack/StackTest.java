@@ -9,25 +9,16 @@ import com.marksandspencer.stack.domain.PurchaseOrder;
 import com.marksandspencer.stack.domain.event.PurchaseOrderEvent;
 import com.marksandspencer.stack.helper.HttpUtils;
 import com.marksandspencer.stack.repository.PurchaseOrderRepository;
+import com.marksandspencer.test.utils.stacktest.EventsOutputCheck;
+import com.marksandspencer.test.utils.stacktest.KubePodStatusCheck;
 import com.marksandspencer.utils.files.FileUtils;
-import io.kubernetes.client.openapi.ApiClient;
-import io.kubernetes.client.openapi.ApiException;
-import io.kubernetes.client.openapi.Configuration;
-import io.kubernetes.client.openapi.apis.AppsV1Api;
-import io.kubernetes.client.openapi.models.V1Deployment;
-import io.kubernetes.client.openapi.models.V1DeploymentSpec;
-import io.kubernetes.client.util.ClientBuilder;
 import io.kubernetes.client.util.KubeConfig;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
 import org.apache.kafka.clients.consumer.Consumer;
-import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
-import org.apache.kafka.clients.consumer.KafkaConsumer;
 import org.apache.kafka.clients.producer.ProducerRecord;
 import org.apache.kafka.common.TopicPartition;
-import org.apache.kafka.common.config.SaslConfigs;
-import org.apache.kafka.common.serialization.StringDeserializer;
 import org.json.JSONException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -47,12 +38,9 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.xml.sax.SAXException;
 
-import org.apache.kafka.clients.CommonClientConfigs;
-
 import javax.xml.parsers.ParserConfigurationException;
 import java.io.FileReader;
 import java.io.IOException;
-import java.time.Duration;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
@@ -61,7 +49,6 @@ import java.util.concurrent.Future;
 
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.fail;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -131,6 +118,10 @@ public class StackTest {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
+    private KubePodStatusCheck kubePodStatusCheck = new KubePodStatusCheck();
+
+    private EventsOutputCheck eventsOutputCheck = new EventsOutputCheck();
+
     @Autowired
     public StackTest(KafkaTemplate<String, String> kafkaTemplate) {
         this.kafkaTemplate = kafkaTemplate;
@@ -148,38 +139,14 @@ public class StackTest {
     @Test
     public void shouldGetLocationWhenMessageIsPushedToKafka() throws Exception {
         //If you have java version lower than 11.0.8 comment the podStatusCheck() function to avoid SSL error at runtime in local
-        podStatusCheck();
+        kubePodStatusCheck.podStatusCheck(KubeConfig.loadKubeConfig(new FileReader(System.getenv("DEV_KUBE_CONFIG_PATH"))),deploymentNames,namespace);
         useJsonFromFile(PO_JSON_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
         assertExpectedNotInDatabase();
         putMessageToKafka();
-        checkForEventOutput();
+        pollKafkaTopicAndAssertEventData(eventsOutputCheck.checkForEventOutput(consumer,destinationTopic,5,15000,true));
         pollRequests(PATH_INITIAL_ORDER_REF + expectedInitialOrderRef + APPLICATION_NAME);
         assertResponseAsExpected();
-    }
-
-    private void checkForEventOutput() throws IOException, InterruptedException {
-        consumer.subscribe(Collections.singletonList(destinationTopic));
-        int pollTryCount = 0;
-        while (true) {
-            final ConsumerRecords<String, String> receivedPOEvent = consumer.poll(Duration.ofMillis(15000));
-            if (receivedPOEvent.count() == 0) {
-                pollTryCount++;
-                if (pollTryCount > 5) {
-                    System.out.println("Failing the testcase as there are no records polled from consumer");
-                    assertEquals(false , receivedPOEvent.isEmpty());
-                    break;
-                }
-                continue;
-            }
-            if (receivedPOEvent.count() > 0) {
-                assertEquals(receivedPOEvent.isEmpty(), false);
-                pollKafkaTopicAndAssertEventData(receivedPOEvent);
-                consumer.commitAsync();
-                break;
-            }
-        }
-        consumer.close();
     }
 
     private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedPOEvent) throws InterruptedException, IOException {
@@ -192,30 +159,6 @@ public class StackTest {
         assertEquals(msgID, poEventData.getData().getMessageId());
         assertNotNull(poEventData.getData());
         assertEquals(EXPECTED_ORDER_NO, poEventData.getData().getOrderNumber());
-    }
-
-    private void podStatusCheck() throws IOException, InterruptedException {
-            KubeConfig kubeConfig =  KubeConfig.loadKubeConfig(new FileReader(System.getenv("DEV_KUBE_CONFIG_PATH")));
-            ApiClient client = ClientBuilder.kubeconfig((kubeConfig)).build();
-            Configuration.setDefaultApiClient(client);
-            AppsV1Api appsApi = new AppsV1Api();
-            deploymentNames.stream().forEach(deploymentName ->{
-                try {
-                    V1Deployment deployment = appsApi.readNamespacedDeployment(deploymentName, namespace, null);
-                    V1DeploymentSpec spec = deployment.getSpec();
-                    if (spec.getReplicas() == 0) {
-                        logger.info("No pod is up for the deployment: " + deploymentName);
-                        spec.setReplicas(1);
-                        appsApi.replaceNamespacedDeployment(deploymentName, namespace, deployment, null, null, null, null);
-                        logger.info("The pod is up for the deployment: " + deploymentName);
-                        Thread.sleep(15000);
-                    }
-                } catch (ApiException | InterruptedException e) {
-                    fail("The  given Deployment: "+deploymentName+" not found in the cluster");
-                    e.printStackTrace();
-                }
-            });
-            Thread.sleep(10000);
     }
 
     private void putMessageToKafka() throws ExecutionException, InterruptedException {
