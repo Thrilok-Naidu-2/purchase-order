@@ -366,7 +366,7 @@ jobs:
           subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0011
-          secret_keys: stacktest-credentials,stacktest-keystore
+          secret_keys: stacktest-credentials
       - name: Azure Common Key vault secrets
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
@@ -375,11 +375,10 @@ jobs:
           subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0008
-          secret_keys: pat-github
+          secret_keys: aks-kubeconfig-dev0001-esi-dev,pat-github
       - name: Stack test prep
         run: |
-          echo "${{env.stacktest-keystore}}" | base64 --decode > /tmp/keystore.jks
-          echo "${{env.stacktest-keystore}}" | base64 --decode > /tmp/truststore.jks
+          echo "${{env.aks-kubeconfig-dev0001-esi-dev}}" > /tmp/devkubeconfig.yaml
           echo "Triggering pr test for ${{env.APP_NAME}} source https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
           echo "======================="
           echo "${{env.stacktest-credentials}}" > /tmp/application-creds.yml
@@ -396,13 +395,12 @@ jobs:
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: stackTest
-          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml -Dcom.ibm.mq.cfg.useIBMCipherMappings=false -Dspring.profiles.active=dev -Dmq.sSLCipherSuite=TLS_RSA_WITH_AES_256_CBC_SHA256
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
           REPO_MANAGER_SECRET: ${{env.pat-github}}
           GRADLE_OPTS: -Dorg.gradle.native=false
-          JAVAX_NET_SSL_TRUSTSTORE_PATH: /tmp/keystore.jks
-          JAVAX_NET_SSL_KEYSTORE_PATH: /tmp/truststore.jks
+          DEV_KUBE_CONFIG_PATH: /tmp/devkubeconfig.yaml
           STACKTEST_APP_NAME: stackTest
       #==========================================================================================
 

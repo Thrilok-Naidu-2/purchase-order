@@ -1,54 +1,65 @@
 package com.marksandspencer.stack;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.ibm.mq.jms.MQQueueConnectionFactory;
 import com.marksandspencer.stack.configuration.ApplicationConfig;
-import com.marksandspencer.stack.configuration.MqPrimaryConfig;
 import com.marksandspencer.stack.domain.PurchaseOrder;
+import com.marksandspencer.stack.domain.event.PurchaseOrderEvent;
 import com.marksandspencer.stack.helper.HttpUtils;
 import com.marksandspencer.stack.repository.PurchaseOrderRepository;
+import com.marksandspencer.test.utils.stacktest.EventsOutputCheck;
+import com.marksandspencer.test.utils.stacktest.KubePodStatusCheck;
 import com.marksandspencer.utils.files.FileUtils;
+import io.kubernetes.client.util.KubeConfig;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
+import org.apache.kafka.clients.consumer.Consumer;
+import org.apache.kafka.clients.consumer.ConsumerRecords;
+import org.apache.kafka.clients.producer.ProducerRecord;
+import org.apache.kafka.common.TopicPartition;
 import org.json.JSONException;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
-import org.springframework.jms.core.JmsTemplate;
+import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.support.SendResult;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.xml.sax.SAXException;
 
 import javax.xml.parsers.ParserConfigurationException;
-import javax.xml.transform.TransformerException;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
 import java.io.IOException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.Optional;
+import java.util.*;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Future;
 
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
-
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Tests for the MQ -> Webservice API connection.
+ * Tests for the Kafka -> Webservice API connection & Extractor-Send-Events
  */
 @ExtendWith(SpringExtension.class)
 @DirtiesContext
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
-@SpringBootTest(classes = {ApplicationConfig.class,  MqPrimaryConfig.class})
+@SpringBootTest(classes = {ApplicationConfig.class})
 public class StackTest {
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
@@ -66,14 +77,17 @@ public class StackTest {
     @Value("${wait.time}")
     private int waitTime;
 
+    @Value("#{'${stackTest.deploymentNames}'.split(',')}")
+    private List<String> deploymentNames;
+
+    @Value("${spring.kafka.sourceTopic}")
+    private String sourceTopic;
+
+    @Value("${spring.kafka.destinationTopic}")
+    private String destinationTopic;
+
     @Autowired
     private ApplicationConfig applicationConfig;
-
-    @Autowired
-    private JmsTemplate jmsTemplate;
-
-    @Autowired
-    private MQQueueConnectionFactory mqQueueConnectionFactory;
 
     @Autowired
     private PurchaseOrderRepository purchaseOrderRepository;
@@ -81,24 +95,44 @@ public class StackTest {
     @Autowired
     private HttpUtils httpUtils;
 
+    @Autowired
+    private Consumer<String,String> consumer;
+
     private String baseApiPath;
 
     private String expected;
 
-    private String expectedId = "2117208713";
+    private static final String msgID = "0000004564028361";
 
-    private String offset = "1";
+    private static final String EXPECTED_ORDER_NO = "2117208713";
+
+    private String expectedId = "2117208712";
 
     private String expectedInitialOrderRef = "Q117335754";
 
-    private String jsonMessage;
+    private String namespace = "esi-dev";
 
+    private String jsonMessage;
 
     private HttpResponse response;
 
+    private final KafkaTemplate<String, String> kafkaTemplate;
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    private KubePodStatusCheck kubePodStatusCheck = new KubePodStatusCheck();
+
+    private EventsOutputCheck eventsOutputCheck = new EventsOutputCheck();
+
+    @Autowired
+    public StackTest(KafkaTemplate<String, String> kafkaTemplate) {
+        this.kafkaTemplate = kafkaTemplate;
+    }
+
     @BeforeAll
-    public static void setUpEnvVars() {
-        System.setProperty("com.ibm.mq.cfg.useIBMCipherMappings", "false");
+    public  void setUpEnvVars() throws IOException, InterruptedException {
+        //If you have java version lower than 11.0.8 comment the podStatusCheck() function to avoid SSL error at runtime in local
+        kubePodStatusCheck.podStatusCheck(KubeConfig.loadKubeConfig(new FileReader(System.getenv("DEV_KUBE_CONFIG_PATH"))),deploymentNames,namespace);
     }
 
     @BeforeEach
@@ -111,18 +145,37 @@ public class StackTest {
     }
 
     @Test
-    public void shouldGetLocationWhenMessageIsPushedToMq() throws Exception {
+    public void shouldGetLocationWhenMessageIsPushedToKafka() throws Exception {
         useJsonFromFile(PO_JSON_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
-
         assertExpectedNotInDatabase();
-
-        sendToPurchaseOrderMq();
+        putMessageToKafka();
+        pollKafkaTopicAndAssertEventData(eventsOutputCheck.checkForEventOutput(consumer,destinationTopic,5,15000,true));
         pollRequests(PATH_INITIAL_ORDER_REF + expectedInitialOrderRef + APPLICATION_NAME);
-
         assertResponseAsExpected();
     }
 
+    private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedPOEvent) throws InterruptedException, IOException {
+        assertNotNull(receivedPOEvent.records(new TopicPartition(destinationTopic, 0)).get(0), "Product Event not sent");
+        PurchaseOrderEvent poEventData = new ObjectMapper().readValue(receivedPOEvent.records(new TopicPartition(destinationTopic, 0)).get(0).value(), PurchaseOrderEvent.class);
+        assertEventData(poEventData);
+    }
+
+    private void assertEventData(PurchaseOrderEvent poEventData) {
+        assertEquals(msgID, poEventData.getData().getMessageId());
+        assertNotNull(poEventData.getData());
+        assertEquals(EXPECTED_ORDER_NO, poEventData.getData().getOrderNumber());
+    }
+
+    private void putMessageToKafka() throws ExecutionException, InterruptedException {
+        try {
+            ProducerRecord<String, String> producerRecord = new ProducerRecord<>(sourceTopic,0,null, jsonMessage);
+            Future<SendResult<String, String>> record = kafkaTemplate.send(producerRecord);
+            kafkaTemplate.flush();
+        } catch (Exception exception) {
+            throw exception;
+        }
+    }
 
     private void expectFromFile(final String fileName) {
         expected = FileUtils.readFile(fileName);
@@ -130,10 +183,6 @@ public class StackTest {
 
     private void useJsonFromFile(final String fileName) throws ParserConfigurationException, SAXException, IOException {
         jsonMessage = FileUtils.readFile(fileName);
-    }
-
-    private void sendToPurchaseOrderMq() throws TransformerException {
-        jmsTemplate.send(session -> session.createTextMessage(jsonMessage));
     }
 
     private void pollRequests(final String path) throws InterruptedException, AuthenticationException, IOException {

@@ -4,24 +4,35 @@ spring:
   data:
     mongodb:
       collectionName: PurchaseOrder_v2
+  kafka:
+    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    sourceTopic: gts-es-ds-i2726-pvt
+    destinationTopic: gts-es-ds-purchaseorder-events
+    group: stackTest-consumer
+    concurrency: 2
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: 1
+      compression-type: gzip
+      buffer-memory: 33554432
+      properties:
+        max.request.size: 25000000
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
+        jaas:
+          config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
+wait:
+  time: 15
 
 purchaseorder:
   endpoint: https://purchase-order-service-eun.ies.apps.mnscorpdev.net
 
-mq:
-  broker: 10.105.116.26
-  queueManager: A2ESA101
-  channel: ETS.APP.SVRCONN
-  port: 9414
-  host: a2esa101-dev.ets.apps.mnscorpdev.net
-  receive-timeout: 10000
-  username: admin
-  queue: ES.I2726.PO_I0180V2_FROM_MS.LCQ
-  sSLCipherSuite: TLS_RSA_WITH_AES_256_CBC_SHA256
-
-wait:
-  time: 15
-
+stackTest:
+  deploymentNames: purchase-order-service-extractor-n,purchase-order-service-ext-send-events-n,purchase-order-service-webservice-n
 
 
 
