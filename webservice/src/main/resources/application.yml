@@ -42,6 +42,10 @@ management:
       exposure:
         include: prometheus, health
 
+springdoc:
+  api-docs:
+    path: /api/purchaseorder/v1/api-docs
+
 ---
 spring:
   config:
