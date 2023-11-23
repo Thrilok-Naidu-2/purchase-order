@@ -64,7 +64,6 @@ spring:
     mongodb:
       collectionName: PurchaseOrder_v5
 
-
 ---
 spring:
   config:

@@ -34,6 +34,3 @@ purchaseorder:
 stackTest:
   deploymentNames: purchase-order-service-extractor-n,purchase-order-service-ext-send-events-n,purchase-order-service-webservice-n
 
-
-
-
