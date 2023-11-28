@@ -12,6 +12,8 @@ spring:
     mongodb:
       documentDb: false
       collectionName: PurchaseOrder
+  mvc:
+    throw-exception-if-no-handler-found: true
 
   aop:
     # We want output names of classes rather than the name of the proxy class
