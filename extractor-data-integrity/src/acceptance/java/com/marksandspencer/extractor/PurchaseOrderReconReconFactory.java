@@ -7,6 +7,10 @@ import java.util.List;
 
 public class PurchaseOrderReconReconFactory {
 
+    private PurchaseOrderReconReconFactory() {
+        throw new IllegalStateException("PurchaseOrderReconReconFactory class");
+    }
+
     public static List<PurchaseOrderRecon> getReconList() {
         List<PurchaseOrderRecon> reconList = new ArrayList<>(3);
         reconList.add(createPurchaseOrderRecon("0000001971898249", "4700544891"));

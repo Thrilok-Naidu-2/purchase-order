@@ -26,10 +26,6 @@ public class ApplicationConfig {
 	@Value("${spring.data.mongodb.dataIntegrityCollectionName}")
 	private String dataIntegrityCollectionName;
 
-	private static final String APP_NAME = "purchase-order-service-extractor-data-integrity";
-
-	private static final String TEST_APP_NAME = "purchase-order-service-extractor-data-integrity-test";
-
 
 	@Bean
 	public XStream i0882XStream() {
