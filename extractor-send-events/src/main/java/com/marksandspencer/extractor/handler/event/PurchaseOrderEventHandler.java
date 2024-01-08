@@ -67,7 +67,7 @@ public class PurchaseOrderEventHandler {
 		cloudEvent.setTime(OffsetDateTime.now());
 		cloudEvent.setDataContentType(DataContentType.APPLICATION_JSON_TYPE);
 		PurchaseOrderEventData purchaseOrderEventData = new PurchaseOrderEventData();
-		purchaseOrderEventData = generatePurchaseOrderEventData(purchaseOrderMsg , purchaseOrderEventData);
+		generatePurchaseOrderEventData(purchaseOrderMsg, purchaseOrderEventData);
 		cloudEvent.setData(purchaseOrderEventData);
 		return cloudEvent;
 	}

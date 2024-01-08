@@ -44,7 +44,7 @@ import java.util.concurrent.TimeUnit;
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration", "management.health.probes.enabled=true"})
 public class AcceptanceTest {
 
-    private static final String msgID = "0000002231217780";
+    private static final String MESSAGE_ID = "0000002231217780";
 
     @Autowired
     private KafkaMessageParser kafkaMessageParser;
@@ -67,10 +67,6 @@ public class AcceptanceTest {
     @Value("${kafkaeventhub.kafka.topic}")
     private String purchaseOrderOutputEventTopic;
 
-    private static final String PURCHASE_ORDER_ID = "4033565746";
-
-    private PurchaseOrderEventData expectedPurchaseOrderEventData;
-
     private static final String PO_INPUT_SAMPLE_JSON = "purchase-order-msg.json";
 
     private static final String SCHEMA_ERROR = "OutputEvent format mismatch";
@@ -90,7 +86,7 @@ public class AcceptanceTest {
     }
 
     @BeforeEach
-    public void setUp() throws Exception {
+    public void setUp() {
         KAFKA_CONTAINER_EXTENSION.createProducer();
     }
 
@@ -102,30 +98,34 @@ public class AcceptanceTest {
         consumer.subscribe(Collections.singletonList(purchaseOrderOutputEventTopic));
 
         final String POInputEvent = FileUtils.readFile(PO_INPUT_SAMPLE_JSON);
-        putMessageOnKafka(topic, POInputEvent);
-        poListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(1000);
+        try {
+            putMessageOnKafka(topic, POInputEvent);
+            poListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+            Thread.sleep(1000);
 
-        int pollTryCount = 0;
-        while (true) {
-            final ConsumerRecords<String, String> receivedPOEvent = consumer.poll(Duration.ofMillis(1000));
-            if (receivedPOEvent.count() == 0) {
-                pollTryCount++;
-                if (pollTryCount > 5) {
-                    System.out.println("Failing the testcase as there are no records polled from consumer");
-                    assertEquals(false , receivedPOEvent.isEmpty());
+            int pollTryCount = 0;
+            while (true) {
+                final ConsumerRecords<String, String> receivedPOEvent = consumer.poll(Duration.ofMillis(1000));
+                if (receivedPOEvent.count() == 0) {
+                    pollTryCount++;
+                    if (pollTryCount > 5) {
+                        logger.info("Failing the testcase as there are no records polled from consumer");
+                        assertEquals(false, receivedPOEvent.isEmpty());
+                        break;
+                    }
+                    continue;
+                }
+                if (receivedPOEvent.count() > 0) {
+                    assertEquals(receivedPOEvent.isEmpty(), false);
+                    pollKafkaTopicAndAssertEventData(receivedPOEvent);
+                    consumer.commitAsync();
                     break;
                 }
-                continue;
-            }
-            if (receivedPOEvent.count() > 0) {
-                assertEquals(receivedPOEvent.isEmpty(), false);
-                pollKafkaTopicAndAssertEventData(receivedPOEvent);
-                consumer.commitAsync();
-                break;
             }
         }
-        consumer.close();
+        finally {
+            consumer.close();
+        }
     }
 
     private void putMessageOnKafka(final String topic, final String message) throws InterruptedException {
@@ -141,7 +141,7 @@ public class AcceptanceTest {
 
     private void assertEventData(PurchaseOrderEvent poEventData) {
         testOutputEventSchema(poEventData);
-        assertEquals(msgID, poEventData.getData().getMessageId());
+        assertEquals(MESSAGE_ID, poEventData.getData().getMessageId());
         assertNotNull(poEventData.getData());
         assertEquals(EXPECTED_ORDER_NO, poEventData.getData().getOrderNumber());
     }
