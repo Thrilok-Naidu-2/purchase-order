@@ -19,6 +19,7 @@ import com.marksandspencer.webservice.service.PurchaseOrderService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.v3.oas.annotations.Operation;
+import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,6 +28,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.util.MultiValueMap;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -80,11 +82,11 @@ public class PurchaseOrderController {
                     value = "Sorting criteria in the format: property(,asc|desc). "
                             + "Default sort order is ascending. "
                             + "Multiple sort criteria are supported.")})
-    public ResponseEntity<PurchaseOrderDetailsListingWrapper> getPurchaseOrderByInitialOrderRef(final Pageable pageable, @RequestBody final InitialOrderRefs initialOrderRefs) {
+    public ResponseEntity<PurchaseOrderListingWrapper> getPurchaseOrderByInitialOrderRef(final Pageable pageable, @RequestBody final InitialOrderRefs initialOrderRefs) {
         validateInitialOrderRef(initialOrderRefs);
         Page<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByInitialOrderRefs(pageable, initialOrderRefs);
         logger.debug("Service has been called {} ", initialOrderRefs);
-        return new ResponseEntity(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
+        return new ResponseEntity<PurchaseOrderListingWrapper>(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
     }
 
     @Operation(summary = "Returns the list of Purchase Order list with the  Order Number")
@@ -102,7 +104,7 @@ public class PurchaseOrderController {
         validateOrderNumbersRequest(orderNumbers);
         Page<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByOrderNumbers(pageable, orderNumbers);
         logger.debug("getPurchaseOrderByOrderNumbers service has been called {} ", orderNumbers);
-        return new ResponseEntity(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
+        return new ResponseEntity<PurchaseOrderDetailsListingWrapper>((MultiValueMap<String, String>) new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
     }
 
     @Operation(summary = "This will return a list of all the purchase with some key attributes and the hypermedia for paging.")
@@ -116,7 +118,7 @@ public class PurchaseOrderController {
                     value = "Sorting criteria in the format: property(,asc|desc). "
                             + "Default sort order is ascending. "
                             + "Multiple sort criteria are supported.")})
-    public ResponseEntity<PurchaseOrderDetailListingWrapper> getAllPurchaseOrdersForPid(final Pageable pageable,
+    public ResponseEntity<PurchaseOrderDetailsListWrapper> getAllPurchaseOrdersForPid(final Pageable pageable,
                                                                                         @RequestParam(value = "ProductId", required = false) final String productId,
                                                                                         @RequestParam(value = "DeliveryDateFrom", required = false) final String deliveryDateFrom,
                                                                                         @RequestParam(value = "DeliveryDateTo", required = false) final String deliveryDateTo,
@@ -127,7 +129,7 @@ public class PurchaseOrderController {
         if (pageable.getPageSize() > maximumPageSizeForPo) {
             throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForPo);
         }
-        return new ResponseEntity(new PurchaseOrderDetailsListWrapper((PageImpl<PurchaseOrderWrapper>) purchaseOrderService.getPurchaseOrderListingsByDate(productId, pageable, deliveryDateFrom, deliveryDateTo, orderType, ofNullable(purchaseOrderType))), HttpStatus.OK);
+        return new ResponseEntity<PurchaseOrderDetailsListWrapper>(new PurchaseOrderDetailsListWrapper((PageImpl<PurchaseOrderWrapper>) purchaseOrderService.getPurchaseOrderListingsByDate(productId, pageable, deliveryDateFrom, deliveryDateTo, orderType, ofNullable(purchaseOrderType))), HttpStatus.OK);
     }
 
     private void validateInitialOrderRef(final String initialOrderRef) {

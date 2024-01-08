@@ -8,13 +8,13 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class OrderNumbers {
 
-    private List<String> orderNumbers;
+    private List<String> orderIds;
 
     public List<String> getOrderNumbers() {
-        return orderNumbers;
+        return orderIds;
     }
 
     public void setOrderNumbers(List<String> orderNumbers) {
-        this.orderNumbers = orderNumbers;
+        this.orderIds = orderNumbers;
     }
 }
