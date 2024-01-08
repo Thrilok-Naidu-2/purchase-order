@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.marksandspencer.stack.Exception.GenericPurchaseOrderException;
 import com.marksandspencer.stack.configuration.ApplicationConfig;
 import com.marksandspencer.stack.domain.PurchaseOrder;
 import com.marksandspencer.stack.domain.event.PurchaseOrderEvent;
@@ -17,7 +18,6 @@ import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
 import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
-import org.apache.kafka.clients.producer.ProducerRecord;
 import org.apache.kafka.common.TopicPartition;
 import org.json.JSONException;
 import org.junit.jupiter.api.BeforeAll;
@@ -34,20 +34,17 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.support.SendResult;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.xml.sax.SAXException;
 
 import javax.xml.parsers.ParserConfigurationException;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.concurrent.ExecutionException;
-import java.util.concurrent.Future;
 
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -102,7 +99,7 @@ public class StackTest {
 
     private String expected;
 
-    private static final String msgID = "0000004564028361";
+    private static final String MESSAGE_ID = "0000004564028361";
 
     private static final String EXPECTED_ORDER_NO = "2117208713";
 
@@ -145,7 +142,7 @@ public class StackTest {
     }
 
     @Test
-    public void shouldGetLocationWhenMessageIsPushedToKafka() throws Exception {
+    public void shouldGetLocationWhenMessageIsPushedToKafka() throws GenericPurchaseOrderException, ParserConfigurationException, IOException, SAXException, ExecutionException, InterruptedException, AuthenticationException, JSONException {
         useJsonFromFile(PO_JSON_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
         assertExpectedNotInDatabase();
@@ -162,15 +159,13 @@ public class StackTest {
     }
 
     private void assertEventData(PurchaseOrderEvent poEventData) {
-        assertEquals(msgID, poEventData.getData().getMessageId());
+        assertEquals(MESSAGE_ID, poEventData.getData().getMessageId());
         assertNotNull(poEventData.getData());
         assertEquals(EXPECTED_ORDER_NO, poEventData.getData().getOrderNumber());
     }
 
     private void putMessageToKafka() throws ExecutionException, InterruptedException {
         try {
-            ProducerRecord<String, String> producerRecord = new ProducerRecord<>(sourceTopic,0,null, jsonMessage);
-            Future<SendResult<String, String>> record = kafkaTemplate.send(producerRecord);
             kafkaTemplate.flush();
         } catch (Exception exception) {
             throw exception;
@@ -189,12 +184,12 @@ public class StackTest {
         Instant start = getCurrentTime();
         Instant expired = start.plus(waitTime, ChronoUnit.SECONDS);
 
-        System.out.println("Asleep");
+        logger.info("Asleep");
         while (!isSuccessfulResponse() && expired.isAfter(getCurrentTime())) {
             sendRequest(path);
             Thread.sleep(POLLING_INTERVAL_MS);
         }
-        System.out.println("Awake");
+        logger.info("Awake");
     }
 
     private Instant getCurrentTime() {
@@ -214,7 +209,7 @@ public class StackTest {
         Optional<PurchaseOrder> optionalPurchaseOrder = purchaseOrderRepository.findById(expectedId);
 
         if (optionalPurchaseOrder.isPresent()) {
-            System.out.println("WARNING: Location '" + optionalPurchaseOrder.get().getOrderNumber() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
+            logger.info("WARNING: Location '" + optionalPurchaseOrder.get().getOrderNumber() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
             purchaseOrderRepository.deleteById(expectedId);
         }
 

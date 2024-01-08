@@ -61,7 +61,7 @@ public class ApplicationConfig {
 	}
 
 	@Bean
-	public SSLContext sslContext() throws Exception {
+	public SSLContext sslContext() {
 		var sslFactorBuilder = SSLFactory.builder();
 		sslFactorBuilder.withDefaultTrustMaterial();
 		sslFactorBuilder.withProtocols("TLSv1.2");
