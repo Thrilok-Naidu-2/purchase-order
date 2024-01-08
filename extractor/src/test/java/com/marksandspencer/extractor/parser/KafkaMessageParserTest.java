@@ -6,9 +6,11 @@ import com.marksandspencer.extractor.exception.PurchaseOrderHandlerException;
 import com.marksandspencer.extractor.util.PurchaseOrderMsgCreator;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
+import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.function.Executable;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -56,9 +58,19 @@ public class KafkaMessageParserTest {
 		when(objectMapper.readValue(json, PurchaseOrderMsg.class)).thenThrow(new PurchaseOrderHandlerException("Invalid JSON"));
 
 		assertThrows(PurchaseOrderHandlerException.class,
-				() -> kafkaMessageParser.unmarshal(new ConsumerRecord<String, String>("test_topic",
-						0, 0L, "mykey", json)));
+				getExecutable(json));
 		verify(objectMapper, times(1)).readValue(json, PurchaseOrderMsg.class);
+	}
+
+	@NotNull
+	private Executable getExecutable(String json) {
+		return new Executable() {
+			@Override
+			public void execute() throws Throwable {
+				kafkaMessageParser.unmarshal(new ConsumerRecord<String, String>("test_topic",
+						0, 0L, "mykey", json));
+			}
+		};
 	}
 
 

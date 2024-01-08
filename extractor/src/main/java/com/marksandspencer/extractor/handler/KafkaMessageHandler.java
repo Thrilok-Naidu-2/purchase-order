@@ -34,9 +34,9 @@ public class KafkaMessageHandler {
 		this.purchaseOrderRepository = purchaseOrderRepository;
 	}
 
-	public void process(final ConsumerRecord<?, ?> record) {
+	public void process(final ConsumerRecord<?, ?> consumerRecord) {
 		try {
-			PurchaseOrderMsg purchaseOrderMsg = kafkaMessageParser.unmarshal(record);
+			PurchaseOrderMsg purchaseOrderMsg = kafkaMessageParser.unmarshal(consumerRecord);
 			purchaseOrderReconHandler.process(purchaseOrderMsg);
 			process(purchaseOrderMsg);
 		} catch (Exception e) {
