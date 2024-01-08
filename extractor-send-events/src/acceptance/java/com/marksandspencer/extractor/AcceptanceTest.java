@@ -5,7 +5,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.event.PurchaseOrderEvent;
-import com.marksandspencer.extractor.domain.event.PurchaseOrderEventData;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.utils.files.FileUtils;
@@ -123,9 +122,7 @@ public class AcceptanceTest {
                 }
             }
         }
-        finally {
-            consumer.close();
-        }
+        finally { consumer.close(); }
     }
 
     private void putMessageOnKafka(final String topic, final String message) throws InterruptedException {
