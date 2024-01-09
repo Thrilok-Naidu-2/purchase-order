@@ -121,8 +121,10 @@ public class AcceptanceTest {
                     break;
                 }
             }
+        } finally {
+            consumer.close();
         }
-        finally { consumer.close(); }
+
     }
 
     private void putMessageOnKafka(final String topic, final String message) throws InterruptedException {
