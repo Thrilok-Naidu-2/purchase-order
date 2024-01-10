@@ -3,7 +3,6 @@ package com.marksandspencer.webservice.factory;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.fasterxml.jackson.annotation.JsonRootName;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
@@ -38,56 +37,55 @@ import java.util.List;
             "lineItems"})
 
 public class PurchaseOrderListDTO {
-        @JsonProperty("orderNumber")
-        @Id
-        private String orderNumber;
 
-        @JsonProperty("orderType")
-        private OrderType orderType;
+    @JsonProperty("orderNumber")
+    @Id
+    private String orderNumber;
 
-        @JsonProperty("msgType")
-        private MsgType msgType;
+    @JsonProperty("orderType")
+    private OrderType orderType;
 
-        @JsonProperty("sendingLocationType")
-        private SendingLocationType sendingLocationType;
+    @JsonProperty("msgType")
+    private MsgType msgType;
 
-        @JsonProperty("sendingLocationId")
-        private String sendingLocationId;
+    @JsonProperty("sendingLocationType")
+    private SendingLocationType sendingLocationType;
 
+    @JsonProperty("sendingLocationId")
+    private String sendingLocationId;
 
-        @JsonProperty("purchDept")
-        private String purchDept;
+    @JsonProperty("purchDept")
+    private String purchDept;
 
-        @JsonProperty("timestamp")
-        @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-        @JsonSerialize(using = CustomInstantIsoSerializer.class)
-        private Instant timestamp;
+    @JsonProperty("timestamp")
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    private Instant timestamp;
 
-        @JsonProperty("initialOrderRef")
-        private String initialOrderRef;
+    @JsonProperty("initialOrderRef")
+    private String initialOrderRef;
 
-        @JsonProperty("initialOrderDate")
-        @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
-        @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-        private LocalDate initialOrderDate;
+    @JsonProperty("initialOrderDate")
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    private LocalDate initialOrderDate;
 
-        @JsonProperty("receivingLocationType")
-        private ReceivingLocationType receivingLocationType;
+    @JsonProperty("receivingLocationType")
+    private ReceivingLocationType receivingLocationType;
 
-        @JsonProperty("receivingLocationId")
-        private String receivingLocationId;
+    @JsonProperty("receivingLocationId")
+    private String receivingLocationId;
 
+    @JsonProperty("requestedDeliveryDate")
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    private LocalDate requestedDeliveryDate;
 
-        @JsonProperty("requestedDeliveryDate")
-        @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
-        @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-        private LocalDate requestedDeliveryDate;
+    @JsonProperty("orderingPartyId")
+    private String orderingPartyId;
 
-        @JsonProperty("orderingPartyId")
-        private String orderingPartyId;
-
-        @JsonProperty("lineItems")
-        private List<LineItem> lineItems = null;
+    @JsonProperty("lineItems")
+    private List<LineItem> lineItems = null;
 
     public String getOrderNumber() {
         return orderNumber;

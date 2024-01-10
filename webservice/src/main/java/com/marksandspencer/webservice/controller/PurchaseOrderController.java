@@ -9,7 +9,6 @@ import com.marksandspencer.webservice.domain.request.enums.OrderType;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
 import com.marksandspencer.webservice.domain.wrappers.request.OrderNumbers;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailsListWrapper;
-import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailListingWrapper;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailsListingWrapper;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderListingWrapper;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderWrapper;
@@ -19,7 +18,6 @@ import com.marksandspencer.webservice.service.PurchaseOrderService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.v3.oas.annotations.Operation;
-import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -129,7 +127,8 @@ public class PurchaseOrderController {
         if (pageable.getPageSize() > maximumPageSizeForPo) {
             throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForPo);
         }
-        return new ResponseEntity<PurchaseOrderDetailsListWrapper>(new PurchaseOrderDetailsListWrapper((PageImpl<PurchaseOrderWrapper>) purchaseOrderService.getPurchaseOrderListingsByDate(productId, pageable, deliveryDateFrom, deliveryDateTo, orderType, ofNullable(purchaseOrderType))), HttpStatus.OK);
+        return new ResponseEntity<PurchaseOrderDetailsListWrapper>(
+                new PurchaseOrderDetailsListWrapper((PageImpl<PurchaseOrderWrapper>) purchaseOrderService.getPurchaseOrderListingsByDate(productId, pageable, deliveryDateFrom, deliveryDateTo, orderType, ofNullable(purchaseOrderType))), HttpStatus.OK);
     }
 
     private void validateInitialOrderRef(final String initialOrderRef) {

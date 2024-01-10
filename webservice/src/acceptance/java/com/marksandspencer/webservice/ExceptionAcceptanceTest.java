@@ -47,7 +47,7 @@ public class ExceptionAcceptanceTest {
     @MockBean(name = "purchaseOrderController")
     private PurchaseOrderController mockPurchaseOrderController;
 
-    private String Message = "message";
+    private static String MESSAGE = "message";
 
     @Test
     @DisplayName("Testing POST/will return  Server Exception for invalid Order Number")
@@ -66,7 +66,7 @@ public class ExceptionAcceptanceTest {
                 .then()
                 .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_INTERNAL_SERVER_ERROR)
-                .body(Message, containsString(ERROR_MESSAGE));
+                .body(MESSAGE, containsString(ERROR_MESSAGE));
     }
 
     @Test
@@ -81,7 +81,7 @@ public class ExceptionAcceptanceTest {
                 .then()
                 .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_NOT_FOUND)
-                .body(Message, containsString(ERROR_MESSAGE));
+                .body(MESSAGE, containsString(ERROR_MESSAGE));
 
     }
 
@@ -97,6 +97,6 @@ public class ExceptionAcceptanceTest {
                 .then()
                 .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_BAD_REQUEST)
-                .body(Message, containsString(ERROR_MESSAGE));
+                .body(MESSAGE, containsString(ERROR_MESSAGE));
     }
 }

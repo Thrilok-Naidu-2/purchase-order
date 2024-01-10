@@ -44,9 +44,9 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-import static io.restassured.RestAssured.*;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
+import static io.restassured.RestAssured.config;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertAll;
@@ -318,8 +318,7 @@ public class AcceptanceTest {
     @Test
     @DisplayName("Testing GET /listing with todate empty")
     public void testGetPurchaseOrderListingByProductIdAndFromDate() throws  NoPurchaseOrderFoundException, ValidationException {
-
-        final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + productId+ purchaseOrderList.get(0).getLineItems().get(0).getProductId()
+        final String path = baseUrl + port + purchaseOrderServiceUri + LISTING_FOR_PRODUCT_BY_DATE_PRODUCT_ID_ENDPOINT + productId + purchaseOrderList.get(0).getLineItems().get(0).getProductId()
                 + "&DeliveryDateFrom=" + purchaseOrderList.get(0).getRequestedDeliveryDate() + APPLICATION_NAME_AS_PARAM;
         Response response = given().config(relaxedValidationConfig).contentType(ContentType.JSON).get(path);
 
