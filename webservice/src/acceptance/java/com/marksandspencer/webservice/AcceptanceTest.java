@@ -108,7 +108,7 @@ public class AcceptanceTest {
     @Autowired
     private static PurchaseOrderRepository purchaseOrderRepository;
 
-    private  static List<PurchaseOrder> purchaseOrderList = null;
+    private List<PurchaseOrder> purchaseOrderList = null;
 
     private static final String APPLICATION_NAME_AS_FIRST_PARAM = "?applicationName=test";
 
@@ -163,8 +163,11 @@ public class AcceptanceTest {
     }
 
     @BeforeEach
-    public static void setUp() throws IOException {
+    public void setUp() throws IOException {
         purchaseOrderList = givenPurchaseOrderList("purchase-order-listing.example.json");
+    }
+
+    static {
         RestAssured.authentication = basic(user, password);
     }
 
@@ -245,7 +248,7 @@ public class AcceptanceTest {
         given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(initialOrderRefs).post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST);
     }
 
-    private static List<PurchaseOrder> givenPurchaseOrderList(String path) throws IOException {
+    private List<PurchaseOrder> givenPurchaseOrderList(String path) throws IOException {
         List<PurchaseOrder> expectedPurchaseOrder = getPurchaseOrderListFromFile(path);
         purchaseOrderRepository.saveAll(expectedPurchaseOrder);
         return expectedPurchaseOrder;
