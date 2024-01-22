@@ -124,7 +124,7 @@ configure(subprojects.findAll {it.name !in ["stackTest"] }) {
 
     jib {
         from {
-            image = "gcr.io/distroless/java11-debian11:latest"
+            image = "gcr.io/distroless/java17-debian12:latest"
         }
 
         to {
