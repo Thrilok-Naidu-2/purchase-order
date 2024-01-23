@@ -112,7 +112,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 	protected ResponseEntity<Object> handleNoHandlerFoundException(NoHandlerFoundException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
 		String infoRef = logInfo(ex);
 		headers.setContentType(MediaType.APPLICATION_JSON);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + infoRef), headers, HttpStatus.BAD_REQUEST);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + infoRef), headers, HttpStatus.NOT_FOUND);
 	}
 //TODO: Remove handleHttpMediaTypeNotSupported function during Springboot upgrade
 }

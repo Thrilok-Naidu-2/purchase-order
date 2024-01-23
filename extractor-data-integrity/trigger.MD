@@ -11,3 +11,4 @@
 * Trigger for new build
 * Trigger for MFS-8004
 * Trigger for MFS-7805
+* Trigger for MFS-8527
