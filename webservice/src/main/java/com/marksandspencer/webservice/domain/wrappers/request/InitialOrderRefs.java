@@ -15,14 +15,14 @@ import java.util.List;
 public class InitialOrderRefs {
 
     @JsonProperty("initialOrderRefs")
-    private List<String> initialOrderRef;
+    private List<String> InitialOrderRefs;
 
     public List<String> getInitialOrderRefs() {
-        return initialOrderRef;
+        return InitialOrderRefs;
     }
 
     public void setInitialOrderRefs(List<String> initialOrderRefs) {
-        this.initialOrderRef = initialOrderRefs;
+        this.InitialOrderRefs = initialOrderRefs;
     }
 
     @Override
@@ -34,21 +34,21 @@ public class InitialOrderRefs {
         final InitialOrderRefs that = (InitialOrderRefs) o;
 
         return new EqualsBuilder()
-                .append(initialOrderRef, that.initialOrderRef)
+                .append(InitialOrderRefs, that.InitialOrderRefs)
                 .isEquals();
     }
 
     @Override
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
-                .append(initialOrderRef)
+                .append(InitialOrderRefs)
                 .toHashCode();
     }
 
     @Override
     public String toString() {
         return "InitialOrderRefs{"
-                + "initialOrderRefs=" + initialOrderRef
+                + "initialOrderRefs=" + InitialOrderRefs
                 + '}';
     }
 }
