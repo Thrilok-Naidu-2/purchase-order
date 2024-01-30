@@ -80,11 +80,11 @@ public class PurchaseOrderController {
                     value = "Sorting criteria in the format: property(,asc|desc). "
                             + "Default sort order is ascending. "
                             + "Multiple sort criteria are supported.")})
-    public ResponseEntity<PurchaseOrderListingWrapper> getPurchaseOrderByInitialOrderRef(final Pageable pageable, @RequestBody final InitialOrderRefs initialOrderRefs) {
+    public ResponseEntity<PurchaseOrderDetailsListingWrapper> getPurchaseOrderByInitialOrderRef(final Pageable pageable, @RequestBody final InitialOrderRefs initialOrderRefs) {
         validateInitialOrderRef(initialOrderRefs);
         Page<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByInitialOrderRefs(pageable, initialOrderRefs);
         logger.debug("Service has been called {} ", initialOrderRefs);
-        return new ResponseEntity<PurchaseOrderListingWrapper>(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
+        return new ResponseEntity(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
     }
 
     @Operation(summary = "Returns the list of Purchase Order list with the  Order Number")
