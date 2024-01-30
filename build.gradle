@@ -34,7 +34,7 @@ configure(subprojects.findAll({!it.name.isEmpty()})) {
     apply plugin: "com.google.cloud.tools.jib"
 
 
-    sourceCompatibility = JavaVersion.VERSION_11
+    sourceCompatibility = JavaVersion.VERSION_17
 
     dependencies {
         implementation "org.springframework.boot:spring-boot-starter-validation"
@@ -124,7 +124,7 @@ configure(subprojects.findAll {it.name !in ["stackTest"] }) {
 
     jib {
         from {
-            image = "gcr.io/distroless/java11-debian11:latest"
+            image = "gcr.io/distroless/java17-debian12:latest"
         }
 
         to {
