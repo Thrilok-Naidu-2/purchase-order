@@ -366,7 +366,7 @@ public class AcceptanceTest {
         OrderNumbers orderNumbers = new OrderNumbers();
         orderNumbers.setOrderNumbers(Arrays.asList(ORDER_NUMBER_1, ORDER_NUMBER_2, ORDER_NUMBER_3, ORDER_NUMBER_4, ORDER_NUMBER_5));
         final String path = baseUrl + port + purchaseOrderServiceUri + ORDER_NUMBERS_END_POINT + APPLICATION_NAME_AS_FIRST_PARAM;
-        Response response = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(orderNumbers).post(path);
+        Response response = RestAssured.given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(orderNumbers).post(path);
 
         assertAll(
                 () -> Assertions.assertTrue(response.getStatusCode() == HttpStatus.SC_OK),
