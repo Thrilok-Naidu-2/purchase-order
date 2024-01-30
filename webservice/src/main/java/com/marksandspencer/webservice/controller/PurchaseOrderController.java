@@ -8,10 +8,7 @@ import com.marksandspencer.webservice.domain.enums.PurchaseOrderType;
 import com.marksandspencer.webservice.domain.request.enums.OrderType;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
 import com.marksandspencer.webservice.domain.wrappers.request.OrderNumbers;
-import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailsListWrapper;
-import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailsListingWrapper;
-import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderListingWrapper;
-import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderWrapper;
+import com.marksandspencer.webservice.domain.wrappers.response.*;
 import com.marksandspencer.webservice.exception.ServerException;
 import com.marksandspencer.webservice.exception.ValidationException;
 import com.marksandspencer.webservice.service.PurchaseOrderService;
@@ -102,8 +99,7 @@ public class PurchaseOrderController {
         validateOrderNumbersRequest(orderNumbers);
         Page<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByOrderNumbers(pageable, orderNumbers);
         logger.debug("getPurchaseOrderByOrderNumbers service has been called {} ", orderNumbers);
-        return new ResponseEntity<PurchaseOrderDetailsListingWrapper>((MultiValueMap<String, String>) new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
-    }
+        return new ResponseEntity(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);    }
 
     @Operation(summary = "This will return a list of all the purchase with some key attributes and the hypermedia for paging.")
     @GetMapping(value = "/v1/listing", produces = "application/json")
@@ -116,7 +112,7 @@ public class PurchaseOrderController {
                     value = "Sorting criteria in the format: property(,asc|desc). "
                             + "Default sort order is ascending. "
                             + "Multiple sort criteria are supported.")})
-    public ResponseEntity<PurchaseOrderDetailsListWrapper> getAllPurchaseOrdersForPid(final Pageable pageable,
+    public ResponseEntity<PurchaseOrderDetailListingWrapper> getAllPurchaseOrdersForPid(final Pageable pageable,
                                                                                         @RequestParam(value = "ProductId", required = false) final String productId,
                                                                                         @RequestParam(value = "DeliveryDateFrom", required = false) final String deliveryDateFrom,
                                                                                         @RequestParam(value = "DeliveryDateTo", required = false) final String deliveryDateTo,
@@ -127,7 +123,7 @@ public class PurchaseOrderController {
         if (pageable.getPageSize() > maximumPageSizeForPo) {
             throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForPo);
         }
-        return new ResponseEntity<PurchaseOrderDetailsListWrapper>(
+        return new ResponseEntity(
                 new PurchaseOrderDetailsListWrapper((PageImpl<PurchaseOrderWrapper>) purchaseOrderService.getPurchaseOrderListingsByDate(productId, pageable, deliveryDateFrom, deliveryDateTo, orderType, ofNullable(purchaseOrderType))), HttpStatus.OK);
     }
 
