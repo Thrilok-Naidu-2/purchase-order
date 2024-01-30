@@ -97,16 +97,16 @@ public class AcceptanceTest {
     private final RestAssuredConfig relaxedValidationConfig = config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
     @Value("${test.user.name}")
-    private static String user;
+    private  String user;
 
     @Value("${test.user.password}")
-    private static String password;
+    private  String password;
 
     @LocalServerPort
     private int port;
 
     @Autowired
-    private static PurchaseOrderRepository purchaseOrderRepository;
+    private  PurchaseOrderRepository purchaseOrderRepository;
 
     private List<PurchaseOrder> purchaseOrderList = null;
 
@@ -165,9 +165,6 @@ public class AcceptanceTest {
     @BeforeEach
     public void setUp() throws IOException {
         purchaseOrderList = givenPurchaseOrderList("purchase-order-listing.example.json");
-    }
-
-    static {
         RestAssured.authentication = basic(user, password);
     }
 
