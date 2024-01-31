@@ -145,7 +145,7 @@ public class StackTest {
     }
 
     @Test
-    public void shouldGetLocationWhenMessageIsPushedToKafka() throws GenericPurchaseOrderException, ParserConfigurationException, IOException, SAXException, ExecutionException, InterruptedException, AuthenticationException, JSONException {
+    public void shouldGetLocationWhenMessageIsPushedToKafka() throws Exception {
         useJsonFromFile(PO_JSON_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
         assertExpectedNotInDatabase();
