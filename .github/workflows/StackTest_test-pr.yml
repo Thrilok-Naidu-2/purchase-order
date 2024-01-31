@@ -11,30 +11,12 @@ env:
 
 jobs:
   test-pr:
-    runs-on: es-selfhosted
+    runs-on: ubuntu-latest
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
         with:
           path: git-repo
-      - name: Azure Key Vault Secrets For Purchase-order Service
-        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
-        with:
-          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
-          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
-          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
-          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
-          keyvault: ets-eun-nprod-keyv-0011
-          secret_keys: stacktest-credentials
-      - name: Azure Common Key vault secrets
-        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
-        with:
-          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
-          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
-          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
-          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
-          keyvault: ets-eun-nprod-keyv-0008
-          secret_keys: aks-kubeconfig-dev0001-esi-dev,pat-github
       - name: Stack test prep
         run: |
           echo "${{env.aks-kubeconfig-dev0001-esi-dev}}" > /tmp/devkubeconfig.yaml
