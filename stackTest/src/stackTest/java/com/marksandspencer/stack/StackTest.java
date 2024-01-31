@@ -18,6 +18,7 @@ import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
 import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
+import org.apache.kafka.clients.producer.ProducerRecord;
 import org.apache.kafka.common.TopicPartition;
 import org.json.JSONException;
 import org.junit.jupiter.api.BeforeAll;
@@ -34,6 +35,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.support.SendResult;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.xml.sax.SAXException;
@@ -45,6 +47,7 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Future;
 
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -166,6 +169,8 @@ public class StackTest {
 
     private void putMessageToKafka() throws ExecutionException, InterruptedException {
         try {
+            ProducerRecord<String, String> producerRecord = new ProducerRecord<>(sourceTopic,0,null, jsonMessage);
+            Future<SendResult<String, String>> record = kafkaTemplate.send(producerRecord);
             kafkaTemplate.flush();
         } catch (Exception exception) {
             throw exception;
