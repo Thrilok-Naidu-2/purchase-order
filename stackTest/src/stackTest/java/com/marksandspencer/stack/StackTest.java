@@ -72,7 +72,7 @@ public class StackTest {
 
     private static final String APPLICATION_NAME = "?applicationName=test";
 
-    private static final int POLLING_INTERVAL_MS = 1000;
+    private static final int POLLING_INTERVAL_MS = 150000;
 
     @Value("${wait.time}")
     private int waitTime;
@@ -145,7 +145,7 @@ public class StackTest {
     }
 
     @Test
-    public void shouldGetLocationWhenMessageIsPushedToKafka() throws Exception {
+    public void shouldGetLocationWhenMessageIsPushedToKafka() throws ParserConfigurationException, IOException, SAXException, ExecutionException, InterruptedException, AuthenticationException, JSONException {
         useJsonFromFile(PO_JSON_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
         assertExpectedNotInDatabase();
