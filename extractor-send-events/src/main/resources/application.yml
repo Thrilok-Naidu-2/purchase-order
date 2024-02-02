@@ -39,7 +39,7 @@ kafkaeventhub:
 
 kafka:
   timeout: 10000
-  topic: gts-es-ds-i2726-pvt
+  topic: gts-integ-intsvcs-a2645-i2726_purchase_order-fromsap
   group: gts-es-ds-purchase_order_send_events-consumer
   listener:
     poll-timeout: 10000
@@ -107,7 +107,7 @@ spring:
       jaas:
         config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
 kafka:
-  topic: gts-es-ds-i2726-pvt
+  topic: gts-integ-intsvcs-a2645-i2726_purchase_order-fromsap
   concurrency: 2
 
 kafkaeventhub:
@@ -139,7 +139,7 @@ kafka:
   bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092
   consumer:
     group-id: gts-es-ds-purchase_order_send_events-consumer
-  topic: gts-es-ds-i2726-pvt
+  topic: gts-integ-intsvcs-a2645-i2726_purchase_order-fromsap
 
 ---
 spring:
