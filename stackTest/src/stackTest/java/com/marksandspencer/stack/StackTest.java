@@ -169,7 +169,8 @@ public class StackTest {
 
     private void putMessageToKafka() throws ExecutionException, InterruptedException {
         try {
-            ProducerRecord<String, String> producerRecord = new ProducerRecord<>(sourceTopic,0,null, jsonMessage);
+            //ProducerRecord<String, String> producerRecord = new ProducerRecord<>(sourceTopic,0,null, jsonMessage);
+            ProducerRecord<String, String> producerRecord = new ProducerRecord<>(sourceTopic,jsonMessage);
             Future<SendResult<String, String>> record = kafkaTemplate.send(producerRecord);
             kafkaTemplate.flush();
         } catch (Exception exception) {
