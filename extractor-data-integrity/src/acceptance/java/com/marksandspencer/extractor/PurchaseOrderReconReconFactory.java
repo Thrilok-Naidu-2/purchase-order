@@ -8,7 +8,6 @@ import java.util.List;
 public class PurchaseOrderReconReconFactory {
 
     private PurchaseOrderReconReconFactory() {
-        throw new IllegalStateException("PurchaseOrderReconReconFactory class");
     }
 
     public static List<PurchaseOrderRecon> getReconList() {
