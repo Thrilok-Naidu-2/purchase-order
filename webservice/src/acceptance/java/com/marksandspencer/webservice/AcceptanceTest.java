@@ -96,11 +96,11 @@ public class AcceptanceTest {
 
     private final RestAssuredConfig relaxedValidationConfig = config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
-    @Value("${test.user.name:}")
-    private static String user;
+    //@Value("${test.user.name:}")
+    //private static String user;
 
-    @Value("${test.user.password}")
-    private static String password;
+    //@Value("${test.user.password}")
+    //private static String password;
 
     @LocalServerPort
     private int port;
@@ -162,11 +162,11 @@ public class AcceptanceTest {
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
     }
 
-    @BeforeEach
-    public void setUp() throws IOException {
-        purchaseOrderList = givenPurchaseOrderList("purchase-order-listing.example.json");
-        RestAssured.authentication = basic(user, password);
-    }
+   // @BeforeEach
+   // public void setUp() throws IOException {
+     //   purchaseOrderList = givenPurchaseOrderList("purchase-order-listing.example.json");
+      //  RestAssured.authentication = basic(user, password);
+    //}
 
     @AfterEach
     public void tearDown() {
