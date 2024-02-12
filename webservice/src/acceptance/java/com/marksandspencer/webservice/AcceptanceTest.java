@@ -96,7 +96,7 @@ public class AcceptanceTest {
 
     private final RestAssuredConfig relaxedValidationConfig = config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
-    @Value("${test.user.name}")
+    @Value("${test.user.name:}")
     private static String user;
 
     @Value("${test.user.password}")
