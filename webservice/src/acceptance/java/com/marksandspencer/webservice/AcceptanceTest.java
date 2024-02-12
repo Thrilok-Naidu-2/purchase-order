@@ -23,6 +23,7 @@ import org.hamcrest.core.StringContains;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -30,6 +31,7 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import org.springframework.boot.test.web.server.LocalServerPort;
@@ -42,6 +44,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.RestAssured.config;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
@@ -93,13 +96,19 @@ public class AcceptanceTest {
 
     private final RestAssuredConfig relaxedValidationConfig = config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
+    @Value("${test.user.name}")
+    private String user;
+
+    @Value("${test.user.password}")
+    private String password;
+
     @LocalServerPort
     private int port;
 
     @Autowired
     private  PurchaseOrderRepository purchaseOrderRepository;
 
-    private List<PurchaseOrder> purchaseOrderList = null;
+    private static List<PurchaseOrder> purchaseOrderList = null;
 
     private static final String APPLICATION_NAME_AS_FIRST_PARAM = "?applicationName=test";
 
@@ -151,6 +160,12 @@ public class AcceptanceTest {
     @BeforeAll
     public static void setUpEnvVars() {
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+    }
+
+    @BeforeEach
+    public void setUp() throws IOException {
+        purchaseOrderList = givenPurchaseOrderList("purchase-order-listing.example.json");
+        RestAssured.authentication = basic(user, password);
     }
 
     @AfterEach
