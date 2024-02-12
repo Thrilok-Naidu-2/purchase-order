@@ -9,7 +9,6 @@ import static com.marksandspencer.stack.helper.JsonUtil.getJsonTreeFromUri;
 public class FileUtils {
 
     private FileUtils() {
-        throw new IllegalStateException("FileUtils");
     }
 
     public static URL getURL(final String fileName) {
