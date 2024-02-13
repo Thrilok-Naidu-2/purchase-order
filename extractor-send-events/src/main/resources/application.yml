@@ -31,7 +31,7 @@ spring:
 
 kafkaeventhub:
   kafka:
-    topic: gts-es-ds-a2030-purchase_order-full_doc_events_dev ;
+    topic: gts-es-ds-a2030-purchase_order-full_doc_events_dev
   scheduler:
     delay: 60000
   sendPurchaseOrderEvents: true
@@ -112,7 +112,7 @@ kafka:
 
 kafkaeventhub:
   kafka:
-    topic: gts-es-ds-a2030-purchase_order-full_doc_events_dev ;
+    topic: gts-es-ds-a2030-purchase_order-full_doc_events_dev
   scheduler:
     delay: 60000
   sendPurchaseOrderEvents: true
