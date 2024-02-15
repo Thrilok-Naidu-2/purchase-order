@@ -26,7 +26,7 @@ spring:
 
 kafka:
   timeout: 10000
-  topic: gts-integ-intsvcs-a2645-i2726_purchase_order-fromsap
+  topic: gts-integ-intsvcs-a2645-i2726_purchase_order-fromsap_dev
   group: gts-es-ds-purchase_order_ext_i2726-consumer
   listener:
     concurrency: 1
@@ -99,7 +99,7 @@ spring:
       sasl:
         mechanism: PLAIN
 kafka:
-  topic: gts-integ-intsvcs-a2645-i2726_purchase_order-fromsap
+  topic: gts-integ-intsvcs-a2645-i2726_purchase_order-fromsap_dev
   group: gts-es-ds-purchase_order_ext_i2726-consumer
 
 

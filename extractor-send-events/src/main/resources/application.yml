@@ -107,7 +107,7 @@ spring:
       jaas:
         config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
 kafka:
-  topic: gts-integ-intsvcs-a2645-i2726_purchase_order-fromsap
+  topic: gts-integ-intsvcs-a2645-i2726_purchase_order-fromsap_dev
   concurrency: 2
 
 kafkaeventhub:

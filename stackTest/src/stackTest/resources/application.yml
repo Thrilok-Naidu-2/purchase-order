@@ -6,7 +6,7 @@ spring:
       collectionName: PurchaseOrder_v2
   kafka:
     bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
-    sourceTopic: gts-integ-intsvcs-a2645-i2726_purchase_order-fromsap
+    sourceTopic: gts-integ-intsvcs-a2645-i2726_purchase_order-fromsap_dev
     destinationTopic: gts-es-ds-a2030-purchase_order-full_doc_events_dev
     group: stackTest-consumer
     concurrency: 2
