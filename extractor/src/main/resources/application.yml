@@ -89,7 +89,7 @@ spring:
       on-profile: dev
   data:
     mongodb:
-      collectionName: PurchaseOrder_v5
+      collectionName: PurchaseOrder_v2
       reconCollectionName: PurchaseOrder_Reconciliation
   kafka:
     bootstrap-servers: lkc-38p82m-g3m1vp.northeurope.azure.glb.confluent.cloud:9092
