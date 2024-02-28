@@ -5,9 +5,9 @@ spring:
     mongodb:
       collectionName: PurchaseOrder_v5
   kafka:
-    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
-    sourceTopic: gts-integ-intsvcs-a2645-i2726_purchase_order-fromsap
-    destinationTopic: gts-es-ds-purchaseorder-events
+    bootstrap-servers: lkc-38p82m-g3m1vp.northeurope.azure.glb.confluent.cloud:9092
+    sourceTopic: gts-integ-intsvcs-a2645-i2726_purchase_order-fromsap_dev
+    destinationTopic: gts-es-ds-a2030-purchaseorder-events_dev
     group: stackTest-consumer
     concurrency: 2
     producer:

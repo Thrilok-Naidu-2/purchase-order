@@ -145,7 +145,7 @@ public class StackTest {
     }
 
     @Test
-    public void shouldGetLocationWhenMessageIsPushedToKafka() throws ParserConfigurationException, IOException, SAXException, ExecutionException, InterruptedException, AuthenticationException, JSONException {
+    public void shouldGetPOWhenMessageIsPushedToKafka() throws ParserConfigurationException, IOException, SAXException, ExecutionException, InterruptedException, AuthenticationException, JSONException {
         useJsonFromFile(PO_JSON_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
         assertExpectedNotInDatabase();
@@ -169,9 +169,8 @@ public class StackTest {
 
     private void putMessageToKafka() throws ExecutionException, InterruptedException {
         try {
-            //ProducerRecord<String, String> producerRecord = new ProducerRecord<>(sourceTopic,0,null, jsonMessage);
             ProducerRecord<String, String> producerRecord = new ProducerRecord<>(sourceTopic,jsonMessage);
-            Future<SendResult<String, String>> record = kafkaTemplate.send(producerRecord);
+            Future<SendResult<String, String>> Conrecord = kafkaTemplate.send(producerRecord);
             kafkaTemplate.flush();
         } catch (Exception exception) {
             throw exception;
