@@ -52,7 +52,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT, classes = Application.class)
-@ActiveProfiles("test")
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration", "management.health.probes.enabled=true"})
 public class AcceptanceTest {
 
@@ -93,12 +92,6 @@ public class AcceptanceTest {
     private static final String ERROR_MESSAGE_FOR_MALFORMEDJSON = "JSON parse error: Unexpected character ('}' (code 125))";
 
     private final RestAssuredConfig relaxedValidationConfig = config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
-
-   // @Value("${test.user.name}")
-   // private String user;
-
-    //@Value("${test.user.password}")
-   // private String password;
 
     @LocalServerPort
     private int port;
@@ -163,7 +156,6 @@ public class AcceptanceTest {
     @BeforeEach
     public void setUp() throws IOException {
         purchaseOrderList = givenPurchaseOrderList("purchase-order-listing.example.json");
-        //RestAssured.authentication = basic(user, password);
     }
 
     @AfterEach
