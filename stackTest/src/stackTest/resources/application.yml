@@ -3,7 +3,7 @@ spring:
     import: optional:classpath:application-credentials.yml
   data:
     mongodb:
-      collectionName: PurchaseOrder_v5
+      collectionName: PurchaseOrder_v2
   kafka:
     bootstrap-servers: lkc-38p82m-g3m1vp.northeurope.azure.glb.confluent.cloud:9092
     sourceTopic: gts-integ-intsvcs-a2645-i2726_purchase_order-fromsap_dev
