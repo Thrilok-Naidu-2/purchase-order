@@ -31,7 +31,7 @@ spring:
 
 kafkaeventhub:
   kafka:
-    topic: gts-es-ds-purchaseorder-events
+    topic: gts-es-ds-a2030-purchaseorder-events_dev
   scheduler:
     delay: 60000
   sendPurchaseOrderEvents: true
@@ -39,7 +39,7 @@ kafkaeventhub:
 
 kafka:
   timeout: 10000
-  topic: gts-integ-intsvcs-a2645-i2726_purchase_order-fromsap
+  topic: gts-integ-intsvcs-a2645-i2726_purchase_order-fromsap_dev
   group: gts-es-ds-purchase_order_send_events-consumer
   listener:
     poll-timeout: 10000
@@ -98,7 +98,7 @@ spring:
     mongodb:
       kafkaEventHistoryCollectionName: PurchaseOrderKafkaEventHistory
   kafka:
-    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    bootstrap-servers: lkc-38p82m-g3m1vp.northeurope.azure.glb.confluent.cloud:9092
     properties:
       security:
         protocol: SASL_SSL
@@ -107,12 +107,12 @@ spring:
       jaas:
         config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
 kafka:
-  topic: gts-integ-intsvcs-a2645-i2726_purchase_order-fromsap
+  topic: gts-integ-intsvcs-a2645-i2726_purchase_order-fromsap_dev
   concurrency: 2
 
 kafkaeventhub:
   kafka:
-    topic: gts-es-ds-purchaseorder-events
+    topic: gts-es-ds-a2030-purchaseorder-events_dev
   scheduler:
     delay: 60000
   sendPurchaseOrderEvents: true

@@ -26,7 +26,7 @@ spring:
 
 kafka:
   timeout: 10000
-  topic: gts-integ-intsvcs-a2645-i2726_purchase_order-fromsap
+  topic: gts-integ-intsvcs-a2645-i2726_purchase_order-fromsap_dev
   group: gts-es-ds-purchase_order_ext_i2726-consumer
   listener:
     concurrency: 1
@@ -89,17 +89,17 @@ spring:
       on-profile: dev
   data:
     mongodb:
-      collectionName: PurchaseOrder_v5
+      collectionName: PurchaseOrder_v2
       reconCollectionName: PurchaseOrder_Reconciliation
   kafka:
-    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    bootstrap-servers: lkc-38p82m-g3m1vp.northeurope.azure.glb.confluent.cloud:9092
     properties:
       security:
         protocol: SASL_SSL
       sasl:
         mechanism: PLAIN
 kafka:
-  topic: gts-integ-intsvcs-a2645-i2726_purchase_order-fromsap
+  topic: gts-integ-intsvcs-a2645-i2726_purchase_order-fromsap_dev
   group: gts-es-ds-purchase_order_ext_i2726-consumer
 
 
@@ -113,7 +113,7 @@ spring:
       collectionName: PurchaseOrder_v8
       reconCollectionName: PurchaseOrder_Reconciliation
   kafka:
-    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    bootstrap-servers: lkc-38p82m-g3m1vp.northeurope.azure.glb.confluent.cloud:9092
     properties:
       security:
         protocol: SASL_SSL
