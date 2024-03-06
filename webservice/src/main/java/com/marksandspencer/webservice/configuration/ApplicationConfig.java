@@ -18,6 +18,7 @@ import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
+import javax.servlet.Filter;
 import java.util.List;
 
 @Configuration
@@ -58,8 +59,8 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	}
 
 	@Bean
-	public FilterRegistrationBean filterBean() {
-		final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
+	public FilterRegistrationBean<Filter> filterBean() {
+		final FilterRegistrationBean<Filter> filterRegBean = new FilterRegistrationBean<>();
         filterRegBean.setFilter(new LoggingFilter(appUuidKey, false));
 		filterRegBean.addUrlPatterns("/api/purchaseorder/v1/*");
 		filterRegBean.setEnabled(Boolean.TRUE);

@@ -17,6 +17,8 @@ import static org.junit.jupiter.api.Assertions.fail;
  * Utility file for all common Json function
  */
 public class JsonUtil {
+    private JsonUtil() {
+    }
 
     public static JsonNode getJsonFromHttpResponse(final HttpResponse response) throws IOException {
         final String resultString = getStringFromHttpResponse(response);

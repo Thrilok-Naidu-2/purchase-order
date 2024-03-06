@@ -164,10 +164,23 @@ public class PurchaseOrderFactory {
 
 	public static List<PurchaseOrderList> getPurchaseOrderListing() {
 
-		List<LineItem> lineItemList = createLineItemList();
-		PurchaseOrderList purchaseOrderList = new PurchaseOrderList(ORDER_NUMBER, OrderType.NOT_DEFINED, MsgType.CREATE, SendingLocationType.NOT_DEFINED, MARBLE_ARCHIE, DEPARTMENT, Instant.parse(TIME_STAMP),
-				THIRTY, LocalDate.parse(LOCAL_DATE1), ReceivingLocationType.LOCATION, OXFORD_STREET, LocalDate.parse(LOCAL_DATE2), ES, lineItemList);
-		List<PurchaseOrderList> purchaseOrderLists = new ArrayList(1);
+		PurchaseOrderListDTO purchaseOrderListDTO = new PurchaseOrderListDTO();
+		purchaseOrderListDTO.setOrderType(purchaseOrderListDTO.getOrderType());
+		purchaseOrderListDTO.setOrderNumber(purchaseOrderListDTO.getOrderNumber());
+		purchaseOrderListDTO.setMsgType(purchaseOrderListDTO.getMsgType());
+		purchaseOrderListDTO.setSendingLocationType(purchaseOrderListDTO.getSendingLocationType());
+		purchaseOrderListDTO.setSendingLocationId(purchaseOrderListDTO.getReceivingLocationId());
+		purchaseOrderListDTO.setPurchDept(purchaseOrderListDTO.getPurchDept());
+		purchaseOrderListDTO.setTimestamp(purchaseOrderListDTO.getTimestamp());
+		purchaseOrderListDTO.setInitialOrderDate(purchaseOrderListDTO.getInitialOrderDate());
+		purchaseOrderListDTO.setInitialOrderRef(purchaseOrderListDTO.getInitialOrderRef());
+		purchaseOrderListDTO.setReceivingLocationId(purchaseOrderListDTO.getReceivingLocationId());
+		purchaseOrderListDTO.setRequestedDeliveryDate(purchaseOrderListDTO.getRequestedDeliveryDate());
+		purchaseOrderListDTO.setOrderingPartyId(purchaseOrderListDTO.getOrderingPartyId());
+		purchaseOrderListDTO.setLineItems(purchaseOrderListDTO.getLineItems());
+		PurchaseOrderList purchaseOrderList = new PurchaseOrderList(purchaseOrderListDTO);
+
+		List<PurchaseOrderList> purchaseOrderLists = new ArrayList<>(1);
 		purchaseOrderLists.add(purchaseOrderList);
 		return purchaseOrderLists;
 	}

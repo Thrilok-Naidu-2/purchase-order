@@ -40,7 +40,6 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.xml.sax.SAXException;
 
 import javax.xml.parsers.ParserConfigurationException;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.time.Instant;
@@ -72,7 +71,7 @@ public class StackTest {
 
     private static final String APPLICATION_NAME = "?applicationName=test";
 
-    private static final int POLLING_INTERVAL_MS = 1000;
+    private static final int POLLING_INTERVAL_MS = 150000;
 
     @Value("${wait.time}")
     private int waitTime;
@@ -102,7 +101,7 @@ public class StackTest {
 
     private String expected;
 
-    private static final String msgID = "0000004564028361";
+    private static final String MESSAGE_ID = "0000004564028361";
 
     private static final String EXPECTED_ORDER_NO = "2117208713";
 
@@ -145,7 +144,7 @@ public class StackTest {
     }
 
     @Test
-    public void shouldGetLocationWhenMessageIsPushedToKafka() throws Exception {
+    public void shouldGetPOWhenMessageIsPushedToKafka() throws ParserConfigurationException, IOException, SAXException, ExecutionException, InterruptedException, AuthenticationException, JSONException {
         useJsonFromFile(PO_JSON_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
         assertExpectedNotInDatabase();
@@ -162,15 +161,15 @@ public class StackTest {
     }
 
     private void assertEventData(PurchaseOrderEvent poEventData) {
-        assertEquals(msgID, poEventData.getData().getMessageId());
+        assertEquals(MESSAGE_ID, poEventData.getData().getMessageId());
         assertNotNull(poEventData.getData());
         assertEquals(EXPECTED_ORDER_NO, poEventData.getData().getOrderNumber());
     }
 
     private void putMessageToKafka() throws ExecutionException, InterruptedException {
         try {
-            ProducerRecord<String, String> producerRecord = new ProducerRecord<>(sourceTopic,0,null, jsonMessage);
-            Future<SendResult<String, String>> record = kafkaTemplate.send(producerRecord);
+            ProducerRecord<String, String> producerRecord = new ProducerRecord<>(sourceTopic,jsonMessage);
+            Future<SendResult<String, String>> Conrecord = kafkaTemplate.send(producerRecord);
             kafkaTemplate.flush();
         } catch (Exception exception) {
             throw exception;
@@ -189,12 +188,12 @@ public class StackTest {
         Instant start = getCurrentTime();
         Instant expired = start.plus(waitTime, ChronoUnit.SECONDS);
 
-        System.out.println("Asleep");
+        logger.info("Asleep");
         while (!isSuccessfulResponse() && expired.isAfter(getCurrentTime())) {
             sendRequest(path);
             Thread.sleep(POLLING_INTERVAL_MS);
         }
-        System.out.println("Awake");
+        logger.info("Awake");
     }
 
     private Instant getCurrentTime() {
@@ -214,7 +213,7 @@ public class StackTest {
         Optional<PurchaseOrder> optionalPurchaseOrder = purchaseOrderRepository.findById(expectedId);
 
         if (optionalPurchaseOrder.isPresent()) {
-            System.out.println("WARNING: Location '" + optionalPurchaseOrder.get().getOrderNumber() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
+            logger.info("WARNING: Location '" + optionalPurchaseOrder.get().getOrderNumber() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
             purchaseOrderRepository.deleteById(expectedId);
         }
 

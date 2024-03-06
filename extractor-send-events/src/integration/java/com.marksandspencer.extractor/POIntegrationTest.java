@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor;
 
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.event.PurchaseOrderEvent;
@@ -77,11 +78,11 @@ public class POIntegrationTest {
 
     private static final String SCHEMA_ERROR = "OutputEvent format mismatch";
 
-    private static final String msgID = "0000002231217780";
+    private static final String MESSAGE_ID = "0000002231217780";
 
     private static final String EXPECTED_ORDER_NO = "4033565746";
 
-    private static KafkaTemplate<String, String> template;
+    private  KafkaTemplate<String, String> template;
 
     private KafkaTemplate<String, String> buildKafkaTemplate() {
         Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
@@ -97,7 +98,7 @@ public class POIntegrationTest {
 
 
     @Test
-    public void shouldSendPOEvent() throws Exception {
+    public void shouldSendPOEvent() throws InterruptedException, JsonProcessingException {
 
         Consumer<String, String> consumer = configureConsumer();
         consumer.subscribe(Collections.singletonList(destinationTopic));
@@ -140,7 +141,7 @@ public class POIntegrationTest {
 
     private void assertEventData(PurchaseOrderEvent poEventData) {
         testOutputEventSchema(poEventData);
-        assertEquals(msgID, poEventData.getData().getMessageId());
+        assertEquals(MESSAGE_ID, poEventData.getData().getMessageId());
         assertNotNull(poEventData.getData());
         assertEquals(EXPECTED_ORDER_NO, poEventData.getData().getOrderNumber());
     }

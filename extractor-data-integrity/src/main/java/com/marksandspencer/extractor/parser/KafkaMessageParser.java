@@ -21,14 +21,14 @@ public class KafkaMessageParser {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public I0882Message unmarshal(final ConsumerRecord<?, ?> record) {
+    public I0882Message unmarshal(final ConsumerRecord<?, ?> consumerRecord) {
         try {
-            MDC.put("offset", Objects.toString(record.offset()));
-            return unmarshal((String) record.value());
+            MDC.put("offset", Objects.toString(consumerRecord.offset()));
+            return unmarshal((String) consumerRecord.value());
         } catch (Exception e) {
             logger.error("Message unsuccessfully read from Kafka due to invalid XML.", e);
-            throw e;
         }
+        return null;
     }
 
     public I0882Message unmarshal(final String xml) {

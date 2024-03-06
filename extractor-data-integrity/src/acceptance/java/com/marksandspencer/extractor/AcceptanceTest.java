@@ -51,7 +51,7 @@ public class AcceptanceTest {
     }
 
     @BeforeEach
-    public void setUp() throws Exception {
+    public void setUp()  {
         KAFKA_CONTAINER_EXTENSION.createProducer();
     }
 

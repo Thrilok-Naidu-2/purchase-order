@@ -103,7 +103,7 @@ public class AcceptanceTest {
     }
 
     @BeforeEach
-    public void setUp() throws Exception {
+    public void setUp() {
         KAFKA_CONTAINER_EXTENSION.createProducer();
         expectedPurchaseOrder = PurchaseOrderFactory.createPurchaseOrderForIdAndTimestamp(PURCHASE_ORDER_ID, TIMESTAMP);
         expectedPurchaseOrderRecon = PurchaseOrderFactory.createPurchaseOrderRecon(PO_MESSAGE_ID, CREATED_TIMESTAMP);

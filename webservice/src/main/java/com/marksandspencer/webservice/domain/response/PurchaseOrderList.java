@@ -15,6 +15,7 @@ import com.marksandspencer.webservice.domain.enums.MsgType;
 import com.marksandspencer.webservice.domain.enums.OrderType;
 import com.marksandspencer.webservice.domain.enums.ReceivingLocationType;
 import com.marksandspencer.webservice.domain.enums.SendingLocationType;
+import com.marksandspencer.webservice.factory.PurchaseOrderListDTO;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -97,23 +98,21 @@ public class PurchaseOrderList {
     @JsonProperty("lineItems")
     private List<LineItem> lineItems = null;
 
-
-    public PurchaseOrderList(String orderNumber, OrderType orderType, MsgType msgType, SendingLocationType sendingLocationType, String sendingLocationId, String purchDept, Instant timestamp, String initialOrderRef,
-                             LocalDate initialOrderDate, ReceivingLocationType receivingLocationType, String receivingLocationId, LocalDate requestedDeliveryDate, String orderingPartyId, List<LineItem> lineItems) {
-        this.orderNumber = orderNumber;
-        this.orderType = orderType;
-        this.msgType = msgType;
-        this.sendingLocationType = sendingLocationType;
-        this.sendingLocationId = sendingLocationId;
-        this.purchDept = purchDept;
-        this.timestamp = timestamp;
-        this.initialOrderRef = initialOrderRef;
-        this.initialOrderDate = initialOrderDate;
-        this.receivingLocationType = receivingLocationType;
-        this.receivingLocationId = receivingLocationId;
-        this.requestedDeliveryDate = requestedDeliveryDate;
-        this.orderingPartyId = orderingPartyId;
-        this.lineItems = lineItems;
+    public PurchaseOrderList( PurchaseOrderListDTO purchaseOrderListDTO) {
+        this.orderNumber = purchaseOrderListDTO.getOrderNumber();
+        this.orderType = purchaseOrderListDTO.getOrderType();
+        this.msgType = purchaseOrderListDTO.getMsgType();
+        this.sendingLocationType = purchaseOrderListDTO.getSendingLocationType();
+        this.sendingLocationId = purchaseOrderListDTO.getSendingLocationId();
+        this.purchDept = purchaseOrderListDTO.getPurchDept();
+        this.timestamp = purchaseOrderListDTO.getTimestamp();
+        this.initialOrderRef = purchaseOrderListDTO.getInitialOrderRef();
+        this.initialOrderDate = purchaseOrderListDTO.getInitialOrderDate();
+        this.receivingLocationType = purchaseOrderListDTO.getReceivingLocationType();
+        this.receivingLocationId = purchaseOrderListDTO.getReceivingLocationId();
+        this.requestedDeliveryDate = purchaseOrderListDTO.getRequestedDeliveryDate();
+        this.orderingPartyId = purchaseOrderListDTO.getOrderingPartyId();
+        this.lineItems = purchaseOrderListDTO.getLineItems();
     }
 
     public String getOrderNumber() {
@@ -227,7 +226,6 @@ public class PurchaseOrderList {
     public void setLineItems(List<LineItem> lineItems) {
         this.lineItems = lineItems;
     }
-
 
     @Override
     public boolean equals(Object o) {

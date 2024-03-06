@@ -7,6 +7,9 @@ import java.util.List;
 
 public class PurchaseOrderReconReconFactory {
 
+    private PurchaseOrderReconReconFactory() {
+    }
+
     public static List<PurchaseOrderRecon> getReconList() {
         List<PurchaseOrderRecon> reconList = new ArrayList<>(3);
         reconList.add(createPurchaseOrderRecon("0000001971898249", "4700544891"));

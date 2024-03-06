@@ -25,9 +25,9 @@ public class KafkaMessageHandler {
 		this.purchaseOrderEventHandler = purchaseOrderEventHandler;
 	}
 
-	public void process(final ConsumerRecord<?, ?> record) {
+	public void process(final ConsumerRecord<?, ?> consumerRecord) {
 		try {
-			PurchaseOrderMsg purchaseOrderMsg = kafkaMessageParser.unmarshal(record);
+			PurchaseOrderMsg purchaseOrderMsg = kafkaMessageParser.unmarshal(consumerRecord);
 			process(purchaseOrderMsg);
 		} catch (Exception e) {
 			logger.error("Processing message failed.", e);

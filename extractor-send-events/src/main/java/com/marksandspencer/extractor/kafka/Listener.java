@@ -40,12 +40,12 @@ public class Listener {
     private CountDownLatch latch = new CountDownLatch(1);
 
     @KafkaListener(id = "${kafka.group}", topics = "${kafka.topic}")
-    public void consume(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
+    public void consume(final ConsumerRecord<?, ?> consumerRecord, Acknowledgment acknowledgment) {
         try {
             MDC.put("transactionId", UUID.randomUUID().toString());
-            MDC.put("offset", String.valueOf(record.offset()));
+            MDC.put("offset", String.valueOf(consumerRecord.offset()));
             LOGGER.info("STARTED: Reading message from Kafka for topic: {}", topic);
-            kafkaMessageHandler.process(record);
+            kafkaMessageHandler.process(consumerRecord);
         } catch (final Exception e) {
             LOGGER.error("Kafka Message could not be processed: ", e);
         } finally {

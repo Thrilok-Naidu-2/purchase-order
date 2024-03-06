@@ -8,8 +8,8 @@ import com.marksandspencer.webservice.domain.enums.PurchaseOrderType;
 import com.marksandspencer.webservice.domain.request.enums.OrderType;
 import com.marksandspencer.webservice.domain.wrappers.request.InitialOrderRefs;
 import com.marksandspencer.webservice.domain.wrappers.request.OrderNumbers;
-import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailsListWrapper;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailListingWrapper;
+import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailsListWrapper;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderDetailsListingWrapper;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderListingWrapper;
 import com.marksandspencer.webservice.domain.wrappers.response.PurchaseOrderWrapper;
@@ -102,8 +102,7 @@ public class PurchaseOrderController {
         validateOrderNumbersRequest(orderNumbers);
         Page<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByOrderNumbers(pageable, orderNumbers);
         logger.debug("getPurchaseOrderByOrderNumbers service has been called {} ", orderNumbers);
-        return new ResponseEntity(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
-    }
+        return new ResponseEntity(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);    }
 
     @Operation(summary = "This will return a list of all the purchase with some key attributes and the hypermedia for paging.")
     @GetMapping(value = "/v1/listing", produces = "application/json")
@@ -127,7 +126,8 @@ public class PurchaseOrderController {
         if (pageable.getPageSize() > maximumPageSizeForPo) {
             throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForPo);
         }
-        return new ResponseEntity(new PurchaseOrderDetailsListWrapper((PageImpl<PurchaseOrderWrapper>) purchaseOrderService.getPurchaseOrderListingsByDate(productId, pageable, deliveryDateFrom, deliveryDateTo, orderType, ofNullable(purchaseOrderType))), HttpStatus.OK);
+        return new ResponseEntity(
+                new PurchaseOrderDetailsListWrapper((PageImpl<PurchaseOrderWrapper>) purchaseOrderService.getPurchaseOrderListingsByDate(productId, pageable, deliveryDateFrom, deliveryDateTo, orderType, ofNullable(purchaseOrderType))), HttpStatus.OK);
     }
 
     private void validateInitialOrderRef(final String initialOrderRef) {
