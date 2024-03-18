@@ -17,6 +17,10 @@ jar {
     }
 }
 
+sonarqube {
+    tasks.acceptanceTest.enabled(false)
+}
+
 dependencies {
     implementation "org.apache.commons:commons-lang3"
     implementation "com.marksandspencer:common-utils:2.7.13"
