@@ -11,7 +11,7 @@ spring:
   data:
     mongodb:
       documentDb: false
-      collectionName: PurchaseOrder_v2
+      collectionName: PurchaseOrder_v5
   mvc:
     throw-exception-if-no-handler-found: true
 
@@ -64,7 +64,7 @@ spring:
       on-profile: dev
   data:
     mongodb:
-      collectionName: PurchaseOrder_v2
+      collectionName: PurchaseOrder_v5
 
 
 ---
