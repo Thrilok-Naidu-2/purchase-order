@@ -176,3 +176,14 @@ configure(subprojects.findAll {it.name !in ["stackTest"] }) {
     }
 
 }
+
+jacocoTestReport {
+    reports {
+        xml.required = true
+    }
+}
+
+test {
+    UseJUnitPlatform()
+    finalizedBy jacocoTestReport
+}
