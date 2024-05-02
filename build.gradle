@@ -169,12 +169,6 @@ configure(subprojects.findAll {it.name !in ["stackTest"] }) {
         useJUnitPlatform()
     }
 
-    jacocoTestReport {
-        reports {
-            xml.required = true
-        }
-    }
-
 }
 
 jacocoTestReport {
