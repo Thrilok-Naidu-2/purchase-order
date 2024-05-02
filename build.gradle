@@ -170,16 +170,11 @@ configure(subprojects.findAll {it.name !in ["stackTest"] }) {
     }
 
     jacocoTestReport {
-        dependsOn test1
+        dependsOn test
         reports {
             xml.enabled(true)
             //csv.required = false
         }
-    }
-
-    test1 {
-        useJUnitPlatform()
-        finalizedBy jacocoTestReport
     }
 
 }
