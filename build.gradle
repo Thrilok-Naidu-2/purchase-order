@@ -170,10 +170,8 @@ configure(subprojects.findAll {it.name !in ["stackTest"] }) {
     }
 
     jacocoTestReport {
-        dependsOn test
         reports {
-            xml.enabled(true)
-            //csv.required = false
+            xml.required = true
         }
     }
 
