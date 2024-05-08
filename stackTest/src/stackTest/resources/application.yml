@@ -10,8 +10,6 @@ spring:
     destinationTopic: gts-es-ds-a2030-purchaseorder-events_dev
     group: stackTest-consumer-1
     concurrency: 2
-    consumer:
-      auto-offset-reset: latest
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.apache.kafka.common.serialization.StringSerializer
