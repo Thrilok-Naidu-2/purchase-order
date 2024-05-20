@@ -52,7 +52,7 @@ dependencies {
     stackTestImplementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     stackTestImplementation "org.skyscreamer:jsonassert:1.5.1"
     stackTestImplementation "com.marksandspencer:common-utils:2.7.16"
-    stackTestImplementation "com.marksandspencer:common-test-utils:1601"
+    stackTestImplementation "com.marksandspencer:common-test-utils:2.7.1601"
     stackTestImplementation "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
     stackTestImplementation "io.github.hakky54:sslcontext-kickstart:7.4.11"
     stackTestImplementation "org.apache.commons:commons-lang3"
