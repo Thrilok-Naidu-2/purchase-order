@@ -106,6 +106,7 @@ jobs:
   #  #==========================================================================================
   integration-test:
     runs-on: es-selfhosted
+    needs: [initialize, unit-and-acceptance-test]
     steps:
       - name: Azure Key Vault Secrets For Purchase-order service
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
