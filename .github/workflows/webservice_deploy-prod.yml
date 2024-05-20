@@ -2,7 +2,7 @@ name: purchase-order-service-webservice-deploy-prod
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'webservice/deployed-versions/prod.txt'
 

@@ -2,7 +2,7 @@ name: purchase-order-service-webservice-cicd
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'webservice/**'
       - '!webservice/deployed-versions/**'
