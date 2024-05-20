@@ -1,16 +1,16 @@
 plugins {
     id "com.github.ManifestClasspath"                       version "0.1.0-RELEASE"
-    id "org.springframework.boot"                           version "2.7.13"
+    id "org.springframework.boot"                           version "2.7.18"
     id "io.spring.dependency-management"                    version "1.1.0"
     id "com.marksandspencer.acceptance-test"                version "7.3.3"           apply false
     id "com.marksandspencer.integration-test"               version "7.3.3"           apply false
     id "de.undercouch.download"                             version "5.3.1"           apply false
     id "com.google.cloud.tools.jib"                         version "3.3.1"           apply false
-    id "org.sonarqube"                                      version "4.0.0.2929"      apply false
+    id "jacoco"
+    id "org.sonarqube"                                      version "4.4.1.3373"      apply false
 }
 
 apply from: "gradle/utils.gradle"
-
 
 subprojects {
     repositories {
@@ -25,6 +25,9 @@ subprojects {
         }
     }
 }
+
+
+
 
 configure(subprojects.findAll({!it.name.isEmpty()})) {
     apply plugin: "application"
@@ -90,6 +93,7 @@ configure(subprojects.findAll {it.name !in ["stackTest"] }) {
     apply plugin: "application"
     apply plugin: "de.undercouch.download"
     apply plugin: "com.google.cloud.tools.jib"
+    apply plugin: "jacoco"
 
     repositories {
         maven {
@@ -159,5 +163,12 @@ configure(subprojects.findAll {it.name !in ["stackTest"] }) {
         useJUnitPlatform()
     }
 
+    jacocoTestReport {
+        reports {
+            xml.required = true
+        }
+    }
 
 }
+
+

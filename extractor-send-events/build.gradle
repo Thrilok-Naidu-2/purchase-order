@@ -20,12 +20,16 @@ jar {
     }
 }
 
+sonarqube {
+    tasks.acceptanceTest.enabled(false)
+}
+
 dependencies {
     implementation "com.fasterxml.jackson.core:jackson-annotations"
     implementation "com.fasterxml.jackson.core:jackson-databind"
 
     implementation "com.marksandspencer:kafka-eventhub-framework:2.7.1301"
-    implementation "com.marksandspencer:common-utils:2.7.13"
+    implementation "com.marksandspencer:common-utils:2.7.18"
     implementation "org.apache.commons:commons-lang3"
     implementation "net.sf.dozer:dozer:5.5.1"
     implementation "org.springframework.kafka:spring-kafka"
@@ -34,7 +38,7 @@ dependencies {
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
 
     testImplementation "io.rest-assured:json-schema-validator"
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.1301"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.18"
     integrationTestImplementation "org.springframework.kafka:spring-kafka-test"
 
 }

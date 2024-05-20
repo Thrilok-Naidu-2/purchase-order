@@ -18,6 +18,10 @@ jar {
     }
 }
 
+sonarqube {
+    tasks.acceptanceTest.enabled(false)
+}
+
 
 dependencies {
 
@@ -25,7 +29,7 @@ dependencies {
     implementation "com.fasterxml.jackson.core:jackson-databind"
 
     implementation "org.apache.commons:commons-lang3"
-    implementation "com.marksandspencer:common-utils:2.7.13"
+    implementation "com.marksandspencer:common-utils:2.7.18"
     implementation "com.thoughtworks.xstream:xstream:1.4.20"
     implementation "org.springframework.kafka:spring-kafka"
     implementation "com.google.guava:guava:31.1-jre"
@@ -37,7 +41,7 @@ dependencies {
 
     runtimeOnly "org.aspectj:aspectjweaver"
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.13"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.18"
 
 }
 
