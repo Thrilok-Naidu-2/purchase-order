@@ -93,6 +93,7 @@ jobs:
 #==========================================================================================
   sonar-quality-gates:
     runs-on: es-selfhosted
+    needs: [ test-pr ]
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
