@@ -88,11 +88,12 @@ spring:
       collectionName: PurchaseOrder_Reconciliation
       dataIntegrityCollectionName: purchase-order-data-integrity-admin
   kafka:
-    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    bootstrap-servers: lkc-38p82m-g3m1vp.northeurope.azure.glb.confluent.cloud:9092
     properties:
       security:
         protocol: SASL_SSL
       sasl:
         mechanism: PLAIN
-
+      jaas:
+        config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
 

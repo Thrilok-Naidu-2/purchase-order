@@ -37,7 +37,7 @@ configurations {
     stackTestRuntime.extendsFrom testRuntime
 }
 
-def springBootVersion = '2.7.13'
+def springBootVersion = '3.3.1'
 
 application {
     mainClass = "com.marksandspencer.stack.StackTestPacks"
@@ -50,11 +50,15 @@ dependencies {
     stackTestImplementation "org.junit.platform:junit-platform-launcher:1.9.2"
     stackTestImplementation 'org.junit.vintage:junit-vintage-engine:5.9.3'
     stackTestImplementation "org.springframework.boot:spring-boot-starter-data-mongodb"
-    stackTestImplementation "org.skyscreamer:jsonassert:1.5.1"
-    stackTestImplementation "com.marksandspencer:common-utils:2.7.16"
-    stackTestImplementation "com.marksandspencer:common-test-utils:2.7.1601"
+    stackTestImplementation "org.skyscreamer:jsonassert:1.5.3"
+    stackTestImplementation "com.marksandspencer:common-utils:3.3.1"
+    stackTestImplementation ("com.marksandspencer:common-test-utils:3.3.1") {
+        exclude group: 'io.confluent.ksql', module: 'ksqldb-api-client'
+        exclude group: 'io.confluent.ksql', module: 'ksqldb-udf'
+        exclude group: 'org.apache.groovy', module: 'groovy'
+    }
     stackTestImplementation "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
-    stackTestImplementation "io.github.hakky54:sslcontext-kickstart:7.4.11"
+    stackTestImplementation "io.github.hakky54:sslcontext-kickstart:8.3.6"
     stackTestImplementation "org.apache.commons:commons-lang3"
     stackTestImplementation "io.rest-assured:json-schema-validator"
     stackTestImplementation "org.springframework.boot:spring-boot-starter-test"

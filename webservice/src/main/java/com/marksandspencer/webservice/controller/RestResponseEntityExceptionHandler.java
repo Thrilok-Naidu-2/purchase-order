@@ -5,14 +5,12 @@ import com.marksandspencer.webservice.domain.response.MessageResponse;
 import com.marksandspencer.webservice.exception.NoPurchaseOrderFoundException;
 import com.marksandspencer.webservice.exception.ServerException;
 import com.marksandspencer.webservice.exception.ValidationException;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.context.request.RequestAttributes;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
@@ -38,7 +36,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 		return new ResponseEntity<>(new MessageResponse(HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase() + SEMICOLON + errorRef), headers, HttpStatus.INTERNAL_SERVER_ERROR);
 	}
 
-	@Override
+	/*@Override
 	protected ResponseEntity<Object> handleExceptionInternal(Exception ex, Object body,
 															 HttpHeaders headers, HttpStatus status, WebRequest request) {
 		if (HttpStatus.INTERNAL_SERVER_ERROR.equals(status)) {
@@ -47,7 +45,30 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 		String errorRef = logError(ex);
 		headers.setContentType(MediaType.APPLICATION_JSON);
 		return new ResponseEntity<>(new MessageResponse(status.getReasonPhrase() + SEMICOLON + errorRef), headers, status);
+	}*/
+
+	@Override
+
+	protected ResponseEntity<Object> handleExceptionInternal(Exception ex, Object body, HttpHeaders headers, HttpStatusCode statusCode, WebRequest request) {
+
+		if (HttpStatus.INTERNAL_SERVER_ERROR.equals(statusCode)) {
+
+			request.setAttribute(WebUtils.ERROR_EXCEPTION_ATTRIBUTE, ex, RequestAttributes.SCOPE_REQUEST);
+
+		}
+
+		HttpHeaders customHeader = new HttpHeaders();
+
+		customHeader.setContentType(MediaType.APPLICATION_JSON);
+
+		String errorRef = logError(ex);
+
+		HttpStatus httpStatus = HttpStatus.valueOf(statusCode.value());
+
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), customHeader, httpStatus);
+
 	}
+
 
 
 	@ExceptionHandler(NoPurchaseOrderFoundException.class)
@@ -83,10 +104,11 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 	}
 	
 	@Override
-	protected ResponseEntity<Object> handleHttpMediaTypeNotSupported(HttpMediaTypeNotSupportedException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+	protected ResponseEntity<Object> handleHttpMediaTypeNotSupported(HttpMediaTypeNotSupportedException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
 		logInfo(ex);
-		headers.setContentType(MediaType.APPLICATION_JSON);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), headers, HttpStatus.BAD_REQUEST);
+		HttpHeaders customHeader = new HttpHeaders();
+		customHeader.setContentType(MediaType.APPLICATION_JSON);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), customHeader, HttpStatus.BAD_REQUEST);
 	}
 
 	private String logInfo(Exception ex) {
@@ -102,17 +124,19 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 	}
 	
 	@Override
-	protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+	protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
 		String infoRef = logInfo(ex);
-		headers.setContentType(MediaType.APPLICATION_JSON);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + infoRef), headers, HttpStatus.BAD_REQUEST);
+		HttpHeaders customHeader = new HttpHeaders();
+		customHeader.setContentType(MediaType.APPLICATION_JSON);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + infoRef), customHeader, HttpStatus.BAD_REQUEST);
 	}
 
 	@Override
-	protected ResponseEntity<Object> handleNoHandlerFoundException(NoHandlerFoundException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+	protected ResponseEntity<Object> handleNoHandlerFoundException(NoHandlerFoundException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
 		String infoRef = logInfo(ex);
-		headers.setContentType(MediaType.APPLICATION_JSON);
-		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + infoRef), headers, HttpStatus.NOT_FOUND);
+		HttpHeaders customHeader = new HttpHeaders();
+		customHeader.setContentType(MediaType.APPLICATION_JSON);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + infoRef), customHeader, HttpStatus.NOT_FOUND);
 	}
 //TODO: Remove handleHttpMediaTypeNotSupported function during Springboot upgrade
 }
