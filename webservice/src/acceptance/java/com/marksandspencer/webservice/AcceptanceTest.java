@@ -1,10 +1,10 @@
 package com.marksandspencer.webservice;
 
-import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectReader;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.webservice.domain.PurchaseOrder;
 import com.marksandspencer.webservice.domain.enums.PurchaseOrderType;
@@ -32,7 +32,6 @@ import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
@@ -42,8 +41,8 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-import static io.restassured.RestAssured.given;
 import static io.restassured.RestAssured.config;
+import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertAll;
@@ -389,13 +388,13 @@ public class AcceptanceTest {
 
     @Test
     public void shouldThrowExceptionForMalformedJson() {
-        final String postpath1 = baseUri + port + postpurchaseorderUri + postPOPath1 ;
+        final String postpath1 = baseUri + port + postpurchaseorderUri + postPOPath1;
         given().config(relaxedValidationConfig).contentType(ContentType.JSON)
                 .body(BODY_POST_MALFORMED_ORDERNUM_JSON)
                 .post(postpath1).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_BAD_REQUEST)
                 .body(message, StringContains.containsString(ERROR_MESSAGE_FOR_MALFORMEDJSON))
                 .and().body(message, StringContains.containsString("Error Reference:"));
-        final String postpath2 = baseUri + port + postpurchaseorderUri + postPOPath2 ;
+        final String postpath2 = baseUri + port + postpurchaseorderUri + postPOPath2;
         given().config(relaxedValidationConfig).contentType(ContentType.JSON)
                 .body(BODY_POST_MALFORMED_ORDERNUM_JSON)
                 .post(postpath2).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_BAD_REQUEST)
