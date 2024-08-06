@@ -9,43 +9,43 @@ import java.util.Map;
 
 public enum MsgType {
 
-	NOT_DEFINED("NotDefined"),
-	CREATE("Create"),
-	CHANGE("Change"),
-	CANCELLED("Cancelled");
+    NOT_DEFINED("NotDefined"),
+    CREATE("Create"),
+    CHANGE("Change"),
+    CANCELLED("Cancelled");
 
-	private final String value;
+    private final String value;
 
-	private static final Map<String, MsgType> CONSTANTS = new HashMap<>();
+    private static final Map<String, MsgType> CONSTANTS = new HashMap<>();
 
-	static {
-		for (MsgType c : values()) {
-			CONSTANTS.put(c.value, c);
-		}
-	}
+    static {
+        for (MsgType c : values()) {
+            CONSTANTS.put(c.value, c);
+        }
+    }
 
-	MsgType(String value) {
-		this.value = value;
-	}
+    MsgType(String value) {
+        this.value = value;
+    }
 
-	@Override
-	public String toString() {
-		return this.value;
-	}
+    @Override
+    public String toString() {
+        return this.value;
+    }
 
-	@JsonValue
-	public String value() {
-		return this.value;
-	}
+    @JsonValue
+    public String value() {
+        return this.value;
+    }
 
-	@JsonCreator
-	public static MsgType fromValue(String value) {
-		MsgType constant = CONSTANTS.get(value);
-		if (constant == null) {
-			throw new IllegalArgumentException(value);
-		} else {
-			return constant;
-		}
-	}
+    @JsonCreator
+    public static MsgType fromValue(String value) {
+        MsgType constant = CONSTANTS.get(value);
+        if (constant == null) {
+            throw new IllegalArgumentException(value);
+        } else {
+            return constant;
+        }
+    }
 
 }

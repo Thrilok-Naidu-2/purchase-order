@@ -6,7 +6,7 @@ import com.marksandspencer.extractor.domain.persistence.PurchaseOrderRecon;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class POReconFactory {
+public class PoReconFactory {
 
     public static List<PurchaseOrderRecon> getReconList(I0882Message.MdInterface mdInterface) {
         return mdInterface.getMdInterfaceItems().stream().map(item -> {

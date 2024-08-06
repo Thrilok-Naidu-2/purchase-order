@@ -6,7 +6,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.cors.CorsConfiguration;
 
 import java.util.List;
-
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 

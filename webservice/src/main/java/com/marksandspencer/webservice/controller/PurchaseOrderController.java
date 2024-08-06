@@ -102,7 +102,8 @@ public class PurchaseOrderController {
         validateOrderNumbersRequest(orderNumbers);
         Page<PurchaseOrder> poList = purchaseOrderService.getPurchaseOrderByOrderNumbers(pageable, orderNumbers);
         logger.debug("getPurchaseOrderByOrderNumbers service has been called {} ", orderNumbers);
-        return new ResponseEntity(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);    }
+        return new ResponseEntity(new PurchaseOrderListingWrapper((PageImpl<PurchaseOrder>) poList), HttpStatus.OK);
+    }
 
     @Operation(summary = "This will return a list of all the purchase with some key attributes and the hypermedia for paging.")
     @GetMapping(value = "/v1/listing", produces = "application/json")

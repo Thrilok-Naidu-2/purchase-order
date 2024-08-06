@@ -12,7 +12,7 @@ import java.util.List;
 
 
 @Repository
-public interface PurchaseOrderRepository extends MongoRepository<PurchaseOrder, String> , PurchaseOrderRepositorySearch {
+public interface PurchaseOrderRepository extends MongoRepository<PurchaseOrder, String>, PurchaseOrderRepositorySearch {
 
     List<PurchaseOrder> findByInitialOrderRef(final String initialOrderRef);
 

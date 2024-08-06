@@ -2,8 +2,8 @@ package com.marksandspencer.extractor.parser;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.persistence.kafka.PurchaseOrderMsg;
-import com.marksandspencer.extractor.exception.PurchaseOrderHandlerException;
 import com.marksandspencer.extractor.exception.KafkaException;
+import com.marksandspencer.extractor.exception.PurchaseOrderHandlerException;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,29 +18,29 @@ import java.util.UUID;
 public class KafkaMessageParser {
 
 
-	ObjectMapper objectMapper;
+    ObjectMapper objectMapper;
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	@Autowired
-	public KafkaMessageParser(final ObjectMapper objectMapper) {
-		this.objectMapper = objectMapper;
-	}
+    @Autowired
+    public KafkaMessageParser(final ObjectMapper objectMapper) {
+        this.objectMapper = objectMapper;
+    }
 
-	public PurchaseOrderMsg unmarshal(final ConsumerRecord<?, ?> consumerRecord) {
-		try {
-			MDC.put("transactionId", UUID.randomUUID().toString());
-			MDC.put("offset", Objects.toString(consumerRecord.offset()));
-			logger.debug("Reading message from Kafka");
-			PurchaseOrderMsg purchaseOrderMsg = objectMapper.readValue(consumerRecord.value().toString(), PurchaseOrderMsg.class);
-			logger.info("Message successfully read from Kafka");
-			return purchaseOrderMsg;
-		} catch (KafkaException e) {
-			logger.error("Kafka Exception Error", e);
+    public PurchaseOrderMsg unmarshal(final ConsumerRecord<?, ?> consumerRecord) {
+        try {
+            MDC.put("transactionId", UUID.randomUUID().toString());
+            MDC.put("offset", Objects.toString(consumerRecord.offset()));
+            logger.debug("Reading message from Kafka");
+            PurchaseOrderMsg purchaseOrderMsg = objectMapper.readValue(consumerRecord.value().toString(), PurchaseOrderMsg.class);
+            logger.info("Message successfully read from Kafka");
+            return purchaseOrderMsg;
+        } catch (KafkaException e) {
+            logger.error("Kafka Exception Error", e);
 
-		} catch (Exception e) {
-			throw new PurchaseOrderHandlerException("Message unsuccessfully read from Kafka due to invalid JSON.", e);
-		}
-		return null;
-	}
+        } catch (Exception e) {
+            throw new PurchaseOrderHandlerException("Message unsuccessfully read from Kafka due to invalid JSON.", e);
+        }
+        return null;
+    }
 }

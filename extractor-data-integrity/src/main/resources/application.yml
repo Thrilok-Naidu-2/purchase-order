@@ -70,7 +70,9 @@ scheduler:
   retentionPeriod: 90
 ---
 spring:
-  profiles: test
+  config:
+    activate:
+      on-profile: test
   data:
     mongodb:
       collectionName: PurchaseOrder_Reconciliation

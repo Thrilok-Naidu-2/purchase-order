@@ -54,7 +54,7 @@ public class DataIntegrityHandler {
 
     private void logErrorIfAnyIdocsMissing(DataIntegrityResult result) {
         if (!CollectionUtils.isEmpty(result.getMissingIdocsInES())) {
-            logger.warn("IDocs missing: {}" , result.getSourceTransactionId());
+            logger.warn("IDocs missing: {}", result.getSourceTransactionId());
         }
     }
 

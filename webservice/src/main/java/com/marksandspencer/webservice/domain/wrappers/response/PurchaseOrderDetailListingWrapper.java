@@ -19,28 +19,28 @@ public class PurchaseOrderDetailListingWrapper {
 
 
 
-	@JsonProperty("purchaseOrders")
-	private PurchaseOrderDetailsListWrapper purchaseOrders;
+    @JsonProperty("purchaseOrders")
+    private PurchaseOrderDetailsListWrapper purchaseOrders;
 
-	public PurchaseOrderDetailListingWrapper() {
-	}
+    public PurchaseOrderDetailListingWrapper() {
+    }
 
-	public PurchaseOrderDetailListingWrapper(PurchaseOrderDetailsListWrapper purchaseOrders) {
-		this.purchaseOrders = purchaseOrders;
-	}
+    public PurchaseOrderDetailListingWrapper(PurchaseOrderDetailsListWrapper purchaseOrders) {
+        this.purchaseOrders = purchaseOrders;
+    }
 
-	public PurchaseOrderDetailsListWrapper getPurchaseOrders() {
-		return purchaseOrders;
-	}
+    public PurchaseOrderDetailsListWrapper getPurchaseOrders() {
+        return purchaseOrders;
+    }
 
-	public void setPurchaseOrders(PurchaseOrderDetailsListWrapper purchaseOrders) {
-		this.purchaseOrders = purchaseOrders;
-	}
+    public void setPurchaseOrders(PurchaseOrderDetailsListWrapper purchaseOrders) {
+        this.purchaseOrders = purchaseOrders;
+    }
 
-	@Override
-	public String toString() {
-		return "PurchaseOrderDetailListingWrapper{"
-				+ "purchaseOrders=" + purchaseOrders
-				+ '}';
-	}
+    @Override
+    public String toString() {
+        return "PurchaseOrderDetailListingWrapper{"
+                + "purchaseOrders=" + purchaseOrders
+                + '}';
+    }
 }

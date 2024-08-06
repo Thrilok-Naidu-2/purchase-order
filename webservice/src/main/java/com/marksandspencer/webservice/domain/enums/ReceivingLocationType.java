@@ -9,43 +9,43 @@ import java.util.Map;
 
 public enum ReceivingLocationType {
 
-	LOCATION("Location"),
-	CUSTOMER("Customer"),
-	NOT_DEFINED("NotDefined");
+    LOCATION("Location"),
+    CUSTOMER("Customer"),
+    NOT_DEFINED("NotDefined");
 
-	private final String value;
+    private final String value;
 
-	private static final Map<String, ReceivingLocationType> CONSTANTS = new HashMap<>();
+    private static final Map<String, ReceivingLocationType> CONSTANTS = new HashMap<>();
 
-	static {
-		for (ReceivingLocationType c : values()) {
-			CONSTANTS.put(c.value, c);
-		}
-	}
+    static {
+        for (ReceivingLocationType c : values()) {
+            CONSTANTS.put(c.value, c);
+        }
+    }
 
-	ReceivingLocationType(String value) {
-		this.value = value;
-	}
+    ReceivingLocationType(String value) {
+        this.value = value;
+    }
 
-	@Override
-	public String toString() {
-		return this.value;
-	}
+    @Override
+    public String toString() {
+        return this.value;
+    }
 
-	@JsonValue
-	public String value() {
-		return this.value;
-	}
+    @JsonValue
+    public String value() {
+        return this.value;
+    }
 
-	@JsonCreator
-	public static ReceivingLocationType fromValue(String value) {
-		ReceivingLocationType constant = CONSTANTS.get(value);
-		if (constant == null) {
-			throw new IllegalArgumentException(value);
-		} else {
-			return constant;
-		}
-	}
+    @JsonCreator
+    public static ReceivingLocationType fromValue(String value) {
+        ReceivingLocationType constant = CONSTANTS.get(value);
+        if (constant == null) {
+            throw new IllegalArgumentException(value);
+        } else {
+            return constant;
+        }
+    }
 
 }
 

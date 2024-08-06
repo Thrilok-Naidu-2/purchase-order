@@ -8,42 +8,42 @@ import java.util.Map;
 
 public enum OrderType {
 
-	PURCHASE_ORDER("PurchaseOrder"),
-	STO("STO"),
-	NOT_DEFINED("NotDefined");
+    PURCHASE_ORDER("PurchaseOrder"),
+    STO("STO"),
+    NOT_DEFINED("NotDefined");
 
-	private final String value;
+    private final String value;
 
-	private static final Map<String, OrderType> CONSTANTS = new HashMap<>();
+    private static final Map<String, OrderType> CONSTANTS = new HashMap<>();
 
-	static {
-		for (OrderType c : values()) {
-			CONSTANTS.put(c.value, c);
-		}
-	}
+    static {
+        for (OrderType c : values()) {
+            CONSTANTS.put(c.value, c);
+        }
+    }
 
-	OrderType(String value) {
-		this.value = value;
-	}
+    OrderType(String value) {
+        this.value = value;
+    }
 
-	@Override
-	public String toString() {
-		return this.value;
-	}
+    @Override
+    public String toString() {
+        return this.value;
+    }
 
-	@JsonValue
-	public String value() {
-		return this.value;
-	}
+    @JsonValue
+    public String value() {
+        return this.value;
+    }
 
-	@JsonCreator
-	public static OrderType fromValue(String value) {
-		OrderType constant = CONSTANTS.get(value);
-		if (constant == null) {
-			throw new IllegalArgumentException(value);
-		} else {
-			return constant;
-		}
-	}
+    @JsonCreator
+    public static OrderType fromValue(String value) {
+        OrderType constant = CONSTANTS.get(value);
+        if (constant == null) {
+            throw new IllegalArgumentException(value);
+        } else {
+            return constant;
+        }
+    }
 
 }

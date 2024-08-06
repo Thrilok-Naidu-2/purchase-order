@@ -12,8 +12,8 @@ import org.springframework.data.domain.PageImpl;
 
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder( {
-		"listing"})
+@JsonPropertyOrder({
+        "listing"})
 
 @JsonRootName(value = "purchaseOrders")
 // the below two lines put a wrapper around the json
@@ -24,35 +24,35 @@ import org.springframework.data.domain.PageImpl;
 public class PurchaseOrderListingWrapper {
 
 
-	@JsonProperty("listing")
-	private PageImpl<PurchaseOrder> listing;
+    @JsonProperty("listing")
+    private PageImpl<PurchaseOrder> listing;
 
-	public PurchaseOrderListingWrapper() {
-	}
+    public PurchaseOrderListingWrapper() {
+    }
 
-	public PurchaseOrderListingWrapper(final PageImpl<PurchaseOrder> listing) {
-		this.listing = listing;
-	}
+    public PurchaseOrderListingWrapper(final PageImpl<PurchaseOrder> listing) {
+        this.listing = listing;
+    }
 
-	public PageImpl<PurchaseOrder> getListing() {
-		return this.listing;
-	}
+    public PageImpl<PurchaseOrder> getListing() {
+        return this.listing;
+    }
 
 
-	public void setListing(final PageImpl<PurchaseOrder> listing) {
-		this.listing = listing;
-	}
+    public void setListing(final PageImpl<PurchaseOrder> listing) {
+        this.listing = listing;
+    }
 
-	@Override
-	public String toString() {
+    @Override
+    public String toString() {
 
-		if (listing != null) {
-			return "PurchaseOrderListWrapper{"
-					+ "listing=" + listing.toString() + this.getListing()
-					+ '}';
-		}
-		return "";
-	}
+        if (listing != null) {
+            return "PurchaseOrderListWrapper{"
+                    + "listing=" + listing.toString() + this.getListing()
+                    + '}';
+        }
+        return "";
+    }
 
 
 }

@@ -5,7 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.PurchaseOrderRecon;
 import com.marksandspencer.extractor.repository.PurchaseOrderReconRepository;
 import com.marksandspencer.extractor.util.I0882MessageCreator;
-import com.marksandspencer.extractor.util.POReconFactory;
+import com.marksandspencer.extractor.util.PoReconFactory;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -57,7 +57,7 @@ public class PurchaseOrderDataIntegrityProcessorTest {
 
     @Test
     public void testGetDataIntegrityResultZeroGap() throws Exception {
-        List<PurchaseOrderRecon> reconList = POReconFactory.getReconList(mdInterface);
+        List<PurchaseOrderRecon> reconList = PoReconFactory.getReconList(mdInterface);
         when(purchaseOrderReconRepository.findByMessageIdIn(anyList())).thenReturn(reconList);
 
         DataIntegrityResult dataIntegrityResult = purchaseOrderDataIntegrityProcessor.getDataIntegrityResult(mdInterface);
@@ -74,7 +74,7 @@ public class PurchaseOrderDataIntegrityProcessorTest {
 
     @Test
     public void testGetDataIntegrityResultShouldShowOneGap() {
-        List<PurchaseOrderRecon> reconList = POReconFactory.getReconList(mdInterface);
+        List<PurchaseOrderRecon> reconList = PoReconFactory.getReconList(mdInterface);
         reconList.remove(reconList.size() - 1);
         when(purchaseOrderReconRepository.findByMessageIdIn(anyList())).thenReturn(reconList);
 

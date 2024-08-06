@@ -20,124 +20,124 @@ import java.util.List;
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 public class DataIntegrityResult {
 
-	@JsonProperty
-	@Id
-	private String sourceTransactionId;
+    @JsonProperty
+    @Id
+    private String sourceTransactionId;
 
-	@JsonProperty
-	@JsonSerialize(using = CustomInstantIsoSerializer.class)
-	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-	private Instant startTime;
+    @JsonProperty
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    private Instant startTime;
 
-	@JsonProperty
-	@JsonSerialize(using = CustomInstantIsoSerializer.class)
-	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-	private Instant endTime;
-
-
-	@JsonProperty
-	private String offset;
-
-	@JsonProperty
-	private long iDocCountInMongo;
-
-	@JsonProperty
-	private long iDocCountInSap;
-
-	@JsonProperty
-	private String interfaceType;
-
-	@JsonProperty
-	private List<String> missingIdocsInES;
-
-	@JsonProperty
-	private List<String> missingFoodPOsInES;
-
-	@JsonProperty
-	private List<String> missingCnHPOsInES;
-
-	@JsonProperty
-	private List<String> missingOtherPOsInES;
-
-	@JsonProperty
-	private List<String> purchaseOrderListInSap;
+    @JsonProperty
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    private Instant endTime;
 
 
-	@JsonProperty
-	@Indexed(name = "lastUpdated_1", background = true)
-	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
-	private Instant lastUpdated;
+    @JsonProperty
+    private String offset;
 
-	@JsonProperty
-	@Indexed(name = "lastUpdatedSource_1", background = true)
-	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-	@JsonSerialize(using = CustomInstantIsoSerializer.class)
-	private Instant lastUpdatedSource;
+    @JsonProperty
+    private long iDocCountInMongo;
 
-	public String getSourceTransactionId() {
-		return sourceTransactionId;
-	}
+    @JsonProperty
+    private long iDocCountInSap;
 
-	public void setSourceTransactionId(String sourceTransactionId) {
-		this.sourceTransactionId = sourceTransactionId;
-	}
+    @JsonProperty
+    private String interfaceType;
 
-	public Instant getStartTime() {
-		return startTime;
-	}
+    @JsonProperty
+    private List<String> missingIdocsInES;
 
-	public void setStartTime(Instant startTime) {
-		this.startTime = startTime;
-	}
+    @JsonProperty
+    private List<String> missingFoodPOsInES;
 
-	public Instant getEndTime() {
-		return endTime;
-	}
+    @JsonProperty
+    private List<String> missingCnHPOsInES;
 
-	public void setEndTime(Instant endTime) {
-		this.endTime = endTime;
-	}
+    @JsonProperty
+    private List<String> missingOtherPOsInES;
 
-	public String getOffset() {
-		return offset;
-	}
+    @JsonProperty
+    private List<String> purchaseOrderListInSap;
 
-	public void setOffset(String offset) {
-		this.offset = offset;
-	}
 
-	public long getiDocCountInMongo() {
-		return iDocCountInMongo;
-	}
+    @JsonProperty
+    @Indexed(name = "lastUpdated_1", background = true)
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+    private Instant lastUpdated;
 
-	public void setiDocCountInMongo(long iDocCountInMongo) {
-		this.iDocCountInMongo = iDocCountInMongo;
-	}
+    @JsonProperty
+    @Indexed(name = "lastUpdatedSource_1", background = true)
+    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    private Instant lastUpdatedSource;
 
-	public long getiDocCountInSap() {
-		return iDocCountInSap;
-	}
+    public String getSourceTransactionId() {
+        return sourceTransactionId;
+    }
 
-	public void setiDocCountInSap(long iDocCountInSap) {
-		this.iDocCountInSap = iDocCountInSap;
-	}
+    public void setSourceTransactionId(String sourceTransactionId) {
+        this.sourceTransactionId = sourceTransactionId;
+    }
 
-	public String getInterfaceType() {
-		return interfaceType;
-	}
+    public Instant getStartTime() {
+        return startTime;
+    }
 
-	public void setInterfaceType(String interfaceType) {
-		this.interfaceType = interfaceType;
-	}
+    public void setStartTime(Instant startTime) {
+        this.startTime = startTime;
+    }
 
-	public List<String> getMissingIdocsInES() {
-		return missingIdocsInES;
-	}
+    public Instant getEndTime() {
+        return endTime;
+    }
 
-	public void setMissingIdocsInES(List<String> missingIdocsInES) {
-		this.missingIdocsInES = missingIdocsInES;
-	}
+    public void setEndTime(Instant endTime) {
+        this.endTime = endTime;
+    }
+
+    public String getOffset() {
+        return offset;
+    }
+
+    public void setOffset(String offset) {
+        this.offset = offset;
+    }
+
+    public long getiDocCountInMongo() {
+        return iDocCountInMongo;
+    }
+
+    public void setiDocCountInMongo(long idocCountInMongo) {
+        this.iDocCountInMongo = idocCountInMongo;
+    }
+
+    public long getiDocCountInSap() {
+        return iDocCountInSap;
+    }
+
+    public void setiDocCountInSap(long idocCountInSap) {
+        this.iDocCountInSap = idocCountInSap;
+    }
+
+    public String getInterfaceType() {
+        return interfaceType;
+    }
+
+    public void setInterfaceType(String interfaceType) {
+        this.interfaceType = interfaceType;
+    }
+
+    public List<String> getMissingIdocsInES() {
+        return missingIdocsInES;
+    }
+
+    public void setMissingIdocsInES(List<String> missingIdocsInES) {
+        this.missingIdocsInES = missingIdocsInES;
+    }
 
     public List<String> getMissingFoodPOsInES() {
         return missingFoodPOsInES;
@@ -155,53 +155,53 @@ public class DataIntegrityResult {
         this.missingCnHPOsInES = missingCnHPOsInES;
     }
 
-	public List<String> getMissingOtherPOsInES() {
-		return missingOtherPOsInES;
-	}
+    public List<String> getMissingOtherPOsInES() {
+        return missingOtherPOsInES;
+    }
 
-	public void setMissingOtherPOsInES(List<String> missingOtherPOsInES) {
-		this.missingOtherPOsInES = missingOtherPOsInES;
-	}
+    public void setMissingOtherPOsInES(List<String> missingOtherPOsInES) {
+        this.missingOtherPOsInES = missingOtherPOsInES;
+    }
 
-	public List<String> getPurchaseOrderListInSap() {
-		return purchaseOrderListInSap;
-	}
+    public List<String> getPurchaseOrderListInSap() {
+        return purchaseOrderListInSap;
+    }
 
-	public void setPurchaseOrderListInSap(List<String> purchaseOrderListInSap) {
-		this.purchaseOrderListInSap = purchaseOrderListInSap;
-	}
+    public void setPurchaseOrderListInSap(List<String> purchaseOrderListInSap) {
+        this.purchaseOrderListInSap = purchaseOrderListInSap;
+    }
 
-	public Instant getLastUpdated() {
-		return lastUpdated;
-	}
+    public Instant getLastUpdated() {
+        return lastUpdated;
+    }
 
-	public void setLastUpdated(Instant lastUpdated) {
-		this.lastUpdated = lastUpdated;
-	}
+    public void setLastUpdated(Instant lastUpdated) {
+        this.lastUpdated = lastUpdated;
+    }
 
-	public Instant getLastUpdatedSource() {
-		return lastUpdatedSource;
-	}
+    public Instant getLastUpdatedSource() {
+        return lastUpdatedSource;
+    }
 
-	public void setLastUpdatedSource(Instant lastUpdatedSource) {
-		this.lastUpdatedSource = lastUpdatedSource;
-	}
+    public void setLastUpdatedSource(Instant lastUpdatedSource) {
+        this.lastUpdatedSource = lastUpdatedSource;
+    }
 
-	@Override
-	public String toString() {
-		return "DataIntegrityResult{"
-				+ ", startTime=" + startTime
-				+ ", endTime=" + endTime
-				+ ", sourceTransactionId='" + sourceTransactionId + '\''
-				+ ", offset='" + offset + '\''
-				+ ", iDocCountInMongo='" + iDocCountInMongo + '\''
-				+ ", iDocCountInSap='" + iDocCountInSap + '\''
-				+ ", interfaceType='" + interfaceType + '\''
-				+ ", missingIdocsInES=" + missingIdocsInES + '\''
-				+ ", purchaseOrderListInSap=" + purchaseOrderListInSap + '\''
-				+ ", lastUpdated=" + lastUpdated + '\''
-				+ ", lastUpdatedSource=" + lastUpdatedSource
-				+ '}';
-	}
+    @Override
+    public String toString() {
+        return "DataIntegrityResult{"
+                + ", startTime=" + startTime
+                + ", endTime=" + endTime
+                + ", sourceTransactionId='" + sourceTransactionId + '\''
+                + ", offset='" + offset + '\''
+                + ", iDocCountInMongo='" + iDocCountInMongo + '\''
+                + ", iDocCountInSap='" + iDocCountInSap + '\''
+                + ", interfaceType='" + interfaceType + '\''
+                + ", missingIdocsInES=" + missingIdocsInES + '\''
+                + ", purchaseOrderListInSap=" + purchaseOrderListInSap + '\''
+                + ", lastUpdated=" + lastUpdated + '\''
+                + ", lastUpdatedSource=" + lastUpdatedSource
+                + '}';
+    }
 
 }

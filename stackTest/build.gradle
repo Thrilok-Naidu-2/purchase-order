@@ -37,7 +37,7 @@ configurations {
     stackTestRuntime.extendsFrom testRuntime
 }
 
-def springBootVersion = '3.3.1'
+def springBootVersion = '3.3.2'
 
 application {
     mainClass = "com.marksandspencer.stack.StackTestPacks"
@@ -51,8 +51,8 @@ dependencies {
     stackTestImplementation 'org.junit.vintage:junit-vintage-engine:5.9.3'
     stackTestImplementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     stackTestImplementation "org.skyscreamer:jsonassert:1.5.3"
-    stackTestImplementation "com.marksandspencer:common-utils:3.3.1"
-    stackTestImplementation ("com.marksandspencer:common-test-utils:3.3.1") {
+    stackTestImplementation "com.marksandspencer:common-utils:3.3.2"
+    stackTestImplementation ("com.marksandspencer:common-test-utils:3.3.2") {
         exclude group: 'io.confluent.ksql', module: 'ksqldb-api-client'
         exclude group: 'io.confluent.ksql', module: 'ksqldb-udf'
         exclude group: 'org.apache.groovy', module: 'groovy'

@@ -11,18 +11,18 @@ import org.springframework.data.mongodb.config.EnableMongoAuditing;
 @Configuration
 public class ApplicationConfig {
 
-	@Value("${spring.data.mongodb.collectionName}")
-	private String collectionName;
+    @Value("${spring.data.mongodb.collectionName}")
+    private String collectionName;
 
-	@Value("${spring.data.mongodb.reconCollectionName}")
-	private String reconCollectionName;
+    @Value("${spring.data.mongodb.reconCollectionName}")
+    private String reconCollectionName;
 
-	public String getCollectionName() {
-		return collectionName;
-	}
+    public String getCollectionName() {
+        return collectionName;
+    }
 
-	public String getReconCollectionName() {
-		return reconCollectionName;
-	}
+    public String getReconCollectionName() {
+        return reconCollectionName;
+    }
 
 }

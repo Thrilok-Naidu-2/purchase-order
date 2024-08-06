@@ -8,15 +8,15 @@ import org.springframework.context.annotation.Configuration;
 @ComponentScan(value = {"com.marksandspencer.extractor", "com.marksandspencer.kafkaeventhub" })
 public class ApplicationConfig {
 
-	@Value("${spring.data.mongodb.kafkaEventHistoryCollectionName}")
-	private String kafkaEventHistoryCollectionName;
+    @Value("${spring.data.mongodb.kafkaEventHistoryCollectionName}")
+    private String kafkaEventHistoryCollectionName;
 
-	public String getKafkaEventHistoryCollectionName() {
-		return kafkaEventHistoryCollectionName;
-	}
+    public String getKafkaEventHistoryCollectionName() {
+        return kafkaEventHistoryCollectionName;
+    }
 
-	public void setKafkaEventHistoryCollectionName(String kafkaEventHistoryCollectionName) {
-		this.kafkaEventHistoryCollectionName = kafkaEventHistoryCollectionName;
-	}
+    public void setKafkaEventHistoryCollectionName(String kafkaEventHistoryCollectionName) {
+        this.kafkaEventHistoryCollectionName = kafkaEventHistoryCollectionName;
+    }
 
 }

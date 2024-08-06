@@ -29,7 +29,7 @@ dependencies {
     implementation "com.fasterxml.jackson.core:jackson-databind"
 
     implementation "org.apache.commons:commons-lang3"
-    implementation "com.marksandspencer:common-utils:3.3.103"
+    implementation "com.marksandspencer:common-utils:3.3.2"
     implementation "com.thoughtworks.xstream:xstream:1.4.20"
     implementation "org.springframework.kafka:spring-kafka"
     implementation "com.google.guava:guava:33.2.1-jre"

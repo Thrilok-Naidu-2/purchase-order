@@ -36,36 +36,36 @@ public class PurchaseOrderDataIntegrityProcessor implements DataIntegrityProcess
     @Override
     public DataIntegrityResult getDataIntegrityResult(final I0882Message.MdInterface mdInterface) {
 
-        final Map<String, String> idocPOMapMeta = createIdocPOMap(mdInterface);
+        final Map<String, String> idocPoMapMeta = createIdocPoMap(mdInterface);
 
 
-        final List<String> idocsInES = getReconciliationPOs(toList(idocPOMapMeta.keySet()));
+        final List<String> idocsInES = getReconciliationPOs(toList(idocPoMapMeta.keySet()));
 
-        final Map<String, String> idocPOMissingES = getMissingIdocs(idocPOMapMeta, idocsInES);
+        final Map<String, String> idocPoMissingES = getMissingIdocs(idocPoMapMeta, idocsInES);
 
         final DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
         dataIntegrityResult.setiDocCountInMongo(idocsInES.size());
-        dataIntegrityResult.setiDocCountInSap(idocPOMapMeta.size());
-        dataIntegrityResult.setMissingIdocsInES(toList(idocPOMissingES.keySet()));
-        dataIntegrityResult.setPurchaseOrderListInSap(toList(idocPOMapMeta.values()));
+        dataIntegrityResult.setiDocCountInSap(idocPoMapMeta.size());
+        dataIntegrityResult.setMissingIdocsInES(toList(idocPoMissingES.keySet()));
+        dataIntegrityResult.setPurchaseOrderListInSap(toList(idocPoMapMeta.values()));
 
-        categorizeMissingPOs(mdInterface, idocPOMissingES, dataIntegrityResult);
+        categorizeMissingPOs(mdInterface, idocPoMissingES, dataIntegrityResult);
 
         return dataIntegrityResult;
     }
 
-    private void categorizeMissingPOs(final I0882Message.MdInterface mdInterface, Map<String, String> idocPOMissingES, DataIntegrityResult dataIntegrityResult) {
+    private void categorizeMissingPOs(final I0882Message.MdInterface mdInterface, Map<String, String> idocPoMissingES, DataIntegrityResult dataIntegrityResult) {
 
         dataIntegrityResult.setMissingCnHPOsInES(Collections.emptyList());
         dataIntegrityResult.setMissingFoodPOsInES(Collections.emptyList());
         dataIntegrityResult.setMissingOtherPOsInES(Collections.emptyList());
 
-        final Map<String, String> poBusinessUnitMap = createPOBusinessUnitMap(mdInterface);
+        final Map<String, String> poBusinessUnitMap = createPoBusinessUnitMap(mdInterface);
 
-        Map<String, List<String>> missingCategorizedPOMap = idocPOMissingES.values().stream()
+        Map<String, List<String>> missingCategorizedPoMap = idocPoMissingES.values().stream()
                 .collect(Collectors.groupingBy(poBusinessUnitMap::get, Collectors.toList()));
 
-        missingCategorizedPOMap.entrySet().forEach(entry -> {
+        missingCategorizedPoMap.entrySet().forEach(entry -> {
             if (C_AND_H_CATEGORY.equals(entry.getKey())) {
                 dataIntegrityResult.setMissingCnHPOsInES(entry.getValue());
             } else if (FOODS_CATEGORY.equals(entry.getKey())) {
@@ -76,8 +76,8 @@ public class PurchaseOrderDataIntegrityProcessor implements DataIntegrityProcess
         });
     }
 
-    private Map<String, String> getMissingIdocs(final Map<String, String> idocPOMapMeta, final List<String> idocsInES) {
-        return idocPOMapMeta.entrySet().stream()
+    private Map<String, String> getMissingIdocs(final Map<String, String> idocPoMapMeta, final List<String> idocsInES) {
+        return idocPoMapMeta.entrySet().stream()
                 .filter(entry -> !idocsInES.contains(entry.getKey()))
                 .collect(toMap(Map.Entry::getKey, Map.Entry::getValue));
     }
@@ -87,17 +87,17 @@ public class PurchaseOrderDataIntegrityProcessor implements DataIntegrityProcess
                 .stream().map(PurchaseOrderRecon::getMessageId).collect(Collectors.toList());
     }
 
-    private Map<String, String> createIdocPOMap(I0882Message.MdInterface mdInterface) {
+    private Map<String, String> createIdocPoMap(I0882Message.MdInterface mdInterface) {
         return mdInterface.getMdInterfaceItems().stream()
                 .collect(toMap(I0882Message.MdInterfaceItem::getiDocNum,
                         o -> o.getMdPoStoTyps().stream().map(I0882Message.MdPoStoTyp::getPoStoNumber).findFirst().get()));
     }
 
-    private Map<String, String> createPOBusinessUnitMap(I0882Message.MdInterface mdInterface) {
+    private Map<String, String> createPoBusinessUnitMap(I0882Message.MdInterface mdInterface) {
         return mdInterface.getMdInterfaceItems().stream()
                 .collect(toMap(o -> o.getMdPoStoTyps().stream().map(I0882Message.MdPoStoTyp::getPoStoNumber).findFirst().get(),
                         o -> o.getMdPoStoTyps().stream().map(I0882Message.MdPoStoTyp::getCategory).findFirst().get(),
-                        (o1, o2) -> o1 ));
+                        (o1, o2) -> o1));
     }
 
     private <E> List<E> toList(Collection<? extends E> c) {

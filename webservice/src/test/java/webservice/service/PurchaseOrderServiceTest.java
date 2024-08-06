@@ -34,9 +34,9 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.number.OrderingComparison.greaterThanOrEqualTo;
 import static org.hamcrest.number.OrderingComparison.lessThanOrEqualTo;
-import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -49,15 +49,15 @@ import static org.mockito.Mockito.when;
 public class PurchaseOrderServiceTest {
 
 
-	private static final String INITIAL_ORDER_REF = "030";
+    private static final String INITIAL_ORDER_REF = "030";
 
-	private static final String INITIAL_ORDER_REF_2 = "031";
+    private static final String INITIAL_ORDER_REF_2 = "031";
 
-	private static final String ORDER_NO = "0000000011600593";
+    private static final String ORDER_NO = "0000000011600593";
 
     private static final String PRODUCT_ID = "000000021200085001";
 
-	private static final String INVALID_ID = "000";
+    private static final String INVALID_ID = "000";
 
     private static final int PAGE_NO = 0;
 
@@ -80,11 +80,11 @@ public class PurchaseOrderServiceTest {
 
     private final PurchaseOrderWrapper defaultPurchaseOrder = PurchaseOrderFactory.createPurchaseOrderForId(ORDER_NO);
 
-	private final PageRequest defaultPageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE);
+    private final PageRequest defaultPageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE);
 
-	private final Optional<PurchaseOrderType>  purchaseOrderType = Optional.of(PurchaseOrderType.ZP1);
+    private final Optional<PurchaseOrderType>  purchaseOrderType = Optional.of(PurchaseOrderType.ZP1);
 
-	private final Optional<PurchaseOrderType> nullPurchaseOrderType = Optional.empty();
+    private final Optional<PurchaseOrderType> nullPurchaseOrderType = Optional.empty();
 
     @Mock
     private PurchaseOrderRepository purchaseOrderRepository;
@@ -141,47 +141,47 @@ public class PurchaseOrderServiceTest {
 
     }
 
-	@Test
-	public void shouldGetPurchaseOrderListByMultipleInitialOrderRef() {
+    @Test
+    public void shouldGetPurchaseOrderListByMultipleInitialOrderRef() {
 
-		InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
-		initialOrderRefs.setInitialOrderRefs(Arrays.asList(INITIAL_ORDER_REF, INITIAL_ORDER_REF_2));
-		when(purchaseOrderRepository.findByInitialOrderRefIn(null, initialOrderRefs.getInitialOrderRefs())).thenReturn(PurchaseOrderFactory.createPaginatedPurchaseOrderListForInitialOrderRef(INITIAL_ORDER_REF, INITIAL_ORDER_REF_2));
+        InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
+        initialOrderRefs.setInitialOrderRefs(Arrays.asList(INITIAL_ORDER_REF, INITIAL_ORDER_REF_2));
+        when(purchaseOrderRepository.findByInitialOrderRefIn(null, initialOrderRefs.getInitialOrderRefs())).thenReturn(PurchaseOrderFactory.createPaginatedPurchaseOrderListForInitialOrderRef(INITIAL_ORDER_REF, INITIAL_ORDER_REF_2));
 
-		final Page<PurchaseOrder> poPaginated = purchaseOrderService.getPurchaseOrderByInitialOrderRefs(null, initialOrderRefs);
+        final Page<PurchaseOrder> poPaginated = purchaseOrderService.getPurchaseOrderByInitialOrderRefs(null, initialOrderRefs);
 
-		List<PurchaseOrder> poList = poPaginated.getContent();
+        List<PurchaseOrder> poList = poPaginated.getContent();
 
-		assertNotNull(poList);
-		assertEquals(INITIAL_ORDER_REF, poList.get(0).getInitialOrderRef());
-		assertEquals(INITIAL_ORDER_REF_2, poList.get(1).getInitialOrderRef());
-		assertEquals(ORDER_NO, poList.get(0).getOrderNumber());
+        assertNotNull(poList);
+        assertEquals(INITIAL_ORDER_REF, poList.get(0).getInitialOrderRef());
+        assertEquals(INITIAL_ORDER_REF_2, poList.get(1).getInitialOrderRef());
+        assertEquals(ORDER_NO, poList.get(0).getOrderNumber());
 
-	}
+    }
 
-	@Test
-	public void shouldThrowNoPurchaseOrderFoundExceptionForInvalidInitialOrderRefs() {
-		InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
-		initialOrderRefs.setInitialOrderRefs(Collections.singletonList(INVALID_ID));
+    @Test
+    public void shouldThrowNoPurchaseOrderFoundExceptionForInvalidInitialOrderRefs() {
+        InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
+        initialOrderRefs.setInitialOrderRefs(Collections.singletonList(INVALID_ID));
 
-		when(purchaseOrderRepository.findByInitialOrderRefIn(null, initialOrderRefs.getInitialOrderRefs())).thenReturn(null);
+        when(purchaseOrderRepository.findByInitialOrderRefIn(null, initialOrderRefs.getInitialOrderRefs())).thenReturn(null);
 
-		assertThrows(NoPurchaseOrderFoundException.class,
-				() -> purchaseOrderService.getPurchaseOrderByInitialOrderRefs(null, initialOrderRefs));
+        assertThrows(NoPurchaseOrderFoundException.class,
+                () -> purchaseOrderService.getPurchaseOrderByInitialOrderRefs(null, initialOrderRefs));
 
-	}
+    }
 
-	@Test
-	public void shouldThrowNoPurchaseOrderFoundExceptionForEmptyInitialOrderRefs() {
-		InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
-		initialOrderRefs.setInitialOrderRefs(Collections.emptyList());
+    @Test
+    public void shouldThrowNoPurchaseOrderFoundExceptionForEmptyInitialOrderRefs() {
+        InitialOrderRefs initialOrderRefs = new InitialOrderRefs();
+        initialOrderRefs.setInitialOrderRefs(Collections.emptyList());
 
-		when(purchaseOrderRepository.findByInitialOrderRefIn(null, initialOrderRefs.getInitialOrderRefs())).thenReturn(new PageImpl(Collections.emptyList()));
+        when(purchaseOrderRepository.findByInitialOrderRefIn(null, initialOrderRefs.getInitialOrderRefs())).thenReturn(new PageImpl(Collections.emptyList()));
 
-		assertThrows(NoPurchaseOrderFoundException.class,
-				() -> purchaseOrderService.getPurchaseOrderByInitialOrderRefs(null, initialOrderRefs));
+        assertThrows(NoPurchaseOrderFoundException.class,
+                () -> purchaseOrderService.getPurchaseOrderByInitialOrderRefs(null, initialOrderRefs));
 
-	}
+    }
 
     @Test
     public void shouldGetPurchaseOrderListingWhenDeliveryFromDateIsNull() {

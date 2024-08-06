@@ -5,36 +5,36 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder( {
-		"header",
-		"payload"})
+@JsonPropertyOrder({
+        "header",
+        "payload"})
 
 public class PurchaseOrderMsg {
 
-	@JsonProperty("header")
-	private Header header;
+    @JsonProperty("header")
+    private Header header;
 
-	@JsonProperty("payload")
-	private Payload payload;
+    @JsonProperty("payload")
+    private Payload payload;
 
-	@JsonProperty("header")
-	public Header getHeader() {
-		return header;
-	}
+    @JsonProperty("header")
+    public Header getHeader() {
+        return header;
+    }
 
-	@JsonProperty("header")
-	public void setHeader(Header header) {
-		this.header = header;
-	}
+    @JsonProperty("header")
+    public void setHeader(Header header) {
+        this.header = header;
+    }
 
-	@JsonProperty("payload")
-	public Payload getPayload() {
-		return payload;
-	}
+    @JsonProperty("payload")
+    public Payload getPayload() {
+        return payload;
+    }
 
-	@JsonProperty("payload")
-	public void setPayload(Payload payload) {
-		this.payload = payload;
-	}
+    @JsonProperty("payload")
+    public void setPayload(Payload payload) {
+        this.payload = payload;
+    }
 
 }
