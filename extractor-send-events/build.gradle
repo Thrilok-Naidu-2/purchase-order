@@ -28,10 +28,11 @@ dependencies {
     implementation "com.fasterxml.jackson.core:jackson-annotations"
     implementation "com.fasterxml.jackson.core:jackson-databind"
 
-    implementation "com.marksandspencer:kafka-eventhub-framework:2.7.1301"
+    implementation "com.marksandspencer:kafka-eventhub-framework:3.3.1"
     implementation "com.marksandspencer:common-utils:3.3.2"
     implementation "org.apache.commons:commons-lang3"
     implementation "net.sf.dozer:dozer:5.5.1"
+    implementation "commons-collections:commons-collections:3.2.1"
     implementation "org.springframework.kafka:spring-kafka"
     implementation 'junit:junit:4.13.1'
     acceptanceTestImplementation "org.json:json:20240303"
