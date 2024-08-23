@@ -22,21 +22,21 @@ import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
-            "orderNumber",
-            "orderType",
-            "msgType",
-            "sendingLocationType",
-            "sendingLocationId",
-            "purchDept",
-            "timestamp",
-            "initialOrderRef",
-            "initialOrderDate",
-            "receivingLocationId",
-            "requestedDeliveryDate",
-            "orderingPartyId",
-            "lineItems"})
+        "orderNumber",
+        "orderType",
+        "msgType",
+        "sendingLocationType",
+        "sendingLocationId",
+        "purchDept",
+        "timestamp",
+        "initialOrderRef",
+        "initialOrderDate",
+        "receivingLocationId",
+        "requestedDeliveryDate",
+        "orderingPartyId",
+        "lineItems"})
 
-public class PurchaseOrderListDTO {
+public class PurchaseOrderListDto {
 
     @JsonProperty("orderNumber")
     @Id

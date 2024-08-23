@@ -1,13 +1,13 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
-import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.PurchaseOrder;
 import com.marksandspencer.extractor.domain.persistence.PurchaseOrderRecon;
 import com.marksandspencer.extractor.factory.PurchaseOrderFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PurchaseOrderReconRepository;
 import com.marksandspencer.extractor.repository.PurchaseOrderRepository;
+import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.utils.files.FileUtils;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -26,9 +26,9 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.concurrent.TimeUnit;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertAll;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest

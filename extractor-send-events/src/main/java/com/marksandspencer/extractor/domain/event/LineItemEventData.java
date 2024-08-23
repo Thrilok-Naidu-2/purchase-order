@@ -8,14 +8,14 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.marksandspencer.extractor.domain.enums.BoxHangingInd;
 import com.marksandspencer.extractor.domain.enums.ChangeIndicator;
 import com.marksandspencer.extractor.domain.enums.Season;
+import jakarta.validation.constraints.NotNull;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
-import javax.validation.constraints.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder( {
+@JsonPropertyOrder({
         "lineItemId",
         "changeIndicator",
         "productId",
@@ -184,9 +184,13 @@ public class LineItemEventData {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
+        if (this == o) {
+            return true;
+        }
 
-        if (o == null || getClass() != o.getClass()) return false;
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
 
         LineItemEventData lineItem = (LineItemEventData) o;
 

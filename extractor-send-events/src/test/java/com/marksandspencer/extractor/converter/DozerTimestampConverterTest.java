@@ -14,14 +14,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @DisplayName("Test class for DozerTimestampConverter")
 public class DozerTimestampConverterTest {
 
-	DozerTimestampConverter dozerTimestampConverter = new DozerTimestampConverter();
+    DozerTimestampConverter dozerTimestampConverter = new DozerTimestampConverter();
 
-	@Test
-	@DisplayName("Test case to verify dozerTimestampConverter convert is correct and returns timestamp instance")
-	public void testDozerConfigWithValidFields() throws Exception {
+    @Test
+    @DisplayName("Test case to verify dozerTimestampConverter convert is correct and returns timestamp instance")
+    public void testDozerConfigWithValidFields() throws Exception {
 
-		final Instant result = (Instant) dozerTimestampConverter.convert(null, "2018-10-31T08:50:38", Instant.class, String.class);
-		assertAll("Testing String to be converted to Timestamp",
-				() -> assertEquals("2018-10-31T08:50:38Z", result.toString()));
-	}
+        final Instant result = (Instant) dozerTimestampConverter.convert(null, "2018-10-31T08:50:38", Instant.class, String.class);
+        assertAll("Testing String to be converted to Timestamp",
+                () -> assertEquals("2018-10-31T08:50:38Z", result.toString()));
+    }
 }

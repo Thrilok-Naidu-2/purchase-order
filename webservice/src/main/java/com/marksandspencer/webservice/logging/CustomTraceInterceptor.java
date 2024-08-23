@@ -14,44 +14,44 @@ import org.springframework.stereotype.Component;
 @Component
 public class CustomTraceInterceptor extends CustomizableTraceInterceptor {
 
-	@Bean
-	public CustomizableTraceInterceptor customizableTraceInterceptor() {
-		final CustomizableTraceInterceptor cti = new CustomTraceInterceptor();
-		cti.setLoggerName("purchase-order-service-webservice-aop");
-		cti.setEnterMessage("Entering method: '" + PLACEHOLDER_METHOD_NAME + "(" + PLACEHOLDER_ARGUMENTS + ")' of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "]");
-		cti.setExitMessage("Exiting method: '" + PLACEHOLDER_METHOD_NAME + "  Success Result" + "' of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "] took " + PLACEHOLDER_INVOCATION_TIME + "ms.");
-		cti.setExceptionMessage("Exception thrown in method: '" + PLACEHOLDER_METHOD_NAME + "' of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "] gave: " + PLACEHOLDER_EXCEPTION);
-		return cti;
-	}
+    @Bean
+    public CustomizableTraceInterceptor customizableTraceInterceptor() {
+        final CustomizableTraceInterceptor cti = new CustomTraceInterceptor();
+        cti.setLoggerName("purchase-order-service-webservice-aop");
+        cti.setEnterMessage("Entering method: '" + PLACEHOLDER_METHOD_NAME + "(" + PLACEHOLDER_ARGUMENTS + ")' of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "]");
+        cti.setExitMessage("Exiting method: '" + PLACEHOLDER_METHOD_NAME + "  Success Result" + "' of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "] took " + PLACEHOLDER_INVOCATION_TIME + "ms.");
+        cti.setExceptionMessage("Exception thrown in method: '" + PLACEHOLDER_METHOD_NAME + "' of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "] gave: " + PLACEHOLDER_EXCEPTION);
+        return cti;
+    }
 
-	/**
-	 * This method is where to specify what packages should be under the Trace Interceptor.
-	 *
-	 * @return advisor that mixes pointcut and interceptor
-	 */
-	@Bean
-	public Advisor traceAdvisor() {
-		final AspectJExpressionPointcut pointcut = new AspectJExpressionPointcut();
-		pointcut.setExpression("execution(* com.marksandspencer.webservice.controller..*.*(..)) "
-				+
-				"|| execution(* com.marksandspencer.webservice.domain..*.*(..)) "
-				+
-				"|| execution(* com.marksandspencer.webservice.repository..*.*(..)) "
-				+
-				"|| execution(* com.marksandspencer.webservice.service..*.*(..))");
-		return new DefaultPointcutAdvisor(pointcut, customizableTraceInterceptor());
-	}
+    /**
+     * This method is where to specify what packages should be under the Trace Interceptor.
+     *
+     * @return advisor that mixes pointcut and interceptor
+     */
+    @Bean
+    public Advisor traceAdvisor() {
+        final AspectJExpressionPointcut pointcut = new AspectJExpressionPointcut();
+        pointcut.setExpression("execution(* com.marksandspencer.webservice.controller..*.*(..)) "
+                +
+                "|| execution(* com.marksandspencer.webservice.domain..*.*(..)) "
+                +
+                "|| execution(* com.marksandspencer.webservice.repository..*.*(..)) "
+                +
+                "|| execution(* com.marksandspencer.webservice.service..*.*(..))");
+        return new DefaultPointcutAdvisor(pointcut, customizableTraceInterceptor());
+    }
 
-	/*
-	 * Write in the console all the Java classes that has been called.
-	 * @see org.springframework.aop.interceptor.CustomizableTraceInterceptor#writeToLog(org.apache.commons.logging.Log, java.lang.String, java.lang.Throwable).
-	 */
-	@Override
-	protected void writeToLog(final Log logger, final String message, final Throwable ex) {
-		if (ex != null) {
-			super.defaultLogger.trace(message, ex);
-		} else {
-			super.defaultLogger.trace(message);
-		}
-	}
+    /*
+     * Write in the console all the Java classes that has been called.
+     * @see org.springframework.aop.interceptor.CustomizableTraceInterceptor#writeToLog(org.apache.commons.logging.Log, java.lang.String, java.lang.Throwable).
+     */
+    @Override
+    protected void writeToLog(final Log logger, final String message, final Throwable ex) {
+        if (ex != null) {
+            super.defaultLogger.trace(message, ex);
+        } else {
+            super.defaultLogger.trace(message);
+        }
+    }
 }

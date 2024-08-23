@@ -126,7 +126,7 @@ public class POIntegrationTest {
 
     private KafkaConsumer<String, String> configureConsumer() {
         Map<String, Object> consumerProps = new HashMap<>();
-        consumerProps.put("bootstrap.servers", bootstrapServer );
+        consumerProps.put("bootstrap.servers", bootstrapServer);
         consumerProps.put("key.deserializer", StringDeserializer.class);
         consumerProps.put("value.deserializer", StringDeserializer.class);
         consumerProps.put("group.id", "Group-" + UUID.randomUUID());

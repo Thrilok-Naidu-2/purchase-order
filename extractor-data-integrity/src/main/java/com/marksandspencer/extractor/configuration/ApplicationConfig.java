@@ -16,46 +16,46 @@ import org.springframework.context.annotation.Configuration;
 @EnableCaching
 @Configuration
 @ComponentScan(value = {"com.marksandspencer.utils.middleware", "com.marksandspencer.extractor",
-		"com.marksandspencer.utils.xstream"})
+        "com.marksandspencer.utils.xstream"})
 public class ApplicationConfig {
 
-	@Value("${spring.data.mongodb.collectionName}")
-	private String collectionName;
+    @Value("${spring.data.mongodb.collectionName}")
+    private String collectionName;
 
 
-	@Value("${spring.data.mongodb.dataIntegrityCollectionName}")
-	private String dataIntegrityCollectionName;
+    @Value("${spring.data.mongodb.dataIntegrityCollectionName}")
+    private String dataIntegrityCollectionName;
 
 
-	@Bean
-	public XStream i0882XStream() {
-		XStream xStream = XStreamFactory.buildXStream(I0882Message.class);
-		xStream.addPermission(NoTypePermission.NONE); //forbid everything
-		xStream.allowTypes(new Class[] {I0882Message.class});
-		return xStream;
+    @Bean
+    public XStream i0882XStream() {
+        XStream xstream = XStreamFactory.buildXStream(I0882Message.class);
+        xstream.addPermission(NoTypePermission.NONE); //forbid everything
+        xstream.allowTypes(new Class[] {I0882Message.class});
+        return xstream;
 
-	}
+    }
 
-	@Bean
-	ValidationJsonUtils validationJsonUtils() {
-		return new ValidationJsonUtils("resource:data-integrity.schema.json");
-	}
+    @Bean
+    ValidationJsonUtils validationJsonUtils() {
+        return new ValidationJsonUtils("resource:data-integrity.schema.json");
+    }
 
-	public String getCollectionName() {
-		return collectionName;
-	}
+    public String getCollectionName() {
+        return collectionName;
+    }
 
-	public void setCollectionName(String collectionName) {
-		this.collectionName = collectionName;
-	}
+    public void setCollectionName(String collectionName) {
+        this.collectionName = collectionName;
+    }
 
-	public String getDataIntegrityCollectionName() {
-		return dataIntegrityCollectionName;
-	}
+    public String getDataIntegrityCollectionName() {
+        return dataIntegrityCollectionName;
+    }
 
-	public void setDataIntegrityCollectionName(String dataIntegrityCollectionName) {
-		this.dataIntegrityCollectionName = dataIntegrityCollectionName;
-	}
+    public void setDataIntegrityCollectionName(String dataIntegrityCollectionName) {
+        this.dataIntegrityCollectionName = dataIntegrityCollectionName;
+    }
 
 
 }

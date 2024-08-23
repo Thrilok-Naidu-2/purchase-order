@@ -14,43 +14,43 @@ import org.springframework.stereotype.Component;
 @Component
 public class PurchaseOrderHandler {
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	PurchaseOrderRepository purchaseOrderRepository;
+    PurchaseOrderRepository purchaseOrderRepository;
 
-	DozerBeanMapper dozerBeanMapper;
+    DozerBeanMapper dozerBeanMapper;
 
-	@Autowired
-	public PurchaseOrderHandler(final PurchaseOrderRepository purchaseOrderRepository, final DozerBeanMapper dozerBeanMapper) {
-		this.purchaseOrderRepository = purchaseOrderRepository;
-		this.dozerBeanMapper = dozerBeanMapper;
-	}
+    @Autowired
+    public PurchaseOrderHandler(final PurchaseOrderRepository purchaseOrderRepository, final DozerBeanMapper dozerBeanMapper) {
+        this.purchaseOrderRepository = purchaseOrderRepository;
+        this.dozerBeanMapper = dozerBeanMapper;
+    }
 
-	public void processMessage(final PurchaseOrderMsg purchaseOrderMsg) {
-		PurchaseOrder purchaseOrder = new PurchaseOrder();
-		purchaseOrder = generatePurchaseOrder(purchaseOrderMsg , purchaseOrder);
-		purchaseOrder.setOffset(MDC.get("offset"));
-		savePurchaseOrder(purchaseOrder);
-	}
+    public void processMessage(final PurchaseOrderMsg purchaseOrderMsg) {
+        PurchaseOrder purchaseOrder = new PurchaseOrder();
+        purchaseOrder = generatePurchaseOrder(purchaseOrderMsg, purchaseOrder);
+        purchaseOrder.setOffset(MDC.get("offset"));
+        savePurchaseOrder(purchaseOrder);
+    }
 
-	public PurchaseOrder generatePurchaseOrder(final PurchaseOrderMsg purchaseOrderMsg, final PurchaseOrder purchaseOrder) {
-		try {
-			logger.debug("Dozer: Parsing POJO to Domain Object");
-			dozerBeanMapper.map(purchaseOrderMsg, purchaseOrder);
-			logger.debug("Dozer: Parsing Successful");
-			return purchaseOrder;
-		} catch (Exception ex) {
-			throw new PurchaseOrderHandlerException("Exception while Dozer Parsing POJO to Domain Object : ", ex);
-		}
-	}
+    public PurchaseOrder generatePurchaseOrder(final PurchaseOrderMsg purchaseOrderMsg, final PurchaseOrder purchaseOrder) {
+        try {
+            logger.debug("Dozer: Parsing POJO to Domain Object");
+            dozerBeanMapper.map(purchaseOrderMsg, purchaseOrder);
+            logger.debug("Dozer: Parsing Successful");
+            return purchaseOrder;
+        } catch (Exception ex) {
+            throw new PurchaseOrderHandlerException("Exception while Dozer Parsing POJO to Domain Object : ", ex);
+        }
+    }
 
-	private void savePurchaseOrder(final PurchaseOrder purchaseOrder) {
-		try {
-			purchaseOrderRepository.save(purchaseOrder);
-			logger.info("PurchaseOrder with orderNumber: {} saved successfully", purchaseOrder.getOrderNumber());
-		} catch (Exception e) {
-			throw new PurchaseOrderHandlerException("Exception while Saving : ", e);
-		}
-	}
+    private void savePurchaseOrder(final PurchaseOrder purchaseOrder) {
+        try {
+            purchaseOrderRepository.save(purchaseOrder);
+            logger.info("PurchaseOrder with orderNumber: {} saved successfully", purchaseOrder.getOrderNumber());
+        } catch (Exception e) {
+            throw new PurchaseOrderHandlerException("Exception while Saving : ", e);
+        }
+    }
 
 }

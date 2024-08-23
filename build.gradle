@@ -1,13 +1,13 @@
 plugins {
     id "com.github.ManifestClasspath"                       version "0.1.0-RELEASE"
-    id "org.springframework.boot"                           version "2.7.18"
-    id "io.spring.dependency-management"                    version "1.1.0"
+    id "org.springframework.boot"                           version "3.3.2"
+    id "io.spring.dependency-management"                    version "1.1.6"
     id "com.marksandspencer.acceptance-test"                version "7.3.3"           apply false
     id "com.marksandspencer.integration-test"               version "7.3.3"           apply false
-    id "de.undercouch.download"                             version "5.3.1"           apply false
-    id "com.google.cloud.tools.jib"                         version "3.3.1"           apply false
+    id "de.undercouch.download"                             version "5.6.0"           apply false
+    id "com.google.cloud.tools.jib"                         version "3.4.3"           apply false
     id "jacoco"
-    id "org.sonarqube"                                      version "4.4.1.3373"      apply false
+    id "org.sonarqube"                                      version "5.1.0.4882"      apply false
 }
 
 apply from: "gradle/utils.gradle"
@@ -44,10 +44,10 @@ configure(subprojects.findAll({!it.name.isEmpty()})) {
         implementation "org.springframework.boot:spring-boot-starter-actuator"
         implementation "org.springframework.boot:spring-boot-starter"
         implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
+        implementation "ch.qos.logback:logback-access:1.4.14"
         testImplementation "org.springframework.boot:spring-boot-starter-test"
 
         runtimeOnly "io.micrometer:micrometer-registry-prometheus"
-        runtimeOnly "ch.qos.logback:logback-access"
         runtimeOnly "net.logstash.logback:logstash-logback-encoder:7.3"
     }
 
@@ -57,10 +57,13 @@ configure(subprojects.findAll({!it.name.isEmpty()})) {
         configFile = rootProject.file("config/checkstyle/checkstyle.xml")
         // Change this boolean to see or not see violations in the console
         showViolations true
+        // This fails the checkstyle if there are any
+        // warnings
+        maxWarnings = 0
         // Change this to true to ignore warnings and continue the build, default:false
         ignoreFailures false
         // version of checkstyle to use. Gradle uses older version
-        toolVersion "7.5.1"
+        toolVersion "10.12.4"
         // Use own project checkstyle config, is found at the default checkstyle path config/checkstyle/checkstyle.xml
     }
     checkstyleMain.enabled = true
@@ -106,7 +109,7 @@ configure(subprojects.findAll {it.name !in ["stackTest"] }) {
 
     dependencies {
         runtimeOnly "io.micrometer:micrometer-registry-prometheus"
-        runtimeOnly "ch.qos.logback:logback-access"
+        runtimeOnly "ch.qos.logback:logback-access:1.4.14"
         runtimeOnly "net.logstash.logback:logstash-logback-encoder:7.3"
         runtimeOnly "org.aspectj:aspectjweaver"
     }

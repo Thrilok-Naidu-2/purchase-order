@@ -18,9 +18,9 @@ public class PurchaseOrderReconReconFactory {
         return reconList;
     }
 
-    public static PurchaseOrderRecon createPurchaseOrderRecon(String iDoc, String po) {
+    public static PurchaseOrderRecon createPurchaseOrderRecon(String idoc, String po) {
         PurchaseOrderRecon purchaseOrderRecon = new PurchaseOrderRecon();
-        purchaseOrderRecon.setMessageId(iDoc);
+        purchaseOrderRecon.setMessageId(idoc);
         purchaseOrderRecon.setOrderNumber(po);
         return purchaseOrderRecon;
     }

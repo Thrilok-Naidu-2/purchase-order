@@ -19,10 +19,10 @@ import java.util.List;
 @Repository
 public interface DataIntegrityRepository extends MongoRepository<DataIntegrityResult, String> {
 
-	DataIntegrityResult findBySourceTransactionId(String sourceTransactionId);
+    DataIntegrityResult findBySourceTransactionId(String sourceTransactionId);
 
-	Long deleteBySourceTransactionIdIn(List<String> sourceTransactionIdList);
+    Long deleteBySourceTransactionIdIn(List<String> sourceTransactionIdList);
 
-	@Query("{lastUpdatedSource : {$lt : ?0} }")
-	List<DataIntegrityResult> findByLastUpdatedSourceLessThan(Instant lastUpdatedSource);
+    @Query("{lastUpdatedSource : {$lt : ?0} }")
+    List<DataIntegrityResult> findByLastUpdatedSourceLessThan(Instant lastUpdatedSource);
 }

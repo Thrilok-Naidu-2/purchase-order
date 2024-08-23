@@ -32,72 +32,72 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 public class KafkaMessageHandlerTest {
 
-	private ValidationJsonUtils validationJsonUtils = new ValidationJsonUtils("resource:/contract/raml/responses/purchase-order-msg.schema.json");
+    private ValidationJsonUtils validationJsonUtils = new ValidationJsonUtils("resource:/contract/raml/responses/purchase-order-msg.schema.json");
 
-	private static final String ORDER_NUMBER = "4033565746";
+    private static final String ORDER_NUMBER = "4033565746";
 
-	private static final String TIMESTAMP_NEW = "2018-12-17T01:32:07Z";
+    private static final String TIMESTAMP_NEW = "2018-12-17T01:32:07Z";
 
-	private static final String MESSAGE_TIMESTAMP = "2018-12-17T00:32:07Z";
+    private static final String MESSAGE_TIMESTAMP = "2018-12-17T00:32:07Z";
 
-	@InjectMocks
-	private KafkaMessageHandler kafkaMessageHandler;
+    @InjectMocks
+    private KafkaMessageHandler kafkaMessageHandler;
 
-	@Mock
-	private KafkaMessageParser kafkaMessageParser;
+    @Mock
+    private KafkaMessageParser kafkaMessageParser;
 
-	@Mock
-	private PurchaseOrderEventHandler purchaseOrderEventHandler;
+    @Mock
+    private PurchaseOrderEventHandler purchaseOrderEventHandler;
 
-	public static ConsumerRecord<String, String> consumerRecord;
+    public static ConsumerRecord<String, String> consumerRecord;
 
-	@BeforeAll
-	public static void createConsumerRecord() throws IOException {
-		consumerRecord = new ConsumerRecord<String, String>("test_topic",
-				0, 0L, "mykey", PurchaseOrderMsgCreator.createBareMinimumPurchaseOrderMsgJson());
+    @BeforeAll
+    public static void createConsumerRecord() throws IOException {
+        consumerRecord = new ConsumerRecord<String, String>("test_topic",
+                0, 0L, "mykey", PurchaseOrderMsgCreator.createBareMinimumPurchaseOrderMsgJson());
 
-	}
+    }
 
 
-	@Test
-	@DisplayName("Test case to verify kafkaMessageHandler.process is working as expected")
-	public void testProcess() throws IOException, ProcessingException {
-		final PurchaseOrderMsg purchaseOrderMsg = PurchaseOrderMsgCreator.createBareMinimumPurchaseOrderMsg();
-		when(kafkaMessageParser.unmarshal(consumerRecord)).thenReturn(purchaseOrderMsg);
+    @Test
+    @DisplayName("Test case to verify kafkaMessageHandler.process is working as expected")
+    public void testProcess() throws IOException, ProcessingException {
+        final PurchaseOrderMsg purchaseOrderMsg = PurchaseOrderMsgCreator.createBareMinimumPurchaseOrderMsg();
+        when(kafkaMessageParser.unmarshal(consumerRecord)).thenReturn(purchaseOrderMsg);
 
-		kafkaMessageHandler.process(consumerRecord);
+        kafkaMessageHandler.process(consumerRecord);
 
-		verify(kafkaMessageParser, times(1)).unmarshal(consumerRecord);
-		verify(purchaseOrderEventHandler, times(1)).process(purchaseOrderMsg);
+        verify(kafkaMessageParser, times(1)).unmarshal(consumerRecord);
+        verify(purchaseOrderEventHandler, times(1)).process(purchaseOrderMsg);
 
-		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(purchaseOrderMsg);
+        final ProcessingReport result = validationJsonUtils.getJsonValidationReport(purchaseOrderMsg);
 
-		assertTrue(result.isSuccess(), ReportResponseGenerator.getReportResponse(result));
-	}
+        assertTrue(result.isSuccess(), ReportResponseGenerator.getReportResponse(result));
+    }
 
-	@Test
-	@DisplayName("Test case to verify kafkaMessageHandler.process catches Kafka exception")
-	public void testProcessForKafkaException() throws IOException {
-		when(kafkaMessageParser.unmarshal(consumerRecord)).thenThrow(new PurchaseOrderEventHandlerException("Message unsuccessfully read from Kafka due to invalid JSON."));
+    @Test
+    @DisplayName("Test case to verify kafkaMessageHandler.process catches Kafka exception")
+    public void testProcessForKafkaException() throws IOException {
+        when(kafkaMessageParser.unmarshal(consumerRecord)).thenThrow(new PurchaseOrderEventHandlerException("Message unsuccessfully read from Kafka due to invalid JSON."));
 
-		kafkaMessageHandler.process(consumerRecord);
+        kafkaMessageHandler.process(consumerRecord);
 
-		verify(kafkaMessageParser, times(1)).unmarshal(consumerRecord);
-		verify(purchaseOrderEventHandler, times(0)).process(any(PurchaseOrderMsg.class));
-	}
+        verify(kafkaMessageParser, times(1)).unmarshal(consumerRecord);
+        verify(purchaseOrderEventHandler, times(0)).process(any(PurchaseOrderMsg.class));
+    }
 
-	@Test
-	@DisplayName("Test case to verify kafkaMessageHandler.process catches purchaseOrderEventHandler exception")
-	public void testProcessForPurchaseOrderHandlerException() throws IOException {
-		final PurchaseOrderMsg purchaseOrderMsg = PurchaseOrderMsgCreator.createBareMinimumPurchaseOrderMsg();
-		when(kafkaMessageParser.unmarshal(consumerRecord)).thenReturn(purchaseOrderMsg);
-		doThrow(new PurchaseOrderEventHandlerException("")).when(purchaseOrderEventHandler).process(purchaseOrderMsg);
+    @Test
+    @DisplayName("Test case to verify kafkaMessageHandler.process catches purchaseOrderEventHandler exception")
+    public void testProcessForPurchaseOrderHandlerException() throws IOException {
+        final PurchaseOrderMsg purchaseOrderMsg = PurchaseOrderMsgCreator.createBareMinimumPurchaseOrderMsg();
+        when(kafkaMessageParser.unmarshal(consumerRecord)).thenReturn(purchaseOrderMsg);
+        doThrow(new PurchaseOrderEventHandlerException("")).when(purchaseOrderEventHandler).process(purchaseOrderMsg);
 
-		kafkaMessageHandler.process(consumerRecord);
+        kafkaMessageHandler.process(consumerRecord);
 
-		verify(kafkaMessageParser, times(1)).unmarshal(consumerRecord);
-		verify(purchaseOrderEventHandler, times(1)).process(any(PurchaseOrderMsg.class));
-	}
+        verify(kafkaMessageParser, times(1)).unmarshal(consumerRecord);
+        verify(purchaseOrderEventHandler, times(1)).process(any(PurchaseOrderMsg.class));
+    }
 
 
 }
