@@ -27,7 +27,7 @@ dependencies {
     implementation "ch.qos.logback:logback-access"
     implementation "com.github.java-json-tools:json-schema-validator:2.2.14"
     implementation "com.marksandspencer:common-utils:3.3.2"
-    implementation 'org.springdoc:springdoc-openapi-webmvc-core:1.8.0'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-api:2.6.0'
     implementation "commons-collections:commons-collections:3.2.2"
     implementation "jakarta.xml.bind:jakarta.xml.bind-api:4.0.2"
     runtimeOnly "com.fasterxml.jackson.core:jackson-core"
