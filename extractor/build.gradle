@@ -26,6 +26,9 @@ dependencies {
     implementation "com.marksandspencer:common-utils:3.3.3"
     implementation "org.springframework.kafka:spring-kafka"
     implementation "net.sf.dozer:dozer:5.5.1"
+    implementation "commons-beanutils:commons-beanutils:1.9.1"
+    implementation "org.mozilla:rhino:1.7.12"
+    implementation "com.nimbusds:nimbus-jose-jwt:9.37.2"
     implementation "commons-collections:commons-collections:3.2.2"
 
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
