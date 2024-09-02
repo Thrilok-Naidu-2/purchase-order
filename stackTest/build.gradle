@@ -51,8 +51,8 @@ dependencies {
     stackTestImplementation 'org.junit.vintage:junit-vintage-engine:5.9.3'
     stackTestImplementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     stackTestImplementation "org.skyscreamer:jsonassert:1.5.3"
-    stackTestImplementation "com.marksandspencer:common-utils:3.3.2"
-    stackTestImplementation ("com.marksandspencer:common-test-utils:3.3.2") {
+    stackTestImplementation "com.marksandspencer:common-utils:3.3.3"
+    stackTestImplementation ("com.marksandspencer:common-test-utils:3.3.3") {
         exclude group: 'io.confluent.ksql', module: 'ksqldb-api-client'
         exclude group: 'io.confluent.ksql', module: 'ksqldb-udf'
         exclude group: 'org.apache.groovy', module: 'groovy'
@@ -65,6 +65,9 @@ dependencies {
     stackTestImplementation "org.springframework.boot:spring-boot-starter-web"
     stackTestImplementation 'javax.validation:validation-api:2.0.0.Final'
     stackTestImplementation "org.springframework.kafka:spring-kafka"
+    //Added as part of synk vulnerability remediation
+    stackTestImplementation "org.mozilla:rhino:1.7.12"
+    stackTestImplementation "com.nimbusds:nimbus-jose-jwt:9.37.2"
 
 }
 

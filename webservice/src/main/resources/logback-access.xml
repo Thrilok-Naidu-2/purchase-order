@@ -27,7 +27,7 @@
         <filter class="ch.qos.logback.core.filter.EvaluatorFilter">
             <!-- in the absence of a class attribute the <evaluator> element
                  defaults to ch.qos.logback.access.boolex.JaninoEventEvaluator -->
-            <evaluator class="ch.qos.logback.access.net.URLEvaluator">
+            <evaluator class="ch.qos.logback.access.common.net.URLEvaluator">
                 <URL>/health</URL>
                 <URL>/metrics</URL>
             </evaluator>
