@@ -33,13 +33,14 @@ dependencies {
     implementation "com.thoughtworks.xstream:xstream:1.4.20"
     implementation "org.springframework.kafka:spring-kafka"
     implementation "com.google.guava:guava:33.2.1-jre"
-    implementation "commons-beanutils:commons-beanutils:1.9.4"
-    implementation "org.mozilla:rhino:1.7.12"
-    implementation "com.nimbusds:nimbus-jose-jwt:9.37.2"
     implementation ("commons-collections:commons-collections:3.2.2") {
             exclude group: 'org.codehaus.groovy', module: 'groovy'
             exclude group: 'io.confluent.ksql', module: 'ksqldb-udf'
     }
+    //Added as part of synk vulnerability remediation
+    implementation "commons-beanutils:commons-beanutils:1.9.4"
+    implementation "org.mozilla:rhino:1.7.12"
+    implementation "com.nimbusds:nimbus-jose-jwt:9.37.2"
 
     testImplementation "io.rest-assured:json-schema-validator"
     testImplementation "io.rest-assured:spring-mock-mvc"
