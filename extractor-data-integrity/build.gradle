@@ -41,6 +41,7 @@ dependencies {
     implementation "commons-beanutils:commons-beanutils:1.9.4"
     implementation "org.mozilla:rhino:1.7.12"
     implementation "com.nimbusds:nimbus-jose-jwt:9.37.2"
+    implementation "org.springframework:spring-webmvc:6.1.13"
 
     testImplementation "io.rest-assured:json-schema-validator"
     testImplementation "io.rest-assured:spring-mock-mvc"
