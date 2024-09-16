@@ -68,6 +68,7 @@ dependencies {
     //Added as part of synk vulnerability remediation
     stackTestImplementation "org.mozilla:rhino:1.7.12"
     stackTestImplementation "com.nimbusds:nimbus-jose-jwt:9.37.2"
+    stackTestImplementation "org.springframework:spring-webmvc"
 
 }
 
