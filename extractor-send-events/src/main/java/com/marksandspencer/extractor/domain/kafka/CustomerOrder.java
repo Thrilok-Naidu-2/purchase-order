@@ -60,6 +60,14 @@ public class CustomerOrder {
     @Size(max = 132)
     private String custMessage;
 
+    public String getCustOrderNumber() {
+        return custOrderNumber;
+    }
+
+    public void setCustOrderNumber(String custOrderNumber) {
+        this.custOrderNumber = custOrderNumber;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
