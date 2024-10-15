@@ -1,8 +1,8 @@
-# *** WARNING ***
+# ***WARNING***
 # Modifying this file will trigger a redeployment of the app in prod. Proceed with caution.
 #
 #
 # Previous tag:
-# 2.0.36
+# 2.7.9
 # Deploy tag:
-2.7.9
+3.3.3

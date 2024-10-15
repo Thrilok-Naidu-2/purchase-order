@@ -18,4 +18,3 @@
 * Trigger for MFS-8596-new
 * Triggering
 * trigger
-* trigger
