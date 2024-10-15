@@ -211,6 +211,15 @@
                   "Foods"
                 ]
               },
+              "customerOrder": {
+                "type": "object",
+                "properties": {
+                  "custOrderNumber": {
+                    "description": "CPO Reference Number",
+                    "type": "string"
+                  }
+                }
+              },
               "season": {
                 "description": "The selling super-season for the product ordered. SpringSummer or AutumnWinter/AutumnsWinter. Fetch first 2 char E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_SEASON and \r\nIf SP then SpringSummer else if AU then AutumnWinter",
                 "type": "string",
