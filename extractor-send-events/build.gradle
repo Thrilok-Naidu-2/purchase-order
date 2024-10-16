@@ -20,9 +20,6 @@ jar {
     }
 }
 
-sonarqube {
-    tasks.acceptanceTest.enabled(false)
-}
 
 dependencies {
     implementation "com.fasterxml.jackson.core:jackson-annotations"
