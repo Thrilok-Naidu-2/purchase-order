@@ -48,7 +48,10 @@
       "unitsOfWeight": "KGM",
       "deliveryTime": "120000",
       "season": "AutumnWinter",
-      "boxHangingInd": "Hanging"
+      "boxHangingInd": "Hanging",
+      "customerOrder": {
+        "custOrderNumber": "2030001273"
+      }
     }]
   }
 }

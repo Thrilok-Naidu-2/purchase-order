@@ -26,6 +26,7 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
         "deliveryTime",
         "quantityPerOrderUnit",
         "boxHangingInd",
+        "customerOrder",
         "season",
         "year"
         })
@@ -72,6 +73,10 @@ public class LineItemEventData {
     @JsonPropertyDescription("quantity of the product in the order unit - i.e. number of eaches in a pack. Equivalent to conversation factor - map the value of (UoMToBaseUoMNominator divided by UoMToBaseUoMDenumerator")
     @NotNull
     private String quantityPerOrderUnit;
+
+    @JsonProperty("customerOrder")
+    @JsonPropertyDescription("used for any customer order specific information - e.g. text on a birthday cake")
+    private CustomerOrderEventData customerOrder;
 
     @JsonProperty("season")
     @JsonPropertyDescription("The selling super-season for the product ordered. SpringSumer or AutumnWinter. Fetch first 2 char E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_SEASON and \r\nIf SP then SpringSummer else if AU then AutumnWinter")
@@ -156,6 +161,14 @@ public class LineItemEventData {
 
     public void setQuantityPerOrderUnit(String quantityPerOrderUnit) {
         this.quantityPerOrderUnit = quantityPerOrderUnit;
+    }
+
+    public CustomerOrderEventData getCustomerOrder() {
+        return customerOrder;
+    }
+
+    public void setCustomerOrder(CustomerOrderEventData customerOrder) {
+        this.customerOrder = customerOrder;
     }
 
     public Season getSeason() {
