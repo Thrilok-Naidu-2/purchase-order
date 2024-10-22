@@ -48,7 +48,7 @@ springdoc:
   api-docs:
     path: /api/purchaseorder/v1/api-docs
   stage:
-    url: https://purchase-order-service-eun.ies.apps.mnscorpdev.net:443
+    url: https://purchase-order-service-stage-eun.ies.apps.mnscorpdev.net:443
     description: Inferred Url
 
 ---
