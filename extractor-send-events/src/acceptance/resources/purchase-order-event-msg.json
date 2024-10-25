@@ -16,6 +16,7 @@
     "createdTimestamp": "2020-10-15T16:16:33Z",
     "sendingLocationType": "Location",
     "sendingLocationId": "0000000007401",
+    "supplierFactoryId": "0001000000330",
     "purchDept": "ZGM",
     "timestamp": "2020-10-15T16:16:33Z",
     "initialOrderRef": "F200928AUTO",

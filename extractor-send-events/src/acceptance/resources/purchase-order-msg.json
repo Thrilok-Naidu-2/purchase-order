@@ -23,6 +23,7 @@
     "msgType": "Create",
     "sendingLocationType": "Location",
     "sendingLocationId": "0000000000000",
+    "supplierFactoryId": "0001000000330",
     "sendSapCode": "0000004624",
     "purchDept": "ZGM",
     "timestamp": "2018-12-17T00:32:07",
