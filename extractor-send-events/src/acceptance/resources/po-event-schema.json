@@ -95,6 +95,12 @@
           "minLength": 13,
           "maxLength": 13
         },
+        "supplierFactoryId": {
+          "maxLength": 13,
+          "minLength": 13,
+          "type": "string",
+          "description": "Id of supplying Factory Only if sendingLocationType = Supplier. Look for a segment where PARVW = 'ZF' - mapped from PARTN"
+        },
         "purchDept": {
           "description": "currently POs can only be raised on a per dept basis, and this is used to define the department.Look for a segment where PARVW = 'AG' - mapped from PAGRU",
           "type": "string"
