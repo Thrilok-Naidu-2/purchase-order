@@ -24,9 +24,9 @@ sonarqube {
 dependencies {
     implementation "org.springframework.boot:spring-boot-starter-web"
     implementation "org.apache.commons:commons-lang3"
-    implementation "org.apache.commons:commons-collections4:4.5.0-M2"
+    implementation "org.apache.commons:commons-collections4:4.5.0-M3"
     implementation "com.github.java-json-tools:json-schema-validator:2.2.14"
-    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-api:2.6.0'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-api:2.8.5'
     implementation "commons-collections:commons-collections:3.2.2"
     implementation "jakarta.xml.bind:jakarta.xml.bind-api:4.0.2"
     runtimeOnly "com.fasterxml.jackson.core:jackson-core"
@@ -37,15 +37,15 @@ dependencies {
         exclude group: 'org.apache.tomcat', module: 'tomcat-catalina'
     }
     //Added as part of synk vulnerability remediation
-    implementation "org.mozilla:rhino:1.7.12"
-    implementation "com.marksandspencer:common-utils:3.3.3"
-    implementation "com.nimbusds:nimbus-jose-jwt:9.37.2"
-    implementation "org.springframework:spring-webmvc:6.1.13"
+    implementation "org.mozilla:rhino:1.8.0"
+    implementation "com.marksandspencer:common-utils:3.4.2"
+    implementation "com.nimbusds:nimbus-jose-jwt:10.0.1"
+    implementation "org.springframework:spring-webmvc:7.0.0-M2"
 
     testImplementation "io.rest-assured:json-schema-validator"
     testImplementation "io.rest-assured:spring-mock-mvc"
-    acceptanceTestImplementation "org.json:json:20240303"
-    acceptanceTestImplementation ("com.marksandspencer:common-test-utils:3.3.3") {
+    acceptanceTestImplementation "org.json:json:20250107"
+    acceptanceTestImplementation ("com.marksandspencer:common-test-utils:3.3.7") {
         exclude group: 'io.confluent.ksql', module: 'ksqldb-api-client'
         exclude group: 'io.confluent.ksql', module: 'ksqldb-udf'
     }

@@ -47,27 +47,27 @@ dependencies {
 
     stackTestImplementation "org.apache.httpcomponents:httpclient:4.5.14"
     stackTestImplementation "org.junit.jupiter:junit-jupiter-engine"
-    stackTestImplementation "org.junit.platform:junit-platform-launcher:1.9.2"
-    stackTestImplementation 'org.junit.vintage:junit-vintage-engine:5.9.3'
+    stackTestImplementation "org.junit.platform:junit-platform-launcher:1.12.0-RC2"
+    stackTestImplementation 'org.junit.vintage:junit-vintage-engine:5.12.0-RC2'
     stackTestImplementation "org.springframework.boot:spring-boot-starter-data-mongodb"
-    stackTestImplementation "org.skyscreamer:jsonassert:1.5.3"
-    stackTestImplementation "com.marksandspencer:common-utils:3.3.3"
-    stackTestImplementation ("com.marksandspencer:common-test-utils:3.3.3") {
+    stackTestImplementation "org.skyscreamer:jsonassert:2.0-rc1"
+    stackTestImplementation "com.marksandspencer:common-utils:3.4.2"
+    stackTestImplementation ("com.marksandspencer:common-test-utils:3.3.7") {
         exclude group: 'io.confluent.ksql', module: 'ksqldb-api-client'
         exclude group: 'io.confluent.ksql', module: 'ksqldb-udf'
         exclude group: 'org.apache.groovy', module: 'groovy'
     }
     stackTestImplementation "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
-    stackTestImplementation "io.github.hakky54:sslcontext-kickstart:8.3.6"
+    stackTestImplementation "io.github.hakky54:sslcontext-kickstart:9.0.0"
     stackTestImplementation "org.apache.commons:commons-lang3"
     stackTestImplementation "io.rest-assured:json-schema-validator"
     stackTestImplementation "org.springframework.boot:spring-boot-starter-test"
     stackTestImplementation "org.springframework.boot:spring-boot-starter-web"
-    stackTestImplementation 'javax.validation:validation-api:2.0.0.Final'
+    stackTestImplementation 'javax.validation:validation-api:2.0.1.Final'
     stackTestImplementation "org.springframework.kafka:spring-kafka"
     //Added as part of synk vulnerability remediation
-    stackTestImplementation "org.mozilla:rhino:1.7.12"
-    stackTestImplementation "com.nimbusds:nimbus-jose-jwt:9.37.2"
+    stackTestImplementation "org.mozilla:rhino:1.8.0"
+    stackTestImplementation "com.nimbusds:nimbus-jose-jwt:10.0.1"
     stackTestImplementation "org.springframework:spring-webmvc"
 
 }
