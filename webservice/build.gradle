@@ -38,9 +38,9 @@ dependencies {
     }
     //Added as part of synk vulnerability remediation
     implementation "org.mozilla:rhino:1.8.0"
-    implementation "com.marksandspencer:common-utils:3.4.2"
+    implementation "com.marksandspencer:common-utils:3.3.604"
     implementation "com.nimbusds:nimbus-jose-jwt:10.0.1"
-    implementation "org.springframework:spring-webmvc:7.0.0-M2"
+    implementation "org.springframework:spring-webmvc:6.2.3"
 
     testImplementation "io.rest-assured:json-schema-validator"
     testImplementation "io.rest-assured:spring-mock-mvc"

@@ -51,7 +51,7 @@ dependencies {
     stackTestImplementation 'org.junit.vintage:junit-vintage-engine:5.12.0-RC2'
     stackTestImplementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     stackTestImplementation "org.skyscreamer:jsonassert:2.0-rc1"
-    stackTestImplementation "com.marksandspencer:common-utils:3.4.2"
+    stackTestImplementation "com.marksandspencer:common-utils:3.3.604"
     stackTestImplementation ("com.marksandspencer:common-test-utils:3.3.7") {
         exclude group: 'io.confluent.ksql', module: 'ksqldb-api-client'
         exclude group: 'io.confluent.ksql', module: 'ksqldb-udf'

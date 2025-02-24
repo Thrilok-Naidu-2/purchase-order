@@ -26,7 +26,7 @@ dependencies {
     implementation "com.fasterxml.jackson.core:jackson-databind"
 
     implementation "com.marksandspencer:kafka-eventhub-framework:3.3.601"
-    implementation "com.marksandspencer:common-utils:3.4.2"
+    implementation "com.marksandspencer:common-utils:3.3.604"
     implementation "org.apache.commons:commons-lang3"
     implementation "net.sf.dozer:dozer:5.5.1"
     implementation "commons-collections:commons-collections:3.2.2"
