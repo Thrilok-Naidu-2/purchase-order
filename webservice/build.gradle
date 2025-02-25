@@ -25,6 +25,7 @@ dependencies {
     implementation "org.springframework.boot:spring-boot-starter-web"
     implementation "org.apache.commons:commons-lang3"
     implementation "org.apache.commons:commons-collections4:4.5.0-M3"
+    implementation "com.github.java-json-tools:json-schema-validator:2.2.14"
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-api:2.8.5'
     implementation "commons-collections:commons-collections:3.2.2"
     implementation "jakarta.xml.bind:jakarta.xml.bind-api:4.0.2"
@@ -39,7 +40,7 @@ dependencies {
     implementation "org.mozilla:rhino:1.8.0"
     implementation "com.marksandspencer:common-utils:3.3.604"
     implementation "com.nimbusds:nimbus-jose-jwt:10.0.1"
-    implementation "org.springframework:spring-webmvc:6.2.3"
+    implementation "org.springframework:spring-webmvc"
 
     testImplementation "io.rest-assured:json-schema-validator"
     testImplementation "io.rest-assured:spring-mock-mvc"
