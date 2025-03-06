@@ -241,6 +241,14 @@ jobs:
       - name: Scan Vulnerabilities
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/appsec@latest
         with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0011
+          secret_keys: gh-registry-url
+      - uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/appsec@latest
+        with:
           application_name: ${{env.APP_NAME}}
           run_dependency_scan: false
           dependency_scan_token: ${{ secrets.SNYK_TOKEN }}
