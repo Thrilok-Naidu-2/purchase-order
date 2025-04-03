@@ -128,8 +128,19 @@ configure(subprojects.findAll {it.name !in ["stackTest"] }) {
                 password = lookupDockerRegistryPassword()
             }
         }
+        extraDirectories {
+            paths {
+                path {
+                    from = file(nRAgentTempLocation)
+                    into = newRelicAgentContainerLocation
+                }
+            }
+        }
+        container {
+            user = "5128"
+            workingDirectory = "/home/mns"
+        }
     }
-
     test {
         systemProperties = System.properties
         useJUnitPlatform()
