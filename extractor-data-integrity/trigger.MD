@@ -15,3 +15,4 @@
 * Trigger for MFS-8596-new
 * trigger
 * Triggering
+* Triggering for run-app-sec-scans
