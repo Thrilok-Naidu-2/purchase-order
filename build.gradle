@@ -110,16 +110,6 @@ configure(subprojects.findAll {it.name !in ["stackTest"] }) {
         runtimeOnly "org.aspectj:aspectjweaver"
     }
 
-    def nrAgentVersion  = "8.0.0"
-    def nrAgentFileName = "newrelic-agent-" + nrAgentVersion  + ".jar"
-    def newRelicAgentContainerLocation = "/home/mns/agent"
-    def nRAgentTempLocation = buildDir.name + "/agent/"
-
-    task downloadNrAgent(type: Download) {
-        src "https://repo1.maven.org/maven2/com/newrelic/agent/java/newrelic-agent/" + nrAgentVersion  + "/" + nrAgentFileName
-        dest nRAgentTempLocation + nrAgentFileName
-    }
-
 
     project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     def registry = lookupESRegistryHost();
@@ -138,25 +128,11 @@ configure(subprojects.findAll {it.name !in ["stackTest"] }) {
                 password = lookupDockerRegistryPassword()
             }
         }
-        extraDirectories {
-            paths {
-                path {
-                    from = file(nRAgentTempLocation)
-                    into = newRelicAgentContainerLocation
-                }
-            }
-        }
         container {
             user = "5128"
             workingDirectory = "/home/mns"
-            jvmFlags = [
-                    "-javaagent:" + newRelicAgentContainerLocation + "/" + nrAgentFileName
-            ]
         }
     }
-
-    tasks.jib.dependsOn tasks.downloadNrAgent
-
     test {
         systemProperties = System.properties
         useJUnitPlatform()
