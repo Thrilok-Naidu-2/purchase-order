@@ -63,6 +63,7 @@ import java.util.List;
         "shippingMethod",
         "lineItems"})
 @Document(collection = "#{@applicationConfig.getCollectionName()}")
+// This indexing improves the performance of the listing endpoint.
 @CompoundIndexes({
         @CompoundIndex(def = "{'lineItems.productId':1, 'orderType':1}", name = "lineItems_productId_orderType", background = true)
 })
@@ -76,7 +77,6 @@ public class PurchaseOrder {
 
     @JsonProperty("orderType")
     @NotNull
-    @Indexed(name = "orderType_1", background = true)
     public OrderType orderType;
 
     @JsonProperty("purchaseOrderType")
