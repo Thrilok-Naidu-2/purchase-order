@@ -77,6 +77,8 @@ public class PurchaseOrder {
 
     @JsonProperty("orderType")
     @NotNull
+    // This indexing improves the performance of the listing endpoint.
+    @Indexed(name = "orderType_1", background = true)
     public OrderType orderType;
 
     @JsonProperty("purchaseOrderType")
