@@ -25,6 +25,8 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.mongodb.core.index.CompoundIndex;
+import org.springframework.data.mongodb.core.index.CompoundIndexes;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -61,6 +63,10 @@ import java.util.List;
         "shippingMethod",
         "lineItems"})
 @Document(collection = "#{@applicationConfig.getCollectionName()}")
+// This indexing improves the performance of the listing endpoint.
+@CompoundIndexes({
+        @CompoundIndex(def = "{'lineItems.productId':1, 'orderType':1}", name = "lineItems_productId_orderType", background = true)
+})
 public class PurchaseOrder {
 
     @JsonProperty("orderNumber")
@@ -71,6 +77,8 @@ public class PurchaseOrder {
 
     @JsonProperty("orderType")
     @NotNull
+    // This indexing improves the performance of the listing endpoint.
+    @Indexed(name = "orderType_1", background = true)
     public OrderType orderType;
 
     @JsonProperty("purchaseOrderType")
