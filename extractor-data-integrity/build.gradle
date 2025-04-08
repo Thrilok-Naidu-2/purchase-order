@@ -18,10 +18,6 @@ jar {
     }
 }
 
-sonarqube {
-    tasks.acceptanceTest.enabled(false)
-}
-
 
 dependencies {
 
